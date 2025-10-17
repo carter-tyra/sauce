@@ -1,0 +1,11 @@
+import Link from "next/link"
+
+import { HudButton } from "@/registry/sauce/ui/hud-button"
+
+export default function ButtonAsChild() {
+  return (
+    <HudButton asChild>
+      <Link href="/login">Login</Link>
+    </HudButton>
+  )
+}

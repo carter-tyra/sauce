@@ -1,0 +1,194 @@
+"use client";
+
+import { HudConversation, HudConversationContent } from "@/registry/sauce/ui/hud-ai-conversation";
+import { HudLoader } from "@/registry/sauce/ui/hud-ai-loader";
+import { HudMessage, HudMessageContent } from "@/registry/sauce/ui/hud-ai-message";
+import {
+  PromptInput,
+  type PromptInputMessage,
+  PromptInputSubmit,
+  PromptInputTextarea,
+} from "@/registry/sauce/ui/hud-ai-prompt-input";
+import { Suggestion, Suggestions } from "@/registry/sauce/ui/hud-ai-suggestion";
+import {
+  WebPreview,
+  WebPreviewBody,
+  WebPreviewNavigation,
+  WebPreviewUrl,
+} from "@/registry/sauce/ui/hud-ai-web-preview";
+import { nanoid } from "nanoid";
+import { useState } from "react";
+
+type Chat = {
+  id: string;
+  demo: string;
+};
+
+export default function Home() {
+  const [message, setMessage] = useState("");
+  const [currentChat, setCurrentChat] = useState<Chat | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [chatHistory, setChatHistory] = useState<
+    Array<{
+      id: string;
+      type: "user" | "assistant";
+      content: string;
+    }>
+  >([]);
+
+  const handleSendMessage = async (promptMessage: PromptInputMessage) => {
+    const hasText = Boolean(promptMessage.text);
+    const hasAttachments = Boolean(promptMessage.files?.length);
+
+    if (!(hasText || hasAttachments) || isLoading) {
+      return;
+    }
+
+    const userMessage = promptMessage.text?.trim() || "Sent with attachments";
+    setMessage("");
+    setIsLoading(true);
+
+    setChatHistory((prev) => [
+      ...prev,
+      { id: nanoid(), type: "user", content: userMessage },
+    ]);
+
+    try {
+      const response = await fetch("/api/v0", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: userMessage,
+          chatId: currentChat?.id,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to create chat");
+      }
+
+      const chat: Chat = await response.json();
+      setCurrentChat(chat);
+
+      setChatHistory((prev) => [
+        ...prev,
+        {
+          id: nanoid(),
+          type: "assistant",
+          content: "Generated new app preview. Check the preview panel!",
+        },
+      ]);
+    } catch (error) {
+      console.error("Error:", error);
+      setChatHistory((prev) => [
+        ...prev,
+        {
+          id: nanoid(),
+          type: "assistant",
+          content:
+            "Sorry, there was an error creating your app. Please try again.",
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="flex h-[800px]">
+      {/* Chat Panel */}
+      <div className="flex w-1/2 flex-col border-r">
+        {/* Header */}
+        <div className="flex h-14 items-center justify-between border-b p-3">
+          <h1 className="font-semibold text-lg">v0 Clone</h1>
+        </div>
+
+        <div className="flex-1 space-y-4 overflow-y-auto p-4">
+          {chatHistory.length === 0 ? (
+            <div className="mt-8 text-center font-semibold">
+              <p className="mt-4 text-3xl">What can we build together?</p>
+            </div>
+          ) : (
+            <>
+              <HudConversation>
+                <HudConversationContent>
+                  {chatHistory.map((msg) => (
+                    <HudMessage from={msg.type} key={msg.id}>
+                      <HudMessageContent>{msg.content}</HudMessageContent>
+                    </HudMessage>
+                  ))}
+                </HudConversationContent>
+              </HudConversation>
+              {isLoading && (
+                <HudMessage from="assistant">
+                  <HudMessageContent>
+                    <p className="flex items-center gap-2">
+                      <HudLoader />
+                      Creating your app...
+                    </p>
+                  </HudMessageContent>
+                </HudMessage>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Input */}
+        <div className="border-t p-4">
+          {!currentChat && (
+            <Suggestions>
+              <Suggestion
+                onClick={() =>
+                  setMessage("Create a responsive navbar with Tailwind CSS")
+                }
+                suggestion="Create a responsive navbar with Tailwind CSS"
+              />
+              <Suggestion
+                onClick={() => setMessage("Build a todo app with React")}
+                suggestion="Build a todo app with React"
+              />
+              <Suggestion
+                onClick={() =>
+                  setMessage("Make a landing page for a coffee shop")
+                }
+                suggestion="Make a landing page for a coffee shop"
+              />
+            </Suggestions>
+          )}
+          <div className="flex gap-2">
+            <PromptInput
+              className="relative mx-auto mt-4 w-full max-w-2xl"
+              onSubmit={handleSendMessage}
+            >
+              <PromptInputTextarea
+                className="min-h-[60px] pr-12"
+                onChange={(e) => setMessage(e.target.value)}
+                value={message}
+              />
+              <PromptInputSubmit
+                className="absolute right-1 bottom-1"
+                disabled={!message}
+                status={isLoading ? "streaming" : "ready"}
+              />
+            </PromptInput>
+          </div>
+        </div>
+      </div>
+
+      {/* Preview Panel */}
+      <div className="flex w-1/2 flex-col">
+        <WebPreview>
+          <WebPreviewNavigation>
+            <WebPreviewUrl
+              placeholder="Your app here..."
+              value={currentChat?.demo}
+            />
+          </WebPreviewNavigation>
+          <WebPreviewBody src={currentChat?.demo} />
+        </WebPreview>
+      </div>
+    </div>
+  );
+}

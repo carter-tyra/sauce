@@ -1,0 +1,90 @@
+"use client"
+
+import { BadgeCheck, Bell, CreditCard, LogOut, Sparkles } from "lucide-react"
+
+import {
+  HudAvatar,
+  HudAvatarFallback,
+  HudAvatarImage,
+} from "@/registry/sauce/ui/hud-avatar"
+import { HudButton } from "@/registry/sauce/ui/hud-button"
+import {
+  HudDropdownMenu,
+  HudDropdownMenuContent,
+  HudDropdownMenuGroup,
+  HudDropdownMenuItem,
+  HudDropdownMenuLabel,
+  HudDropdownMenuSeparator,
+  HudDropdownMenuTrigger,
+} from "@/registry/sauce/ui/hud-dropdown-menu"
+
+export function NavUser({
+  user,
+}: {
+  user: {
+    name: string
+    email: string
+    avatar: string
+  }
+}) {
+  return (
+    <HudDropdownMenu>
+      <HudDropdownMenuTrigger asChild>
+        <HudButton variant="ghost" size="icon">
+          <HudAvatar className="size-8 ">
+            <HudAvatarImage src={user.avatar} alt={user.name} />
+            <HudAvatarFallback className="">CN</HudAvatarFallback>
+          </HudAvatar>
+        </HudButton>
+      </HudDropdownMenuTrigger>
+      <HudDropdownMenuContent
+        className="w-(--radix-dropdown-menu-trigger-width) min-w-56 "
+        side="bottom"
+        align="end"
+        sideOffset={4}
+      >
+        <HudDropdownMenuLabel className="p-0 font-normal">
+          <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+            <HudAvatar className="h-8 w-8 ">
+              <HudAvatarImage src={user.avatar} alt={user.name} />
+              <HudAvatarFallback className="">CN</HudAvatarFallback>
+            </HudAvatar>
+            <div className="grid flex-1 text-left text-sm leading-tight">
+              <span className="truncate font-medium">{user.name}</span>
+              <span className="text-muted-foreground truncate text-xs">
+                {user.email}
+              </span>
+            </div>
+          </div>
+        </HudDropdownMenuLabel>
+        <HudDropdownMenuSeparator />
+        <HudDropdownMenuGroup>
+          <HudDropdownMenuItem>
+            <Sparkles />
+            Upgrade to Pro
+          </HudDropdownMenuItem>
+        </HudDropdownMenuGroup>
+        <HudDropdownMenuSeparator />
+        <HudDropdownMenuGroup>
+          <HudDropdownMenuItem>
+            <BadgeCheck />
+            Account
+          </HudDropdownMenuItem>
+          <HudDropdownMenuItem>
+            <CreditCard />
+            Billing
+          </HudDropdownMenuItem>
+          <HudDropdownMenuItem>
+            <Bell />
+            Notifications
+          </HudDropdownMenuItem>
+        </HudDropdownMenuGroup>
+        <HudDropdownMenuSeparator />
+        <HudDropdownMenuItem>
+          <LogOut />
+          Log out
+        </HudDropdownMenuItem>
+      </HudDropdownMenuContent>
+    </HudDropdownMenu>
+  )
+}
