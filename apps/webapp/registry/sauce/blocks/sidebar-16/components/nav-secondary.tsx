@@ -24,11 +24,23 @@ export function NavSecondary({
       <HudSidebarGroupContent>
         <HudSidebarMenu>
           {items.map((item) => (
-            <HudSidebarMenuItem key={item.title}>
-              <HudSidebarMenuButton asChild size="sm">
-                <a href={item.url}>
-                  <item.icon />
-                  <span>{item.title}</span>
+            <HudSidebarMenuItem
+              key={item.title}
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              <HudSidebarMenuButton
+                asChild
+                size="sm"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <a
+                  href={item.url}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  <item.icon className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    {item.title}
+                  </span>
                 </a>
               </HudSidebarMenuButton>
             </HudSidebarMenuItem>

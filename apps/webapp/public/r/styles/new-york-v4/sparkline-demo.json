@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-sparkline"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/sparkline-demo.tsx",
+      "content": "import { HudSparkline } from \"@/registry/sauce/ui/hud-sparkline\"\n\nconst data1 = [4, 8, 12, 8, 15, 10, 18, 14, 22, 18, 25]\nconst data2 = [25, 22, 18, 20, 15, 18, 12, 14, 10, 8, 5]\nconst data3 = [10, 12, 11, 13, 12, 14, 13, 15, 14, 16, 15]\n\nexport default function SparklineDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudSparkline data={data1} label=\"Revenue\" showValue trend=\"up\" />\n      <HudSparkline data={data2} label=\"Expenses\" showValue trend=\"down\" />\n      <HudSparkline\n        data={data3}\n        label=\"Balance\"\n        showValue\n        trend=\"neutral\"\n        glow\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

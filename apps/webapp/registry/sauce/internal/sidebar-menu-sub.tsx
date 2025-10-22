@@ -151,18 +151,28 @@ export default function AppSidebar() {
             <HudSidebarGroupContent>
               <HudSidebarMenu>
                 {items.map((item, index) => (
-                  <HudSidebarMenuItem key={index}>
+                  <HudSidebarMenuItem
+                    key={index}
+                    className="font-mono text-xs tracking-[-0.03em]"
+                  >
                     <HudSidebarMenuButton asChild>
                       <a href={item.url}>
-                        <span>{item.title}</span>
+                        <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                          {item.title}
+                        </span>
                       </a>
                     </HudSidebarMenuButton>
                     <HudSidebarMenuSub>
                       {item.items.map((subItem, subIndex) => (
-                        <HudSidebarMenuSubItem key={subIndex}>
+                        <HudSidebarMenuSubItem
+                          key={subIndex}
+                          className="font-mono text-xs tracking-[-0.03em]"
+                        >
                           <HudSidebarMenuSubButton asChild>
                             <a href={subItem.url}>
-                              <span>{subItem.title}</span>
+                              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                                {subItem.title}
+                              </span>
                             </a>
                           </HudSidebarMenuSubButton>
                         </HudSidebarMenuSubItem>

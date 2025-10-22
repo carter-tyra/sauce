@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudColorPickerProps {
@@ -27,22 +28,31 @@ const monochromeShades = [
 
 const HudColorPicker = React.forwardRef<HTMLDivElement, HudColorPickerProps>(
   ({ value = "#ffffff", onValueChange, disabled, className }, ref) => {
-    const selectedShade = monochromeShades.find((shade) => shade.value === value) || monochromeShades[11]
+    const selectedShade =
+      monochromeShades.find((shade) => shade.value === value) ||
+      monochromeShades[11]
 
     return (
-      <div ref={ref} className={cn("font-mono space-y-3", className)}>
-        <div className="flex items-center gap-3 p-3 bg-black/50 border-2 border-white/20 hud-corners">
-          <div className="w-12 h-12 border-2 border-white/30 flex-shrink-0" style={{ backgroundColor: value }} />
+      <div ref={ref} className={cn("space-y-3 font-mono", className)}>
+        <div className="hud-corners flex items-center gap-3 border-2 border-white/20 bg-black/50 p-3">
+          <div
+            className="h-12 w-12 flex-shrink-0 border-2 border-white/30"
+            style={{ backgroundColor: value }}
+          />
           <div className="flex-1">
-            <div className="text-sm font-bold text-white">{selectedShade.name}</div>
-            <div className="text-xs text-white/60 font-mono">{value.toUpperCase()}</div>
+            <div className="text-sm font-bold text-white">
+              {selectedShade.name}
+            </div>
+            <div className="font-mono text-xs text-white/60">
+              {value.toUpperCase()}
+            </div>
           </div>
         </div>
 
         <div
           className={cn(
-            "grid grid-cols-6 gap-2 p-3 bg-black/50 border-2 border-white/20 hud-corners",
-            disabled && "opacity-50 pointer-events-none",
+            "hud-corners grid grid-cols-6 gap-2 border-2 border-white/20 bg-black/50 p-3",
+            disabled && "pointer-events-none opacity-50"
           )}
         >
           {monochromeShades.map((shade) => (
@@ -53,7 +63,9 @@ const HudColorPicker = React.forwardRef<HTMLDivElement, HudColorPickerProps>(
               className={cn(
                 "aspect-square border-2 transition-all duration-200",
                 "hover:scale-110 hover:border-white/60",
-                value === shade.value ? "border-white scale-110" : "border-white/30",
+                value === shade.value
+                  ? "scale-110 border-white"
+                  : "border-white/30"
               )}
               style={{ backgroundColor: shade.value }}
               title={shade.name}
@@ -61,10 +73,12 @@ const HudColorPicker = React.forwardRef<HTMLDivElement, HudColorPickerProps>(
           ))}
         </div>
 
-        <div className="text-xs text-white/60 text-center">Monochromatic palette for HUD aesthetic</div>
+        <div className="text-center text-xs text-white/60">
+          Monochromatic palette for HUD aesthetic
+        </div>
       </div>
     )
-  },
+  }
 )
 HudColorPicker.displayName = "HudColorPicker"
 

@@ -89,7 +89,7 @@ export default function FeedbackPage() {
             <span className="hidden sm:inline text-white/30">Real-time response layer</span>
           </div>
           <div className="space-y-3">
-            <h1 className="text-4xl font-brut-bold uppercase tracking-[-0.04em] text-white">Feedback Components</h1>
+            <h1 className="text-4xl font-mono uppercase tracking-[-0.04em] text-white">Feedback Components</h1>
             <p className="max-w-2xl text-xs font-mono uppercase tracking-[-0.03em] text-white/60">
               A curated set of alerts, notifications, and skeleton loaders designed for monochrome control rooms and
               high-fidelity dashboards.

@@ -1,0 +1,58 @@
+---
+title: HUD Color Picker
+description: A color picker component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="color-picker-demo"
+  description="A color picker for selecting colors"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-color-picker
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-color-picker" title="components/ui/hud-color-picker.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+"use client"
+
+import { HudColorPicker } from "@/components/ui/hud-color-picker"
+import { useState } from "react"
+```
+
+```tsx showLineNumbers
+const [color, setColor] = useState("#FF0000")
+
+<HudColorPicker color={color} onChange={setColor} />
+```
+

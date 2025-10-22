@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gauge-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-gauge"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/gauge-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudGauge } from \"@/registry/sauce/ui/hud-gauge\"\n\nexport default function GaugeDemo() {\n  return (\n    <div className=\"flex flex-wrap gap-8\">\n      <HudGauge value={45} label=\"CPU Usage\" showValue size=\"sm\" />\n      <HudGauge value={72} max={100} label=\"Memory\" showValue size=\"md\" />\n      <HudGauge\n        value={135}\n        max={200}\n        label=\"Bandwidth\"\n        showValue\n        glow\n        size=\"lg\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

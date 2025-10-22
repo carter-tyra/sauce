@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-destructive",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-alert"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/alert-destructive.tsx",
+      "content": "import { AlertCircleIcon } from \"lucide-react\"\n\nimport {\n  HudAlert,\n  HudAlertDescription,\n  HudAlertTitle,\n} from \"@/registry/sauce/ui/hud-alert\"\n\nexport default function AlertDestructive() {\n  return (\n    <HudAlert variant=\"destructive\">\n      <AlertCircleIcon />\n      <HudAlertTitle className=\"text-destructive font-mono text-xs tracking-[-0.03em]\">\n        Error\n      </HudAlertTitle>\n      <HudAlertDescription>\n        <p className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          Your session has expired. Please log in again.\n        </p>\n      </HudAlertDescription>\n    </HudAlert>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -65,7 +65,10 @@ export function HudChartLineMultiple() {
               tickMargin={8}
               tickFormatter={(value) => value.slice(0, 3)}
             />
-            <HudChartTooltip cursor={false} content={<HudChartTooltipContent />} />
+            <HudChartTooltip
+              cursor={false}
+              content={<HudChartTooltipContent />}
+            />
             <Line
               dataKey="desktop"
               type="monotone"

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-web-preview-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-web-preview"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-web-preview-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  WebPreview,\n  WebPreviewBody,\n  WebPreviewNavigation,\n  WebPreviewUrl,\n} from \"@/registry/sauce/ui/hud-ai-web-preview\"\n\nexport default function AiWebPreviewDemo() {\n  return (\n    <WebPreview defaultUrl=\"https://example.com\">\n      <WebPreviewNavigation>\n        <WebPreviewUrl />\n      </WebPreviewNavigation>\n      <WebPreviewBody />\n    </WebPreview>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-scroll-area"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/scroll-area-demo.tsx",
+      "content": "import * as React from \"react\"\n\nimport { HudScrollArea } from \"@/registry/sauce/ui/hud-scroll-area\"\nimport { HudSeparator } from \"@/registry/sauce/ui/hud-separator\"\n\nconst tags = Array.from({ length: 50 }).map(\n  (_, i, a) => `v1.2.0-beta.${a.length - i}`\n)\n\nexport default function ScrollAreaDemo() {\n  return (\n    <HudScrollArea className=\"h-72 w-48 rounded-md border\">\n      <div className=\"p-4\">\n        <h4 className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          Tags\n        </h4>\n        {tags.map((tag) => (\n          <React.Fragment key={tag}>\n            <div className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n              {tag}\n            </div>\n            <HudSeparator className=\"my-2\" />\n          </React.Fragment>\n        ))}\n      </div>\n    </HudScrollArea>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

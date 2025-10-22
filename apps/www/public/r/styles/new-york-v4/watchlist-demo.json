@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "watchlist-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-watchlist"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/watchlist-demo.tsx",
+      "content": "import { HudWatchlist, WatchlistItem } from \"@/registry/sauce/ui/hud-watchlist\"\n\nconst items: WatchlistItem[] = [\n  {\n    id: \"1\",\n    symbol: \"BTC/USD\",\n    name: \"Bitcoin\",\n    price: 49235.67,\n    change: 2.61,\n    changePercent: 2.61,\n    volume: 1000000,\n  },\n  {\n    id: \"2\",\n    symbol: \"ETH/USD\",\n    name: \"Ethereum\",\n    price: 2345.89,\n    change: -1.89,\n    changePercent: -1.89,\n    volume: 1000000,\n  },\n  {\n    id: \"3\",\n    symbol: \"SOL/USD\",\n    name: \"Solana\",\n    price: 98.45,\n    change: 3.37,\n    changePercent: 3.37,\n    volume: 1000000,\n  },\n]\n\nexport default function WatchlistDemo() {\n  return (\n    <HudWatchlist\n      items={items}\n      onItemClick={(item) => console.log(\"Clicked:\", item)}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

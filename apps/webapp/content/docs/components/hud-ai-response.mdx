@@ -1,0 +1,54 @@
+---
+title: HUD AI Response
+description: A response component for rendering AI-generated markdown content with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-response-demo"
+  description="AI response with markdown rendering"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-response
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-response" title="components/ui/hud-ai-response.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudResponse } from "@/components/ui/hud-ai-response"
+
+<HudResponse>
+  # Heading
+  This is **markdown** content.
+</HudResponse>
+```
+

@@ -68,42 +68,51 @@ export default function DrawerDemo() {
   return (
     <HudDrawer>
       <HudDrawerTrigger asChild>
-        <HudButton variant="outline">Open HudDrawer</HudButton>
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+        >
+          Open Drawer
+        </HudButton>
       </HudDrawerTrigger>
       <HudDrawerContent>
         <div className="mx-auto w-full max-w-sm">
           <HudDrawerHeader>
-            <HudDrawerTitle>Move Goal</HudDrawerTitle>
-            <HudDrawerDescription>Set your daily activity goal.</HudDrawerDescription>
+            <HudDrawerTitle className="text-primary/90 font-mono text-sm uppercase">
+              Move Goal
+            </HudDrawerTitle>
+            <HudDrawerDescription className="text-foreground-secondary font-mono text-xs">
+              Set your daily activity goal.
+            </HudDrawerDescription>
           </HudDrawerHeader>
           <div className="p-4 pb-0">
             <div className="flex items-center justify-center space-x-2">
               <HudButton
                 variant="outline"
                 size="icon"
-                className="h-8 w-8 shrink-0 rounded-full"
+                className="text-foreground-secondary border-border bg-accent h-8 w-8 shrink-0 rounded-none border font-mono text-xs uppercase"
                 onClick={() => onClick(-10)}
                 disabled={goal <= 200}
               >
-                <Minus />
+                <Minus className="text-foreground-secondary" />
                 <span className="sr-only">Decrease</span>
               </HudButton>
               <div className="flex-1 text-center">
-                <div className="text-7xl font-bold tracking-tighter">
+                <div className="text-primary/90 font-mono text-7xl font-bold tracking-tighter uppercase">
                   {goal}
                 </div>
-                <div className="text-muted-foreground text-[0.70rem] uppercase">
+                <div className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
                   Calories/day
                 </div>
               </div>
               <HudButton
                 variant="outline"
                 size="icon"
-                className="h-8 w-8 shrink-0 rounded-full"
+                className="text-foreground-secondary border-border bg-accent h-8 w-8 shrink-0 rounded-none border font-mono text-xs uppercase"
                 onClick={() => onClick(10)}
                 disabled={goal >= 400}
               >
-                <Plus />
+                <Plus className="text-foreground-secondary" />
                 <span className="sr-only">Increase</span>
               </HudButton>
             </div>
@@ -114,7 +123,7 @@ export default function DrawerDemo() {
                     dataKey="goal"
                     style={
                       {
-                        fill: "hsl(var(--foreground))",
+                        fill: "hsl(var(--primary))",
                         opacity: 0.9,
                       } as React.CSSProperties
                     }
@@ -124,9 +133,16 @@ export default function DrawerDemo() {
             </div>
           </div>
           <HudDrawerFooter>
-            <HudButton>Submit</HudButton>
+            <HudButton className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase">
+              Submit
+            </HudButton>
             <HudDrawerClose asChild>
-              <HudButton variant="outline">Cancel</HudButton>
+              <HudButton
+                variant="outline"
+                className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+              >
+                Cancel
+              </HudButton>
             </HudDrawerClose>
           </HudDrawerFooter>
         </div>

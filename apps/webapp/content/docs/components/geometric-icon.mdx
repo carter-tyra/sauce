@@ -1,0 +1,79 @@
+---
+title: Geometric Icon
+description: Animated SVG geometric icons with various shapes and effects for HUD interfaces.
+component: true
+---
+
+<ComponentPreview name="geometric-icon-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-geometric-icon"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-geometric-icon" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudGeometricIcon } from "@/components/ui/hud-geometric-icon"
+```
+
+```tsx
+<HudGeometricIcon
+  variant="cube-isometric"
+  size="lg"
+  color="cyan"
+  animated
+/>
+```
+
+## Variants
+
+The component supports multiple geometric shapes:
+
+- `cube-isometric` - 3D isometric cube
+- `sphere-gradient` - Gradient sphere
+- `wireframe-cube` - Wireframe cube structure
+- `concentric-circles` - Concentric circular pattern
+- `triangle-nested` - Nested triangles
+- `flower-of-life` - Sacred geometry pattern
+- `atomic-structure` - Atomic orbit visualization
+- `infinity-loop` - Infinity symbol
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| variant | string | "cube-isometric" | The geometric shape variant |
+| size | "sm" \| "md" \| "lg" \| "xl" | "md" | Icon size |
+| color | string | "cyan" | Icon color theme |
+| animated | boolean | false | Enable animations |
+| glow | "subtle" \| "medium" \| "strong" | undefined | Glow intensity |
+| className | string | - | Additional CSS classes |
+

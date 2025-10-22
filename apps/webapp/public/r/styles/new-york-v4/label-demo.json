@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/label-demo.tsx",
+      "content": "import { HudCheckbox } from \"@/registry/sauce/ui/hud-checkbox\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function LabelDemo() {\n  return (\n    <div>\n      <div className=\"flex items-center space-x-2\">\n        <HudCheckbox id=\"terms\" />\n        <HudLabel\n          htmlFor=\"terms\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n        >\n          Accept terms and conditions\n        </HudLabel>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

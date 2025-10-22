@@ -1,6 +1,9 @@
 "use client"
+
 import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
+
 import { HudProgress } from "./hud-progress"
 
 export interface HudAiTokenUsageProps {
@@ -32,18 +35,25 @@ export function HudAiTokenUsage({
     return (
       <div
         className={cn(
-          "inline-flex items-center gap-2 rounded border border-hud-border bg-hud-background px-3 py-1.5 font-mono text-xs",
-          className,
+          "inline-flex items-center gap-2 rounded-none border px-3 py-1.5 font-mono text-xs",
+          className
         )}
       >
-        <span className="text-hud-text-secondary">TOKENS:</span>
+        <span className="font-sauce">TOKENS:</span>
         <span
-          className={cn("font-bold", isAtLimit ? "text-red-500" : isNearLimit ? "text-yellow-500" : "text-hud-accent")}
+          className={cn(
+            "font-bold",
+            isAtLimit
+              ? "text-red-500"
+              : isNearLimit
+                ? "text-yellow-500"
+                : "text-hud-accent"
+          )}
         >
           {used.toLocaleString()}
         </span>
-        <span className="text-hud-text-secondary">/</span>
-        <span className="text-hud-text-secondary">{limit.toLocaleString()}</span>
+        <span className="font-sauce">/</span>
+        <span className="font-sauce">{limit.toLocaleString()}</span>
       </div>
     )
   }
@@ -54,7 +64,7 @@ export function HudAiTokenUsage({
 
     return (
       <div className={cn("relative inline-flex items-center", className)}>
-        <svg className="h-24 w-24 -rotate-90 transform">
+        <svg className="size-12 -rotate-90 transform">
           <circle
             cx="48"
             cy="48"
@@ -62,7 +72,7 @@ export function HudAiTokenUsage({
             stroke="currentColor"
             strokeWidth="8"
             fill="none"
-            className="text-hud-border"
+            className="text-border"
           />
           <motion.circle
             cx="48"
@@ -75,12 +85,20 @@ export function HudAiTokenUsage({
             initial={{ strokeDashoffset: circumference }}
             animate={{ strokeDashoffset }}
             transition={{ duration: 0.5 }}
-            className={cn(isAtLimit ? "text-red-500" : isNearLimit ? "text-yellow-500" : "text-hud-accent")}
+            className={cn(
+              isAtLimit
+                ? "text-red-500"
+                : isNearLimit
+                  ? "text-yellow-500"
+                  : "text-hud-accent"
+            )}
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-lg font-bold text-hud-text">{Math.round(percentage)}%</span>
-          <span className="font-mono text-xs text-hud-text-secondary">tokens</span>
+          <span className="font-mono text-lg font-bold">
+            {Math.round(percentage)}%
+          </span>
+          <span className="font-sauce text-xs">tokens</span>
         </div>
       </div>
     )
@@ -89,27 +107,33 @@ export function HudAiTokenUsage({
   return (
     <div
       className={cn(
-        "relative space-y-2 border border-hud-border bg-hud-background p-4",
+        "border-hud-border bg-hud-background relative space-y-2 border p-4",
         glow && "shadow-[0_0_15px_rgba(0,255,255,0.3)]",
-        className,
+        className
       )}
     >
       {corners && (
         <>
-          <div className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-hud-accent" />
-          <div className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-hud-accent" />
-          <div className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-hud-accent" />
-          <div className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-hud-accent" />
+          <div className="border-hud-accent absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2" />
+          <div className="border-hud-accent absolute top-0 right-0 h-3 w-3 border-t-2 border-r-2" />
+          <div className="border-hud-accent absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2" />
+          <div className="border-hud-accent absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2" />
         </>
       )}
 
       <div className="flex items-center justify-between">
-        <span className="font-mono text-xs uppercase tracking-wider text-hud-text-secondary">Token Usage</span>
+        <span className="text-hud-text-secondary font-mono text-xs tracking-wider uppercase">
+          Token Usage
+        </span>
         {showPercentage && (
           <span
             className={cn(
               "font-mono text-sm font-bold",
-              isAtLimit ? "text-red-500" : isNearLimit ? "text-yellow-500" : "text-hud-accent",
+              isAtLimit
+                ? "text-red-500"
+                : isNearLimit
+                  ? "text-yellow-500"
+                  : "text-hud-accent"
             )}
           >
             {Math.round(percentage)}%
@@ -117,10 +141,13 @@ export function HudAiTokenUsage({
         )}
       </div>
 
-      <HudProgress value={percentage} variant={isAtLimit ? "glow" : isNearLimit ? "glow" : "default"} />
+      <HudProgress
+        value={percentage}
+        variant={isAtLimit ? "glow" : isNearLimit ? "glow" : "default"}
+      />
 
       {showNumbers && (
-        <div className="flex items-center justify-between font-mono text-xs text-hud-text-secondary">
+        <div className="text-hud-text-secondary flex items-center justify-between font-mono text-xs">
           <span>{used.toLocaleString()} used</span>
           <span>{limit.toLocaleString()} limit</span>
         </div>

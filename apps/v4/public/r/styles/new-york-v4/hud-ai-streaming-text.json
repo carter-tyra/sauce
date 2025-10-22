@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-streaming-text",
+  "type": "registry:ui",
+  "dependencies": [
+    "motion/react"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-streaming-text.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudAiStreamingTextProps {\n  text: string\n  speed?: number\n  onComplete?: () => void\n  showCursor?: boolean\n  className?: string\n}\n\nexport function HudAiStreamingText({\n  text,\n  speed = 30,\n  onComplete,\n  showCursor = true,\n  className,\n}: HudAiStreamingTextProps) {\n  const [displayedText, setDisplayedText] = React.useState(\"\")\n  const [isComplete, setIsComplete] = React.useState(false)\n\n  React.useEffect(() => {\n    setDisplayedText(\"\")\n    setIsComplete(false)\n    let currentIndex = 0\n\n    const interval = setInterval(() => {\n      if (currentIndex < text.length) {\n        setDisplayedText(text.slice(0, currentIndex + 1))\n        currentIndex++\n      } else {\n        setIsComplete(true)\n        clearInterval(interval)\n        onComplete?.()\n      }\n    }, speed)\n\n    return () => clearInterval(interval)\n  }, [text, speed, onComplete])\n\n  return (\n    <div className={cn(\"text-hud-text font-mono\", className)}>\n      {displayedText}\n      {showCursor && !isComplete && (\n        <motion.span\n          className=\"bg-hud-accent ml-0.5 inline-block h-4 w-2\"\n          animate={{ opacity: [1, 0] }}\n          transition={{ duration: 0.5, repeat: Number.POSITIVE_INFINITY }}\n        />\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

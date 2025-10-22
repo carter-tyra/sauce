@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-simulation-material",
+  "type": "registry:ui",
+  "dependencies": [
+    "three"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-simulation-material.tsx",
+      "content": "import * as THREE from \"three\"\n\nimport { periodicNoiseGLSL } from \"@/registry/sauce/lib/utils\"\n\n// Function to generate equally distributed points on a plane\nfunction getPlane(\n  count: number,\n  components: number,\n  size: number = 512,\n  scale: number = 1.0\n) {\n  const length = count * components\n  const data = new Float32Array(length)\n\n  for (let i = 0; i < count; i++) {\n    const i4 = i * components\n\n    // Calculate grid position\n    const x = (i % size) / (size - 1) // Normalize to [0, 1]\n    const z = Math.floor(i / size) / (size - 1) // Normalize to [0, 1]\n\n    // Convert to centered coordinates [-0.5, 0.5] and apply scale\n    data[i4 + 0] = (x - 0.5) * 2 * scale // X position: scaled range\n    data[i4 + 1] = 0 // Y position: flat plane at y=0\n    data[i4 + 2] = (z - 0.5) * 2 * scale // Z position: scaled range\n    data[i4 + 3] = 1.0 // W component (for RGBA texture)\n  }\n\n  return data\n}\n\nexport class SimulationMaterial extends THREE.ShaderMaterial {\n  constructor(scale: number = 10.0) {\n    const positionsTexture = new THREE.DataTexture(\n      getPlane(512 * 512, 4, 512, scale),\n      512,\n      512,\n      THREE.RGBAFormat,\n      THREE.FloatType\n    )\n    positionsTexture.needsUpdate = true\n\n    super({\n      vertexShader: /* glsl */ `varying vec2 vUv;\n      void main() {\n        vUv = uv;\n        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);\n      }`,\n      fragmentShader: /* glsl */ `uniform sampler2D positions;\n      uniform float uTime;\n      uniform float uNoiseScale;\n      uniform float uNoiseIntensity;\n      uniform float uTimeScale;\n      uniform float uLoopPeriod;\n      varying vec2 vUv;\n\n      ${periodicNoiseGLSL}\n\n      void main() {\n        // Get the original particle position\n        vec3 originalPos = texture2D(positions, vUv).rgb;\n        \n        // Use continuous time that naturally loops through sine/cosine periodicity\n        float continuousTime = uTime * uTimeScale * (6.28318530718 / uLoopPeriod);\n        // float continuousTime = 0.0;\n        \n        // Scale position for noise input\n        vec3 noiseInput = originalPos * uNoiseScale;\n        \n        // Generate periodic displacement for each axis using different phase offsets\n        float displacementX = periodicNoise(noiseInput + vec3(0.0, 0.0, 0.0), continuousTime);\n        float displacementY = periodicNoise(noiseInput + vec3(50.0, 0.0, 0.0), continuousTime + 2.094); // +120°\n        float displacementZ = periodicNoise(noiseInput + vec3(0.0, 50.0, 0.0), continuousTime + 4.188); // +240°\n        \n        // Apply distortion to original position\n        vec3 distortion = vec3(displacementX, displacementY, displacementZ) * uNoiseIntensity;\n        vec3 finalPos = originalPos + distortion;\n        \n        gl_FragColor = vec4(finalPos, 1.0);\n      }`,\n      uniforms: {\n        positions: { value: positionsTexture },\n        uTime: { value: 0 },\n        uNoiseScale: { value: 1.0 },\n        uNoiseIntensity: { value: 0.5 },\n        uTimeScale: { value: 1 },\n        uLoopPeriod: { value: 24.0 },\n      },\n    })\n  }\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

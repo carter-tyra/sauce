@@ -20,7 +20,10 @@ export default function Calendar25() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <HudLabel htmlFor="date" className="px-1">
+        <HudLabel
+          htmlFor="date"
+          className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+        >
           Date
         </HudLabel>
         <HudPopover open={open} onOpenChange={setOpen}>
@@ -28,13 +31,16 @@ export default function Calendar25() {
             <HudButton
               variant="outline"
               id="date"
-              className="w-full justify-between font-normal"
+              className="text-foreground-secondary w-full justify-between font-mono text-xs font-normal tracking-[-0.03em]"
             >
               {date ? date.toLocaleDateString() : "Select date"}
-              <ChevronDownIcon />
+              <ChevronDownIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
             </HudButton>
           </HudPopoverTrigger>
-          <HudPopoverContent className="w-auto overflow-hidden p-0" align="start">
+          <HudPopoverContent
+            className="w-auto overflow-hidden p-0"
+            align="start"
+          >
             <HudCalendar
               mode="single"
               selected={date}
@@ -43,13 +49,17 @@ export default function Calendar25() {
                 setDate(date)
                 setOpen(false)
               }}
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
             />
           </HudPopoverContent>
         </HudPopover>
       </div>
       <div className="flex gap-4">
         <div className="flex flex-col gap-3">
-          <HudLabel htmlFor="time-from" className="px-1">
+          <HudLabel
+            htmlFor="time-from"
+            className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+          >
             From
           </HudLabel>
           <HudInput
@@ -57,11 +67,14 @@ export default function Calendar25() {
             id="time-from"
             step="1"
             defaultValue="10:30:00"
-            className="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+            className="bg-background text-foreground-secondary appearance-none font-mono text-xs tracking-[-0.03em] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
           />
         </div>
         <div className="flex flex-col gap-3">
-          <HudLabel htmlFor="time-to" className="px-1">
+          <HudLabel
+            htmlFor="time-to"
+            className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+          >
             To
           </HudLabel>
           <HudInput
@@ -69,7 +82,7 @@ export default function Calendar25() {
             id="time-to"
             step="1"
             defaultValue="12:30:00"
-            className="bg-background appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+            className="bg-background text-foreground-secondary appearance-none font-mono text-xs tracking-[-0.03em] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
           />
         </div>
       </div>

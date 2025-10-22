@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-calendar"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/calendar-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\n\nexport default function CalendarDemo() {\n  const [date, setDate] = React.useState<Date | undefined>(new Date())\n\n  return (\n    <HudCalendar\n      mode=\"single\"\n      selected={date}\n      onSelect={setDate}\n      className=\"rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm\"\n      captionLayout=\"dropdown\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

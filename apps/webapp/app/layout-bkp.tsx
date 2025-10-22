@@ -59,7 +59,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${brut.variable} ${brutBold.variable} ${mono.variable} ${iceland.variable} ${rubikWetPaint.variable} h-full w-full px-[2rem] bg-background/95`}>
+      <body className={`${geistSans.variable} ${brut.variable} ${brutBold.variable} ${mono.variable} ${iceland.variable} ${rubikWetPaint.variable} h-full w-full px-[2rem]`}>
         <ThemeProvider>
           <ActiveThemeProvider initialTheme="default">
             <Suspense fallback={<div>Loading...</div>}>

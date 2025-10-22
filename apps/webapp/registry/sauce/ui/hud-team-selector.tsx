@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { ChevronsUpDown, Plus, Check } from "lucide-react"
-import { cn } from "@/lib/utils"
 import { cva, type VariantProps } from "class-variance-authority"
+import { Check, ChevronsUpDown, Plus } from "lucide-react"
+
+import { cn } from "@/lib/utils"
 
 export interface Team {
   id: string
@@ -32,7 +33,8 @@ const teamSelectorVariants = cva("relative inline-block w-full font-mono", {
   },
 })
 
-export interface HudTeamSelectorProps extends VariantProps<typeof teamSelectorVariants> {
+export interface HudTeamSelectorProps
+  extends VariantProps<typeof teamSelectorVariants> {
   teams: Team[]
   activeTeam?: Team
   defaultTeam?: Team
@@ -65,10 +67,12 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
       triggerClassName,
       dropdownClassName,
     },
-    ref,
+    ref
   ) => {
     const [open, setOpen] = React.useState(false)
-    const [internalActiveTeam, setInternalActiveTeam] = React.useState<Team>(defaultTeam || teams[0])
+    const [internalActiveTeam, setInternalActiveTeam] = React.useState<Team>(
+      defaultTeam || teams[0]
+    )
     const dropdownRef = React.useRef<HTMLDivElement>(null)
 
     const activeTeam = controlledActiveTeam ?? internalActiveTeam
@@ -76,14 +80,18 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
 
     React.useEffect(() => {
       const handleClickOutside = (event: MouseEvent) => {
-        if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        if (
+          dropdownRef.current &&
+          !dropdownRef.current.contains(event.target as Node)
+        ) {
           setOpen(false)
         }
       }
 
       if (open) {
         document.addEventListener("mousedown", handleClickOutside)
-        return () => document.removeEventListener("mousedown", handleClickOutside)
+        return () =>
+          document.removeEventListener("mousedown", handleClickOutside)
       }
     }, [open])
 
@@ -97,7 +105,11 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
 
     React.useEffect(() => {
       const handleKeyDown = (event: KeyboardEvent) => {
-        if ((event.metaKey || event.ctrlKey) && event.key >= "1" && event.key <= "9") {
+        if (
+          (event.metaKey || event.ctrlKey) &&
+          event.key >= "1" &&
+          event.key <= "9"
+        ) {
           const index = Number.parseInt(event.key) - 1
           if (index < teams.length) {
             event.preventDefault()
@@ -116,7 +128,10 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
 
     const renderLogo = (logo: Team["logo"], className?: string) => {
       if (React.isValidElement(logo)) {
-        return React.cloneElement(logo as React.ReactElement, { className })
+        return React.cloneElement(
+          logo as React.ReactElement<{ className?: string }>,
+          { className }
+        )
       }
       const LogoComponent = logo as React.ComponentType<{ className?: string }>
       return <LogoComponent className={className} />
@@ -161,56 +176,87 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
     const sizes = sizeClasses[size || "md"]
 
     return (
-      <div ref={ref} className={cn(teamSelectorVariants({ size, variant }), className)}>
+      <div
+        ref={ref}
+        className={cn(teamSelectorVariants({ size, variant }), className)}
+      >
         <div ref={dropdownRef} className="relative">
           <button
             onClick={() => setOpen(!open)}
             className={cn(
-              "w-full flex items-center border-2 border-hud-border bg-hud-bg",
+              "border-hud-border bg-hud-bg flex w-full items-center border-2",
               "hover:border-hud-accent hover:bg-hud-accent/5",
               "transition-all duration-200",
               sizes.trigger,
-              glow && "shadow-[0_0_10px_rgba(255,255,255,0.1)] hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]",
+              glow &&
+                "shadow-[0_0_10px_rgba(255,255,255,0.1)] hover:shadow-[0_0_15px_rgba(255,255,255,0.2)]",
               corners && "hud-corners",
               open && "border-hud-accent bg-hud-accent/5",
-              triggerClassName,
+              triggerClassName
             )}
           >
             <div
               className={cn(
-                "flex items-center justify-center rounded border border-hud-border bg-hud-bg-secondary",
-                sizes.logo,
+                "border-hud-border bg-hud-bg-secondary flex items-center justify-center rounded border",
+                sizes.logo
               )}
             >
-              {renderLogo(activeTeam.logo, cn(sizes.logoIcon, "text-hud-accent"))}
+              {renderLogo(
+                activeTeam.logo,
+                cn(sizes.logoIcon, "text-hud-accent")
+              )}
             </div>
 
-            <div className="flex-1 text-left min-w-0">
-              <div className={cn("font-medium text-hud-text truncate uppercase tracking-wide", sizes.text)}>
+            <div className="min-w-0 flex-1 text-left">
+              <div
+                className={cn(
+                  "text-hud-text truncate font-medium tracking-wide uppercase",
+                  sizes.text
+                )}
+              >
                 {activeTeam.name}
               </div>
               {showPlan && activeTeam.plan && (
-                <div className={cn("text-hud-text-secondary truncate", sizes.subtitle)}>{activeTeam.plan}</div>
+                <div
+                  className={cn(
+                    "text-hud-text-secondary truncate",
+                    sizes.subtitle
+                  )}
+                >
+                  {activeTeam.plan}
+                </div>
               )}
             </div>
 
-            <ChevronsUpDown className={cn("flex-shrink-0 text-hud-text-secondary", sizes.logoIcon)} />
+            <ChevronsUpDown
+              className={cn(
+                "text-hud-text-secondary flex-shrink-0",
+                sizes.logoIcon
+              )}
+            />
           </button>
 
           {open && (
             <div
               className={cn(
-                "absolute top-full left-0 right-0 mt-2 z-50",
-                "border-2 border-hud-border bg-hud-bg",
+                "absolute top-full right-0 left-0 z-50 mt-2",
+                "border-hud-border bg-hud-bg border-2",
                 "animate-in fade-in slide-in-from-top-2 duration-150",
                 corners && "hud-corners",
                 glow && "shadow-[0_0_20px_rgba(255,255,255,0.15)]",
                 sizes.dropdown,
-                dropdownClassName,
+                dropdownClassName
               )}
             >
-              <div className={cn("px-4 py-2 border-b-2 border-hud-border", sizes.subtitle)}>
-                <span className="text-hud-text-secondary uppercase tracking-wider">Teams</span>
+              <div
+                className={cn(
+                  "border-hud-border border-b-2 px-4 py-2",
+                  sizes.subtitle
+                )}
+              >
+                <span className="text-hud-text-secondary tracking-wider uppercase">
+                  Teams
+                </span>
               </div>
 
               <div className="max-h-[300px] overflow-y-auto">
@@ -219,28 +265,40 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
                     key={team.id}
                     onClick={() => handleTeamSelect(team)}
                     className={cn(
-                      "w-full flex items-center border-b-2 border-hud-border last:border-b-0",
+                      "border-hud-border flex w-full items-center border-b-2 last:border-b-0",
                       "text-hud-text hover:text-hud-accent hover:bg-hud-accent/5",
                       "transition-colors duration-150",
-                      activeTeam.id === team.id && "bg-hud-accent/10 text-hud-accent",
-                      sizes.item,
+                      activeTeam.id === team.id &&
+                        "bg-hud-accent/10 text-hud-accent",
+                      sizes.item
                     )}
                   >
                     <div
                       className={cn(
-                        "flex items-center justify-center rounded border border-hud-border",
-                        sizes.itemLogo,
+                        "border-hud-border flex items-center justify-center rounded border",
+                        sizes.itemLogo
                       )}
                     >
                       {renderLogo(team.logo, sizes.itemLogoIcon)}
                     </div>
 
-                    <span className="flex-1 text-left uppercase tracking-wide">{team.name}</span>
+                    <span className="flex-1 text-left tracking-wide uppercase">
+                      {team.name}
+                    </span>
 
-                    {index < 9 && <span className="text-hud-text-muted text-xs">⌘{index + 1}</span>}
+                    {index < 9 && (
+                      <span className="text-hud-text-muted text-xs">
+                        ⌘{index + 1}
+                      </span>
+                    )}
 
                     {activeTeam.id === team.id && (
-                      <Check className={cn("flex-shrink-0 text-hud-accent", sizes.itemLogoIcon)} />
+                      <Check
+                        className={cn(
+                          "text-hud-accent flex-shrink-0",
+                          sizes.itemLogoIcon
+                        )}
+                      />
                     )}
                   </button>
                 ))}
@@ -248,28 +306,28 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
 
               {showAddTeam && onAddTeam && (
                 <>
-                  <div className="border-t-2 border-hud-border" />
+                  <div className="border-hud-border border-t-2" />
                   <button
                     onClick={() => {
                       onAddTeam()
                       setOpen(false)
                     }}
                     className={cn(
-                      "w-full flex items-center",
+                      "flex w-full items-center",
                       "text-hud-text-secondary hover:text-hud-accent hover:bg-hud-accent/5",
                       "transition-colors duration-150",
-                      sizes.item,
+                      sizes.item
                     )}
                   >
                     <div
                       className={cn(
-                        "flex items-center justify-center rounded border border-hud-border border-dashed",
-                        sizes.itemLogo,
+                        "border-hud-border flex items-center justify-center rounded border border-dashed",
+                        sizes.itemLogo
                       )}
                     >
                       <Plus className={sizes.itemLogoIcon} />
                     </div>
-                    <span className="uppercase tracking-wide">Add Team</span>
+                    <span className="tracking-wide uppercase">Add Team</span>
                   </button>
                 </>
               )}
@@ -278,7 +336,7 @@ const HudTeamSelector = React.forwardRef<HTMLDivElement, HudTeamSelectorProps>(
         </div>
       </div>
     )
-  },
+  }
 )
 
 HudTeamSelector.displayName = "HudTeamSelector"

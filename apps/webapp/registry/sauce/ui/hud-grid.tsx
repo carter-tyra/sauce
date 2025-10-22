@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudGridProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -11,7 +12,17 @@ interface HudGridProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const HudGrid = React.forwardRef<HTMLDivElement, HudGridProps>(
-  ({ className, rows = 10, cols = 10, cellSize = 40, showCoordinates = false, ...props }, ref) => {
+  (
+    {
+      className,
+      rows = 10,
+      cols = 10,
+      cellSize = 40,
+      showCoordinates = false,
+      ...props
+    },
+    ref
+  ) => {
     return (
       <div
         ref={ref}
@@ -22,7 +33,11 @@ const HudGrid = React.forwardRef<HTMLDivElement, HudGridProps>(
         }}
         {...props}
       >
-        <svg width={cols * cellSize} height={rows * cellSize} className="absolute inset-0">
+        <svg
+          width={cols * cellSize}
+          height={rows * cellSize}
+          className="absolute inset-0"
+        >
           {/* Vertical lines */}
           {Array.from({ length: cols + 1 }).map((_, i) => (
             <line
@@ -62,7 +77,7 @@ const HudGrid = React.forwardRef<HTMLDivElement, HudGridProps>(
                     key={`coord-x-${i}`}
                     x={i * cellSize}
                     y={12}
-                    className="text-[8px] fill-muted-foreground font-mono"
+                    className="fill-muted-foreground font-mono text-[8px]"
                     textAnchor="middle"
                   >
                     {i}
@@ -80,7 +95,7 @@ const HudGrid = React.forwardRef<HTMLDivElement, HudGridProps>(
                     key={`coord-y-${i}`}
                     x={8}
                     y={i * cellSize + 4}
-                    className="text-[8px] fill-muted-foreground font-mono"
+                    className="fill-muted-foreground font-mono text-[8px]"
                   >
                     {i}
                   </text>
@@ -91,7 +106,7 @@ const HudGrid = React.forwardRef<HTMLDivElement, HudGridProps>(
         </svg>
       </div>
     )
-  },
+  }
 )
 HudGrid.displayName = "HudGrid"
 

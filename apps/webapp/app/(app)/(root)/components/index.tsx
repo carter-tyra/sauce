@@ -16,10 +16,17 @@ import { ItemDemo } from "./item-demo"
 import { NotionPromptForm } from "./notion-prompt-form"
 import { SpinnerBadge } from "./spinner-badge"
 import { SpinnerEmpty } from "./spinner-empty"
+import { HudImageCropper } from "@/registry/sauce/ui/hud-image-cropper"
+import { HudTransferList } from "@/registry/sauce/ui/hud-transfer-list"
+import { HudVirtualList } from "@/registry/sauce/ui/hud-virtual-list"
+import { HudRating } from "@/registry/sauce/ui/hud-rating"
+import { HudColorSwatchPicker } from "@/registry/sauce/ui/hud-color-swatch-picker"
+import { HudFloatingActionButton } from "@/registry/sauce/ui/hud-floating-action-button"
+import { Plus } from "lucide-react"
 
 export function RootComponents() {
   return (
-    <div className="theme-container mx-auto grid gap-8 py-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6 2xl:gap-8">
+    <div className="mx-auto grid gap-8 py-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xl:gap-6 2xl:gap-8">
       <div className="flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full">
         <FieldDemo />
       </div>
@@ -33,7 +40,7 @@ export function RootComponents() {
       <div className="flex flex-col gap-6 *:[div]:w-full *:[div]:max-w-full">
         <InputGroupButtonExample />
         <ItemDemo />
-        <FieldSeparator className="font-mono uppercase tracking-[-0.03em]">Appearance Settings</FieldSeparator>
+        <FieldSeparator className="font-mono uppercase text-xs">Appearance Settings</FieldSeparator>
         <AppearanceSettings />
       </div>
       <div className="order-first flex flex-col gap-6 lg:hidden xl:order-last xl:flex *:[div]:w-full *:[div]:max-w-full">
@@ -46,6 +53,11 @@ export function RootComponents() {
         </div>
         <FieldHear />
         <SpinnerEmpty />
+        {/* <HudImageCropper src="/images/sidebar-structure-dark.png" />
+        <HudTransferList leftItems={[{ id: "1", label: "Item 1" }]} rightItems={[{ id: "2", label: "Item 2" }]} />
+        <HudRating />
+        <HudColorSwatchPicker colors={["#000000", "#FFFFFF"]} />
+        <HudFloatingActionButton icon={<Plus className="size-4" />} /> */}
       </div>
     </div>
   )

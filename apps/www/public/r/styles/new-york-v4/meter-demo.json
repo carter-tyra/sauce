@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-meter"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/meter-demo.tsx",
+      "content": "import { HudMeter } from \"@/registry/sauce/ui/hud-meter\"\n\nexport default function MeterDemo() {\n  return (\n    <div className=\"flex flex-col gap-8\">\n      <HudMeter\n        value={65}\n        label=\"Speed\"\n        unit=\"mph\"\n        variant=\"horizontal\"\n        segments={10}\n      />\n      <div className=\"flex gap-8\">\n        <HudMeter\n          value={45}\n          label=\"CPU\"\n          unit=\"%\"\n          variant=\"vertical\"\n          segments={10}\n        />\n        <HudMeter value={72} label=\"Memory\" unit=\"%\" variant=\"circular\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

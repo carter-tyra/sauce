@@ -50,7 +50,7 @@ export function NavUser({
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <HudAvatar className="h-8 w-8 ">
+              <HudAvatar className="h-8 w-8">
                 <HudAvatarImage src={user.avatar} alt={user.name} />
                 <HudAvatarFallback className="">CN</HudAvatarFallback>
               </HudAvatar>
@@ -62,14 +62,14 @@ export function NavUser({
             </HudSidebarMenuButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 "
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
             <HudDropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <HudAvatar className="h-8 w-8 ">
+                <HudAvatar className="h-8 w-8">
                   <HudAvatarImage src={user.avatar} alt={user.name} />
                   <HudAvatarFallback className="">CN</HudAvatarFallback>
                 </HudAvatar>

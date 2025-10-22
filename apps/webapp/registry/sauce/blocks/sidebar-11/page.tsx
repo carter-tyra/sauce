@@ -20,34 +20,46 @@ export default function Page() {
       <AppSidebar />
       <HudSidebarInset>
         <header className="flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <HudSidebarTrigger className="-ml-1" />
+          <HudSidebarTrigger className="text-foreground-secondary -ml-1 font-mono text-xs tracking-[-0.03em]" />
           <HudSeparator
             orientation="vertical"
-            className="mr-2 data-[orientation=vertical]:h-4"
+            className="text-foreground-secondary mr-2 data-[orientation=vertical]:h-4"
           />
           <HudBreadcrumb>
             <HudBreadcrumbList>
               <HudBreadcrumbItem className="hidden md:block">
-                <HudBreadcrumbLink href="#">components</HudBreadcrumbLink>
+                <HudBreadcrumbLink
+                  href="#"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  components
+                </HudBreadcrumbLink>
               </HudBreadcrumbItem>
-              <HudBreadcrumbSeparator className="hidden md:block" />
+              <HudBreadcrumbSeparator className="text-foreground-secondary hidden md:block" />
               <HudBreadcrumbItem className="hidden md:block">
-                <HudBreadcrumbLink href="#">ui</HudBreadcrumbLink>
+                <HudBreadcrumbLink
+                  href="#"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  ui
+                </HudBreadcrumbLink>
               </HudBreadcrumbItem>
-              <HudBreadcrumbSeparator className="hidden md:block" />
+              <HudBreadcrumbSeparator className="text-foreground-secondary hidden md:block" />
               <HudBreadcrumbItem>
-                <HudBreadcrumbPage>button.tsx</HudBreadcrumbPage>
+                <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  button.tsx
+                </HudBreadcrumbPage>
               </HudBreadcrumbItem>
             </HudBreadcrumbList>
           </HudBreadcrumb>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-            <div className="bg-muted/50 aspect-video rounded-xl" />
+            <div className="bg-muted/50 aspect-video rounded-none" />
+            <div className="bg-muted/50 aspect-video rounded-none" />
+            <div className="bg-muted/50 aspect-video rounded-none" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-none md:min-h-min" />
         </div>
       </HudSidebarInset>
     </HudSidebarProvider>

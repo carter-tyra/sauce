@@ -1,0 +1,56 @@
+---
+title: HUD Callout
+description: A callout component for displaying important information with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="callout-demo"
+  description="Callouts with different variants"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-callout
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-callout" title="components/ui/hud-callout.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudCallout } from "@/components/ui/hud-callout"
+import { InfoIcon } from "lucide-react"
+```
+
+```tsx showLineNumbers
+<HudCallout icon={<InfoIcon className="h-4 w-4" />}>
+  This is an informational callout.
+</HudCallout>
+```
+

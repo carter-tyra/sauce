@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudGlobeProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -44,10 +45,31 @@ const HudGlobe = React.forwardRef<HTMLDivElement, HudGlobeProps>(
         style={{ width: size, height: size }}
         {...props}
       >
-        <svg width={size} height={size} viewBox="0 0 400 400" className="text-foreground">
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 400 400"
+          className="text-foreground"
+        >
           {/* Outer circle */}
-          <circle cx="200" cy="200" r="180" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-          <circle cx="200" cy="200" r="175" fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.2" />
+          <circle
+            cx="200"
+            cy="200"
+            r="180"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            opacity="0.3"
+          />
+          <circle
+            cx="200"
+            cy="200"
+            r="175"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.5"
+            opacity="0.2"
+          />
 
           {/* Latitude lines */}
           {[0, 30, 60, 90, 120, 150, 180].map((offset) => (
@@ -83,7 +105,13 @@ const HudGlobe = React.forwardRef<HTMLDivElement, HudGlobeProps>(
           {/* Continents (simplified wireframe) */}
           <g transform={`rotate(${rotation} 200 200)`} opacity="0.4">
             {continents.map((path, i) => (
-              <path key={`continent-${i}`} d={path} fill="none" stroke="currentColor" strokeWidth="1" />
+              <path
+                key={`continent-${i}`}
+                d={path}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+              />
             ))}
           </g>
 
@@ -119,10 +147,36 @@ const HudGlobe = React.forwardRef<HTMLDivElement, HudGlobeProps>(
             const y = 200 - marker.lat * 1.5
             return (
               <g key={`marker-${i}`}>
-                <circle cx={x} cy={y} r="4" fill="hsl(var(--destructive))" opacity="0.8" />
-                <circle cx={x} cy={y} r="8" fill="none" stroke="hsl(var(--destructive))" strokeWidth="1" opacity="0.5">
-                  <animate attributeName="r" from="8" to="16" dur="2s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" from="0.5" to="0" dur="2s" repeatCount="indefinite" />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="4"
+                  fill="hsl(var(--destructive))"
+                  opacity="0.8"
+                />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r="8"
+                  fill="none"
+                  stroke="hsl(var(--destructive))"
+                  strokeWidth="1"
+                  opacity="0.5"
+                >
+                  <animate
+                    attributeName="r"
+                    from="8"
+                    to="16"
+                    dur="2s"
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="opacity"
+                    from="0.5"
+                    to="0"
+                    dur="2s"
+                    repeatCount="indefinite"
+                  />
                 </circle>
               </g>
             )
@@ -130,7 +184,7 @@ const HudGlobe = React.forwardRef<HTMLDivElement, HudGlobeProps>(
         </svg>
       </div>
     )
-  },
+  }
 )
 HudGlobe.displayName = "HudGlobe"
 

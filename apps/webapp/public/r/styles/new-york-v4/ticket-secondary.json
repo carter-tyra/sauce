@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-secondary",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-secondary.tsx",
+      "content": "import { Package } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketSecondaryDemo() {\n  return (\n    <HudTicket\n      variant=\"secondary\"\n      title=\"BASIC BUNDLE\"\n      price=\"US $19.99\"\n      subtitle=\"STARTER PACK\"\n      icon={<Package className=\"h-5 w-5\" />}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

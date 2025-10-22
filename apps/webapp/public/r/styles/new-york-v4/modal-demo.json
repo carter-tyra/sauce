@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "modal-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-modal",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/modal-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudModal } from \"@/registry/sauce/ui/hud-modal\"\n\nexport default function ModalDemo() {\n  const [open1, setOpen1] = useState(false)\n  const [open2, setOpen2] = useState(false)\n\n  return (\n    <div className=\"flex gap-4\">\n      <HudButton onClick={() => setOpen1(true)} variant=\"outline\">\n        Open Modal\n      </HudButton>\n      <HudButton onClick={() => setOpen2(true)} variant=\"outline\">\n        Open with Glow\n      </HudButton>\n\n      <HudModal\n        open={open1}\n        onClose={() => setOpen1(false)}\n        title=\"Confirmation\"\n        corners\n      >\n        <p className=\"font-mono text-sm\">Are you sure you want to proceed?</p>\n      </HudModal>\n\n      <HudModal\n        open={open2}\n        onClose={() => setOpen2(false)}\n        title=\"System Alert\"\n        glow\n        footer={\n          <div className=\"flex gap-2\">\n            <HudButton variant=\"outline\" onClick={() => setOpen2(false)}>\n              Cancel\n            </HudButton>\n            <HudButton onClick={() => setOpen2(false)}>Confirm</HudButton>\n          </div>\n        }\n      >\n        <p className=\"font-mono text-sm\">This action requires confirmation.</p>\n      </HudModal>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

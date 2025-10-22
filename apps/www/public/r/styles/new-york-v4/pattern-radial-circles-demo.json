@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-radial-circles-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-radial-circles-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternRadialCirclesDemo() {\n  return <HudPattern variant=\"radial-circles\" size=\"md\" color=\"cyan\" animated />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

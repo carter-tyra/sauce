@@ -49,18 +49,30 @@ export default function InputForm() {
           name="username"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Username</FormLabel>
+              <FormLabel className="text-primary/90 font-mono text-xs uppercase">
+                Username
+              </FormLabel>
               <FormControl>
-                <HudInput placeholder="shadcn" {...field} />
+                <HudInput
+                  placeholder="shadcn"
+                  {...field}
+                  className="text-foreground-secondary border-border bg-accent border font-mono text-xs"
+                />
               </FormControl>
-              <FormDescription>
+              <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                 This is your public display name.
               </FormDescription>
-              <FormMessage />
+              <FormMessage className="font-mono text-xs tracking-[-0.03em]" />
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="secondary"
+          className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

@@ -51,7 +51,10 @@ export function HudChartRadarGridCircleFill() {
           className="mx-auto aspect-square max-h-[250px]"
         >
           <RadarChart data={chartData}>
-            <HudChartTooltip cursor={false} content={<HudChartTooltipContent />} />
+            <HudChartTooltip
+              cursor={false}
+              content={<HudChartTooltipContent />}
+            />
             <PolarGrid
               className="fill-(--color-desktop) opacity-20"
               gridType="circle"

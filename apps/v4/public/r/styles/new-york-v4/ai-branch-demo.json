@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-branch-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-branch",
+    "hud-ai-message"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-branch-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  HudBranch,\n  HudBranchMessages,\n  HudBranchNext,\n  HudBranchPage,\n  HudBranchPrevious,\n  HudBranchSelector,\n} from \"@/registry/sauce/ui/hud-ai-branch\"\nimport {\n  HudMessage,\n  HudMessageContent,\n} from \"@/registry/sauce/ui/hud-ai-message\"\n\nexport default function AiBranchDemo() {\n  return (\n    <HudBranch>\n      <HudBranchMessages>\n        <HudMessage from=\"user\">\n          <HudMessageContent>Show system status</HudMessageContent>\n        </HudMessage>\n        <HudMessage from=\"assistant\">\n          <HudBranchSelector from=\"assistant\">\n            <HudBranchPrevious />\n            <HudBranchPage />\n            <HudBranchNext />\n          </HudBranchSelector>\n          <HudMessageContent>System is operational</HudMessageContent>\n        </HudMessage>\n      </HudBranchMessages>\n    </HudBranch>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

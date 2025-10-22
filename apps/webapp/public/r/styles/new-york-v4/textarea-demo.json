@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-textarea"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/textarea-demo.tsx",
+      "content": "import { HudTextarea } from \"@/registry/sauce/ui/hud-textarea\"\n\nexport default function TextareaDemo() {\n  return (\n    <HudTextarea\n      placeholder=\"Type your message here.\"\n      className=\"text-foreground-secondary placeholder:text-foreground-secondary border-border border font-mono text-xs placeholder:text-xs\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

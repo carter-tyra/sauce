@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-command-panel",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-command-panel.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { HudButton } from \"./hud-button\"\n\ninterface Command {\n  id: string\n  label: string\n  description?: string\n  icon?: React.ReactNode\n  disabled?: boolean\n  variant?: \"default\" | \"destructive\" | \"warning\"\n}\n\ninterface HudCommandPanelProps extends React.HTMLAttributes<HTMLDivElement> {\n  title?: string\n  commands: Command[]\n  onCommand?: (commandId: string) => void\n  columns?: 2 | 3 | 4\n}\n\nconst HudCommandPanel = React.forwardRef<HTMLDivElement, HudCommandPanelProps>(\n  ({ className, title, commands, onCommand, columns = 3, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br border\",\n          className\n        )}\n        {...props}\n      >\n        {title && (\n          <div className=\"border-border bg-muted/30 border-b px-4 py-3\">\n            <h3 className=\"font-mono text-sm font-semibold tracking-wider uppercase\">\n              {title}\n            </h3>\n          </div>\n        )}\n\n        <div\n          className={cn(\n            \"grid gap-3 p-4\",\n            columns === 2 && \"grid-cols-1 sm:grid-cols-2\",\n            columns === 3 && \"grid-cols-1 sm:grid-cols-2 lg:grid-cols-3\",\n            columns === 4 && \"grid-cols-2 sm:grid-cols-3 lg:grid-cols-4\"\n          )}\n        >\n          {commands.map((command) => (\n            <HudButton\n              key={command.id}\n              variant={command.variant === \"default\" ? \"default\" : \"hud\"}\n              corners=\"all\"\n              disabled={command.disabled}\n              onClick={() => onCommand?.(command.id)}\n              className=\"h-auto flex-col gap-2 py-4\"\n            >\n              {command.icon && (\n                <div className=\"font-mono text-2xl\">{command.icon}</div>\n              )}\n              <div className=\"font-mono text-xs tracking-wider uppercase\">\n                {command.label}\n              </div>\n              {command.description && (\n                <div className=\"text-muted-foreground font-mono text-[10px] tracking-normal normal-case\">\n                  {command.description}\n                </div>\n              )}\n            </HudButton>\n          ))}\n        </div>\n      </div>\n    )\n  }\n)\nHudCommandPanel.displayName = \"HudCommandPanel\"\n\nexport { HudCommandPanel, type Command }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

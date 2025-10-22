@@ -1,0 +1,110 @@
+---
+title: Globe
+description: 2D wireframe globe with rotating continents and location markers.
+component: true
+---
+
+<ComponentPreview name="globe-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-globe"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-globe" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudGlobe } from "@/components/ui/hud-globe"
+```
+
+```tsx
+const markers = [
+  { lat: 40.7128, lng: -74.006, label: "New York" },
+  { lat: 51.5074, lng: -0.1278, label: "London" },
+  { lat: 35.6762, lng: 139.6503, label: "Tokyo" },
+]
+
+<HudGlobe size={400} animated markers={markers} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| size | number | 400 | Globe size in pixels |
+| animated | boolean | true | Enable rotation animation |
+| markers | Marker[] | [] | Location markers to display |
+| className | string | - | Additional CSS classes |
+
+## Marker Type
+
+```tsx
+interface Marker {
+  lat: number     // Latitude (-90 to 90)
+  lng: number     // Longitude (-180 to 180)
+  label?: string  // Marker label
+}
+```
+
+## Features
+
+- 2D SVG wireframe globe
+- Rotating continents outline
+- Latitude and longitude grid lines
+- Animated location markers with pulse effect
+- Background grid overlay
+- Customizable size
+
+## Examples
+
+### Static Globe
+
+```tsx
+<HudGlobe size={300} animated={false} markers={markers} />
+```
+
+### With Custom Markers
+
+```tsx
+const locations = [
+  { lat: 37.7749, lng: -122.4194, label: "SF" },
+  { lat: -33.8688, lng: 151.2093, label: "Sydney" },
+]
+
+<HudGlobe size={500} markers={locations} />
+```
+
+## Use Cases
+
+- Simple geographic visualization
+- Location indicators
+- Rotating world maps
+- Navigation interfaces
+- Lightweight globe displays

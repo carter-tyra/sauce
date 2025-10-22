@@ -57,15 +57,22 @@ export default function AppSidebar() {
       <HudSidebar>
         <HudSidebarContent>
           <HudSidebarGroup>
-            <HudSidebarGroupLabel>Application</HudSidebarGroupLabel>
+            <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              Application
+            </HudSidebarGroupLabel>
             <HudSidebarGroupContent>
               <HudSidebarMenu>
                 {items.map((item) => (
-                  <HudSidebarMenuItem key={item.title}>
+                  <HudSidebarMenuItem
+                    key={item.title}
+                    className="font-mono text-xs tracking-[-0.03em]"
+                  >
                     <HudSidebarMenuButton asChild>
                       <a href={item.url}>
-                        <item.icon />
-                        <span>{item.title}</span>
+                        <item.icon className="text-foreground-secondary h-4 w-4" />
+                        <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                          {item.title}
+                        </span>
                       </a>
                     </HudSidebarMenuButton>
                   </HudSidebarMenuItem>
@@ -77,7 +84,7 @@ export default function AppSidebar() {
       </HudSidebar>
       <HudSidebarInset>
         <header className="flex h-12 items-center justify-between px-4">
-          <HudSidebarTrigger />
+          <HudSidebarTrigger className="text-foreground-secondary" />
         </header>
       </HudSidebarInset>
     </HudSidebarProvider>

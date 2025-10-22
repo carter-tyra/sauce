@@ -183,5 +183,5 @@ export {
   HudSelectScrollDownButton,
   HudSelectScrollUpButton,
   HudSelectSeparator,
-  HudSelectValue
+  HudSelectValue,
 }

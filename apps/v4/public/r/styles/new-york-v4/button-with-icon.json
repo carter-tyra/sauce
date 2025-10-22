@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-with-icon",
+  "type": "registry:example",
+  "registryDependencies": [
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/button-with-icon.tsx",
+      "content": "import { IconGitBranch } from \"@tabler/icons-react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function ButtonWithIcon() {\n  return (\n    <HudButton\n      variant=\"outline\"\n      size=\"sm\"\n      className=\"font-mono text-xs tracking-[-0.03em]\"\n    >\n      <IconGitBranch className=\"text-foreground-secondary\" /> New Branch\n    </HudButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

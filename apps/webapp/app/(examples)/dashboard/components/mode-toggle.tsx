@@ -15,12 +15,12 @@ export function ModeToggle() {
 
   return (
     <HudButton
-      variant="secondary"
+      variant="cornered"
       size="icon"
       className="group/toggle size-8"
       onClick={toggleTheme}
     >
-      <IconBrightness />
+      <IconBrightness className="text-foreground-secondary" />
       <span className="sr-only">Toggle theme</span>
     </HudButton>
   )

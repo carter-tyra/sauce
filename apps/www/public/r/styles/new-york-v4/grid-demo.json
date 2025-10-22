@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-grid"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/grid-demo.tsx",
+      "content": "import { HudGrid } from \"@/registry/sauce/ui/hud-grid\"\n\nexport default function GridDemo() {\n  return <HudGrid rows={8} cols={12} cellSize={40} showCoordinates />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

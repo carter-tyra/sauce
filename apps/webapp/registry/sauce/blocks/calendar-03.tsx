@@ -19,7 +19,7 @@ export default function Calendar03() {
       selected={dates}
       onSelect={setDates}
       max={5}
-      className="rounded-lg border shadow-sm"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
     />
   )
 }

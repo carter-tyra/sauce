@@ -135,7 +135,7 @@ const data = {
   ],
   projects: [
     {
-      name: "Design Engineering",
+      name: "Design",
       url: "#",
       icon: Frame,
     },
@@ -152,7 +152,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar
       className="top-(--header-height) h-[calc(100svh-var(--header-height))]!"
@@ -163,12 +165,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
           <HudSidebarMenuItem>
             <HudSidebarMenuButton size="lg" asChild>
               <a href="#">
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center ">
-                  <Command className="size-4" />
+                <div className="bg-sidebar-primary text-foreground-secondary flex aspect-square size-8 items-center justify-center font-mono text-xs tracking-[-0.03em]">
+                  <Command className="text-foreground-secondary size-4 text-xs tracking-[-0.03em]" />
                 </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">Acme Inc</span>
-                  <span className="truncate text-xs">Enterprise</span>
+                <div className="text-foreground-secondary grid flex-1 text-left font-mono text-xs tracking-[-0.03em]">
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    Acme Inc
+                  </span>
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    Enterprise
+                  </span>
                 </div>
               </a>
             </HudSidebarMenuButton>

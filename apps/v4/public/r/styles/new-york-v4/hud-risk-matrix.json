@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-risk-matrix",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-risk-matrix.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface RiskLevel {\n  label: string\n  count: number\n  level: \"high\" | \"medium\" | \"low\"\n}\n\ninterface HudRiskMatrixProps extends React.HTMLAttributes<HTMLDivElement> {\n  risks: RiskLevel[]\n}\n\nconst HudRiskMatrix = React.forwardRef<HTMLDivElement, HudRiskMatrixProps>(\n  ({ className, risks, ...props }, ref) => {\n    return (\n      <div\n        ref={ref}\n        className={cn(\"space-y-2 font-mono\", className)}\n        {...props}\n      >\n        {risks.map((risk, i) => (\n          <div key={i} className=\"flex items-center gap-3\">\n            <div\n              className={cn(\n                \"flex h-8 w-12 items-center justify-center border text-sm font-bold\",\n                risk.level === \"high\" && \"border-destructive text-destructive\",\n                risk.level === \"medium\" &&\n                  \"border-foreground/60 text-foreground/60\",\n                risk.level === \"low\" &&\n                  \"border-foreground/30 text-foreground/30\"\n              )}\n            >\n              {risk.count}\n            </div>\n            <div className=\"text-muted-foreground flex-1 text-xs tracking-wider uppercase\">\n              {risk.label}\n            </div>\n            <div className=\"flex gap-1\">\n              {Array.from({ length: 10 }).map((_, j) => (\n                <div\n                  key={j}\n                  className={cn(\n                    \"h-2 w-2\",\n                    j < Math.floor((risk.count / 50) * 10)\n                      ? risk.level === \"high\"\n                        ? \"bg-destructive\"\n                        : risk.level === \"medium\"\n                          ? \"bg-foreground/60\"\n                          : \"bg-foreground/30\"\n                      : \"bg-foreground/10\"\n                  )}\n                />\n              ))}\n            </div>\n          </div>\n        ))}\n      </div>\n    )\n  }\n)\nHudRiskMatrix.displayName = \"HudRiskMatrix\"\n\nexport { HudRiskMatrix }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-stream-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-data-stream"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/data-stream-demo.tsx",
+      "content": "import { HudDataStream } from \"@/registry/sauce/ui/hud-data-stream\"\n\nconst items = [\n  {\n    id: \"1\",\n    label: \"BTC/USD\",\n    value: \"$45,231.00\",\n    trend: \"up\" as const,\n    change: 2.5,\n  },\n  {\n    id: \"2\",\n    label: \"ETH/USD\",\n    value: \"$2,350.00\",\n    trend: \"up\" as const,\n    change: 1.8,\n  },\n  {\n    id: \"3\",\n    label: \"SOL/USD\",\n    value: \"$98.45\",\n    trend: \"down\" as const,\n    change: -0.5,\n  },\n  { id: \"4\", label: \"ADA/USD\", value: \"$0.52\", trend: \"neutral\" as const },\n  {\n    id: \"5\",\n    label: \"DOT/USD\",\n    value: \"$7.23\",\n    trend: \"up\" as const,\n    change: 3.2,\n  },\n]\n\nexport default function DataStreamDemo() {\n  return (\n    <HudDataStream items={items} speed={30} pauseOnHover direction=\"left\" />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

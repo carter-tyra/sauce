@@ -14,7 +14,7 @@ function HudInputOTP({
   containerClassName?: string
 }) {
   return (
-    <HudInputOTP
+    <OTPInput
       data-slot="input-otp"
       containerClassName={cn(
         "flex items-center gap-2 has-disabled:opacity-50",
@@ -26,7 +26,10 @@ function HudInputOTP({
   )
 }
 
-function HudInputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
+function HudInputOTPGroup({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"

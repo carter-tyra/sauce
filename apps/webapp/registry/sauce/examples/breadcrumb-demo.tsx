@@ -22,7 +22,12 @@ export default function BreadcrumbDemo() {
       <HudBreadcrumbList>
         <HudBreadcrumbItem>
           <HudBreadcrumbLink asChild>
-            <Link href="/">Home</Link>
+            <Link
+              href="/"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Home
+            </Link>
           </HudBreadcrumbLink>
         </HudBreadcrumbItem>
         <HudBreadcrumbSeparator />
@@ -33,21 +38,34 @@ export default function BreadcrumbDemo() {
               <span className="sr-only">Toggle menu</span>
             </HudDropdownMenuTrigger>
             <HudDropdownMenuContent align="start">
-              <HudDropdownMenuItem>Documentation</HudDropdownMenuItem>
-              <HudDropdownMenuItem>Themes</HudDropdownMenuItem>
-              <HudDropdownMenuItem>GitHub</HudDropdownMenuItem>
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Documentation
+              </HudDropdownMenuItem>
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Themes
+              </HudDropdownMenuItem>
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                GitHub
+              </HudDropdownMenuItem>
             </HudDropdownMenuContent>
           </HudDropdownMenu>
         </HudBreadcrumbItem>
         <HudBreadcrumbSeparator />
         <HudBreadcrumbItem>
           <HudBreadcrumbLink asChild>
-            <Link href="/docs/components">Components</Link>
+            <Link
+              href="/docs/components"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Components
+            </Link>
           </HudBreadcrumbLink>
         </HudBreadcrumbItem>
         <HudBreadcrumbSeparator />
         <HudBreadcrumbItem>
-          <HudBreadcrumbPage>HudBreadcrumb</HudBreadcrumbPage>
+          <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            HudBreadcrumb
+          </HudBreadcrumbPage>
         </HudBreadcrumbItem>
       </HudBreadcrumbList>
     </HudBreadcrumb>

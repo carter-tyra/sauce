@@ -30,11 +30,13 @@ export function NavMain({
               className="bg-accent text-foreground-primary hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear"
             >
               <IconCirclePlusFilled className="text-foreground-secondary" />
-              <span className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Quick Create</span>
+              <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+                Quick Create
+              </span>
             </HudSidebarMenuButton>
             <HudButton
               size="icon"
-              className="size-8 group-data-[collapsible=icon]:opacity-0 border border-border text-foreground-secondary"
+              className="border-border text-foreground-secondary size-8 border group-data-[collapsible=icon]:opacity-0"
               variant="outline"
             >
               <IconMail className="text-foreground-secondary size-4" />
@@ -46,8 +48,12 @@ export function NavMain({
           {items.map((item) => (
             <HudSidebarMenuItem key={item.title}>
               <HudSidebarMenuButton tooltip={item.title}>
-                {item.icon && <item.icon className="text-foreground-secondary size-4" />}
-                <span className="text-[11px] font-mono text-foreground-secondary uppercase">{item.title}</span>
+                {item.icon && (
+                  <item.icon className="text-foreground-secondary size-4" />
+                )}
+                <span className="text-foreground-secondary font-mono text-[11px] uppercase">
+                  {item.title}
+                </span>
               </HudSidebarMenuButton>
             </HudSidebarMenuItem>
           ))}

@@ -63,4 +63,9 @@ function HudAccordionContent({
   )
 }
 
-export { HudAccordion, HudAccordionItem, HudAccordionTrigger, HudAccordionContent }
+export {
+  HudAccordion,
+  HudAccordionItem,
+  HudAccordionTrigger,
+  HudAccordionContent,
+}

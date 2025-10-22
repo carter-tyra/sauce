@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-radar-grid-circle-no-lines",
+  "type": "registry:block",
+  "registryDependencies": [
+    "hud-card",
+    "hud-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/charts/chart-radar-grid-circle-no-lines.tsx",
+      "content": "\"use client\"\n\nimport { TrendingUp } from \"lucide-react\"\nimport { PolarAngleAxis, PolarGrid, Radar, RadarChart } from \"recharts\"\n\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardDescription,\n  HudCardFooter,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudChartConfig,\n  HudChartContainer,\n  HudChartTooltip,\n  HudChartTooltipContent,\n} from \"@/registry/sauce/ui/hud-chart\"\n\nexport const description = \"A radar chart with a grid and circle fill\"\n\nconst chartData = [\n  { month: \"January\", desktop: 186 },\n  { month: \"February\", desktop: 305 },\n  { month: \"March\", desktop: 237 },\n  { month: \"April\", desktop: 203 },\n  { month: \"May\", desktop: 209 },\n  { month: \"June\", desktop: 214 },\n]\n\nconst chartConfig = {\n  desktop: {\n    label: \"Desktop\",\n    color: \"var(--chart-1)\",\n  },\n} satisfies HudChartConfig\n\nexport function HudChartRadarGridCircleNoLines() {\n  return (\n    <HudCard>\n      <HudCardHeader className=\"items-center pb-4\">\n        <HudCardTitle>Radar Chart - Grid Circle - No lines</HudCardTitle>\n        <HudCardDescription>\n          Showing total visitors for the last 6 months\n        </HudCardDescription>\n      </HudCardHeader>\n      <HudCardContent className=\"pb-0\">\n        <HudChartContainer\n          config={chartConfig}\n          className=\"mx-auto aspect-square max-h-[250px]\"\n        >\n          <RadarChart data={chartData}>\n            <HudChartTooltip\n              cursor={false}\n              content={<HudChartTooltipContent hideLabel />}\n            />\n            <PolarGrid gridType=\"circle\" radialLines={false} />\n            <PolarAngleAxis dataKey=\"month\" />\n            <Radar\n              dataKey=\"desktop\"\n              fill=\"var(--color-desktop)\"\n              fillOpacity={0.6}\n              dot={{\n                r: 4,\n                fillOpacity: 1,\n              }}\n            />\n          </RadarChart>\n        </HudChartContainer>\n      </HudCardContent>\n      <HudCardFooter className=\"flex-col gap-2 text-sm\">\n        <div className=\"flex items-center gap-2 leading-none font-medium\">\n          Trending up by 5.2% this month <TrendingUp className=\"h-4 w-4\" />\n        </div>\n        <div className=\"text-muted-foreground flex items-center gap-2 leading-none\">\n          January - June 2024\n        </div>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ],
+  "categories": [
+    "charts",
+    "charts-radar"
+  ]
+}

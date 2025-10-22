@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRight, ChevronDown, Folder, File } from "lucide-react"
+import { ChevronDown, ChevronRight, File, Folder } from "lucide-react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudTreeNode {
@@ -24,7 +25,9 @@ const TreeNode: React.FC<{
   onNodeClick?: (node: HudTreeNode) => void
   defaultExpanded?: string[]
 }> = ({ node, level, onNodeClick, defaultExpanded }) => {
-  const [isExpanded, setIsExpanded] = React.useState(defaultExpanded?.includes(node.id) ?? false)
+  const [isExpanded, setIsExpanded] = React.useState(
+    defaultExpanded?.includes(node.id) ?? false
+  )
   const hasChildren = node.children && node.children.length > 0
 
   return (
@@ -34,20 +37,24 @@ const TreeNode: React.FC<{
           if (hasChildren) setIsExpanded(!isExpanded)
           onNodeClick?.(node)
         }}
-        className="w-full flex items-center gap-2 px-2 py-1.5 text-sm text-left text-white hover:bg-white/5 transition-colors"
+        className="flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm text-white transition-colors hover:bg-white/5"
         style={{ paddingLeft: `${level * 1.5 + 0.5}rem` }}
       >
         {hasChildren ? (
           isExpanded ? (
-            <ChevronDown className="w-4 h-4 text-white/60 flex-shrink-0" />
+            <ChevronDown className="h-4 w-4 flex-shrink-0 text-white/60" />
           ) : (
-            <ChevronRight className="w-4 h-4 text-white/60 flex-shrink-0" />
+            <ChevronRight className="h-4 w-4 flex-shrink-0 text-white/60" />
           )
         ) : (
           <div className="w-4" />
         )}
         {node.icon ||
-          (hasChildren ? <Folder className="w-4 h-4 text-white/60" /> : <File className="w-4 h-4 text-white/60" />)}
+          (hasChildren ? (
+            <Folder className="h-4 w-4 text-white/60" />
+          ) : (
+            <File className="h-4 w-4 text-white/60" />
+          ))}
         <span>{node.label}</span>
       </button>
       {hasChildren && isExpanded && (
@@ -72,14 +79,23 @@ const HudTreeView = React.forwardRef<HTMLDivElement, HudTreeViewProps>(
     return (
       <div
         ref={ref}
-        className={cn("font-mono bg-black/50 border-2 border-white/20 hud-corners overflow-auto", className)}
+        className={cn(
+          "hud-corners overflow-auto border-2 border-white/20 bg-black/50 font-mono",
+          className
+        )}
       >
         {data.map((node) => (
-          <TreeNode key={node.id} node={node} level={0} onNodeClick={onNodeClick} defaultExpanded={defaultExpanded} />
+          <TreeNode
+            key={node.id}
+            node={node}
+            level={0}
+            onNodeClick={onNodeClick}
+            defaultExpanded={defaultExpanded}
+          />
         ))}
       </div>
     )
-  },
+  }
 )
 HudTreeView.displayName = "HudTreeView"
 

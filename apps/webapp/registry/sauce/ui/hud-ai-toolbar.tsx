@@ -1,16 +1,22 @@
-import { cn } from "@/lib/utils";
-import { NodeToolbar, Position } from "@xyflow/react";
-import type { ComponentProps } from "react";
+import type { HTMLAttributes } from "react"
 
-type HudToolbarProps = ComponentProps<typeof NodeToolbar>;
+import { cn } from "@/lib/utils"
 
-export const HudToolbar = ({ className, ...props }: HudToolbarProps) => (
-  <NodeToolbar
+export interface HudToolbarProps extends HTMLAttributes<HTMLDivElement> {
+  position?: "top" | "bottom" | "left" | "right"
+}
+
+export const HudToolbar = ({
+  className,
+  position = "bottom",
+  ...props
+}: HudToolbarProps) => (
+  <div
     className={cn(
-      "flex items-center gap-1 rounded-sm border bg-background p-1.5",
+      "bg-background flex items-center gap-1 rounded-sm border p-1.5",
       className
     )}
-    position={Position.Bottom}
+    data-position={position}
     {...props}
   />
-);
+)

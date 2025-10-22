@@ -1,0 +1,68 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-sidebar-two",
+  "type": "registry:ui",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "hud-button",
+    "hud-separator",
+    "hud-sheet",
+    "hud-tooltip",
+    "hud-input",
+    "use-mobile",
+    "hud-skeleton"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-sidebar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport Link from \"next/link\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype SidebarItem = {\n  label: string\n  href: string\n  icon?: React.ReactNode\n  active?: boolean\n  onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void\n}\n\ntype SidebarGroup = {\n  label?: string\n  items: SidebarItem[]\n}\n\nexport interface HudSidebarProps extends React.HTMLAttributes<HTMLDivElement> {\n  items?: SidebarItem[]\n  groups?: SidebarGroup[]\n  header?: React.ReactNode\n  footer?: React.ReactNode\n  collapsible?: boolean\n  defaultCollapsed?: boolean\n  corners?: boolean\n  variant?: \"default\" | \"rail\"\n}\n\nconst HudSidebar = React.forwardRef<HTMLDivElement, HudSidebarProps>(\n  (\n    {\n      className,\n      items = [],\n      groups,\n      header,\n      footer,\n      collapsible = true,\n      defaultCollapsed = false,\n      corners = true,\n      variant = \"default\",\n      ...props\n    },\n    ref\n  ) => {\n    const isRail = variant === \"rail\"\n    const [internalCollapsed, setInternalCollapsed] =\n      React.useState(defaultCollapsed)\n    const collapsed = isRail ? true : internalCollapsed\n\n    const navGroups = React.useMemo<SidebarGroup[]>(() => {\n      if (groups && groups.length > 0) {\n        return groups\n      }\n      return items.length > 0 ? [{ items }] : []\n    }, [groups, items])\n\n    return (\n      <aside\n        ref={ref}\n        className={cn(\n          \"border-hud-border bg-hud-bg relative h-full border-r transition-all duration-300\",\n          collapsed ? \"w-16\" : \"w-64\",\n          isRail &&\n            \"w-16 border-r border-l border-white/12 bg-black/95 bg-[linear-gradient(180deg,rgba(255,255,255,0.08)_0%,rgba(0,0,0,0)_45%)] shadow-[0_0_35px_rgba(0,0,0,0.65)]\",\n          corners && !isRail && \"hud-corners\",\n          className\n        )}\n        {...props}\n      >\n        <div className=\"flex h-full flex-col\">\n          {/* Header */}\n          {header && (\n            <div\n              className={cn(\n                \"border-hud-border border-b\",\n                collapsed ? \"p-3\" : \"p-4\",\n                isRail && \"border-white/12 bg-black/70\"\n              )}\n            >\n              {isRail ? (\n                <div className=\"flex flex-col items-center gap-3\">\n                  <div className=\"relative flex h-12 w-12 items-center justify-center\">\n                    <span className=\"absolute inset-0 rounded-sm border border-white/12\" />\n                    <span className=\"absolute inset-[2px] rounded-sm border border-white/6\" />\n                    <div className=\"relative z-10 flex h-[46px] w-[46px] items-center justify-center rounded-sm bg-black/60 text-white/70 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)]\">\n                      {header}\n                    </div>\n                  </div>\n                  <div className=\"flex w-12 flex-col gap-1\">\n                    <span className=\"h-[1px] w-full bg-white/12\" />\n                    <span className=\"h-[1px] w-2/3 bg-white/12\" />\n                  </div>\n                </div>\n              ) : collapsible ? (\n                <button\n                  onClick={() => setInternalCollapsed(!collapsed)}\n                  className=\"text-hud-text hover:text-hud-accent flex w-full items-center justify-between transition-colors\"\n                >\n                  {!collapsed && header}\n                  <svg\n                    width=\"16\"\n                    height=\"16\"\n                    viewBox=\"0 0 16 16\"\n                    fill=\"none\"\n                    className={cn(\n                      \"transition-transform\",\n                      collapsed && \"rotate-180\"\n                    )}\n                  >\n                    <path\n                      d=\"M10 4L6 8L10 12\"\n                      stroke=\"currentColor\"\n                      strokeWidth=\"2\"\n                      strokeLinecap=\"square\"\n                    />\n                  </svg>\n                </button>\n              ) : (\n                header\n              )}\n            </div>\n          )}\n\n          {/* Navigation */}\n          <nav\n            className={cn(\n              \"flex-1 overflow-y-auto\",\n              collapsed ? \"p-2\" : \"p-2\",\n              isRail &&\n                \"px-0 py-6 before:block before:h-px before:w-full before:bg-white/12 before:content-[''] after:block after:h-px after:w-full after:bg-white/10 after:content-['']\"\n            )}\n          >\n            <div className={cn(\"space-y-4\", collapsed && \"space-y-3\")}>\n              {navGroups.map((group, groupIndex) => (\n                <div\n                  key={group.label ?? `group-${groupIndex}`}\n                  className=\"space-y-1\"\n                >\n                  {group.label && (\n                    <div\n                      className={cn(\n                        \"text-muted-foreground/80 px-3 font-mono text-[10px] tracking-[-0.03em] uppercase\",\n                        collapsed && \"px-0 text-center\"\n                      )}\n                    >\n                      {group.label}\n                    </div>\n                  )}\n                  <div className={cn(\"space-y-1\", collapsed && \"space-y-2\")}>\n                    {group.items.map((item, index) => (\n                      <SidebarLink\n                        key={`${item.href}-${index}`}\n                        item={item}\n                        collapsed={collapsed}\n                        isRail={isRail}\n                      />\n                    ))}\n                  </div>\n                </div>\n              ))}\n            </div>\n          </nav>\n\n          {/* Footer */}\n          {footer && (\n            <div\n              className={cn(\n                \"border-hud-border border-t\",\n                collapsed ? \"p-3\" : \"p-4\",\n                isRail && \"border-white/10 bg-black/40\"\n              )}\n            >\n              {collapsed && !isRail ? null : footer}\n            </div>\n          )}\n        </div>\n      </aside>\n    )\n  }\n)\nHudSidebar.displayName = \"HudSidebar\"\n\ninterface SidebarLinkProps {\n  item: SidebarItem\n  collapsed: boolean\n  isRail: boolean\n}\n\nconst SidebarLink = ({ item, collapsed, isRail }: SidebarLinkProps) => {\n  const content = (\n    <>\n      {!collapsed && !isRail && (\n        <span\n          aria-hidden\n          className={cn(\n            \"absolute top-1 bottom-1 left-1 w-[3px] rounded-full bg-transparent transition-all duration-200\",\n            item.active\n              ? \"bg-white/80 shadow-[0_0_12px_rgba(255,255,255,0.4)]\"\n              : \"group-hover:bg-white/50 group-hover:shadow-[0_0_8px_rgba(255,255,255,0.3)]\"\n          )}\n        />\n      )}\n      {(collapsed || isRail) && (\n        <span\n          aria-hidden\n          className={cn(\n            \"relative flex items-center justify-center transition-all duration-200\",\n            isRail\n              ? \"h-[72px] w-[72px]\"\n              : \"h-12 w-12 rounded-sm border border-white/20\"\n          )}\n        >\n          {isRail ? (\n            <span\n              className={cn(\n                \"relative flex h-full w-full items-center justify-center\",\n                \"before:absolute before:inset-[18px] before:rounded-sm before:border before:border-white/15 before:content-['']\",\n                \"after:absolute after:inset-[8px] after:rounded-sm after:border after:border-white/8 after:content-['']\"\n              )}\n            >\n              <span\n                className={cn(\n                  \"relative z-10 flex h-[34px] w-[34px] items-center justify-center rounded-sm bg-black/60 shadow-[inset_0_0_12px_rgba(255,255,255,0.08)]\",\n                  item.active\n                    ? \"border border-white/60 text-white shadow-[0_0_35px_rgba(255,255,255,0.45)]\"\n                    : \"border border-white/20 text-white/65 group-hover:border-white/40 group-hover:text-white/90\"\n                )}\n              >\n                {item.icon ? (\n                  <span className=\"text-[18px]\">{item.icon}</span>\n                ) : (\n                  <span className=\"font-mono text-[0.65rem] tracking-[0.6em] uppercase\">\n                    {item.label.slice(0, 2)}\n                  </span>\n                )}\n              </span>\n              {item.active && (\n                <>\n                  <span className=\"pointer-events-none absolute top-[18px] left-1/2 h-[6px] w-px -translate-x-1/2 bg-white/30\" />\n                  <span className=\"pointer-events-none absolute bottom-[18px] left-1/2 h-[6px] w-px -translate-x-1/2 bg-white/30\" />\n                </>\n              )}\n            </span>\n          ) : (\n            <span\n              className={cn(\n                \"relative flex h-12 w-12 items-center justify-center rounded-sm border border-white/20 text-[0.65rem] tracking-[0.05em]\",\n                item.active\n                  ? \"border-white/40 text-white shadow-[0_0_12px_rgba(255,255,255,0.25)]\"\n                  : \"text-hud-text-secondary group-hover:text-foreground group-hover:border-white/20\"\n              )}\n            >\n              {item.icon ? item.icon : item.label.slice(0, 2)}\n            </span>\n          )}\n        </span>\n      )}\n      <div\n        className={cn(\n          \"flex flex-1 items-center gap-3\",\n          (collapsed || isRail) && \"justify-center\"\n        )}\n      >\n        {item.icon && !collapsed && !isRail && (\n          <span className=\"flex-shrink-0\">{item.icon}</span>\n        )}\n        {!collapsed && !isRail && (\n          <span className=\"relative z-10\">{item.label}</span>\n        )}\n      </div>\n      {!isRail && (\n        <span\n          aria-hidden\n          className=\"pointer-events-none absolute inset-0 -z-10 scale-x-0 bg-gradient-to-r from-white/10 via-white/5 to-transparent opacity-0 transition-all duration-300 group-hover:scale-x-100 group-hover:opacity-100\"\n        />\n      )}\n    </>\n  )\n\n  return (\n    <Link\n      href={item.href}\n      prefetch={false}\n      onClick={(event) => {\n        if (item.onClick) {\n          item.onClick(event)\n          return\n        }\n        if (item.href.startsWith(\"#\")) {\n          event.preventDefault()\n          const targetId = item.href.slice(1)\n          const target = document.getElementById(targetId)\n          if (target) {\n            target.scrollIntoView({ behavior: \"smooth\", block: \"start\" })\n          }\n        }\n      }}\n      className={cn(\n        \"group focus-visible:ring-ring/40 relative flex items-center gap-3 rounded-sm border border-transparent px-3 py-2 font-mono text-[11px] uppercase transition-all duration-200 focus-visible:ring-2 focus-visible:outline-none\",\n        collapsed ? \"justify-center px-2\" : \"pl-4\",\n        isRail\n          ? cn(\n              \"h-[72px] w-full justify-center border-transparent px-0 text-white/60 hover:text-white\",\n              \"focus-visible:ring-0\"\n            )\n          : item.active\n            ? \"text-foreground border-white/30 bg-white/10 shadow-[0_0_18px_rgba(255,255,255,0.08)]\"\n            : \"text-hud-text-secondary hover:text-foreground hover:border-white/20 hover:bg-white/5\"\n      )}\n      title={collapsed ? item.label : undefined}\n    >\n      {content}\n    </Link>\n  )\n}\n\nSidebarLink.displayName = \"SidebarLink\"\n\nexport { HudSidebar }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "tailwind": {
+    "config": {
+      "theme": {
+        "extend": {
+          "colors": {
+            "sidebar": {
+              "DEFAULT": "hsl(var(--sidebar-background))",
+              "foreground": "hsl(var(--sidebar-foreground))",
+              "primary": "hsl(var(--sidebar-primary))",
+              "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+              "accent": "hsl(var(--sidebar-accent))",
+              "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+              "border": "hsl(var(--sidebar-border))",
+              "ring": "hsl(var(--sidebar-ring))"
+            }
+          }
+        }
+      }
+    }
+  },
+  "cssVars": {
+    "light": {
+      "sidebar-background": "0 0% 98%",
+      "sidebar-foreground": "240 5.3% 26.1%",
+      "sidebar-primary": "240 5.9% 10%",
+      "sidebar-primary-foreground": "0 0% 98%",
+      "sidebar-accent": "240 4.8% 95.9%",
+      "sidebar-accent-foreground": "240 5.9% 10%",
+      "sidebar-border": "220 13% 91%",
+      "sidebar-ring": "217.2 91.2% 59.8%"
+    },
+    "dark": {
+      "sidebar-background": "240 5.9% 10%",
+      "sidebar-foreground": "240 4.8% 95.9%",
+      "sidebar-primary": "224.3 76.3% 48%",
+      "sidebar-primary-foreground": "0 0% 100%",
+      "sidebar-accent": "240 3.7% 15.9%",
+      "sidebar-accent-foreground": "240 4.8% 95.9%",
+      "sidebar-border": "240 3.7% 15.9%",
+      "sidebar-ring": "217.2 91.2% 59.8%"
+    }
+  }
+}

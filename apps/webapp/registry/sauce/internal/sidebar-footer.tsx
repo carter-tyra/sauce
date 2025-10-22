@@ -32,22 +32,22 @@ export default function AppSidebar() {
             <HudSidebarMenuItem>
               <HudDropdownMenu>
                 <HudDropdownMenuTrigger asChild>
-                  <HudSidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+                  <HudSidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground font-mono text-xs tracking-[-0.03em]">
                     Username
-                    <ChevronUpIcon className="ml-auto" />
+                    <ChevronUpIcon className="text-foreground-secondary ml-auto h-4 w-4" />
                   </HudSidebarMenuButton>
                 </HudDropdownMenuTrigger>
                 <HudDropdownMenuContent
                   side="top"
                   className="w-(--radix-popper-anchor-width)"
                 >
-                  <HudDropdownMenuItem>
+                  <HudDropdownMenuItem className="font-mono text-xs tracking-[-0.03em]">
                     <span>Account</span>
                   </HudDropdownMenuItem>
-                  <HudDropdownMenuItem>
+                  <HudDropdownMenuItem className="font-mono text-xs tracking-[-0.03em]">
                     <span>Billing</span>
                   </HudDropdownMenuItem>
-                  <HudDropdownMenuItem>
+                  <HudDropdownMenuItem className="font-mono text-xs tracking-[-0.03em]">
                     <span>Sign out</span>
                   </HudDropdownMenuItem>
                 </HudDropdownMenuContent>

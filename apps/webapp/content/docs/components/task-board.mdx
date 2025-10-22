@@ -1,0 +1,128 @@
+---
+title: Task Board
+description: A kanban-style task board for project management and task tracking.
+component: true
+---
+
+<ComponentPreview name="task-board-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/task-board
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install lucide-react class-variance-authority
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-task-board" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTaskBoard, type HudTask, type HudTaskBoardColumn } from "@/components/ui/hud-task-board"
+```
+
+```tsx
+const columns: HudTaskBoardColumn[] = [
+  {
+    id: "todo",
+    title: "TO DO",
+    description: "Tasks to be started",
+  },
+  {
+    id: "in-progress",
+    title: "IN PROGRESS",
+  },
+]
+
+const tasks: HudTask[] = [
+  {
+    id: "1",
+    columnId: "todo",
+    title: "Implement Auth System",
+    description: "Add user authentication",
+    priority: "high",
+  },
+]
+
+<HudTaskBoard columns={columns} tasks={tasks} />
+```
+
+## Props
+
+### HudTaskBoard
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `HudTaskBoardColumn[]` | - | Array of columns to display |
+| `tasks` | `HudTask[]` | - | Array of tasks to display |
+| `title` | `string` | `"Task Board"` | Board title |
+| `description` | `string` | - | Board description |
+| `headerActions` | `ReactNode` | - | Actions to display in the header |
+| `onTaskClick` | `(task: HudTask) => void` | - | Callback when a task is clicked |
+| `onAddTask` | `(columnId: string) => void` | - | Callback when add task is clicked |
+| `renderTask` | `(task: HudTask) => ReactNode` | - | Custom task renderer |
+| `emptyBoardState` | `ReactNode` | - | Content to show when board is empty |
+| `height` | `number \| string` | `480` | Board height |
+| `dense` | `boolean` | `false` | Use compact spacing |
+
+### HudTaskBoardColumn
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique column identifier |
+| `title` | `string` | Column title |
+| `description` | `string` | Column description |
+| `limit` | `number` | Maximum number of tasks |
+| `accent` | `string` | Custom accent color |
+| `footer` | `ReactNode` | Footer content |
+| `emptyState` | `ReactNode` | Content when column is empty |
+| `actions` | `ReactNode` | Action buttons |
+
+### HudTask
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique task identifier |
+| `columnId` | `string` | Parent column ID |
+| `title` | `string` | Task title |
+| `description` | `string` | Task description |
+| `tags` | `HudTaskBoardTag[]` | Task tags |
+| `priority` | `"low" \| "medium" \| "high" \| "critical"` | Task priority |
+| `progress` | `number` | Progress percentage (0-100) |
+| `dueDate` | `string \| Date` | Due date |
+| `updatedAt` | `string \| Date` | Last update timestamp |
+| `assignees` | `HudTaskAssignee[] \| ReactNode` | Assigned users |
+| `meta` | `ReactNode` | Additional metadata |
+| `footer` | `ReactNode` | Footer content |
+| `actions` | `ReactNode` | Action buttons |
+| `data` | `ReactNode` | Custom data section |
+

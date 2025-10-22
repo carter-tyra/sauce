@@ -1,0 +1,56 @@
+---
+title: HUD AI Reasoning
+description: A reasoning display component for showing AI thought processes with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-reasoning-demo"
+  description="AI reasoning with collapsible content"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-reasoning
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-reasoning" title="components/ui/hud-ai-reasoning.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Reasoning, ReasoningTrigger, ReasoningContent } from "@/components/ui/hud-ai-reasoning"
+
+<Reasoning duration={1250}>
+  <ReasoningTrigger />
+  <ReasoningContent>
+    Reasoning text here...
+  </ReasoningContent>
+</Reasoning>
+```
+

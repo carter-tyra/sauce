@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-message",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react",
+    "class-variance-authority",
+    "ai"
+  ],
+  "registryDependencies": [
+    "hud-avatar"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-message.tsx",
+      "content": "import type { ComponentProps, HTMLAttributes } from \"react\"\nimport type { UIMessage } from \"ai\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\nimport {\n  HudAvatar,\n  HudAvatarFallback,\n  HudAvatarImage,\n} from \"@/registry/sauce/ui/hud-avatar\"\n\nexport type HudMessageProps = HTMLAttributes<HTMLDivElement> & {\n  from: UIMessage[\"role\"]\n}\n\nexport const HudMessage = ({ className, from, ...props }: HudMessageProps) => (\n  <div\n    className={cn(\n      \"group flex w-full items-end justify-end gap-2 py-4\",\n      from === \"user\" ? \"is-user\" : \"is-assistant flex-row-reverse justify-end\",\n      className\n    )}\n    {...props}\n  />\n)\n\nconst hudMessageContentVariants = cva(\n  \"is-user:dark flex flex-col gap-2 overflow-hidden rounded-lg text-sm\",\n  {\n    variants: {\n      variant: {\n        contained: [\n          \"max-w-[80%] px-4 py-3\",\n          \"group-[.is-user]:bg-primary group-[.is-user]:text-primary-foreground\",\n          \"group-[.is-assistant]:bg-secondary group-[.is-assistant]:text-foreground\",\n        ],\n        flat: [\n          \"group-[.is-user]:max-w-[80%] group-[.is-user]:bg-secondary group-[.is-user]:px-4 group-[.is-user]:py-3 group-[.is-user]:text-foreground\",\n          \"group-[.is-assistant]:text-foreground\",\n        ],\n      },\n    },\n    defaultVariants: {\n      variant: \"contained\",\n    },\n  }\n)\n\nexport type HudMessageContentProps = HTMLAttributes<HTMLDivElement> &\n  VariantProps<typeof hudMessageContentVariants>\n\nexport const HudMessageContent = ({\n  children,\n  className,\n  variant,\n  ...props\n}: HudMessageContentProps) => (\n  <div\n    className={cn(hudMessageContentVariants({ variant, className }))}\n    {...props}\n  >\n    {children}\n  </div>\n)\n\nexport type HudMessageAvatarProps = ComponentProps<typeof HudAvatar> & {\n  src: string\n  name?: string\n}\n\nexport const HudMessageAvatar = ({\n  src,\n  name,\n  className,\n  ...props\n}: HudMessageAvatarProps) => (\n  <HudAvatar className={cn(\"ring-border size-8 ring-1\", className)} {...props}>\n    <HudAvatarImage alt=\"\" className=\"mt-0 mb-0\" src={src} />\n    <HudAvatarFallback>{name?.slice(0, 2) || \"ME\"}</HudAvatarFallback>\n  </HudAvatar>\n)\n",
+      "type": "registry:ui"
+    }
+  ]
+}

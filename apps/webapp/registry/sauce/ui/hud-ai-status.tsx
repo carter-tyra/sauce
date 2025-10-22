@@ -1,7 +1,9 @@
 "use client"
-import { motion } from "motion/react"
-import { cn } from "@/lib/utils"
+
 import { Activity, AlertCircle, CheckCircle, Loader2, Zap } from "lucide-react"
+import { motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 export type AiStatus = "idle" | "processing" | "online" | "error" | "offline"
 
@@ -87,28 +89,34 @@ export function HudAiStatus({
   return (
     <div
       className={cn(
-        "relative inline-flex items-center gap-2 border border-hud-border bg-hud-background font-mono uppercase tracking-wider",
+        "border-hud-border bg-hud-background relative inline-flex items-center gap-2 border font-mono tracking-wider uppercase",
         sizeStyles.container,
-        className,
+        className
       )}
     >
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute left-0 top-0 h-2 w-2 border-l border-t border-hud-accent" />
-          <div className="absolute right-0 top-0 h-2 w-2 border-r border-t border-hud-accent" />
-          <div className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-hud-accent" />
-          <div className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-hud-accent" />
+          <div className="border-l-border border-t-border absolute top-0 left-0 h-2 w-2 border-t border-l" />
+          <div className="border-r-border border-t-border absolute top-0 right-0 h-2 w-2 border-t border-r" />
+          <div className="border-b-border border-l-border absolute bottom-0 left-0 h-2 w-2 border-b border-l" />
+          <div className="border-b-border border-r-border absolute right-0 bottom-0 h-2 w-2 border-r border-b" />
         </>
       )}
 
       {/* Status Indicator */}
       {showPulse && (
         <div className="relative flex items-center justify-center">
-          <div className={cn("rounded-full", config.bgColor, sizeStyles.pulse)} />
+          <div
+            className={cn("rounded-full", config.bgColor, sizeStyles.pulse)}
+          />
           {(status === "processing" || status === "online") && (
             <motion.div
-              className={cn("absolute rounded-full", config.bgColor, sizeStyles.pulse)}
+              className={cn(
+                "absolute rounded-full",
+                config.bgColor,
+                sizeStyles.pulse
+              )}
               animate={{
                 scale: [1, 2, 2],
                 opacity: [0.5, 0, 0],
@@ -124,10 +132,20 @@ export function HudAiStatus({
       )}
 
       {/* Icon */}
-      {showIcon && <Icon className={cn(sizeStyles.icon, config.color, config.animate ? "animate-spin" : "")} />}
+      {showIcon && (
+        <Icon
+          className={cn(
+            sizeStyles.icon,
+            config.color,
+            config.animate ? "animate-spin" : ""
+          )}
+        />
+      )}
 
       {/* Label */}
-      <span className={cn("font-medium", config.color)}>{label || config.label}</span>
+      <span className={cn("font-medium", config.color)}>
+        {label || config.label}
+      </span>
     </div>
   )
 }

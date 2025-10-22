@@ -38,43 +38,53 @@ export function NavDocuments({
 
   return (
     <HudSidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <HudSidebarGroupLabel className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Documents</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+        Documents
+      </HudSidebarGroupLabel>
       <HudSidebarMenu>
         {items.map((item) => (
           <HudSidebarMenuItem key={item.name}>
             <HudSidebarMenuButton asChild>
               <a href={item.url}>
                 <item.icon className="text-foreground-secondary size-4" />
-                <span className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">{item.name}</span>
+                <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+                  {item.name}
+                </span>
               </a>
             </HudSidebarMenuButton>
             <HudDropdownMenu>
               <HudDropdownMenuTrigger asChild>
                 <HudSidebarMenuAction
                   showOnHover
-                  className="data-[state=open]:bg-accent "
+                  className="data-[state=open]:bg-accent"
                 >
                   <IconDots className="text-foreground-secondary size-4" />
                   <span className="sr-only">More</span>
                 </HudSidebarMenuAction>
               </HudDropdownMenuTrigger>
               <HudDropdownMenuContent
-                className="w-24 "
+                className="w-24"
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
                 <HudDropdownMenuItem>
                   <IconFolder className="text-foreground-secondary size-4" />
-                  <span className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Open</span>
+                  <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+                    Open
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuItem>
                   <IconShare3 className="text-foreground-secondary size-4" />
-                  <span className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Share</span>
+                  <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+                    Share
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuSeparator />
                 <HudDropdownMenuItem variant="destructive">
                   <IconTrash className="text-foreground-secondary size-4" />
-                  <span className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Delete</span>
+                  <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+                    Delete
+                  </span>
                 </HudDropdownMenuItem>
               </HudDropdownMenuContent>
             </HudDropdownMenu>
@@ -83,7 +93,9 @@ export function NavDocuments({
         <HudSidebarMenuItem>
           <HudSidebarMenuButton className="text-sidebar-foreground/70">
             <IconDots className="text-foreground-secondary size-4" />
-            <span className="text-[11px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">More</span>
+            <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+              More
+            </span>
           </HudSidebarMenuButton>
         </HudSidebarMenuItem>
       </HudSidebarMenu>

@@ -2,6 +2,283 @@ import { type Registry } from "@/registry/schema"
 
 export const blocks: Registry["items"] = [
   {
+    name: "admin-panel",
+    type: "registry:block",
+    description: "An admin panel with sidebar, charts and data table.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-container",
+      "hud-input",
+      "hud-badge",
+      "hud-button",
+    ],
+    files: [
+      {
+        path: "blocks/admin-panel/page.tsx",
+        type: "registry:page",
+        target: "app/admin/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "agent-data",
+    type: "registry:block",
+    description: "An agent data overview with charts and data table.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-container",
+      "hud-badge",
+      "hud-button",
+      "hud-wireframe",
+    ],
+    files: [
+      {
+        path: "blocks/agent-data/page.tsx",
+        type: "registry:page",
+        target: "app/agent-data/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "analytics-dashboard",
+    type: "registry:block",
+    description: "An analytics dashboard with charts and data table.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-container",
+      "hud-stats-grid",
+      "hud-line-chart",
+      "hud-bar-chart",
+      "hud-donut-chart",
+      "hud-badge",
+      "hud-button",
+    ],
+    files: [
+      {
+        path: "blocks/analytics-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/analytics-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "command-center",
+    type: "registry:block",
+    description: "A command center with command panel and terminal.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-card",
+      "hud-command-panel",
+      "hud-terminal",
+      "hud-progress",
+      "hud-badge",
+      "hud-grid",
+    ],
+    files: [
+      {
+        path: "blocks/command-center/page.tsx",
+        type: "registry:page",
+        target: "app/command-center/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "data-analysis-dashboard",
+    type: "registry:block",
+    description: "A data analysis dashboard with data panel and waveform.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-card",
+      "hud-data-panel",
+      "hud-meter",
+      "hud-waveform",
+      "hud-wireframe",
+      "hud-badge",
+    ],
+    files: [
+      {
+        path: "blocks/data-analysis-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/data-analysis-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "ecommerce-analytics-dashboard",
+    type: "registry:block",
+    description: "An ecommerce analytics dashboard with charts and data table.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-card",
+      "hud-stat-card",
+      "hud-bar-chart",
+      "hud-line-chart",
+      "hud-product-grid",
+      "hud-donut-chart",
+      "hud-heatmap",
+    ],
+    files: [
+      {
+        path: "blocks/ecommerce-analytics-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/ecommerce-analytics-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "anomaly-detection-dashboard",
+    type: "registry:block",
+    description:
+      "An anomaly detection dashboard with globe three and data table.",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["hud-globe-three", "hud-badge", "hud-button"],
+    files: [
+      {
+        path: "blocks/anomaly-detection-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/anomaly-detection-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "autonomous-dashboard",
+    type: "registry:block",
+    description: "An autonomous dashboard.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [],
+    files: [
+      {
+        path: "blocks/autonomous-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/autonomous-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "iot-dashboard",
+    type: "registry:block",
+    description: "An iot dashboard with line chart, badges, buttons.",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-container",
+      "hud-button",
+      "hud-badge",
+      "hud-line-chart",
+    ],
+    files: [
+      {
+        path: "blocks/iot-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/iot-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "vehicle-dashboard",
+    type: "registry:block",
+    description: "A vehicle dashboard",
+    dependencies: ["lucide-react"],
+    registryDependencies: ["hud-button", "hud-tire-pressure"],
+    files: [
+      {
+        path: "blocks/vehicle-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/vehicle-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "intelligence-operations-dashboard",
+    type: "registry:block",
+    description: "An intelligence operations dashboard",
+    dependencies: ["lucide-react"],
+    registryDependencies: [
+      "hud-globe",
+      "hud-region-map",
+      "hud-timeline",
+      "hud-risk-matrix",
+      "hud-button",
+      "hud-badge",
+      "hud-container",
+    ],
+    files: [
+      {
+        path: "blocks/intelligence-operations-dashboard/page.tsx",
+        type: "registry:page",
+        target: "app/intelligence-operations-dashboard/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
+    name: "ai-agent",
+    type: "registry:block",
+    description: "An ai agent dashboard.",
+    dependencies: ["lucide-react", "motion/react"],
+    registryDependencies: [
+      "hud-container",
+      "hud-button",
+      "hud-badge",
+      "hud-line-chart",
+      "hud-bar-chart",
+      "chart-utils",
+    ],
+    files: [
+      {
+        path: "blocks/ai-agent/page.tsx",
+        type: "registry:page",
+        target: "app/ai-agent/page.tsx",
+      },
+    ],
+    categories: ["dashboard"],
+    meta: {
+      iframeHeight: "1000px",
+    },
+  },
+  {
     name: "dashboard-01",
     type: "registry:block",
     description: "A dashboard with sidebar, charts and data table.",
@@ -18,21 +295,22 @@ export const blocks: Registry["items"] = [
       "hud-breadcrumb",
       "hud-separator",
       "hud-label",
-      "chart",
+      "hud-chart",
       "hud-card",
-      "select",
-      "tabs",
-      "table",
-      "toggle-group",
-      "badge",
-      "button",
-      "checkbox",
-      "dropdown-menu",
-      "drawer",
-      "input",
-       "hud-avatar",
-      "sheet",
+      "hud-select",
+      "hud-tabs",
+      "hud-table",
+      "hud-toggle-group",
+      "hud-badge",
+      "hud-button",
+      "hud-checkbox",
+      "hud-dropdown-menu",
+      "hud-drawer",
+      "hud-input",
+      "hud-avatar",
+      "hud-sheet",
       "sonner",
+      "hud-drawer",
     ],
     files: [
       {
@@ -96,7 +374,7 @@ export const blocks: Registry["items"] = [
       "hud-breadcrumb",
       "hud-separator",
       "hud-label",
-      "dropdown-menu",
+      "hud-dropdown-menu",
     ],
     files: [
       {
@@ -128,7 +406,7 @@ export const blocks: Registry["items"] = [
       "hud-breadcrumb",
       "hud-separator",
       "hud-label",
-      "dropdown-menu",
+      "hud-dropdown-menu",
     ],
     files: [
       {
@@ -155,7 +433,7 @@ export const blocks: Registry["items"] = [
     name: "sidebar-03",
     description: "A sidebar with submenus.",
     type: "registry:block",
-    registryDependencies: ["sidebar", "breadcrumb"],
+    registryDependencies: ["sidebar", "hud-breadcrumb", "hud-separator"],
     files: [
       {
         path: "blocks/sidebar-03/page.tsx",
@@ -173,7 +451,7 @@ export const blocks: Registry["items"] = [
     name: "sidebar-04",
     description: "A floating sidebar with submenus.",
     type: "registry:block",
-    registryDependencies: ["sidebar", "hud-breadcrumb", "separator"],
+    registryDependencies: ["sidebar", "hud-breadcrumb", "hud-separator"],
     files: [
       {
         path: "blocks/sidebar-04/page.tsx",
@@ -413,7 +691,12 @@ export const blocks: Registry["items"] = [
     name: "sidebar-11",
     description: "A sidebar with a collapsible file tree.",
     type: "registry:block",
-    registryDependencies: ["sidebar", "hud-breadcrumb", "hud-separator", "collapsible"],
+    registryDependencies: [
+      "sidebar",
+      "hud-breadcrumb",
+      "hud-separator",
+      "hud-collapsible",
+    ],
     files: [
       {
         path: "blocks/sidebar-11/page.tsx",
@@ -437,8 +720,8 @@ export const blocks: Registry["items"] = [
       "hud-separator",
       "hud-collapsible",
       "hud-calendar",
-      "dropdown-menu",
-       "hud-avatar",
+      "hud-dropdown-menu",
+      "hud-avatar",
     ],
     files: [
       {
@@ -469,7 +752,12 @@ export const blocks: Registry["items"] = [
     name: "sidebar-13",
     description: "A sidebar in a dialog.",
     type: "registry:block",
-    registryDependencies: ["sidebar", "hud-breadcrumb", "button", "dialog"],
+    registryDependencies: [
+      "sidebar",
+      "hud-breadcrumb",
+      "hud-button",
+      "hud-dialog",
+    ],
     files: [
       {
         path: "blocks/sidebar-13/page.tsx",
@@ -487,7 +775,7 @@ export const blocks: Registry["items"] = [
     name: "sidebar-14",
     description: "A sidebar on the right.",
     type: "registry:block",
-    registryDependencies: ["sidebar", "breadcrumb"],
+    registryDependencies: ["sidebar", "hud-breadcrumb", "hud-separator"],
     files: [
       {
         path: "blocks/sidebar-14/page.tsx",
@@ -511,9 +799,9 @@ export const blocks: Registry["items"] = [
       "hud-separator",
       "hud-popover",
       "hud-collapsible",
-      "dropdown-menu",
+      "hud-dropdown-menu",
       "hud-calendar",
-       "hud-avatar",
+      "hud-avatar",
     ],
     files: [
       {
@@ -573,9 +861,9 @@ export const blocks: Registry["items"] = [
       "hud-breadcrumb",
       "hud-separator",
       "hud-collapsible",
-      "dropdown-menu",
-       "hud-avatar",
-      "button",
+      "hud-dropdown-menu",
+      "hud-avatar",
+      "hud-button",
       "hud-label",
     ],
     files: [
@@ -994,7 +1282,13 @@ export const blocks: Registry["items"] = [
     name: "calendar-16",
     description: "With time picker",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-card", "hud-input", "hud-label", "hud-select"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-card",
+      "hud-input",
+      "hud-label",
+      "hud-select",
+    ],
     files: [
       {
         path: "blocks/calendar-16.tsx",
@@ -1013,7 +1307,12 @@ export const blocks: Registry["items"] = [
     name: "calendar-17",
     description: "With time picker inline",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-card", "hud-input", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-card",
+      "hud-input",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-17.tsx",
@@ -1052,7 +1351,12 @@ export const blocks: Registry["items"] = [
     description: "With presets",
     type: "registry:block",
     dependencies: ["date-fns"],
-    registryDependencies: ["hud-calendar", "hud-card", "hud-input", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-card",
+      "hud-input",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-19.tsx",
@@ -1071,7 +1375,12 @@ export const blocks: Registry["items"] = [
     name: "calendar-20",
     description: "With time presets",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-card", "hud-button", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-card",
+      "hud-button",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-20.tsx",
@@ -1109,7 +1418,12 @@ export const blocks: Registry["items"] = [
     name: "calendar-22",
     description: "Date picker",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-popover", "hud-button", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-popover",
+      "hud-button",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-22.tsx",
@@ -1128,7 +1442,12 @@ export const blocks: Registry["items"] = [
     name: "calendar-23",
     description: "Date range picker",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-popover", "hud-button", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-popover",
+      "hud-button",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-23.tsx",
@@ -1147,7 +1466,12 @@ export const blocks: Registry["items"] = [
     name: "calendar-24",
     description: "Date and Time picker",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-popover", "hud-button", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-popover",
+      "hud-button",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-24.tsx",
@@ -1166,7 +1490,12 @@ export const blocks: Registry["items"] = [
     name: "calendar-25",
     description: "Date and Time range picker",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-popover", "hud-button", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-popover",
+      "hud-button",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-25.tsx",
@@ -1185,7 +1514,13 @@ export const blocks: Registry["items"] = [
     name: "calendar-26",
     description: "Date range picker with time",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-popover", "hud-button", "hud-input", "hud-label"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-popover",
+      "hud-button",
+      "hud-input",
+      "hud-label",
+    ],
     files: [
       {
         path: "blocks/calendar-26.tsx",
@@ -1204,7 +1539,13 @@ export const blocks: Registry["items"] = [
     name: "calendar-27",
     description: "Chart filter",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-chart", "hud-card", "hud-popover", "hud-button"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-chart",
+      "hud-card",
+      "hud-popover",
+      "hud-button",
+    ],
     files: [
       {
         path: "blocks/calendar-27.tsx",
@@ -1223,7 +1564,13 @@ export const blocks: Registry["items"] = [
     name: "calendar-28",
     description: "Input with date picker",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-input", "hud-label", "hud-popover", "hud-button"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-input",
+      "hud-label",
+      "hud-popover",
+      "hud-button",
+    ],
     files: [
       {
         path: "blocks/calendar-28.tsx",
@@ -1243,7 +1590,13 @@ export const blocks: Registry["items"] = [
     description: "Natural language date picker",
     type: "registry:block",
     dependencies: ["chrono-node"],
-    registryDependencies: ["hud-calendar", "hud-input", "hud-label", "hud-popover", "hud-button"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-input",
+      "hud-label",
+      "hud-popover",
+      "hud-button",
+    ],
     files: [
       {
         path: "blocks/calendar-29.tsx",
@@ -1262,7 +1615,13 @@ export const blocks: Registry["items"] = [
     name: "calendar-30",
     description: "With little-date",
     type: "registry:block",
-    registryDependencies: ["hud-calendar", "hud-input", "hud-label", "hud-popover", "hud-button"],
+    registryDependencies: [
+      "hud-calendar",
+      "hud-input",
+      "hud-label",
+      "hud-popover",
+      "hud-button",
+    ],
     files: [
       {
         path: "blocks/calendar-30.tsx",

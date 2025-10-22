@@ -15,7 +15,7 @@ export function ModeToggle() {
 
   return (
     <HudButton
-      variant="secondary"
+      variant="cornered"
       size="icon"
       className="group/toggle size-8"
       onClick={toggleTheme}

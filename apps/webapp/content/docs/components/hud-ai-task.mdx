@@ -1,0 +1,56 @@
+---
+title: HUD AI Task
+description: A task component for displaying AI-managed tasks with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-task-demo"
+  description="AI task with collapsible items"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-task
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-task" title="components/ui/hud-ai-task.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Task, TaskTrigger, TaskContent, TaskItem } from "@/components/ui/hud-ai-task"
+
+<Task>
+  <TaskTrigger title="System Diagnostic" />
+  <TaskContent>
+    <TaskItem>Check CPU</TaskItem>
+  </TaskContent>
+</Task>
+```
+

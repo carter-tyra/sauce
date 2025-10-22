@@ -34,20 +34,20 @@ export default function ChartsPage() {
     <div className="container mx-auto p-6 space-y-8">
       {/* Header */}
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold uppercase tracking-wider">HUD Chart Components</h1>
-        <p className="text-muted-foreground">Monochromatic, HUD-inspired data visualization components for SauceUI</p>
+        <h1 className="text-3xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">HUD Chart Components</h1>
+        <p className="text-xs text-foreground-secondary font-mono uppercase tracking-[-0.03em]">Monochromatic, HUD-inspired data visualization components for SauceUI</p>
       </div>
 
       {/* Line Charts */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold uppercase">Line Charts</h2>
+          <h2 className="text-xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Line Charts</h2>
           <HudBadge variant="outline">Time Series</HudBadge>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Basic Line Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Basic Line Chart</h3>
             <HudLineChart
               data={timeSeriesData}
               series={[
@@ -60,7 +60,7 @@ export default function ChartsPage() {
           </HudContainer>
 
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Line Chart with Glow</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Line Chart with Glow</h3>
             <HudLineChart
               data={timeSeriesData}
               series={[{ dataKey: "series1", name: "Signal", color: HUD_COLORS.success }]}
@@ -76,13 +76,13 @@ export default function ChartsPage() {
       {/* Bar Charts */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold uppercase">Bar Charts</h2>
+          <h2 className="text-xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Bar Charts</h2>
           <HudBadge variant="outline">Categorical</HudBadge>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Vertical Bar Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Vertical Bar Chart</h3>
             <HudBarChart
               data={categoricalData}
               series={[{ dataKey: "series1", name: "Value", fill: HUD_COLORS.primary }]}
@@ -92,7 +92,7 @@ export default function ChartsPage() {
           </HudContainer>
 
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Horizontal Bar Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Horizontal Bar Chart</h3>
             <HudBarChart
               data={categoricalData}
               series={[{ dataKey: "series1", name: "Value", fill: HUD_COLORS.accent }]}
@@ -108,13 +108,13 @@ export default function ChartsPage() {
       {/* Area Charts */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold uppercase">Area Charts</h2>
+          <h2 className="text-xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Area Charts</h2>
           <HudBadge variant="outline">Filled</HudBadge>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Single Area Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Single Area Chart</h3>
             <HudAreaChart
               data={timeSeriesData}
               series={[{ dataKey: "series1", name: "Activity", color: HUD_COLORS.primary }]}
@@ -124,7 +124,7 @@ export default function ChartsPage() {
           </HudContainer>
 
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Stacked Area Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Stacked Area Chart</h3>
             <HudAreaChart
               data={timeSeriesData}
               series={[
@@ -143,13 +143,13 @@ export default function ChartsPage() {
       {/* Radar & Radial Charts */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold uppercase">Radar & Radial Charts</h2>
+          <h2 className="text-xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Radar & Radial Charts</h2>
           <HudBadge variant="outline">Circular</HudBadge>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Radar Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Radar Chart</h3>
             <HudRadarChart
               data={radarData}
               series={[{ dataKey: "value", name: "Stats", color: HUD_COLORS.success }]}
@@ -160,7 +160,7 @@ export default function ChartsPage() {
           </HudContainer>
 
           <HudContainer variant="default" className="p-4">
-            <h3 className="text-sm font-bold uppercase mb-4">Radial Bar Chart</h3>
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Radial Bar Chart</h3>
             <HudRadialChart data={radialData} dataKey="value" size={300} glowEffect />
           </HudContainer>
         </div>
@@ -169,12 +169,12 @@ export default function ChartsPage() {
       {/* Composite Charts */}
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-bold uppercase">Composite Charts</h2>
-          <HudBadge variant="outline">Mixed Types</HudBadge>
+          <h2 className="text-xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Composite Charts</h2>
+          <HudBadge variant="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-accent border border-border uppercase">Mixed Types</HudBadge>
         </div>
 
         <HudContainer variant="panel" className="p-6">
-          <h3 className="text-sm font-bold uppercase mb-4">Combined Line, Bar, and Area</h3>
+          <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-4">Combined Line, Bar, and Area</h3>
           <HudCompositeChart
             data={timeSeriesData}
             areas={[{ dataKey: "series2", name: "Background", color: HUD_COLORS.secondary, opacity: 0.1 }]}
@@ -189,26 +189,26 @@ export default function ChartsPage() {
 
       {/* Usage Guide */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold uppercase">Usage Guide</h2>
+        <h2 className="text-xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Usage Guide</h2>
         <HudContainer variant="default" className="p-6 space-y-4">
           <div>
-            <h3 className="text-sm font-bold uppercase mb-2">Headless Architecture</h3>
-            <p className="text-xs text-muted-foreground">
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-2">Headless Architecture</h3>
+            <p className="text-xs text-foreground-secondary font-mono tracking-[-0.03em]">
               All chart components are built on headless principles, separating data transformation logic from
-              presentation. Use the utilities in <code className="text-foreground">lib/chart-utils.ts</code> for data
+              presentation. Use the utilities in <code className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">lib/chart-utils.ts</code> for data
               manipulation.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-bold uppercase mb-2">Customization</h3>
-            <p className="text-xs text-muted-foreground">
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-2">Customization</h3>
+            <p className="text-xs text-foreground-secondary font-mono tracking-[-0.03em]">
               Every chart accepts series configuration with custom colors, stroke widths, dash patterns, and opacity.
-              Enable <code className="text-foreground">glowEffect</code> for enhanced HUD aesthetics.
+              Enable <code className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">glowEffect</code> for enhanced HUD aesthetics.
             </p>
           </div>
           <div>
-            <h3 className="text-sm font-bold uppercase mb-2">Composability</h3>
-            <p className="text-xs text-muted-foreground">
+            <h3 className="text-sm font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground mb-2">Composability</h3>
+            <p className="text-xs text-foreground-secondary font-mono tracking-[-0.03em]">
               Charts integrate seamlessly with HudContainer variants and can be combined with other SauceUI components
               to build complex dashboards and data visualization interfaces. Use HudCompositeChart to mix multiple chart
               types.

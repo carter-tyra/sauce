@@ -45,16 +45,18 @@ export default function ColorsLayout({
   children: React.ReactNode
 }) {
   return (
-    <div>
+    <div className="pt-[100px]">
       <PageHeader>
         <Announcement />
-        <PageHeaderHeading>{title}</PageHeaderHeading>
-        <PageHeaderDescription>{description}</PageHeaderDescription>
+        <h1 className="text-4xl md:text-[12rem] font-rubik-wet-paint uppercase leading-[1.05] tracking-[-0.03em] text-foreground-secondary dark:text-foreground">
+          Colors
+        </h1>
+        <PageHeaderDescription className="text-xs text-foreground-secondary font-mono uppercase tracking-[-0.03em]">{description}</PageHeaderDescription>
         <PageActions>
-          <HudButton asChild size="sm">
+          <HudButton asChild size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-black/95 border border-border uppercase">
             <a href="#colors">Browse Colors</a>
           </HudButton>
-          <HudButton asChild variant="ghost" size="sm">
+          <HudButton asChild variant="ghost" size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-accent border border-border uppercase">
             <Link href="/docs/theming">Documentation</Link>
           </HudButton>
         </PageActions>

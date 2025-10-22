@@ -11,7 +11,6 @@ import {
   HudCardHeader,
   HudCardTitle,
 } from "@/registry/sauce/ui/hud-card"
-
 import {
   HudChartConfig,
   HudChartContainer,

@@ -18,7 +18,10 @@ export default function Calendar23() {
 
   return (
     <div className="flex flex-col gap-3">
-      <HudLabel htmlFor="dates" className="px-1">
+      <HudLabel
+        htmlFor="dates"
+        className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+      >
         Select your stay
       </HudLabel>
       <HudPopover>
@@ -26,12 +29,12 @@ export default function Calendar23() {
           <HudButton
             variant="outline"
             id="dates"
-            className="w-56 justify-between font-normal"
+            className="text-foreground-secondary w-56 justify-between font-mono text-xs font-normal tracking-[-0.03em]"
           >
             {range?.from && range?.to
               ? `${range.from.toLocaleDateString()} - ${range.to.toLocaleDateString()}`
               : "Select date"}
-            <ChevronDownIcon />
+            <ChevronDownIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
           </HudButton>
         </HudPopoverTrigger>
         <HudPopoverContent className="w-auto overflow-hidden p-0" align="start">
@@ -42,6 +45,7 @@ export default function Calendar23() {
             onSelect={(range) => {
               setRange(range)
             }}
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
           />
         </HudPopoverContent>
       </HudPopover>

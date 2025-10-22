@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-12",
+  "type": "registry:block",
+  "description": "Localized calendar",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-card",
+    "hud-select"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-12.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { type DateRange } from \"react-day-picker\"\nimport { enUS, es } from \"react-day-picker/locale\"\n\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudCard,\n  HudCardAction,\n  HudCardContent,\n  HudCardDescription,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudSelect,\n  HudSelectContent,\n  HudSelectItem,\n  HudSelectTrigger,\n  HudSelectValue,\n} from \"@/registry/sauce/ui/hud-select\"\n\nconst localizedStrings = {\n  en: {\n    title: \"Book an appointment\",\n    description: \"Select the dates for your appointment\",\n  },\n  es: {\n    title: \"Reserva una cita\",\n    description: \"Selecciona las fechas para tu cita\",\n  },\n} as const\n\nexport default function Calendar12() {\n  const [locale, setLocale] =\n    React.useState<keyof typeof localizedStrings>(\"es\")\n  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({\n    from: new Date(2025, 8, 9),\n    to: new Date(2025, 8, 17),\n  })\n\n  return (\n    <HudCard>\n      <HudCardHeader className=\"border-b\">\n        <HudCardTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          {localizedStrings[locale].title}\n        </HudCardTitle>\n        <HudCardDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          {localizedStrings[locale].description}\n        </HudCardDescription>\n        <HudCardAction>\n          <HudSelect\n            value={locale}\n            onValueChange={(value) =>\n              setLocale(value as keyof typeof localizedStrings)\n            }\n          >\n            <HudSelectTrigger className=\"text-foreground-secondary border-border w-[100px] border font-mono text-xs tracking-[-0.03em]\">\n              <HudSelectValue\n                placeholder=\"Language\"\n                className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n              />\n            </HudSelectTrigger>\n            <HudSelectContent align=\"end\">\n              <HudSelectItem\n                value=\"es\"\n                className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n              >\n                Español\n              </HudSelectItem>\n              <HudSelectItem\n                value=\"en\"\n                className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n              >\n                English\n              </HudSelectItem>\n            </HudSelectContent>\n          </HudSelect>\n        </HudCardAction>\n      </HudCardHeader>\n      <HudCardContent>\n        <HudCalendar\n          mode=\"range\"\n          selected={dateRange}\n          onSelect={setDateRange}\n          defaultMonth={dateRange?.from}\n          numberOfMonths={2}\n          locale={locale === \"es\" ? es : enUS}\n          className=\"bg-transparent p-0 font-mono text-xs tracking-[-0.03em]\"\n          buttonVariant=\"outline\"\n        />\n      </HudCardContent>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start md:pt-20 justify-center min-w-0 xl:py-24",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

@@ -21,9 +21,9 @@ export default function Calendar11() {
         startMonth={new Date(2025, 5, 1)}
         endMonth={new Date(2025, 6, 31)}
         disableNavigation
-        className="rounded-lg border shadow-sm"
+        className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
       />
-      <div className="text-muted-foreground text-center text-xs">
+      <div className="text-foreground-secondary text-center font-mono text-xs tracking-[-0.03em]">
         We are open in June and July only.
       </div>
     </div>

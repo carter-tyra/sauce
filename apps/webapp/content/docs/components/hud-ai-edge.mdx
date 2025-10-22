@@ -1,0 +1,58 @@
+---
+title: HUD AI Edge
+description: An edge component for AI workflow connections with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-edge-demo"
+  description="AI edge component"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-edge
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install reactflow
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-edge" title="components/ui/hud-ai-edge.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Animated } from "@/components/ui/hud-ai-edge"
+
+// Used with React Flow
+edgeTypes={{ animated: Animated }}
+```
+

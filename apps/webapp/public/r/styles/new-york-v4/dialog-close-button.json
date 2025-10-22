@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog-close-button",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-dialog",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/dialog-close-button.tsx",
+      "content": "import { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudDialog,\n  HudDialogClose,\n  HudDialogContent,\n  HudDialogDescription,\n  HudDialogFooter,\n  HudDialogHeader,\n  HudDialogTitle,\n  HudDialogTrigger,\n} from \"@/registry/sauce/ui/hud-dialog\"\nimport { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function DialogCloseButton() {\n  return (\n    <HudDialog>\n      <HudDialogTrigger asChild>\n        <HudButton\n          variant=\"outline\"\n          className=\"text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase\"\n        >\n          Share\n        </HudButton>\n      </HudDialogTrigger>\n      <HudDialogContent className=\"border-border rounded-none border bg-black/95 sm:max-w-md\">\n        <HudDialogHeader>\n          <HudDialogTitle className=\"text-primary/90 font-mono text-xs uppercase\">\n            Share link\n          </HudDialogTitle>\n          <HudDialogDescription className=\"text-foreground-secondary font-mono text-xs\">\n            Anyone who has this link will be able to view this.\n          </HudDialogDescription>\n        </HudDialogHeader>\n        <div className=\"flex items-center gap-2\">\n          <div className=\"grid flex-1 gap-2\">\n            <HudLabel htmlFor=\"link\" className=\"sr-only\">\n              Link\n            </HudLabel>\n            <HudInput\n              id=\"link\"\n              defaultValue=\"https://sauceui.com/docs/installation\"\n              readOnly\n              className=\"text-foreground-secondary border-border bg-accent border font-mono text-xs\"\n            />\n          </div>\n        </div>\n        <HudDialogFooter className=\"sm:justify-start\">\n          <HudDialogClose asChild>\n            <HudButton\n              type=\"button\"\n              variant=\"secondary\"\n              className=\"text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase\"\n            >\n              Close\n            </HudButton>\n          </HudDialogClose>\n        </HudDialogFooter>\n      </HudDialogContent>\n    </HudDialog>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

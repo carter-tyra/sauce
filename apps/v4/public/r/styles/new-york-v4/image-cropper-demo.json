@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-cropper-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-image-cropper"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/image-cropper-demo.tsx",
+      "content": "import { HudImageCropper } from \"@/registry/sauce/ui/hud-image-cropper\"\n\nexport default function ImageCropperDemo() {\n  return (\n    <HudImageCropper\n      src=\"/placeholder.svg\"\n      aspectRatio={1}\n      cropShape=\"rect\"\n      showGrid\n      onCrop={(croppedImage) => console.log(\"Cropped:\", croppedImage)}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

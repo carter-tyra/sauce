@@ -1,7 +1,9 @@
 "use client"
-import { motion } from "motion/react"
-import { cn } from "@/lib/utils"
+
 import { Brain, Cpu, Sparkles } from "lucide-react"
+import { motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 export interface HudAiThinkingProps {
   variant?: "dots" | "bars" | "pulse" | "scan"
@@ -40,19 +42,19 @@ export function HudAiThinking({
   return (
     <div
       className={cn(
-        "relative inline-flex items-center gap-3 border border-hud-border bg-hud-background font-mono",
+        "relative inline-flex items-center gap-3 border font-mono",
         glow && "shadow-[0_0_15px_rgba(0,255,255,0.3)]",
         sizeClasses[size],
-        className,
+        className
       )}
     >
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-hud-accent" />
-          <div className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-hud-accent" />
-          <div className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-hud-accent" />
-          <div className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-hud-accent" />
+          <div className="border-muted-foreground absolute top-0 left-0 size-2 border-t border-l" />
+          <div className="border-muted-foreground absolute top-0 right-0 size-2 border-t border-r" />
+          <div className="border-muted-foreground absolute bottom-0 left-0 size-2 border-b border-l" />
+          <div className="border-muted-foreground absolute right-0 bottom-0 size-2 border-r border-b" />
         </>
       )}
 
@@ -69,12 +71,12 @@ export function HudAiThinking({
             ease: "easeInOut",
           }}
         >
-          <Icon className="h-5 w-5 text-hud-accent" />
+          <Icon className="text-foreground size-3" />
         </motion.div>
       )}
 
       {/* Message */}
-      <span className="text-hud-text">{message}</span>
+      <span className="font-sauce">{message}</span>
 
       {/* Animation Variants */}
       <div className="flex items-center gap-1">
@@ -83,7 +85,7 @@ export function HudAiThinking({
             {[0, 1, 2].map((i) => (
               <motion.div
                 key={i}
-                className="h-2 w-2 rounded-full bg-hud-accent"
+                className="bg-foreground h-2 w-2 rounded-full"
                 animate={{
                   scale: [1, 1.5, 1],
                   opacity: [0.3, 1, 0.3],
@@ -103,7 +105,7 @@ export function HudAiThinking({
             {[0, 1, 2, 3].map((i) => (
               <motion.div
                 key={i}
-                className="w-1 rounded-full bg-hud-accent"
+                className="bg-foreground w-1 rounded-full"
                 animate={{
                   height: ["8px", "20px", "8px"],
                 }}
@@ -120,7 +122,7 @@ export function HudAiThinking({
         {variant === "pulse" && (
           <div className="relative h-4 w-4">
             <motion.div
-              className="absolute inset-0 rounded-full bg-hud-accent"
+              className="bg-foreground absolute inset-0 rounded-full"
               animate={{
                 scale: [0.5, 1.5],
                 opacity: [1, 0],
@@ -131,15 +133,15 @@ export function HudAiThinking({
               }}
             />
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="h-2 w-2 rounded-full bg-hud-accent" />
+              <div className="bg-foreground h-2 w-2 rounded-full" />
             </div>
           </div>
         )}
 
         {variant === "scan" && (
-          <div className="relative h-4 w-16 overflow-hidden rounded border border-hud-border">
+          <div className="border-border relative h-4 w-16 overflow-hidden rounded-none border">
             <motion.div
-              className="absolute inset-y-0 w-1 bg-hud-accent shadow-[0_0_10px_rgba(0,255,255,0.8)]"
+              className="bg-foreground absolute inset-y-0 w-1 shadow-[0_0_10px_rgba(0,255,255,0.8)]"
               animate={{
                 x: [0, 60],
               }}

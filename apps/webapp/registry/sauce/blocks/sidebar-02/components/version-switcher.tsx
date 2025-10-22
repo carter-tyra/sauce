@@ -31,29 +31,36 @@ export function VersionSwitcher({
           <HudDropdownMenuTrigger asChild>
             <HudSidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
             >
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center ">
-                <GalleryVerticalEnd className="size-4" />
+              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center">
+                <GalleryVerticalEnd className="text-foreground-secondary size-4 text-xs tracking-[-0.03em]" />
               </div>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Documentation</span>
-                <span className="">v{selectedVersion}</span>
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  Documentation
+                </span>
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  v{selectedVersion}
+                </span>
               </div>
-              <ChevronsUpDown className="ml-auto" />
+              <ChevronsUpDown className="text-foreground-secondary ml-auto text-xs tracking-[-0.03em]" />
             </HudSidebarMenuButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width)"
+            className="text-foreground-secondary w-(--radix-dropdown-menu-trigger-width) font-mono text-xs tracking-[-0.03em]"
             align="start"
           >
             {versions.map((version) => (
               <HudDropdownMenuItem
                 key={version}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
                 onSelect={() => setSelectedVersion(version)}
               >
                 v{version}{" "}
-                {version === selectedVersion && <Check className="ml-auto" />}
+                {version === selectedVersion && (
+                  <Check className="text-foreground-secondary ml-auto text-xs tracking-[-0.03em]" />
+                )}
               </HudDropdownMenuItem>
             ))}
           </HudDropdownMenuContent>

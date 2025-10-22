@@ -40,8 +40,8 @@ export function HudChartAreaLinear() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Area Chart - Linear</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="font-mono">Area Chart - Linear</HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
           Showing total visitors for the last 6 months
         </HudCardDescription>
       </HudCardHeader>
@@ -65,7 +65,13 @@ export function HudChartAreaLinear() {
             />
             <HudChartTooltip
               cursor={false}
-              content={<HudChartTooltipContent indicator="dot" hideLabel />}
+              content={
+                <HudChartTooltipContent
+                  indicator="dot"
+                  hideLabel
+                  className="font-mono text-xs tracking-[-0.03em]"
+                />
+              }
             />
             <Area
               dataKey="desktop"
@@ -80,10 +86,11 @@ export function HudChartAreaLinear() {
       <HudCardFooter>
         <div className="flex w-full items-start gap-2 text-sm">
           <div className="grid gap-2">
-            <div className="flex items-center gap-2 leading-none font-medium">
-              Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+            <div className="text-foreground-secondary flex items-center gap-2 font-mono text-xs leading-none tracking-[-0.03em]">
+              Trending up by 5.2% this month{" "}
+              <TrendingUp className="text-foreground-secondary size-4 h-4 w-4" />
             </div>
-            <div className="text-muted-foreground flex items-center gap-2 leading-none">
+            <div className="text-foreground-secondary flex items-center gap-2 font-mono text-xs leading-none tracking-[-0.03em]">
               January - June 2024
             </div>
           </div>

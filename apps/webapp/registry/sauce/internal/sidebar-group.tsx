@@ -20,18 +20,20 @@ export default function AppSidebar() {
       <HudSidebar>
         <HudSidebarContent>
           <HudSidebarGroup>
-            <HudSidebarGroupLabel>Help</HudSidebarGroupLabel>
+            <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              Help
+            </HudSidebarGroupLabel>
             <HudSidebarGroupContent>
               <HudSidebarMenu>
                 <HudSidebarMenuItem>
-                  <HudSidebarMenuButton>
-                    <LifeBuoyIcon />
+                  <HudSidebarMenuButton className="font-mono text-xs tracking-[-0.03em]">
+                    <LifeBuoyIcon className="text-foreground-secondary h-4 w-4" />
                     Support
                   </HudSidebarMenuButton>
                 </HudSidebarMenuItem>
                 <HudSidebarMenuItem>
-                  <HudSidebarMenuButton>
-                    <SendIcon />
+                  <HudSidebarMenuButton className="font-mono text-xs tracking-[-0.03em]">
+                    <SendIcon className="text-foreground-secondary h-4 w-4" />
                     Feedback
                   </HudSidebarMenuButton>
                 </HudSidebarMenuItem>

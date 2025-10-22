@@ -12,7 +12,7 @@ export default function CalendarDemo() {
       mode="single"
       selected={date}
       onSelect={setDate}
-      className="rounded-md border shadow-sm"
+      className="rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
       captionLayout="dropdown"
     />
   )

@@ -48,8 +48,10 @@ export function HudChartAreaIcons() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Area Chart - Icons</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Area Chart - Icons
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
           Showing total visitors for the last 6 months
         </HudCardDescription>
       </HudCardHeader>
@@ -91,7 +93,7 @@ export function HudChartAreaIcons() {
               stroke="var(--color-desktop)"
               stackId="a"
             />
-              <HudChartLegend content={<HudChartLegendContent />} />
+            <HudChartLegend content={<HudChartLegendContent />} />
           </AreaChart>
         </HudChartContainer>
       </HudCardContent>

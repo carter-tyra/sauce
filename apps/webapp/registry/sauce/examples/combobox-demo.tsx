@@ -53,7 +53,7 @@ export default function ComboboxDemo() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-          className="w-[200px] justify-between"
+          className="uppercas text-foreground-secondary w-[200px] justify-between font-mono text-xs tracking-[-0.03em]"
         >
           {value
             ? frameworks.find((framework) => framework.value === value)?.label
@@ -63,9 +63,14 @@ export default function ComboboxDemo() {
       </HudPopoverTrigger>
       <HudPopoverContent className="w-[200px] p-0">
         <HudCommand>
-          <HudCommandInput placeholder="Search framework..." className="h-9" />
+          <HudCommandInput
+            placeholder="Search framework..."
+            className="text-foreground-secondary h-9 font-mono text-xs uppercase"
+          />
           <HudCommandList>
-            <HudCommandEmpty>No framework found.</HudCommandEmpty>
+            <HudCommandEmpty className="text-destructive font-mono text-xs tracking-[-0.03em]">
+              No framework found.
+            </HudCommandEmpty>
             <HudCommandGroup>
               {frameworks.map((framework) => (
                 <HudCommandItem
@@ -75,6 +80,7 @@ export default function ComboboxDemo() {
                     setValue(currentValue === value ? "" : currentValue)
                     setOpen(false)
                   }}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
                 >
                   {framework.label}
                   <Check

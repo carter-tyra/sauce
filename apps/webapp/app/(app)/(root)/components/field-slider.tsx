@@ -14,11 +14,11 @@ export function FieldSlider() {
   return (
     <div className="w-full max-w-md">
       <Field>
-        <FieldTitle>Price Range</FieldTitle>
-        <FieldDescription>
+        <FieldTitle className="text-primary/90 font-mono tracking-[-0.03em] text-xs">Price Range</FieldTitle>
+        <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
           Set your budget range ($
-          <span className="font-medium tabular-nums">{value[0]}</span> -{" "}
-          <span className="font-medium tabular-nums">{value[1]}</span>).
+          <span className="font-medium tabular-nums text-foreground-secondary font-mono tracking-[-0.03em] text-xs">{value[0]}</span> -{" "}
+          <span className="font-medium tabular-nums text-foreground-secondary font-mono tracking-[-0.03em] text-xs">{value[1]}</span>).
         </FieldDescription>
         <HudSlider
           value={value}
@@ -26,7 +26,7 @@ export function FieldSlider() {
           max={1000}
           min={0}
           step={10}
-          className="mt-2 w-full"
+          className="mt-2 w-full text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
           aria-label="Price Range"
         />
       </Field>

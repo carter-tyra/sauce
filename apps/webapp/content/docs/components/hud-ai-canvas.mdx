@@ -1,0 +1,59 @@
+---
+title: HUD AI Canvas
+description: A canvas component for building AI workflow diagrams with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-canvas-demo"
+  description="AI canvas with nodes and edges"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-canvas
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install reactflow
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-canvas" title="components/ui/hud-ai-canvas.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudCanvas } from "@/components/ui/hud-ai-canvas"
+
+<HudCanvas nodes={nodes} edges={edges}>
+  {/* Canvas content */}
+</HudCanvas>
+```
+

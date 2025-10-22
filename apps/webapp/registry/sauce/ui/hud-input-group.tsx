@@ -61,7 +61,8 @@ function HudInputGroupAddon({
   className,
   align = "inline-start",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof hudInputGroupAddonVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof hudInputGroupAddonVariants>) {
   return (
     <div
       role="group"
@@ -116,7 +117,10 @@ function HudInputGroupButton({
   )
 }
 
-function HudInputGroupText({ className, ...props }: React.ComponentProps<"span">) {
+function HudInputGroupText({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(

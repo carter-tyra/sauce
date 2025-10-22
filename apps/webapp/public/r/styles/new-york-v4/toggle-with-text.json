@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-with-text",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-toggle"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/toggle-with-text.tsx",
+      "content": "import { Italic } from \"lucide-react\"\n\nimport { HudToggle } from \"@/registry/sauce/ui/hud-toggle\"\n\nexport default function ToggleWithText() {\n  return (\n    <HudToggle aria-label=\"Toggle italic\">\n      <Italic className=\"text-foreground-secondary h-4 w-4\" />\n      <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n        Italic\n      </span>\n    </HudToggle>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "login-01",
+  "type": "registry:block",
+  "description": "A simple login form.",
+  "registryDependencies": [
+    "hud-button",
+    "hud-card",
+    "hud-input",
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/login-01/page.tsx",
+      "content": "import { LoginForm } from \"@/registry/sauce/blocks/login-01/components/login-form\"\n\nexport default function Page() {\n  return (\n    <div className=\"flex min-h-svh w-full items-center justify-center p-6 md:p-10\">\n      <div className=\"w-full max-w-sm\">\n        <LoginForm />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/login/page.tsx"
+    },
+    {
+      "path": "registry/sauce/blocks/login-01/components/login-form.tsx",
+      "content": "import { cn } from \"@/registry/sauce/lib/utils\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardDescription,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport function LoginForm({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div className={cn(\"flex flex-col gap-6\", className)} {...props}>\n      <HudCard className=\"border-border rounded-none border\">\n        <HudCardHeader>\n          <HudCardTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n            Login to your account\n          </HudCardTitle>\n          <HudCardDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n            Enter your email below to login to your account\n          </HudCardDescription>\n        </HudCardHeader>\n        <HudCardContent>\n          <form>\n            <div className=\"flex flex-col gap-6\">\n              <div className=\"grid gap-3\">\n                <HudLabel\n                  htmlFor=\"email\"\n                  className=\"text-primary/70 font-mono text-xs tracking-[-0.03em]\"\n                >\n                  Email\n                </HudLabel>\n                <HudInput\n                  id=\"email\"\n                  type=\"email\"\n                  placeholder=\"m@example.com\"\n                  required\n                  className=\"text-foreground-secondary placeholder:text-foreground-secondary font-mono text-xs tracking-[-0.03em] placeholder:text-xs\"\n                />\n              </div>\n              <div className=\"grid gap-3\">\n                <div className=\"flex items-center\">\n                  <HudLabel\n                    htmlFor=\"password\"\n                    className=\"text-primary/70 font-mono text-xs tracking-[-0.03em]\"\n                  >\n                    Password\n                  </HudLabel>\n                  <a\n                    href=\"#\"\n                    className=\"text-foreground-secondary ml-auto inline-block font-mono text-[10px] tracking-[-0.03em] underline-offset-4 hover:underline\"\n                  >\n                    Forgot your password?\n                  </a>\n                </div>\n                <HudInput\n                  id=\"password\"\n                  type=\"password\"\n                  required\n                  className=\"text-foreground-secondary placeholder:text-foreground-secondary font-mono text-xs tracking-[-0.03em] placeholder:text-xs\"\n                />\n              </div>\n              <div className=\"flex flex-col gap-3\">\n                <HudButton\n                  type=\"submit\"\n                  variant=\"secondary\"\n                  className=\"text-foreground-secondary hover:text-foreground-primary border-border w-full border font-mono text-xs tracking-[-0.03em]\"\n                >\n                  Login\n                </HudButton>\n                <HudButton\n                  variant=\"hologram\"\n                  className=\"text-foreground-secondary hover:text-foreground-primary border-border w-full border font-mono text-xs tracking-[-0.03em]\"\n                >\n                  Login with Google\n                </HudButton>\n              </div>\n            </div>\n            <div className=\"text-foreground-secondary mt-4 text-center font-mono text-xs tracking-[-0.03em]\">\n              Don&apos;t have an account?{\" \"}\n              <a\n                href=\"#\"\n                className=\"!text-primary/70 font-mono text-xs tracking-[-0.03em] underline underline-offset-4\"\n              >\n                Sign up\n              </a>\n            </div>\n          </form>\n        </HudCardContent>\n      </HudCard>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "authentication",
+    "login"
+  ]
+}

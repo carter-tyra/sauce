@@ -1,0 +1,67 @@
+---
+title: HUD Code Block
+description: A code block component with syntax highlighting and HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="code-block-demo"
+  description="A code block with syntax highlighting"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-code-block" title="components/ui/hud-code-block.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudCodeBlock } from "@/components/ui/hud-code-block"
+```
+
+```tsx showLineNumbers
+const code = `
+import React from 'react';
+
+function HelloWorld() {
+  return (
+    <div>
+      <h1>Hello, World!</h1>
+    </div>
+  );
+}
+
+export default HelloWorld;
+`
+
+<HudCodeBlock code={code} language="tsx" />
+```
+

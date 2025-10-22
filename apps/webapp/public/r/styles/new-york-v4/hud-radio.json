@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-radio",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-radio.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudRadioProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\"> {\n  label?: string\n  glow?: boolean\n}\n\nconst HudRadio = React.forwardRef<HTMLInputElement, HudRadioProps>(\n  ({ className, label, glow = false, ...props }, ref) => {\n    return (\n      <label className=\"group flex cursor-pointer items-center gap-3\">\n        <div className=\"relative\">\n          <input type=\"radio\" className=\"peer sr-only\" ref={ref} {...props} />\n          <div\n            className={cn(\n              \"border-hud-border bg-hud-bg h-5 w-5 border-2\",\n              \"peer-checked:border-hud-accent\",\n              \"peer-focus-visible:border-hud-accent\",\n              \"transition-all duration-200\",\n              \"flex items-center justify-center\",\n              glow && \"peer-checked:shadow-[0_0_8px_rgba(255,255,255,0.3)]\",\n              className\n            )}\n          >\n            {/* Inner square for checked state */}\n            <div className=\"bg-hud-accent h-2 w-2 opacity-0 transition-opacity peer-checked:opacity-100\" />\n          </div>\n        </div>\n        {label && (\n          <span className=\"text-hud-text group-hover:text-hud-accent font-mono text-sm transition-colors\">\n            {label}\n          </span>\n        )}\n      </label>\n    )\n  }\n)\nHudRadio.displayName = \"HudRadio\"\n\nexport { HudRadio }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

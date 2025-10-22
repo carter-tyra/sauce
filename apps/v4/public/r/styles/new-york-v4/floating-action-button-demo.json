@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "floating-action-button-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-floating-action-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/floating-action-button-demo.tsx",
+      "content": "\"use client\"\n\nimport { Edit, Plus, Share2, Trash2, Upload } from \"lucide-react\"\n\nimport { HudFloatingActionButton } from \"@/registry/sauce/ui/hud-floating-action-button\"\n\nexport default function FloatingActionButtonDemo() {\n  return (\n    <div className=\"border-border bg-background/50 relative h-[400px] w-full rounded-lg border\">\n      <HudFloatingActionButton\n        icon={<Plus className=\"h-5 w-5\" />}\n        position=\"bottom-right\"\n        actions={[\n          {\n            icon: <Upload className=\"h-5 w-5\" />,\n            label: \"Upload\",\n            onClick: () => console.log(\"Upload clicked\"),\n          },\n          {\n            icon: <Edit className=\"h-5 w-5\" />,\n            label: \"Edit\",\n            onClick: () => console.log(\"Edit clicked\"),\n          },\n          {\n            icon: <Share2 className=\"h-5 w-5\" />,\n            label: \"Share\",\n            onClick: () => console.log(\"Share clicked\"),\n          },\n          {\n            icon: <Trash2 className=\"h-5 w-5\" />,\n            label: \"Delete\",\n            onClick: () => console.log(\"Delete clicked\"),\n          },\n        ]}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

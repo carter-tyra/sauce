@@ -13,24 +13,42 @@ export default function PaginationDemo() {
     <HudPagination>
       <HudPaginationContent>
         <HudPaginationItem>
-          <HudPaginationPrevious href="#" />
+          <HudPaginationPrevious
+            href="#"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          />
         </HudPaginationItem>
         <HudPaginationItem>
-          <HudPaginationLink href="#">1</HudPaginationLink>
-        </HudPaginationItem>
-        <HudPaginationItem>
-          <HudPaginationLink href="#" isActive>
-            2
+          <HudPaginationLink
+            href="#"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
+            1
           </HudPaginationLink>
         </HudPaginationItem>
         <HudPaginationItem>
-          <HudPaginationLink href="#">3</HudPaginationLink>
+          <HudPaginationLink href="#" isActive>
+            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              2
+            </span>
+          </HudPaginationLink>
         </HudPaginationItem>
         <HudPaginationItem>
-          <HudPaginationEllipsis />
+          <HudPaginationLink
+            href="#"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
+            3
+          </HudPaginationLink>
         </HudPaginationItem>
         <HudPaginationItem>
-          <HudPaginationNext href="#" />
+          <HudPaginationEllipsis className="text-foreground-secondary" />
+        </HudPaginationItem>
+        <HudPaginationItem>
+          <HudPaginationNext
+            href="#"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          />
         </HudPaginationItem>
       </HudPaginationContent>
     </HudPagination>

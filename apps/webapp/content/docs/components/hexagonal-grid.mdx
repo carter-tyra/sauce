@@ -1,0 +1,80 @@
+---
+title: Hexagonal Grid
+description: Interactive hexagonal grid layout for displaying data in a honeycomb pattern.
+component: true
+---
+
+<ComponentPreview name="hexagonal-grid-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-hexagonal-grid"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-hexagonal-grid" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudHexagonalGrid } from "@/components/ui/hud-hexagonal-grid"
+```
+
+```tsx
+<HudHexagonalGrid
+  cells={[
+    { id: "1", content: <div>Cell 1</div> },
+    { id: "2", content: <div>Cell 2</div> },
+    { id: "3", content: <div>Cell 3</div>, disabled: true },
+  ]}
+  columns={6}
+  hexSize={60}
+  onCellClick={(id) => console.log(id)}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| cells | HexCell[] | - | Grid cell data |
+| columns | number | 6 | Number of columns |
+| hexSize | number | 60 | Hexagon size in pixels |
+| gap | number | 4 | Gap between hexagons |
+| onCellClick | (id: string) => void | - | Cell click handler |
+| className | string | - | Additional CSS classes |
+
+## Cell Type
+
+```tsx
+interface HexCell {
+  id: string
+  content?: ReactNode
+  disabled?: boolean
+}
+```
+

@@ -18,7 +18,7 @@ export default function Calendar08() {
       disabled={{
         before: new Date(2025, 5, 12),
       }}
-      className="rounded-lg border shadow-sm"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
     />
   )
 }

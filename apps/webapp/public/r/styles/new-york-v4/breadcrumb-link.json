@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb-link",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-breadcrumb"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/breadcrumb-link.tsx",
+      "content": "import Link from \"next/link\"\n\nimport {\n  HudBreadcrumb,\n  HudBreadcrumbItem,\n  HudBreadcrumbLink,\n  HudBreadcrumbList,\n  HudBreadcrumbPage,\n  HudBreadcrumbSeparator,\n} from \"@/registry/sauce/ui/hud-breadcrumb\"\n\nexport default function BreadcrumbWithCustomSeparator() {\n  return (\n    <HudBreadcrumb>\n      <HudBreadcrumbList>\n        <HudBreadcrumbItem>\n          <HudBreadcrumbLink asChild>\n            <Link\n              href=\"/\"\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            >\n              Home\n            </Link>\n          </HudBreadcrumbLink>\n        </HudBreadcrumbItem>\n        <HudBreadcrumbSeparator />\n        <HudBreadcrumbItem>\n          <HudBreadcrumbLink asChild>\n            <Link\n              href=\"/components\"\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            >\n              Components\n            </Link>\n          </HudBreadcrumbLink>\n        </HudBreadcrumbItem>\n        <HudBreadcrumbSeparator />\n        <HudBreadcrumbItem>\n          <HudBreadcrumbPage className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n            HudBreadcrumb\n          </HudBreadcrumbPage>\n        </HudBreadcrumbItem>\n      </HudBreadcrumbList>\n    </HudBreadcrumb>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

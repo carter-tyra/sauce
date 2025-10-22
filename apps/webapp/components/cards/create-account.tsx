@@ -16,7 +16,7 @@ export function CardsCreateAccount() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide mb-0 pb-[4px]">Create an account</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide mb-0 pb-[4px]">Create an account</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">
           Enter your email below to create your account
         </HudCardDescription>

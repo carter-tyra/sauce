@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-bar-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-status-bar"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/status-bar-demo.tsx",
+      "content": "import { Battery, Clock, Wifi } from \"lucide-react\"\n\nimport { HudStatusBar } from \"@/registry/sauce/ui/hud-status-bar\"\n\nconst items = [\n  {\n    label: \"Connection\",\n    value: \"Online\",\n    status: \"success\" as const,\n    icon: <Wifi className=\"h-3 w-3\" />,\n  },\n  {\n    label: \"Battery\",\n    value: \"85%\",\n    status: \"normal\" as const,\n    icon: <Battery className=\"h-3 w-3\" />,\n  },\n  { label: \"CPU\", value: \"45%\", status: \"warning\" as const },\n  { label: \"Memory\", value: \"2.4 GB\", status: \"normal\" as const },\n  { label: \"Time\", value: \"12:34 PM\", icon: <Clock className=\"h-3 w-3\" /> },\n]\n\nexport default function StatusBarDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudStatusBar items={items} position=\"top\" />\n      <HudStatusBar items={items.slice(0, 3)} position=\"bottom\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

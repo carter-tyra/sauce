@@ -1,0 +1,53 @@
+---
+title: HUD Data Stream
+description: A component for displaying streaming data with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="data-stream-demo"
+  description="A data stream showing real-time updates"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-data-stream
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-data-stream" title="components/ui/hud-data-stream.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudDataStream } from "@/components/ui/hud-data-stream"
+```
+
+```tsx showLineNumbers
+<HudDataStream />
+```
+

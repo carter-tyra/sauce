@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "image-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-image"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/image-demo.tsx",
+      "content": "import { HudImage } from \"@/registry/sauce/ui/hud-image\"\n\nexport default function ImageDemo() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4\">\n      <HudImage\n        src=\"/placeholder.svg\"\n        alt=\"Default\"\n        variant=\"default\"\n        size=\"md\"\n      />\n      <HudImage\n        src=\"/placeholder.svg\"\n        alt=\"Framed\"\n        variant=\"framed\"\n        size=\"md\"\n        corners\n      />\n      <HudImage\n        src=\"/placeholder.svg\"\n        alt=\"Scanlines\"\n        variant=\"scanline\"\n        size=\"md\"\n        scanlines\n      />\n      <HudImage\n        src=\"/placeholder.svg\"\n        alt=\"With Glow\"\n        variant=\"default\"\n        size=\"md\"\n        glow\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,9 +1,10 @@
-import { cn } from "@/lib/utils";
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes } from "react"
+
+import { cn } from "@/lib/utils"
 
 type HudLoaderIconProps = {
-  size?: number;
-};
+  size?: number
+}
 
 const HudLoaderIcon = ({ size = 16 }: HudLoaderIconProps) => (
   <svg
@@ -77,13 +78,17 @@ const HudLoaderIcon = ({ size = 16 }: HudLoaderIconProps) => (
       </clipPath>
     </defs>
   </svg>
-);
+)
 
 export type HudLoaderProps = HTMLAttributes<HTMLDivElement> & {
-  size?: number;
-};
+  size?: number
+}
 
-export const HudLoader = ({ className, size = 16, ...props }: HudLoaderProps) => (
+export const HudLoader = ({
+  className,
+  size = 16,
+  ...props
+}: HudLoaderProps) => (
   <div
     className={cn(
       "inline-flex animate-spin items-center justify-center",
@@ -93,4 +98,4 @@ export const HudLoader = ({ className, size = 16, ...props }: HudLoaderProps) =>
   >
     <HudLoaderIcon size={size} />
   </div>
-);
+)

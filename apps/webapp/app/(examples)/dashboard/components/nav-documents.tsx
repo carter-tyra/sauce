@@ -38,14 +38,14 @@ export function NavDocuments({
 
   return (
     <HudSidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <HudSidebarGroupLabel>Documents</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="font-mono tracking-[-0.03em] text-xs text-foreground-secondary">Documents</HudSidebarGroupLabel>
       <HudSidebarMenu>
         {items.map((item) => (
           <HudSidebarMenuItem key={item.name}>
             <HudSidebarMenuButton asChild>
               <a href={item.url}>
-                <item.icon />
-                <span>{item.name}</span>
+                <item.icon className="text-foreground-secondary" />
+                <span className="font-mono tracking-[-0.03em] text-xs text-foreground-secondary">{item.name}</span>
               </a>
             </HudSidebarMenuButton>
             <HudDropdownMenu>
@@ -54,36 +54,36 @@ export function NavDocuments({
                   showOnHover
                   className="data-[state=open]:bg-accent "
                 >
-                  <IconDots />
+                  <IconDots className="text-foreground-secondary" />
                   <span className="sr-only">More</span>
                 </HudSidebarMenuAction>
               </HudDropdownMenuTrigger>
               <HudDropdownMenuContent
-                className="w-24 "
+                className="w-24 text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
                 <HudDropdownMenuItem>
-                  <IconFolder />
-                  <span>Open</span>
+                  <IconFolder className="text-foreground-secondary" />
+                  <span className="font-mono tracking-[-0.03em] text-xs text-foreground-secondary">Open</span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuItem>
-                  <IconShare3 />
-                  <span>Share</span>
+                  <IconShare3 className="text-foreground-secondary" />
+                  <span className="font-mono tracking-[-0.03em] text-xs text-foreground-secondary">Share</span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuSeparator />
                 <HudDropdownMenuItem variant="destructive">
-                  <IconTrash />
-                  <span>Delete</span>
+                  <IconTrash className="text-foreground-secondary" />
+                  <span className="font-mono tracking-[-0.03em] text-xs text-foreground-secondary">Delete</span>
                 </HudDropdownMenuItem>
               </HudDropdownMenuContent>
             </HudDropdownMenu>
           </HudSidebarMenuItem>
         ))}
         <HudSidebarMenuItem>
-          <HudSidebarMenuButton className="text-sidebar-foreground/70">
-            <IconDots className="text-sidebar-foreground/70" />
-            <span>More</span>
+          <HudSidebarMenuButton className="text-foreground-secondary">
+            <IconDots className="text-foreground-secondary" />
+            <span className="font-mono tracking-[-0.03em] text-xs text-foreground-secondary">More</span>
           </HudSidebarMenuButton>
         </HudSidebarMenuItem>
       </HudSidebarMenu>

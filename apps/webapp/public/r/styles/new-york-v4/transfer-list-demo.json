@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "transfer-list-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-transfer-list"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/transfer-list-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport {\n  HudTransferList,\n  type TransferListItem,\n} from \"@/registry/sauce/ui/hud-transfer-list\"\n\nexport default function TransferListDemo() {\n  const [leftItems, setLeftItems] = useState<TransferListItem[]>([\n    {\n      id: \"1\",\n      label: \"React\",\n      description: \"A JavaScript library for building user interfaces\",\n    },\n    {\n      id: \"2\",\n      label: \"Vue\",\n      description: \"Progressive JavaScript framework\",\n    },\n    {\n      id: \"3\",\n      label: \"Angular\",\n      description: \"Platform for building web applications\",\n    },\n    {\n      id: \"4\",\n      label: \"Svelte\",\n      description: \"Cybernetically enhanced web apps\",\n    },\n    {\n      id: \"5\",\n      label: \"Solid\",\n      description: \"Simple and performant reactivity\",\n    },\n  ])\n\n  const [rightItems, setRightItems] = useState<TransferListItem[]>([\n    {\n      id: \"6\",\n      label: \"Next.js\",\n      description: \"The React Framework for the Web\",\n    },\n    {\n      id: \"7\",\n      label: \"Nuxt\",\n      description: \"The Intuitive Vue Framework\",\n    },\n  ])\n\n  const handleTransfer = (\n    items: TransferListItem[],\n    direction: \"left\" | \"right\"\n  ) => {\n    if (direction === \"right\") {\n      setLeftItems((prev) => prev.filter((item) => !items.includes(item)))\n      setRightItems((prev) => [...prev, ...items])\n    } else {\n      setRightItems((prev) => prev.filter((item) => !items.includes(item)))\n      setLeftItems((prev) => [...prev, ...items])\n    }\n  }\n\n  return (\n    <HudTransferList\n      leftItems={leftItems}\n      rightItems={rightItems}\n      onTransfer={handleTransfer}\n      leftTitle=\"AVAILABLE\"\n      rightTitle=\"SELECTED\"\n      searchable={true}\n      searchPlaceholder=\"Search...\"\n      height={400}\n      className=\"w-full\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

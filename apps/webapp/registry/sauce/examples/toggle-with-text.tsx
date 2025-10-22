@@ -1,12 +1,14 @@
 import { Italic } from "lucide-react"
 
-import { Toggle } from "@/registry/sauce/ui/hud-toggle"
+import { HudToggle } from "@/registry/sauce/ui/hud-toggle"
 
 export default function ToggleWithText() {
   return (
-    <Toggle aria-label="Toggle italic">
-      <Italic />
-      Italic
-    </Toggle>
+    <HudToggle aria-label="Toggle italic">
+      <Italic className="text-foreground-secondary h-4 w-4" />
+      <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+        Italic
+      </span>
+    </HudToggle>
   )
 }

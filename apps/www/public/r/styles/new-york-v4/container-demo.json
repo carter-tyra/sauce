@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "container-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-container"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/container-demo.tsx",
+      "content": "import { HudContainer } from \"@/registry/sauce/ui/hud-container\"\n\nexport default function ContainerDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudContainer variant=\"default\" className=\"p-4\">\n        <p className=\"font-mono text-sm\">\n          Default container with standard styling\n        </p>\n      </HudContainer>\n      <HudContainer variant=\"notched\" className=\"p-4\" glowEffect>\n        <p className=\"font-mono text-sm\">Notched container with glow effect</p>\n      </HudContainer>\n      <HudContainer variant=\"panel\" label=\"System Status\" className=\"p-4\">\n        <p className=\"font-mono text-sm\">Panel container with label</p>\n      </HudContainer>\n      <HudContainer variant=\"angular\" className=\"p-4\" cornerSize=\"lg\">\n        <p className=\"font-mono text-sm\">\n          Angular container with large corners\n        </p>\n      </HudContainer>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

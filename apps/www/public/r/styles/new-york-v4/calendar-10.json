@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-10",
+  "type": "registry:block",
+  "description": "Today button",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-card",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-10.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudCard,\n  HudCardAction,\n  HudCardContent,\n  HudCardDescription,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\n\nexport default function Calendar10() {\n  const [date, setDate] = React.useState<Date | undefined>(\n    new Date(2025, 5, 12)\n  )\n  const [month, setMonth] = React.useState<Date | undefined>(new Date())\n\n  return (\n    <HudCard>\n      <HudCardHeader>\n        <HudCardTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          Appointment\n        </HudCardTitle>\n        <HudCardDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          Find a date\n        </HudCardDescription>\n        <HudCardAction>\n          <HudButton\n            size=\"sm\"\n            variant=\"hologram\"\n            className=\"text-foreground-secondary border-border border font-mono text-xs tracking-[-0.03em]\"\n            onClick={() => {\n              setMonth(new Date())\n              setDate(new Date())\n            }}\n          >\n            Today\n          </HudButton>\n        </HudCardAction>\n      </HudCardHeader>\n      <HudCardContent>\n        <HudCalendar\n          mode=\"single\"\n          month={month}\n          onMonthChange={setMonth}\n          selected={date}\n          onSelect={setDate}\n          className=\"text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em]\"\n        />\n      </HudCardContent>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start md:pt-20 justify-center min-w-0 xl:py-24",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

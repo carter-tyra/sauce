@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-canvas",
+  "type": "registry:ui",
+  "dependencies": [
+    "@xyflow/react"
+  ],
+  "registryDependencies": [
+    "hud-ai-controls"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-canvas.tsx",
+      "content": "import type { ReactNode } from \"react\"\nimport { Background, ReactFlow, type ReactFlowProps } from \"@xyflow/react\"\n\nimport \"@xyflow/react/dist/style.css\"\n\nimport { HudControls } from \"./hud-ai-controls\"\n\ntype HudCanvasProps = ReactFlowProps & {\n  children?: ReactNode\n}\n\nexport const HudCanvas = ({ children, ...props }: HudCanvasProps) => (\n  <ReactFlow\n    deleteKeyCode={[\"Backspace\", \"Delete\"]}\n    fitView\n    panOnDrag={false}\n    panOnScroll\n    selectionOnDrag={true}\n    zoomOnDoubleClick={false}\n    {...props}\n  >\n    <Background bgColor=\"var(--sidebar)\" />\n    <HudControls />\n    {children}\n  </ReactFlow>\n)\n",
+      "type": "registry:ui"
+    }
+  ]
+}

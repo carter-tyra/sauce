@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-toggle"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/toggle-demo.tsx",
+      "content": "import { Bold } from \"lucide-react\"\n\nimport { HudToggle } from \"@/registry/sauce/ui/hud-toggle\"\n\nexport default function ToggleDemo() {\n  return (\n    <HudToggle aria-label=\"Toggle italic\">\n      <Bold className=\"text-foreground-secondary h-4 w-4\" />\n    </HudToggle>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

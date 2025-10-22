@@ -1,14 +1,20 @@
 "use client"
 
 import * as React from "react"
-import { HudCard, HudCardContent, HudCardHeader, HudCardTitle } from "@/registry/sauce/ui/hud-card"
+
+import { HudBadge } from "@/registry/sauce/ui/hud-badge"
+import {
+  HudCard,
+  HudCardContent,
+  HudCardHeader,
+  HudCardTitle,
+} from "@/registry/sauce/ui/hud-card"
 import { HudDataPanel } from "@/registry/sauce/ui/hud-data-panel"
-import { HudScanner } from "@/registry/sauce/ui/hud-scanner"
 import { HudMeter } from "@/registry/sauce/ui/hud-meter"
+import { HudReticle } from "@/registry/sauce/ui/hud-reticle"
+import { HudScanner } from "@/registry/sauce/ui/hud-scanner"
 import { HudStatusBar } from "@/registry/sauce/ui/hud-status-bar"
 import { HudWaveform } from "@/registry/sauce/ui/hud-waveform"
-import { HudBadge } from "@/registry/sauce/ui/hud-badge"
-import { HudReticle } from "@/registry/sauce/ui/hud-reticle"
 
 export function MissionControlDashboard() {
   const waveformSample = React.useMemo(
@@ -18,11 +24,11 @@ export function MissionControlDashboard() {
         const mod = (Math.cos(index * 0.08) + 1) / 2
         return Number((0.5 * base + 0.5 * mod).toFixed(4))
       }),
-    [],
+    []
   )
 
   return (
-    <div className="min-h-screen bg-background p-6 space-y-4">
+    <div className="bg-background min-h-screen space-y-4 p-6">
       {/* Top Status Bar */}
       <HudStatusBar
         position="top"
@@ -35,21 +41,46 @@ export function MissionControlDashboard() {
       />
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Left Column */}
         <div className="space-y-4">
           <HudCard>
             <HudCardHeader>
               <div className="flex items-center justify-between">
-                <HudCardTitle>System Status</HudCardTitle>
-                <HudBadge variant="default">Online</HudBadge>
+                <HudCardTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+                  System Status
+                </HudCardTitle>
+                <HudBadge
+                  variant="default"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  Online
+                </HudBadge>
               </div>
             </HudCardHeader>
             <HudCardContent>
               <div className="space-y-4">
-                <HudMeter value={78} label="Power" unit="%" segments={10} />
-                <HudMeter value={45} label="Shields" unit="%" segments={10} />
-                <HudMeter value={92} label="Oxygen" unit="%" segments={10} />
+                <HudMeter
+                  value={78}
+                  label="Power"
+                  unit="%"
+                  segments={10}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                />
+                <HudMeter
+                  value={45}
+                  label="Shields"
+                  unit="%"
+                  segments={10}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                />
+                <HudMeter
+                  value={92}
+                  label="Oxygen"
+                  unit="%"
+                  segments={10}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                />
               </div>
             </HudCardContent>
           </HudCard>
@@ -60,7 +91,12 @@ export function MissionControlDashboard() {
             fields={[
               { label: "Altitude", value: 12500, unit: "m", status: "normal" },
               { label: "Velocity", value: 850, unit: "km/h", status: "normal" },
-              { label: "Temperature", value: -45, unit: "°C", status: "normal" },
+              {
+                label: "Temperature",
+                value: -45,
+                unit: "°C",
+                status: "normal",
+              },
               { label: "Pressure", value: 1.2, unit: "bar", status: "warning" },
             ]}
           />
@@ -70,7 +106,9 @@ export function MissionControlDashboard() {
         <div className="space-y-4">
           <HudCard>
             <HudCardHeader>
-              <HudCardTitle>Radar Scanner</HudCardTitle>
+              <HudCardTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+                Radar Scanner
+              </HudCardTitle>
             </HudCardHeader>
             <HudCardContent className="flex justify-center">
               <HudScanner
@@ -88,10 +126,18 @@ export function MissionControlDashboard() {
 
           <HudCard>
             <HudCardHeader>
-              <HudCardTitle>Audio Signal</HudCardTitle>
+              <HudCardTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+                Audio Signal
+              </HudCardTitle>
             </HudCardHeader>
             <HudCardContent>
-              <HudWaveform height={100} bars={50} animated={false} data={waveformSample} />
+              <HudWaveform
+                height={100}
+                bars={50}
+                animated={false}
+                data={waveformSample}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              />
             </HudCardContent>
           </HudCard>
         </div>
@@ -100,10 +146,17 @@ export function MissionControlDashboard() {
         <div className="space-y-4">
           <HudCard>
             <HudCardHeader>
-              <HudCardTitle>Target Lock</HudCardTitle>
+              <HudCardTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+                Target Lock
+              </HudCardTitle>
             </HudCardHeader>
             <HudCardContent className="flex justify-center">
-              <HudReticle variant="target" size={120} animated />
+              <HudReticle
+                variant="target"
+                size={120}
+                animated
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              />
             </HudCardContent>
           </HudCard>
 
@@ -120,24 +173,54 @@ export function MissionControlDashboard() {
 
           <HudCard>
             <HudCardHeader>
-              <HudCardTitle>Core Systems</HudCardTitle>
+              <HudCardTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+                Core Systems
+              </HudCardTitle>
             </HudCardHeader>
             <HudCardContent className="space-y-3">
-              <div className="flex items-center justify-between text-sm font-mono">
-                <span className="text-muted-foreground">PROPULSION</span>
-                <HudBadge variant="default">OK</HudBadge>
+              <div className="flex items-center justify-between font-mono text-sm">
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  PROPULSION
+                </span>
+                <HudBadge
+                  variant="default"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  OK
+                </HudBadge>
               </div>
-              <div className="flex items-center justify-between text-sm font-mono">
-                <span className="text-muted-foreground">NAVIGATION</span>
-                <HudBadge variant="default">OK</HudBadge>
+              <div className="flex items-center justify-between font-mono text-sm">
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  NAVIGATION
+                </span>
+                <HudBadge
+                  variant="default"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  OK
+                </HudBadge>
               </div>
-              <div className="flex items-center justify-between text-sm font-mono">
-                <span className="text-muted-foreground">LIFE SUPPORT</span>
-                <HudBadge variant="default">WARN</HudBadge>
+              <div className="flex items-center justify-between font-mono text-sm">
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  LIFE SUPPORT
+                </span>
+                <HudBadge
+                  variant="default"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  WARN
+                </HudBadge>
               </div>
-              <div className="flex items-center justify-between text-sm font-mono">
-                <span className="text-muted-foreground">WEAPONS</span>
-                <HudBadge variant="default">STANDBY</HudBadge>
+              <div className="flex items-center justify-between font-mono text-sm">
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  WEAPONS
+                </span>
+                <HudBadge
+                  variant="default"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  STANDBY
+                </HudBadge>
               </div>
             </HudCardContent>
           </HudCard>

@@ -1,10 +1,11 @@
-"use client";
+"use client"
 
-import { cn } from "@/lib/utils";
-import { type ComponentProps, memo } from "react";
-import { Streamdown } from "streamdown";
+import { memo, type ComponentProps } from "react"
+import { Streamdown } from "streamdown"
 
-type HudResponseProps = ComponentProps<typeof Streamdown>;
+import { cn } from "@/lib/utils"
+
+type HudResponseProps = ComponentProps<typeof Streamdown>
 
 export const HudResponse = memo(
   ({ className, ...props }: HudResponseProps) => (
@@ -17,6 +18,6 @@ export const HudResponse = memo(
     />
   ),
   (prevProps, nextProps) => prevProps.children === nextProps.children
-);
+)
 
-HudResponse.displayName = "HudResponse";
+HudResponse.displayName = "HudResponse"

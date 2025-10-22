@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "noise-texture-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-noise-texture"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/noise-texture-demo.tsx",
+      "content": "import { HudNoiseTexture } from \"@/registry/sauce/ui/hud-noise-texture\"\n\nexport default function NoiseTextureDemo() {\n  return (\n    <div className=\"relative h-96 w-96\">\n      <HudNoiseTexture width={400} height={400} />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

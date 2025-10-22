@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-panel-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-filter-panel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/filter-panel-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudFilterPanel } from \"@/registry/sauce/ui/hud-filter-panel\"\n\nconst sections = [\n  {\n    id: \"search\",\n    title: \"Search\",\n    columns: 1 as const,\n    controls: [\n      {\n        id: \"query\",\n        type: \"custom\" as const,\n        render: () => (\n          <input\n            type=\"text\"\n            placeholder=\"Search...\"\n            className=\"bg-background w-full rounded border px-3 py-2 font-mono text-sm\"\n          />\n        ),\n      },\n    ],\n  },\n  {\n    id: \"filters\",\n    title: \"Filters\",\n    columns: 2 as const,\n    controls: [\n      {\n        id: \"status\",\n        type: \"checkbox\" as const,\n        label: \"Active Only\",\n        description: \"Show only active items\",\n      },\n      {\n        id: \"verified\",\n        type: \"switch\" as const,\n        label: \"Verified\",\n        description: \"Verified items\",\n      },\n    ],\n  },\n  {\n    id: \"range\",\n    title: \"Price Range\",\n    columns: 1 as const,\n    controls: [\n      {\n        id: \"price\",\n        type: \"slider\" as const,\n        label: \"Price\",\n        props: { min: 0, max: 1000, defaultValue: [200, 800] },\n      },\n    ],\n  },\n]\n\nexport default function FilterPanelDemo() {\n  return (\n    <HudFilterPanel\n      title=\"Filters\"\n      description=\"Refine your search\"\n      sections={sections}\n      onReset={() => console.log(\"Reset\")}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

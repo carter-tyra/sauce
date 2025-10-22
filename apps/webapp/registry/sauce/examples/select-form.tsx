@@ -55,28 +55,57 @@ export default function SelectForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
-              <HudSelect onValueChange={field.onChange} defaultValue={field.value}>
+              <FormLabel className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+                Email
+              </FormLabel>
+              <HudSelect
+                onValueChange={field.onChange}
+                defaultValue={field.value}
+              >
                 <FormControl>
-                  <HudSelectTrigger>
-                    <HudSelectValue placeholder="HudSelect a verified email to display" />
+                  <HudSelectTrigger className="text-foreground-secondary border-border border font-mono text-xs tracking-[-0.03em]">
+                    <HudSelectValue
+                      placeholder="Select a verified email to display"
+                      className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                    />
                   </HudSelectTrigger>
                 </FormControl>
                 <HudSelectContent>
-                  <HudSelectItem value="m@example.com">m@example.com</HudSelectItem>
-                  <HudSelectItem value="m@google.com">m@google.com</HudSelectItem>
-                  <HudSelectItem value="m@support.com">m@support.com</HudSelectItem>
+                  <HudSelectItem
+                    value="m@example.com"
+                    className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                  >
+                    m@example.com
+                  </HudSelectItem>
+                  <HudSelectItem
+                    value="m@google.com"
+                    className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                  >
+                    m@google.com
+                  </HudSelectItem>
+                  <HudSelectItem
+                    value="m@support.com"
+                    className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                  >
+                    m@support.com
+                  </HudSelectItem>
                 </HudSelectContent>
               </HudSelect>
-              <FormDescription>
+              <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                 You can manage email addresses in your{" "}
                 <Link href="/examples/forms">email settings</Link>.
               </FormDescription>
-              <FormMessage />
+              <FormMessage className="font-mono text-xs tracking-[-0.03em]" />
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="hologram"
+          className="text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

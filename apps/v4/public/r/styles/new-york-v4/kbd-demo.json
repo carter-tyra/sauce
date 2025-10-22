@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kbd-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-kbd"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/kbd-demo.tsx",
+      "content": "import { HudKbd, HudKbdGroup } from \"@/registry/sauce/ui/hud-kbd\"\n\nexport default function KbdDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div className=\"flex items-center gap-2\">\n        <span className=\"font-mono text-sm\">Press</span>\n        <HudKbd>Ctrl</HudKbd>\n        <span className=\"font-mono text-sm\">+</span>\n        <HudKbd>K</HudKbd>\n        <span className=\"font-mono text-sm\">to open command palette</span>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <span className=\"font-mono text-sm\">Save with</span>\n        <HudKbdGroup>\n          <HudKbd>Ctrl</HudKbd>\n          <HudKbd>S</HudKbd>\n        </HudKbdGroup>\n      </div>\n      <div className=\"flex items-center gap-2\">\n        <span className=\"font-mono text-sm\">Navigate with</span>\n        <HudKbd>↑</HudKbd>\n        <HudKbd>↓</HudKbd>\n        <HudKbd>←</HudKbd>\n        <HudKbd>→</HudKbd>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

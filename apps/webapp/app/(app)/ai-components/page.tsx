@@ -13,6 +13,7 @@ import { HudAiModelSelector, type AiModel } from "@/registry/sauce/ui/hud-ai-mod
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import { HudBadge } from "@/registry/sauce/ui/hud-badge"
 import { Activity, Brain, Zap, DollarSign, Clock } from "lucide-react"
+import { SauceText } from "@/components/sauce/text"
 
 export default function AiComponentsPage() {
   // Chat state
@@ -111,7 +112,7 @@ export default function AiComponentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8 pt-[100px]">
       <HudContainer
         title="AI Agent Components"
         label="Comprehensive AI & HUD Components for Modern Applications"
@@ -122,17 +123,17 @@ export default function AiComponentsPage() {
           {/* Header */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-4 text-center">
             <div className="flex items-center justify-center gap-3">
-              <Brain className="h-8 w-8 text-hud-accent" />
-              <h1 className="font-mono text-4xl font-bold text-hud-text">AI Component Showcase</h1>
+              <Brain className="h-8 w-8 text-primary" />
+              <h1 className="font-mono tracking-[-0.03em] text-4xl">AI Component Showcase</h1>
             </div>
-            <p className="font-mono text-hud-text-secondary">
+            <SauceText className="font-mono tracking-[-0.03em] text-[11px] uppercase text-foreground-secondary">
               Real-time AI interactions, status monitoring, and intelligent controls
-            </p>
+            </SauceText>
             <div className="flex flex-wrap items-center justify-center gap-2">
-              <HudBadge variant="hud">7 Components</HudBadge>
-              <HudBadge variant="outline">Real-time Updates</HudBadge>
-              <HudBadge variant="outline">TypeScript</HudBadge>
-              <HudBadge variant="outline">Accessible</HudBadge>
+              <HudBadge variant="outline" className="bg-accent text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">7 Components</HudBadge>
+              <HudBadge variant="outline" className="bg-accent text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Real-time Updates</HudBadge>
+              <HudBadge variant="outline" className="bg-accent text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">TypeScript</HudBadge>
+              <HudBadge variant="outline" className="bg-accent text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Accessible</HudBadge>
             </div>
           </motion.div>
 
@@ -144,18 +145,18 @@ export default function AiComponentsPage() {
             className="space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-mono text-2xl font-bold text-hud-text">AI Status Indicators</h2>
-              <HudButton onClick={cycleStatus} size="sm" corners="all">
+              <h2 className="font-mono tracking-[-0.03em] text-xl">AI Status Indicators</h2>
+              <HudButton onClick={cycleStatus} size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">
                 Cycle Status
               </HudButton>
             </div>
             <div className="flex flex-wrap gap-4">
-              <HudAiStatus status={aiStatus} showIcon showPulse corners />
-              <HudAiStatus status="idle" size="sm" corners />
-              <HudAiStatus status="processing" size="md" corners />
-              <HudAiStatus status="online" size="lg" corners />
-              <HudAiStatus status="error" corners />
-              <HudAiStatus status="offline" corners />
+              <HudAiStatus status={aiStatus} showIcon showPulse corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
+              <HudAiStatus status="idle" size="sm" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
+              <HudAiStatus status="processing" size="md" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
+              <HudAiStatus status="online" size="lg" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
+              <HudAiStatus status="error" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
+              <HudAiStatus status="offline" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
             </div>
           </motion.section>
 
@@ -164,14 +165,14 @@ export default function AiComponentsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="space-y-4"
+            className="space-y-4 bg-background/95 p-8 rounded-lg border border-border shadow-sm"
           >
-            <h2 className="font-mono text-2xl font-bold text-hud-text">AI Thinking Indicators</h2>
+            <h2 className="font-mono tracking-[-0.03em] text-xl">AI Thinking Indicators</h2>
             <div className="grid gap-4 md:grid-cols-2">
-              <HudAiThinking variant="dots" message="Processing request..." icon="brain" corners glow />
-              <HudAiThinking variant="bars" message="Analyzing data..." icon="cpu" corners />
-              <HudAiThinking variant="pulse" message="Generating response..." icon="sparkles" corners />
-              <HudAiThinking variant="scan" message="Scanning context..." icon="none" corners />
+              <HudAiThinking variant="dots" message="Processing request..." icon="brain" corners glow className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
+              <HudAiThinking variant="bars" message="Analyzing data..." icon="cpu" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
+              <HudAiThinking variant="pulse" message="Generating response..." icon="sparkles" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
+              <HudAiThinking variant="scan" message="Scanning context..." icon="none" corners className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
             </div>
           </motion.section>
 
@@ -182,7 +183,7 @@ export default function AiComponentsPage() {
             transition={{ delay: 0.3 }}
             className="space-y-4"
           >
-            <h2 className="font-mono text-2xl font-bold text-hud-text">AI Performance Metrics</h2>
+            <h2 className="font-mono tracking-[-0.03em] text-xl">AI Performance Metrics</h2>
             <HudAiMetrics metrics={aiMetrics} columns={4} animated corners />
           </motion.section>
 
@@ -193,7 +194,7 @@ export default function AiComponentsPage() {
             transition={{ delay: 0.4 }}
             className="space-y-4"
           >
-            <h2 className="font-mono text-2xl font-bold text-hud-text">Token Usage Tracking</h2>
+            <h2 className="font-mono tracking-[-0.03em] text-xl">Token Usage Tracking</h2>
             <div className="grid gap-4 md:grid-cols-3">
               <HudAiTokenUsage
                 used={tokenUsage.used}
@@ -219,10 +220,10 @@ export default function AiComponentsPage() {
             transition={{ delay: 0.5 }}
             className="space-y-4"
           >
-            <h2 className="font-mono text-2xl font-bold text-hud-text">AI Model Selection</h2>
+            <h2 className="font-mono tracking-[-0.03em] text-xl">AI Model Selection</h2>
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <label className="font-mono text-xs uppercase tracking-wider text-hud-text-secondary">
+                <label className="font-mono tracking-[-0.03em] text-[11px] uppercase text-foreground-secondary">
                   With Provider Grouping
                 </label>
                 <HudAiModelSelector
@@ -236,7 +237,7 @@ export default function AiComponentsPage() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="font-mono text-xs uppercase tracking-wider text-hud-text-secondary">
+                <label className="font-mono tracking-[-0.03em] text-[11px] uppercase text-foreground-secondary">
                   Simple List
                 </label>
                 <HudAiModelSelector
@@ -258,12 +259,12 @@ export default function AiComponentsPage() {
             className="space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-mono text-2xl font-bold text-hud-text">AI Streaming Text</h2>
-              <HudButton onClick={restartStreaming} size="sm" corners="all">
+              <h2 className="font-mono tracking-[-0.03em] text-xl">AI Streaming Text</h2>
+              <HudButton onClick={restartStreaming} size="sm">
                 Restart Animation
               </HudButton>
             </div>
-            <div className="rounded border border-hud-border bg-hud-background p-6">
+            <div className="rounded border border-border bg-background p-6">
               {showStreaming && (
                 <HudAiStreamingText text={streamingText} speed={30} showCursor className="text-lg leading-relaxed" />
               )}
@@ -277,7 +278,7 @@ export default function AiComponentsPage() {
             transition={{ delay: 0.7 }}
             className="space-y-4"
           >
-            <h2 className="font-mono text-2xl font-bold text-hud-text">AI Chat Interface</h2>
+            <h2 className="font-mono tracking-[-0.03em] text-xl">AI Chat Interface</h2>
             <HudAiChat
               messages={messages}
               onSendMessage={handleSendMessage}
@@ -298,43 +299,43 @@ export default function AiComponentsPage() {
             transition={{ delay: 0.8 }}
             className="space-y-4"
           >
-            <h2 className="font-mono text-2xl font-bold text-hud-text">Component Features</h2>
+            <h2 className="font-mono tracking-[-0.03em] text-xl">Component Features</h2>
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              <div className="space-y-2 rounded border border-hud-border bg-hud-background p-4">
-                <h3 className="font-mono text-sm font-bold text-hud-accent">Real-time Updates</h3>
-                <p className="font-mono text-xs text-hud-text-secondary">
+              <div className="space-y-2 rounded border border-border bg-background p-4">
+                <h3 className="font-mono tracking-[-0.03em] text-sm">Real-time Updates</h3>
+                <SauceText className="font-mono text-xs text-foreground-secondary">
                   All components support real-time data updates with smooth animations and transitions.
-                </p>
+                </SauceText>
               </div>
-              <div className="space-y-2 rounded border border-hud-border bg-hud-background p-4">
-                <h3 className="font-mono text-sm font-bold text-hud-accent">Customizable</h3>
-                <p className="font-mono text-xs text-hud-text-secondary">
+              <div className="space-y-2 rounded border border-border bg-background p-4">
+                <h3 className="font-mono tracking-[-0.03em] text-sm">Customizable</h3>
+                <SauceText className="font-mono text-xs text-foreground-secondary">
                   Extensive customization options including size, color, corners, and glow effects.
-                </p>
+                </SauceText>
               </div>
-              <div className="space-y-2 rounded border border-hud-border bg-hud-background p-4">
-                <h3 className="font-mono text-sm font-bold text-hud-accent">Accessible</h3>
-                <p className="font-mono text-xs text-hud-text-secondary">
+              <div className="space-y-2 rounded border border-border bg-background p-4">
+                <h3 className="font-mono tracking-[-0.03em] text-sm">Accessible</h3>
+                <SauceText className="font-mono text-xs text-foreground-secondary">
                   Built with accessibility in mind, including ARIA labels and keyboard navigation.
-                </p>
+                </SauceText>
               </div>
-              <div className="space-y-2 rounded border border-hud-border bg-hud-background p-4">
-                <h3 className="font-mono text-sm font-bold text-hud-accent">TypeScript</h3>
-                <p className="font-mono text-xs text-hud-text-secondary">
+              <div className="space-y-2 rounded border border-border bg-background p-4">
+                <h3 className="font-mono tracking-[-0.03em] text-sm">TypeScript</h3>
+                <SauceText className="font-mono text-xs text-foreground-secondary">
                   Full TypeScript support with comprehensive type definitions for all props.
-                </p>
+                </SauceText>
               </div>
-              <div className="space-y-2 rounded border border-hud-border bg-hud-background p-4">
-                <h3 className="font-mono text-sm font-bold text-hud-accent">Modular</h3>
-                <p className="font-mono text-xs text-hud-text-secondary">
+              <div className="space-y-2 rounded border border-border bg-background p-4">
+                <h3 className="font-mono tracking-[-0.03em] text-sm">Modular</h3>
+                <SauceText className="font-mono text-xs text-foreground-secondary">
                   Composable components that can be easily integrated into any project structure.
-                </p>
+                </SauceText>
               </div>
-              <div className="space-y-2 rounded border border-hud-border bg-hud-background p-4">
-                <h3 className="font-mono text-sm font-bold text-hud-accent">Performance</h3>
-                <p className="font-mono text-xs text-hud-text-secondary">
+              <div className="space-y-2 rounded border border-border bg-background p-4">
+                <h3 className="font-mono tracking-[-0.03em] text-sm">Performance</h3>
+                <SauceText className="font-mono text-xs text-foreground-secondary">
                   Optimized for performance with efficient rendering and minimal re-renders.
-                </p>
+                </SauceText>
               </div>
             </div>
           </motion.section>

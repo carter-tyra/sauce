@@ -275,11 +275,11 @@
     position: absolute;
     top: -1px;
     left: -1px;
-    width: 10px;
-    height: 10px;
-    border-top: 2px solid currentColor;
-    border-left: 2px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
+    width: 4px;
+    height: 4px;
+    border-top: 1px solid currentColor;
+    border-left: 1px solid currentColor;
+    background-color: transparent;
     z-index: 10;
     pointer-events: none;
   }
@@ -305,20 +305,20 @@
   .hud-corner-tr::after {
     content: "";
     position: absolute;
-    top: 1px;
-    right: 1px;
-    width: 8px;
-    height: 8px;
+    top: -1px;
+    right: -1px;
+    width: 4px;
+    height: 4px;
     border-top: 1px solid currentColor;
     border-right: 1px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
+    background-color: transparent;
     z-index: 10;
     pointer-events: none;
   }
 
   /* Bottom-left corner bracket - using a different approach to avoid pseudo-element conflict */
   .hud-corner-bl {
-    --corner-bl-size: 10px;
+    --corner-bl-size: 4px;
   }
   
   p{
@@ -328,55 +328,57 @@
   .hud-corner-bl::before {
     content: "";
     position: absolute;
-    bottom: 1px;
-    left: 1px;
+    bottom: -1px;
+    left: -1px;
     width: var(--corner-bl-size);
     height: var(--corner-bl-size);
+    border-bottom: 1px solid currentColor;
     border-left: 1px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
+    background-color: transparent;
     z-index: 10;
     pointer-events: none;
   }
 
   /* Bottom-right corner bracket - using a different approach to avoid pseudo-element conflict */
   .hud-corner-br {
-    --corner-br-size: 8px;
+    --corner-br-size: 4px;
   }
 
   .hud-corner-br::after {
     content: "";
     position: absolute;
-    bottom: 1px;
-    right: 1px;
+    bottom: -1px;
+    right: -1px;
     width: var(--corner-br-size);
     height: var(--corner-br-size);
+    border-bottom: 1px solid currentColor;
     border-right: 1px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
+    background-color: transparent;
     z-index: 10;
     pointer-events: none;
   }
 
   /* Size variants for corner brackets */
   .hud-corner-sm {
-    --corner-bl-size: 4px;
-    --corner-br-size: 4px;
+    --corner-bl-size: 3px;
+    --corner-br-size: 3px;
   }
 
   .hud-corner-sm.hud-corner-tl::before,
   .hud-corner-sm.hud-corner-tr::after {
-    width: 4px;
-    height: 4px;
+    width: 3px;
+    height: 3px;
   }
 
   .hud-corner-lg {
-    --corner-bl-size: 12px;
-    --corner-br-size: 12px;
+    --corner-bl-size: 6px;
+    --corner-br-size: 6px;
   }
 
   .hud-corner-lg.hud-corner-tl::before,
   .hud-corner-lg.hud-corner-tr::after {
-    width: 12px;
-    height: 12px;
+    width: 6px;
+    height: 6px;
   }
 
   /* Ensure corners work with buttons and cards */
@@ -384,7 +386,50 @@
   button.hud-corner-tr::after,
   button.hud-corner-bl::before,
   button.hud-corner-br::after {
-    border-width: 0.5px;
+    border-width: 1px;
+  }
+
+  /* Shorthand class for all corners using box-shadow technique */
+  .hud-corners {
+    position: relative;
+    --corner-size: 4px;
+    --corner-thickness: 1px;
+  }
+
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: var(--corner-size);
+    height: var(--corner-size);
+    border-style: solid;
+    border-color: currentColor;
+    border-width: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Top-left */
+  .hud-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: var(--corner-thickness);
+    border-left-width: var(--corner-thickness);
+  }
+
+  /* Top-right */
+  .hud-corners::after {
+    top: -1px;
+    right: -1px;
+    border-top-width: var(--corner-thickness);
+    border-right-width: var(--corner-thickness);
+  }
+
+  /* Bottom corners using box-shadow hack */
+  .hud-corners {
+    box-shadow: 
+      inset calc(var(--corner-size) - 1px) calc(-1 * var(--corner-size) + 1px) 0 calc(-1 * var(--corner-size) + var(--corner-thickness)) currentColor,
+      inset calc(-1 * var(--corner-size) + 1px) calc(-1 * var(--corner-size) + 1px) 0 calc(-1 * var(--corner-size) + var(--corner-thickness)) currentColor;
   }
 
 

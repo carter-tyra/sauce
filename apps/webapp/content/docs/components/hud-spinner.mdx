@@ -1,0 +1,55 @@
+---
+title: HUD Spinner
+description: A loading spinner component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="spinner-demo"
+  description="Spinners with different sizes"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-spinner
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-spinner" title="components/ui/hud-spinner.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudSpinner } from "@/components/ui/hud-spinner"
+```
+
+```tsx showLineNumbers
+<HudSpinner size="sm" />
+<HudSpinner />
+<HudSpinner size="lg" />
+```
+

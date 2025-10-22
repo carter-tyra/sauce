@@ -156,30 +156,52 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar {...props}>
       <HudSidebarContent>
         <HudSidebarGroup>
-          <HudSidebarGroupLabel>Table of Contents</HudSidebarGroupLabel>
+          <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            Table of Contents
+          </HudSidebarGroupLabel>
           <HudSidebarGroupContent>
             <HudSidebarMenu>
               {data.navMain.map((item) => (
-                <HudSidebarMenuItem key={item.title}>
-                  <HudSidebarMenuButton asChild>
-                    <a href={item.url} className="font-medium">
+                <HudSidebarMenuItem
+                  key={item.title}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  <HudSidebarMenuButton
+                    asChild
+                    className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                  >
+                    <a
+                      href={item.url}
+                      className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                    >
                       {item.title}
                     </a>
                   </HudSidebarMenuButton>
                   {item.items?.length ? (
-                    <HudSidebarMenuSub>
+                    <HudSidebarMenuSub className="ml-0 border-l-0 px-1.5">
                       {item.items.map((item) => (
-                        <HudSidebarMenuSubItem key={item.title}>
+                        <HudSidebarMenuSubItem
+                          key={item.title}
+                          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                        >
                           <HudSidebarMenuSubButton
                             asChild
                             isActive={item.isActive}
+                            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
                           >
-                            <a href={item.url}>{item.title}</a>
+                            <a
+                              href={item.url}
+                              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                            >
+                              {item.title}
+                            </a>
                           </HudSidebarMenuSubButton>
                         </HudSidebarMenuSubItem>
                       ))}

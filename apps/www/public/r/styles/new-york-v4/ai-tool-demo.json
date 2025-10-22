@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-tool-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-tool"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-tool-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  Tool,\n  ToolContent,\n  ToolHeader,\n  ToolInput,\n  ToolOutput,\n} from \"@/registry/sauce/ui/hud-ai-tool\"\n\nexport default function AiToolDemo() {\n  return (\n    <Tool>\n      <ToolHeader title=\"System Diagnostic\" type=\"code\" state=\"complete\" />\n      <ToolContent>\n        <ToolInput input={{ query: \"Check system status\" }} />\n        <ToolOutput\n          output=\"All systems operational. CPU: 45%, Memory: 62%\"\n          errorText={undefined}\n        />\n      </ToolContent>\n    </Tool>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

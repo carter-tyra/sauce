@@ -1,0 +1,53 @@
+---
+title: HUD Meter
+description: A meter component for displaying values with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="meter-demo"
+  description="Meters showing different values"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-meter
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-meter" title="components/ui/hud-meter.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudMeter } from "@/components/ui/hud-meter"
+```
+
+```tsx showLineNumbers
+<HudMeter value={0.75} label="Power" />
+```
+

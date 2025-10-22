@@ -1,0 +1,99 @@
+---
+title: Tour Guide
+description: An interactive tour guide component with spotlight and tooltip functionality.
+component: true
+---
+
+<ComponentPreview name="tour-guide-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/tour-guide
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-tour-guide" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTourGuide, type TourStep } from "@/components/ui/hud-tour-guide"
+```
+
+```tsx
+const steps: TourStep[] = [
+  {
+    target: "#welcome-button",
+    title: "Welcome",
+    content: "This is the start of your journey",
+    placement: "bottom",
+  },
+  {
+    target: "#main-content",
+    title: "Main Content",
+    content: "Here's where the magic happens",
+    placement: "right",
+  },
+]
+
+<HudTourGuide
+  steps={steps}
+  open={tourOpen}
+  onOpenChange={setTourOpen}
+/>
+```
+
+## Props
+
+### HudTourGuide
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `steps` | `TourStep[]` | - | Array of tour steps |
+| `open` | `boolean` | `false` | Whether the tour is open |
+| `onOpenChange` | `(open: boolean) => void` | - | Callback when open state changes |
+| `onComplete` | `() => void` | - | Callback when tour is completed |
+| `variant` | `"spotlight" \| "tooltip"` | `"spotlight"` | Visual variant of the tour |
+| `showProgress` | `boolean` | `true` | Whether to show step progress |
+| `className` | `string` | - | Additional CSS classes |
+
+### TourStep
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `target` | `string \| HTMLElement \| (() => HTMLElement \| null)` | Target element selector or element |
+| `title` | `string` | Step title |
+| `content` | `ReactNode` | Step content |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` | Tooltip placement |
+| `offset` | `number` | Distance from target element (default: 16) |
+

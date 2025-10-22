@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-vertical-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-timeline"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/timeline-vertical-demo.tsx",
+      "content": "import { HudTimelineVertical } from \"@/registry/sauce/ui/hud-timeline-vertical\"\n\nconst events = [\n  {\n    id: \"1\",\n    title: \"System Initialized\",\n    description: \"All systems operational\",\n    timestamp: \"10:00 AM\",\n  },\n  {\n    id: \"2\",\n    title: \"User Login\",\n    description: \"User authentication successful\",\n    timestamp: \"10:15 AM\",\n  },\n  {\n    id: \"3\",\n    title: \"Data Sync\",\n    description: \"Synchronized 1,234 records\",\n    timestamp: \"10:30 AM\",\n  },\n  {\n    id: \"4\",\n    title: \"Report Generated\",\n    description: \"Monthly report created\",\n    timestamp: \"10:45 AM\",\n  },\n]\n\nexport default function TimelineVerticalDemo() {\n  return <HudTimelineVertical events={events} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

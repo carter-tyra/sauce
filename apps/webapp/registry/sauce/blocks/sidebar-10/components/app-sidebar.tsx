@@ -258,7 +258,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar className="border-r-0" {...props}>
       <HudSidebarHeader>

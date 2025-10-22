@@ -1,0 +1,69 @@
+---
+title: HUD Radar Chart
+description: A radar chart component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="radar-chart-demo"
+  description="A radar chart comparing team statistics"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-radar-chart
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install recharts
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-radar-chart" title="components/ui/hud-radar-chart.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudRadarChart } from "@/components/ui/hud-radar-chart"
+```
+
+```tsx showLineNumbers
+const data = [
+  { name: "Attack", A: 120, B: 110, fullMark: 150 },
+  { name: "Defense", A: 98, B: 130, fullMark: 150 },
+]
+
+const series = [
+  { key: "A", color: "hsl(var(--chart-1))", name: "Team A", dataKey: "A" },
+  { key: "B", color: "hsl(var(--chart-2))", name: "Team B", dataKey: "B" },
+]
+
+<HudRadarChart data={data} series={series} />
+```
+

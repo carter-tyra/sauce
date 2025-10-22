@@ -37,8 +37,8 @@ export function FieldHear() {
         <form>
           <FieldGroup>
             <FieldSet className="gap-4">
-              <FieldLegend className="text-[11px] font-mono uppercase">How did you hear about us?</FieldLegend>
-              <FieldDescription className="line-clamp-1">
+              <FieldLegend className="text-primary/90 font-mono tracking-[-0.03em] text-xs">How did you hear about us?</FieldLegend>
+              <FieldDescription className="line-clamp-1 text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 Select the option that best describes how you heard about us.
               </FieldDescription>
               <FieldGroup className="flex flex-row flex-wrap gap-2">
@@ -46,11 +46,11 @@ export function FieldHear() {
                   <FieldLabel
                     htmlFor={option.value}
                     key={option.value}
-                    className="!w-fit text-[10px] font-mono uppercase tracking-[-0.03em]"
+                    className="!w-fit text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]"
                   >
                     <Field
                       orientation="horizontal"
-                      className="gap-1.5 overflow-hidden !px-3 !py-1.5 transition-all duration-100 ease-linear group-has-data-[state=checked]/field-label:!px-2 "
+                      className="gap-1.5 overflow-hidden !px-3 !py-1.5 transition-all duration-100 ease-linear group-has-data-[state=checked]/field-label:!px-2 bg-accent border border-border"
                     >
                       <HudCheckbox
                         value={option.value}
@@ -58,7 +58,7 @@ export function FieldHear() {
                         defaultChecked={option.value === "social-media"}
                         className="-ml-6 -translate-x-1 transition-all duration-100 ease-linear data-[state=checked]:ml-0 data-[state=checked]:translate-x-0"
                       />
-                      <FieldTitle className="text-[10px] font-mono uppercase tracking-[-0.03em]">{option.label}</FieldTitle>
+                      <FieldTitle className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-accent border border-border">{option.label}</FieldTitle>
                     </Field>
                   </FieldLabel>
                 ))}

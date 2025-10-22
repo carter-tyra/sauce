@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radar-chart-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-radar-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/radar-chart-demo.tsx",
+      "content": "import { HudRadarChart } from \"@/registry/sauce/ui/hud-radar-chart\"\n\nconst data = [\n  { subject: \"Sales\", A: 120, B: 110 },\n  { subject: \"Marketing\", A: 98, B: 130 },\n  { subject: \"Development\", A: 86, B: 130 },\n  { subject: \"Support\", A: 99, B: 100 },\n  { subject: \"IT\", A: 85, B: 90 },\n  { subject: \"Admin\", A: 65, B: 85 },\n]\n\nconst series = [\n  { key: \"A\", color: \"hsl(var(--chart-1))\", name: \"Team A\", dataKey: \"A\" },\n  { key: \"B\", color: \"hsl(var(--chart-2))\", name: \"Team B\", dataKey: \"B\" },\n]\n\nexport default function RadarChartDemo() {\n  return (\n    <HudRadarChart\n      data={data}\n      series={series}\n      angleKey=\"subject\"\n      size={400}\n      showGrid\n      showAxes\n      showTooltip\n      animated\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

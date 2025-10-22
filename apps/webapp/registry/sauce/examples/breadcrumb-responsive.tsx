@@ -50,25 +50,36 @@ export default function BreadcrumbResponsive() {
       <HudBreadcrumbList>
         <HudBreadcrumbItem>
           <HudBreadcrumbLink asChild>
-            <Link href={items[0].href ?? "/"}>{items[0].label}</Link>
+            <Link
+              href={items[0].href ?? "/"}
+              className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]"
+            >
+              {items[0].label}
+            </Link>
           </HudBreadcrumbLink>
         </HudBreadcrumbItem>
-        <HudBreadcrumbSeparator />
+        <HudBreadcrumbSeparator className="text-foreground-secondary" />
         {items.length > ITEMS_TO_DISPLAY ? (
           <>
             <HudBreadcrumbItem>
               {isDesktop ? (
                 <HudDropdownMenu open={open} onOpenChange={setOpen}>
                   <HudDropdownMenuTrigger
-                    className="flex items-center gap-1"
+                    className="text-foreground-secondary flex items-center gap-1 font-mono text-xs tracking-[-0.03em]"
                     aria-label="Toggle menu"
                   >
-                    <HudBreadcrumbEllipsis className="size-4" />
+                    <HudBreadcrumbEllipsis className="text-foreground-secondary size-4" />
                   </HudDropdownMenuTrigger>
                   <HudDropdownMenuContent align="start">
                     {items.slice(1, -2).map((item, index) => (
-                      <HudDropdownMenuItem key={index}>
-                        <Link href={item.href ? item.href : "#"}>
+                      <HudDropdownMenuItem
+                        key={index}
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
+                        <Link
+                          href={item.href ? item.href : "#"}
+                          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                        >
                           {item.label}
                         </Link>
                       </HudDropdownMenuItem>
@@ -78,13 +89,17 @@ export default function BreadcrumbResponsive() {
               ) : (
                 <HudDrawer open={open} onOpenChange={setOpen}>
                   <HudDrawerTrigger aria-label="Toggle Menu">
-                    <HudBreadcrumbEllipsis className="h-4 w-4" />
+                    <HudBreadcrumbEllipsis className="text-foreground-secondary h-4 w-4" />
                   </HudDrawerTrigger>
                   <HudDrawerContent>
                     <HudDrawerHeader className="text-left">
-                      <HudDrawerTitle>Navigate to</HudDrawerTitle>
-                      <HudDrawerDescription>
+                      <HudDrawerTitle className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                        Navigate to
+                      </HudDrawerTitle>
+                      <HudDrawerDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                         HudSelect a page to navigate to.
+                        className="text-foreground-secondary font-mono
+                        tracking-[-0.03em] text-xs"
                       </HudDrawerDescription>
                     </HudDrawerHeader>
                     <div className="grid gap-1 px-4">
@@ -92,7 +107,7 @@ export default function BreadcrumbResponsive() {
                         <Link
                           key={index}
                           href={item.href ? item.href : "#"}
-                          className="py-1 text-sm"
+                          className="text-foreground-secondary py-1 font-mono text-xs tracking-[-0.03em]"
                         >
                           {item.label}
                         </Link>
@@ -100,30 +115,43 @@ export default function BreadcrumbResponsive() {
                     </div>
                     <HudDrawerFooter className="pt-4">
                       <HudDrawerClose asChild>
-                        <HudButton variant="outline">Close</HudButton>
+                        <HudButton
+                          variant="outline"
+                          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                        >
+                          Close
+                        </HudButton>
                       </HudDrawerClose>
                     </HudDrawerFooter>
                   </HudDrawerContent>
                 </HudDrawer>
               )}
             </HudBreadcrumbItem>
-            <HudBreadcrumbSeparator />
+            <HudBreadcrumbSeparator className="text-foreground-secondary" />
           </>
         ) : null}
         {items.slice(-ITEMS_TO_DISPLAY + 1).map((item, index) => (
-          <HudBreadcrumbItem key={index}>
+          <HudBreadcrumbItem
+            key={index}
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
             {item.href ? (
               <>
                 <HudBreadcrumbLink
                   asChild
-                  className="max-w-20 truncate md:max-w-none"
+                  className="text-foreground-secondary max-w-20 truncate font-mono text-xs tracking-[-0.03em] md:max-w-none"
                 >
-                  <Link href={item.href}>{item.label}</Link>
+                  <Link
+                    href={item.href}
+                    className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]"
+                  >
+                    {item.label}
+                  </Link>
                 </HudBreadcrumbLink>
-                <HudBreadcrumbSeparator />
+                <HudBreadcrumbSeparator className="text-foreground-secondary" />
               </>
             ) : (
-              <HudBreadcrumbPage className="max-w-20 truncate md:max-w-none">
+              <HudBreadcrumbPage className="text-foreground-secondary max-w-20 truncate font-mono text-xs tracking-[-0.03em] md:max-w-none">
                 {item.label}
               </HudBreadcrumbPage>
             )}

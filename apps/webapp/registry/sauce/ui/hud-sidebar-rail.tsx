@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
+import { AnimatePresence, motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
-import { motion, AnimatePresence } from "motion/react"
 
 export interface RailItem {
   id: string
@@ -14,7 +15,8 @@ export interface RailItem {
   onClick?: () => void
 }
 
-export interface HudSidebarRailProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HudSidebarRailProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   items: RailItem[]
   header?: React.ReactNode
   footer?: React.ReactNode
@@ -43,7 +45,7 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
       glow = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     const [expanded, setExpanded] = React.useState(false)
     const [hoveredItem, setHoveredItem] = React.useState<string | null>(null)
@@ -54,19 +56,19 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
         onMouseEnter={() => expandable && setExpanded(true)}
         onMouseLeave={() => expandable && setExpanded(false)}
         className={cn(
-          "h-full border-r-2 border-hud-border bg-hud-bg relative",
+          "border-hud-border bg-hud-bg relative h-full border-r-2",
           "transition-all duration-300",
           expanded ? expandedWidthClasses[expandedWidth] : "w-16",
           corners && "hud-corners",
           glow && "shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-          className,
+          className
         )}
         {...props}
       >
-        <div className="flex flex-col h-full">
+        <div className="flex h-full flex-col">
           {/* Header */}
           {header && (
-            <div className="p-4 border-b-2 border-hud-border min-h-[64px] flex items-center">
+            <div className="border-hud-border flex min-h-[64px] items-center border-b-2 p-4">
               <AnimatePresence mode="wait">
                 {expanded ? (
                   <motion.div
@@ -86,10 +88,10 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="w-full flex justify-center"
+                    className="flex w-full justify-center"
                   >
-                    <div className="w-8 h-8 border-2 border-hud-accent bg-hud-accent/10 flex items-center justify-center">
-                      <div className="w-3 h-3 bg-hud-accent" />
+                    <div className="border-hud-accent bg-hud-accent/10 flex h-8 w-8 items-center justify-center border-2">
+                      <div className="bg-hud-accent h-3 w-3" />
                     </div>
                   </motion.div>
                 )}
@@ -110,29 +112,31 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
                   <button
                     onClick={item.onClick}
                     className={cn(
-                      "w-full flex items-center gap-3 px-3 py-3 text-sm font-mono",
+                      "flex w-full items-center gap-3 px-3 py-3 font-mono text-sm",
                       "border-2 border-transparent transition-all duration-200",
                       item.active
                         ? "text-hud-accent border-hud-accent bg-hud-accent/5"
                         : "text-hud-text-secondary hover:text-hud-text hover:border-hud-border",
-                      !expanded && "justify-center",
+                      !expanded && "justify-center"
                     )}
                   >
-                    <span className="flex-shrink-0 relative">
+                    <span className="relative flex-shrink-0">
                       {item.icon}
                       {item.badge && !expanded && (
-                        <span className="absolute -top-1 -right-1 w-2 h-2 bg-hud-accent rounded-full" />
+                        <span className="bg-hud-accent absolute -top-1 -right-1 h-2 w-2 rounded-full" />
                       )}
                     </span>
                     {expanded && (
                       <motion.div
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        className="flex items-center gap-2 flex-1"
+                        className="flex flex-1 items-center gap-2"
                       >
-                        <span className="uppercase tracking-wider truncate">{item.label}</span>
+                        <span className="truncate tracking-wider uppercase">
+                          {item.label}
+                        </span>
                         {item.badge && (
-                          <span className="px-1.5 py-0.5 text-[9px] font-mono bg-hud-accent/20 text-hud-accent border border-hud-accent/30">
+                          <span className="bg-hud-accent/20 text-hud-accent border-hud-accent/30 border px-1.5 py-0.5 font-mono text-[9px]">
                             {item.badge}
                           </span>
                         )}
@@ -147,16 +151,16 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: -10 }}
                       className={cn(
-                        "absolute left-full top-0 ml-2 z-50",
-                        "px-3 py-2 bg-hud-bg border-2 border-hud-border",
-                        "text-sm font-mono text-hud-text whitespace-nowrap",
+                        "absolute top-0 left-full z-50 ml-2",
+                        "bg-hud-bg border-hud-border border-2 px-3 py-2",
+                        "text-hud-text font-mono text-sm whitespace-nowrap",
                         "pointer-events-none",
-                        corners && "hud-corners",
+                        corners && "hud-corners"
                       )}
                     >
                       {item.label}
                       {item.badge && (
-                        <span className="ml-2 px-1.5 py-0.5 text-[9px] bg-hud-accent/20 text-hud-accent border border-hud-accent/30">
+                        <span className="bg-hud-accent/20 text-hud-accent border-hud-accent/30 ml-2 border px-1.5 py-0.5 text-[9px]">
                           {item.badge}
                         </span>
                       )}
@@ -169,7 +173,7 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
 
           {/* Footer */}
           {footer && (
-            <div className="p-4 border-t-2 border-hud-border">
+            <div className="border-hud-border border-t-2 p-4">
               <AnimatePresence mode="wait">
                 {expanded ? (
                   <motion.div
@@ -190,7 +194,7 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
                     transition={{ duration: 0.2 }}
                     className="flex justify-center"
                   >
-                    <div className="w-8 h-8 rounded-full border-2 border-hud-border bg-hud-accent/10" />
+                    <div className="border-hud-border bg-hud-accent/10 h-8 w-8 rounded-full border-2" />
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -199,7 +203,7 @@ const HudSidebarRail = React.forwardRef<HTMLDivElement, HudSidebarRailProps>(
         </div>
       </aside>
     )
-  },
+  }
 )
 
 HudSidebarRail.displayName = "HudSidebarRail"

@@ -201,7 +201,7 @@ export default function SettingsPage() {
               </form>
             </HudCardContent>
             <HudCardFooter className="border-t">
-              <HudButton type="submit" form="form-account" variant="secondary">
+              <HudButton type="submit" form="form-account" variant="default" className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs hover:text-foreground-secondary">
                 Save changes
               </HudButton>
             </HudCardFooter>
@@ -273,7 +273,8 @@ export default function SettingsPage() {
               <HudButton
                 type="submit"
                 form="form-notifications"
-                variant="secondary"
+                variant="default"
+                className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs hover:text-foreground-secondary"
               >
                 Save changes
               </HudButton>
@@ -345,14 +346,14 @@ export default function SettingsPage() {
               </form>
             </HudCardContent>
             <HudCardFooter className="border-t">
-              <HudButton type="submit" form="form-security" variant="secondary">
+              <HudButton type="submit" form="form-security" variant="default" className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs hover:text-foreground-secondary">
                 Save changes
               </HudButton>
             </HudCardFooter>
           </HudCard>
           <HudCard>
             <HudCardHeader>
-              <HudCardTitle>Login History</HudCardTitle>
+              <HudCardTitle className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Login History</HudCardTitle>
               <HudCardDescription>
                 Recent login activities on your account.
               </HudCardDescription>
@@ -361,32 +362,32 @@ export default function SettingsPage() {
               <HudTable>
                 <HudTableHeader>
                   <HudTableRow>
-                    <HudTableHead>Date</HudTableHead>
+                    <HudTableHead className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Date</HudTableHead>
                     <HudTableHead className="hidden @md/page:table-cell">
                       IP
                     </HudTableHead>
-                    <HudTableHead>Location</HudTableHead>
+                    <HudTableHead className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Location</HudTableHead>
                   </HudTableRow>
                 </HudTableHeader>
                 <HudTableBody>
                   {loginHistory.map((login) => (
                     <HudTableRow key={login.date}>
-                      <HudTableCell>
+                      <HudTableCell className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                         <div className="flex flex-col gap-1">
                           {new Date(login.date).toLocaleDateString("en-US", {
                             year: "numeric",
                             month: "long",
                             day: "numeric",
                           })}
-                          <span className="flex @md/page:hidden">
+                          <span className="flex @md/page:hidden font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                             {login.ip}
                           </span>
                         </div>
                       </HudTableCell>
                       <HudTableCell className="hidden @md/page:table-cell">
-                        {login.ip}
+                        <span className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{login.ip}</span>
                       </HudTableCell>
-                      <HudTableCell>{login.location}</HudTableCell>
+                      <HudTableCell className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{login.location}</HudTableCell>
                     </HudTableRow>
                   ))}
                 </HudTableBody>
@@ -395,16 +396,16 @@ export default function SettingsPage() {
           </HudCard>
           <HudCard>
             <HudCardHeader>
-              <HudCardTitle>Active Sessions</HudCardTitle>
-              <HudCardDescription>
+              <HudCardTitle className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Active Sessions</HudCardTitle>
+              <HudCardDescription className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                 Current active sessions on your account.
               </HudCardDescription>
               <HudCardAction>
-                <HudButton variant="outline" size="sm">
-                  <span className="hidden @md/card-header:block">
+                <HudButton variant="outline" size="sm" className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs hover:text-foreground-secondary">
+                  <span className="hidden @md/card-header:block font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                     Manage Sessions
                   </span>
-                  <span className="block @md/card-header:hidden">Manage</span>
+                  <span className="block @md/card-header:hidden font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Manage</span>
                 </HudButton>
               </HudCardAction>
             </HudCardHeader>
@@ -412,17 +413,17 @@ export default function SettingsPage() {
               <HudTable>
                 <HudTableHeader>
                   <HudTableRow>
-                    <HudTableHead>Device</HudTableHead>
-                    <HudTableHead>Browser</HudTableHead>
-                    <HudTableHead>OS</HudTableHead>
+                    <HudTableHead className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Device</HudTableHead>
+                    <HudTableHead className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Browser</HudTableHead>
+                    <HudTableHead className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">OS</HudTableHead>
                   </HudTableRow>
                 </HudTableHeader>
                 <HudTableBody>
                   {activeSessions.map((session) => (
                     <HudTableRow key={session.device}>
-                      <HudTableCell>{session.device}</HudTableCell>
-                      <HudTableCell>{session.browser}</HudTableCell>
-                      <HudTableCell>{session.os}</HudTableCell>
+                      <HudTableCell className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{session.device}</HudTableCell>
+                      <HudTableCell className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{session.browser}</HudTableCell>
+                      <HudTableCell className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{session.os}</HudTableCell>
                     </HudTableRow>
                   ))}
                 </HudTableBody>

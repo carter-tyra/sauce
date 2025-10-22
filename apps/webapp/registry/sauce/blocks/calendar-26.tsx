@@ -27,7 +27,10 @@ export default function Calendar26() {
     <div className="flex w-full max-w-64 min-w-0 flex-col gap-6">
       <div className="flex gap-4">
         <div className="flex flex-1 flex-col gap-3">
-          <HudLabel htmlFor="date-from" className="px-1">
+          <HudLabel
+            htmlFor="date-from"
+            className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+          >
             Check-in
           </HudLabel>
           <HudPopover open={openFrom} onOpenChange={setOpenFrom}>
@@ -35,7 +38,7 @@ export default function Calendar26() {
               <HudButton
                 variant="outline"
                 id="date-from"
-                className="w-full justify-between font-normal"
+                className="text-foreground-secondary w-full justify-between font-mono text-xs font-normal tracking-[-0.03em]"
               >
                 {dateFrom
                   ? dateFrom.toLocaleDateString("en-US", {
@@ -44,7 +47,7 @@ export default function Calendar26() {
                       year: "numeric",
                     })
                   : "Select date"}
-                <ChevronDownIcon />
+                <ChevronDownIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
               </HudButton>
             </HudPopoverTrigger>
             <HudPopoverContent
@@ -59,12 +62,16 @@ export default function Calendar26() {
                   setDateFrom(date)
                   setOpenFrom(false)
                 }}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
               />
             </HudPopoverContent>
           </HudPopover>
         </div>
         <div className="flex flex-col gap-3">
-          <HudLabel htmlFor="time-from" className="invisible px-1">
+          <HudLabel
+            htmlFor="time-from"
+            className="text-foreground-secondary invisible px-1 font-mono text-xs tracking-[-0.03em]"
+          >
             From
           </HudLabel>
           <HudInput
@@ -78,7 +85,10 @@ export default function Calendar26() {
       </div>
       <div className="flex gap-4">
         <div className="flex flex-1 flex-col gap-3">
-          <HudLabel htmlFor="date-to" className="px-1">
+          <HudLabel
+            htmlFor="date-to"
+            className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+          >
             Check-out
           </HudLabel>
           <HudPopover open={openTo} onOpenChange={setOpenTo}>
@@ -86,7 +96,7 @@ export default function Calendar26() {
               <HudButton
                 variant="outline"
                 id="date-to"
-                className="w-full justify-between font-normal"
+                className="text-foreground-secondary w-full justify-between font-mono text-xs font-normal tracking-[-0.03em]"
               >
                 {dateTo
                   ? dateTo.toLocaleDateString("en-US", {
@@ -95,7 +105,7 @@ export default function Calendar26() {
                       year: "numeric",
                     })
                   : "Select date"}
-                <ChevronDownIcon />
+                <ChevronDownIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
               </HudButton>
             </HudPopoverTrigger>
             <HudPopoverContent
@@ -111,12 +121,16 @@ export default function Calendar26() {
                   setOpenTo(false)
                 }}
                 disabled={dateFrom && { before: dateFrom }}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
               />
             </HudPopoverContent>
           </HudPopover>
         </div>
         <div className="flex flex-col gap-3">
-          <HudLabel htmlFor="time-to" className="invisible px-1">
+          <HudLabel
+            htmlFor="time-to"
+            className="text-foreground-secondary invisible px-1 font-mono text-xs tracking-[-0.03em]"
+          >
             To
           </HudLabel>
           <HudInput

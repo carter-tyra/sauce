@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternDemo() {\n  return (\n    <div className=\"grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4\">\n      <HudPattern\n        variant=\"wireframe-sphere\"\n        size=\"md\"\n        color=\"cyan\"\n        animated\n        patternId=\"01\"\n      />\n      <HudPattern\n        variant=\"wireframe-torus\"\n        size=\"md\"\n        color=\"green\"\n        glow\n        patternId=\"02\"\n      />\n      <HudPattern\n        variant=\"checkered-wave\"\n        size=\"md\"\n        color=\"red\"\n        animated\n        patternId=\"03\"\n      />\n      <HudPattern\n        variant=\"spiral-vortex\"\n        size=\"md\"\n        color=\"yellow\"\n        glow\n        patternId=\"04\"\n      />\n      <HudPattern\n        variant=\"grid-cube\"\n        size=\"md\"\n        color=\"white\"\n        animated\n        patternId=\"05\"\n      />\n      <HudPattern\n        variant=\"radial-circles\"\n        size=\"md\"\n        color=\"cyan\"\n        glow\n        patternId=\"06\"\n      />\n      <HudPattern\n        variant=\"perspective-grid\"\n        size=\"md\"\n        color=\"green\"\n        animated\n        patternId=\"07\"\n      />\n      <HudPattern variant=\"wave-grid\" size=\"md\" color=\"red\" patternId=\"08\" />\n      <HudPattern\n        variant=\"checkered-flat\"\n        size=\"md\"\n        color=\"yellow\"\n        patternId=\"09\"\n      />\n      <HudPattern\n        variant=\"wireframe-cone\"\n        size=\"md\"\n        color=\"white\"\n        animated\n        patternId=\"10\"\n      />\n      <HudPattern\n        variant=\"spiral-tunnel\"\n        size=\"md\"\n        color=\"cyan\"\n        glow\n        patternId=\"11\"\n      />\n      <HudPattern\n        variant=\"grid-pyramid\"\n        size=\"md\"\n        color=\"green\"\n        patternId=\"12\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

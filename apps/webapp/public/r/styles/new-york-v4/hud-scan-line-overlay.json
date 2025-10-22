@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-scan-line-overlay",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-scan-line-overlay.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface HudScanLineOverlayProps extends React.HTMLAttributes<HTMLDivElement> {\n  speed?: number\n  intensity?: \"low\" | \"medium\" | \"high\"\n  showVignette?: boolean\n  showNoise?: boolean\n}\n\nexport function HudScanLineOverlay({\n  className,\n  speed = 5,\n  intensity = \"medium\",\n  showVignette = true,\n  showNoise = false,\n  children,\n  ...props\n}: HudScanLineOverlayProps) {\n  const lineOpacity =\n    intensity === \"low\" ? 0.02 : intensity === \"medium\" ? 0.05 : 0.1\n  const distortion = intensity === \"low\" ? 0.5 : intensity === \"medium\" ? 1 : 2\n\n  return (\n    <div className={cn(\"relative overflow-hidden\", className)} {...props}>\n      {children}\n\n      {/* Scan lines */}\n      <div\n        className=\"pointer-events-none absolute inset-0 bg-repeat\"\n        style={{\n          backgroundImage: `linear-gradient(rgba(255, 255, 255, ${lineOpacity}) 1px, transparent 1px)`,\n          backgroundSize: \"100% 4px\",\n          animation: `scanline ${speed}s linear infinite`,\n        }}\n      />\n\n      {/* Vignette */}\n      {showVignette && (\n        <div\n          className=\"pointer-events-none absolute inset-0\"\n          style={{\n            background:\n              \"radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%)\",\n          }}\n        />\n      )}\n\n      {/* Noise texture */}\n      {showNoise && (\n        <div\n          className=\"pointer-events-none absolute inset-0 opacity-5\"\n          style={{\n            backgroundImage: `url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E\")`,\n          }}\n        />\n      )}\n\n      <style jsx>{`\n        @keyframes scanline {\n          0% {\n            transform: translateY(0);\n          }\n          100% {\n            transform: translateY(4px);\n          }\n        }\n      `}</style>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

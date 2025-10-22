@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "geometric-morph-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-geometric-morph"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/geometric-morph-demo.tsx",
+      "content": "import { HudGeometricMorph } from \"@/registry/sauce/ui/hud-geometric-morph\"\n\nexport default function GeometricMorphDemo() {\n  return (\n    <div className=\"flex gap-4\">\n      <HudGeometricMorph size={200} shapes={6} speed={0.01} complexity={3} />\n      <HudGeometricMorph size={200} shapes={8} speed={0.02} complexity={5} />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-dotted-background",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-dotted-background.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudDottedBackgroundProps {\n  className?: string\n  color?: string\n  density?: \"dense\" | \"normal\" | \"sparse\"\n}\n\nconst HudDottedBackground: React.FC<HudDottedBackgroundProps> = ({\n  className,\n  color,\n  density = \"normal\",\n}) => {\n  return (\n    <div className={cn(\"relative\", className)}>\n      <div\n        className={`absolute inset-0 bg-[radial-gradient(circle_at_${density === \"dense\" ? \"1px_1px\" : density === \"normal\" ? \"2px_2px\" : \"4px_4px\"},_${color}_1px,transparent_0)]`}\n      />\n    </div>\n  )\n}\n\nHudDottedBackground.displayName = \"HudDottedBackground\"\n\nexport { HudDottedBackground }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

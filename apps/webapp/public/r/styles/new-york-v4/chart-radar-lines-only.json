@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-radar-lines-only",
+  "type": "registry:block",
+  "registryDependencies": [
+    "hud-card",
+    "hud-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/charts/chart-radar-lines-only.tsx",
+      "content": "\"use client\"\n\nimport { TrendingUp } from \"lucide-react\"\nimport { PolarAngleAxis, PolarGrid, Radar, RadarChart } from \"recharts\"\n\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardDescription,\n  HudCardFooter,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudChartConfig,\n  HudChartContainer,\n  HudChartTooltip,\n  HudChartTooltipContent,\n} from \"@/registry/sauce/ui/hud-chart\"\n\nexport const description = \"A radar chart with lines only\"\n\nconst hudChartData = [\n  { month: \"January\", desktop: 186, mobile: 160 },\n  { month: \"February\", desktop: 185, mobile: 170 },\n  { month: \"March\", desktop: 207, mobile: 180 },\n  { month: \"April\", desktop: 173, mobile: 160 },\n  { month: \"May\", desktop: 160, mobile: 190 },\n  { month: \"June\", desktop: 174, mobile: 204 },\n]\n\nconst hudChartConfig = {\n  desktop: {\n    label: \"Desktop\",\n    color: \"var(--chart-1)\",\n  },\n  mobile: {\n    label: \"Mobile\",\n    color: \"var(--chart-2)\",\n  },\n} satisfies HudChartConfig\n\nexport function HudChartRadarLinesOnly() {\n  return (\n    <HudCard>\n      <HudCardHeader className=\"items-center pb-4\">\n        <HudCardTitle>Radar Chart - Lines Only</HudCardTitle>\n        <HudCardDescription>\n          Showing total visitors for the last 6 months\n        </HudCardDescription>\n      </HudCardHeader>\n      <HudCardContent className=\"pb-0\">\n        <HudChartContainer\n          config={hudChartConfig}\n          className=\"mx-auto aspect-square max-h-[250px]\"\n        >\n          <RadarChart data={hudChartData}>\n            <HudChartTooltip\n              cursor={false}\n              content={<HudChartTooltipContent indicator=\"line\" />}\n            />\n            <PolarAngleAxis dataKey=\"month\" />\n            <PolarGrid radialLines={false} />\n            <Radar\n              dataKey=\"desktop\"\n              fill=\"var(--color-desktop)\"\n              fillOpacity={0}\n              stroke=\"var(--color-desktop)\"\n              strokeWidth={2}\n            />\n            <Radar\n              dataKey=\"mobile\"\n              fill=\"var(--color-mobile)\"\n              fillOpacity={0}\n              stroke=\"var(--color-mobile)\"\n              strokeWidth={2}\n            />\n          </RadarChart>\n        </HudChartContainer>\n      </HudCardContent>\n      <HudCardFooter className=\"flex-col gap-2 text-sm\">\n        <div className=\"flex items-center gap-2 leading-none font-medium\">\n          Trending up by 5.2% this month <TrendingUp className=\"h-4 w-4\" />\n        </div>\n        <div className=\"text-muted-foreground flex items-center gap-2 leading-none\">\n          January - June 2024\n        </div>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ],
+  "categories": [
+    "charts",
+    "charts-radar"
+  ]
+}

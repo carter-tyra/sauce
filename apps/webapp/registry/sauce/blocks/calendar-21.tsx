@@ -3,7 +3,10 @@
 import * as React from "react"
 import { DateRange } from "react-day-picker"
 
-import { HudCalendar, HudCalendarDayButton } from "@/registry/sauce/ui/hud-calendar"
+import {
+  HudCalendar,
+  HudCalendarDayButton,
+} from "@/registry/sauce/ui/hud-calendar"
 
 export default function Calendar21() {
   const [range, setRange] = React.useState<DateRange | undefined>({
@@ -19,7 +22,7 @@ export default function Calendar21() {
       onSelect={setRange}
       numberOfMonths={1}
       captionLayout="dropdown"
-      className="rounded-lg border shadow-sm [--cell-size:--spacing(11)] md:[--cell-size:--spacing(13)]"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm [--cell-size:--spacing(11)] md:[--cell-size:--spacing(13)]"
       formatters={{
         formatMonthDropdown: (date) => {
           return date.toLocaleString("default", { month: "long" })
@@ -32,7 +35,11 @@ export default function Calendar21() {
           return (
             <HudCalendarDayButton day={day} modifiers={modifiers} {...props}>
               {children}
-              {!modifiers.outside && <span>{isWeekend ? "$220" : "$100"}</span>}
+              {!modifiers.outside && (
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {isWeekend ? "$220" : "$100"}
+                </span>
+              )}
             </HudCalendarDayButton>
           )
         },

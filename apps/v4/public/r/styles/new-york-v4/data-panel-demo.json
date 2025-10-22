@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-panel-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-data-panel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/data-panel-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudDataPanel } from \"@/registry/sauce/ui/hud-data-panel\"\n\nconst fields = [\n  { label: \"CPU\", value: \"45%\", status: \"normal\" as const },\n  {\n    label: \"Memory\",\n    value: \"2.4 GB\",\n    unit: \"of 8 GB\",\n    status: \"normal\" as const,\n  },\n  {\n    label: \"Disk\",\n    value: \"156 GB\",\n    unit: \"of 512 GB\",\n    status: \"warning\" as const,\n  },\n  { label: \"Network\", value: \"1.2 Mbps\", status: \"normal\" as const },\n  { label: \"Temperature\", value: \"72°F\", status: \"critical\" as const },\n  { label: \"Uptime\", value: \"15d 4h\", status: \"success\" as const },\n]\n\nexport default function DataPanelDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudDataPanel title=\"System Status\" fields={fields} columns={2} />\n      <HudDataPanel fields={fields.slice(0, 3)} columns={3} compact />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

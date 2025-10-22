@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts"
+import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts"
+
 import { cn } from "@/lib/utils"
 
 export interface HudDonutChartDataItem {
@@ -11,7 +12,8 @@ export interface HudDonutChartDataItem {
   pattern?: "solid" | "striped" | "dotted"
 }
 
-export interface HudDonutChartProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HudDonutChartProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   data: HudDonutChartDataItem[]
   size?: number
   innerRadius?: number
@@ -40,7 +42,7 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
       glow = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     const total = data.reduce((sum, item) => sum + item.value, 0)
 
@@ -53,7 +55,12 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
 
     return (
       <div ref={ref} className={cn("relative", className)} {...props}>
-        <div className={cn("relative bg-hud-bg border border-hud-border p-4", corners && "hud-corners")}>
+        <div
+          className={cn(
+            "bg-hud-bg border-hud-border relative border p-4",
+            corners && "hud-corners"
+          )}
+        >
           <div className="flex items-center gap-4">
             {/* Chart */}
             <div className="relative" style={{ width: size, height: size }}>
@@ -79,12 +86,19 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
                     paddingAngle={2}
                     dataKey="value"
                     isAnimationActive={animated}
-                    style={glow ? { filter: "drop-shadow(0 0 8px currentColor)" } : undefined}
+                    style={
+                      glow
+                        ? { filter: "drop-shadow(0 0 8px currentColor)" }
+                        : undefined
+                    }
                   >
                     {data.map((entry, index) => (
                       <Cell
                         key={`cell-${index}`}
-                        fill={entry.color || defaultColors[index % defaultColors.length]}
+                        fill={
+                          entry.color ||
+                          defaultColors[index % defaultColors.length]
+                        }
                         style={
                           entry.pattern === "striped"
                             ? {
@@ -110,11 +124,19 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
                           <rect
                             width="4"
                             height="8"
-                            fill={entry.color || defaultColors[index % defaultColors.length]}
+                            fill={
+                              entry.color ||
+                              defaultColors[index % defaultColors.length]
+                            }
                           />
-                          <rect x="4" width="4" height="8" fill="rgba(0,0,0,0.3)" />
+                          <rect
+                            x="4"
+                            width="4"
+                            height="8"
+                            fill="rgba(0,0,0,0.3)"
+                          />
                         </pattern>
-                      ) : null,
+                      ) : null
                     )}
                   </defs>
                 </PieChart>
@@ -122,9 +144,13 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
 
               {/* Center total */}
               {showTotal && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <div className="text-2xl font-bold font-mono">{total.toLocaleString()}</div>
-                  <div className="text-[10px] font-mono text-hud-text-secondary uppercase">Total</div>
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+                  <div className="font-mono text-2xl font-bold">
+                    {total.toLocaleString()}
+                  </div>
+                  <div className="text-hud-text-secondary font-mono text-[10px] uppercase">
+                    Total
+                  </div>
                 </div>
               )}
             </div>
@@ -133,21 +159,28 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
             {showLegend && (
               <div className="flex-1 space-y-2">
                 {data.map((item, index) => (
-                  <div key={index} className="flex items-center justify-between gap-3">
+                  <div
+                    key={index}
+                    className="flex items-center justify-between gap-3"
+                  >
                     <div className="flex items-center gap-2">
                       <div
-                        className="w-3 h-3 rounded-sm flex-shrink-0"
+                        className="h-3 w-3 flex-shrink-0 rounded-sm"
                         style={{
-                          backgroundColor: item.color || defaultColors[index % defaultColors.length],
+                          backgroundColor:
+                            item.color ||
+                            defaultColors[index % defaultColors.length],
                           backgroundImage:
                             item.pattern === "striped"
                               ? `repeating-linear-gradient(45deg, ${item.color || defaultColors[index % defaultColors.length]}, ${item.color || defaultColors[index % defaultColors.length]} 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px)`
                               : undefined,
                         }}
                       />
-                      <span className="text-xs font-mono text-hud-text">{item.name}</span>
+                      <span className="text-hud-text font-mono text-xs">
+                        {item.name}
+                      </span>
                     </div>
-                    <span className="text-xs font-mono text-hud-text-secondary font-bold">
+                    <span className="text-hud-text-secondary font-mono text-xs font-bold">
                       {item.value.toLocaleString()}
                     </span>
                   </div>
@@ -158,7 +191,7 @@ const HudDonutChart = React.forwardRef<HTMLDivElement, HudDonutChartProps>(
         </div>
       </div>
     )
-  },
+  }
 )
 HudDonutChart.displayName = "HudDonutChart"
 

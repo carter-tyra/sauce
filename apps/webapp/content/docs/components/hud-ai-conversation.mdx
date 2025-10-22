@@ -1,0 +1,55 @@
+---
+title: HUD AI Conversation
+description: A conversation container component for managing AI chat threads with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-conversation-demo"
+  description="AI conversation container"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-conversation
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-conversation" title="components/ui/hud-ai-conversation.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudConversation, HudConversationContent } from "@/components/ui/hud-ai-conversation"
+
+<HudConversation className="h-[400px]">
+  <HudConversationContent>
+    {/* Messages here */}
+  </HudConversationContent>
+</HudConversation>
+```
+

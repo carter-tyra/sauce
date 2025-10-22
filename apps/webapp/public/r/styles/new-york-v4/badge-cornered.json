@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-cornered",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/badge-cornered.tsx",
+      "content": "import { HudBadge } from \"@/registry/sauce/ui/hud-badge\"\n\nexport default function BadgeCornered() {\n  return <HudBadge variant=\"cornered\">Cornered</HudBadge>\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-controls-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-controls"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-controls-demo.tsx",
+      "content": "import { HudControls } from \"@/registry/sauce/ui/hud-ai-controls\"\n\nexport default function AiControlsDemo() {\n  return <HudControls showZoom showFitView showInteractive />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "globe-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-globe-three"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/globe-demo.tsx",
+      "content": "import { HudGlobe } from \"@/registry/sauce/ui/hud-globe\"\n\nconst markers = [\n  { lat: 40.7128, lng: -74.006, label: \"New York\" },\n  { lat: 51.5074, lng: -0.1278, label: \"London\" },\n  { lat: 35.6762, lng: 139.6503, label: \"Tokyo\" },\n]\n\nexport default function GlobeDemo() {\n  return <HudGlobe size={300} animated markers={markers} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

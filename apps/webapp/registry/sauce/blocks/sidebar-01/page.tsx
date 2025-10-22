@@ -28,24 +28,29 @@ export default function Page() {
           <HudBreadcrumb>
             <HudBreadcrumbList>
               <HudBreadcrumbItem className="hidden md:block">
-                <HudBreadcrumbLink href="#">
+                <HudBreadcrumbLink
+                  href="#"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
                   Building Your Application
                 </HudBreadcrumbLink>
               </HudBreadcrumbItem>
-              <HudBreadcrumbSeparator className="hidden md:block" />
+              <HudBreadcrumbSeparator className="text-foreground-secondary hidden md:block" />
               <HudBreadcrumbItem>
-                <HudBreadcrumbPage>Data Fetching</HudBreadcrumbPage>
+                <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  Data Fetching
+                </HudBreadcrumbPage>
               </HudBreadcrumbItem>
             </HudBreadcrumbList>
           </HudBreadcrumb>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
           <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-            <div className="bg-muted/50 aspect-video rounded-xl" />
-            <div className="bg-muted/50 aspect-video rounded-xl" />
+            <div className="bg-muted/50 aspect-video rounded-none" />
+            <div className="bg-muted/50 aspect-video rounded-none" />
+            <div className="bg-muted/50 aspect-video rounded-none" />
           </div>
-          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-xl md:min-h-min" />
+          <div className="bg-muted/50 min-h-[100vh] flex-1 rounded-none md:min-h-min" />
         </div>
       </HudSidebarInset>
     </HudSidebarProvider>

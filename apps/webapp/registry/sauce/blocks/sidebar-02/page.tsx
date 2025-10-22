@@ -20,18 +20,26 @@ export default function Page() {
       <AppSidebar />
       <HudSidebarInset>
         <header className="bg-background sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4">
-          <HudSidebarTrigger className="-ml-1" />
-          <HudSeparator orientation="vertical" className="mr-2 h-4" />
+          <HudSidebarTrigger className="text-foreground-secondary -ml-1" />
+          <HudSeparator
+            orientation="vertical"
+            className="text-foreground-secondary mr-2 h-4"
+          />
           <HudBreadcrumb>
             <HudBreadcrumbList>
               <HudBreadcrumbItem className="hidden md:block">
-                <HudBreadcrumbLink href="#">
+                <HudBreadcrumbLink
+                  href="#"
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
                   Building Your Application
                 </HudBreadcrumbLink>
               </HudBreadcrumbItem>
-              <HudBreadcrumbSeparator className="hidden md:block" />
+              <HudBreadcrumbSeparator className="text-foreground-secondary hidden md:block" />
               <HudBreadcrumbItem>
-                <HudBreadcrumbPage>Data Fetching</HudBreadcrumbPage>
+                <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  Data Fetching
+                </HudBreadcrumbPage>
               </HudBreadcrumbItem>
             </HudBreadcrumbList>
           </HudBreadcrumb>
@@ -40,7 +48,7 @@ export default function Page() {
           {Array.from({ length: 24 }).map((_, index) => (
             <div
               key={index}
-              className="bg-muted/50 aspect-video h-12 w-full rounded-lg"
+              className="bg-muted/50 aspect-video h-12 w-full rounded-none"
             />
           ))}
         </div>

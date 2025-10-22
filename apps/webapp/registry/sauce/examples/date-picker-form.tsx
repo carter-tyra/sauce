@@ -54,27 +54,34 @@ export default function DatePickerForm() {
           name="dob"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel>Date of birth</FormLabel>
+              <FormLabel className="text-primary/90 font-mono text-xs uppercase">
+                Date of birth
+              </FormLabel>
               <HudPopover>
                 <HudPopoverTrigger asChild>
                   <FormControl>
                     <HudButton
                       variant={"outline"}
                       className={cn(
-                        "w-[240px] pl-3 text-left font-normal",
-                        !field.value && "text-muted-foreground"
+                        "border-border bg-accent w-[240px] border pl-3 text-left font-mono text-xs font-normal uppercase",
+                        !field.value && "text-foreground-secondary"
                       )}
                     >
                       {field.value ? (
                         format(field.value, "PPP")
                       ) : (
-                        <span>Pick a date</span>
+                        <span className="text-foreground-secondary font-mono text-xs font-normal">
+                          Pick a date
+                        </span>
                       )}
                       <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                     </HudButton>
                   </FormControl>
                 </HudPopoverTrigger>
-                <HudPopoverContent className="w-auto p-0" align="start">
+                <HudPopoverContent
+                  className="border-border w-auto rounded-none border p-0"
+                  align="start"
+                >
                   <HudCalendar
                     mode="single"
                     selected={field.value}
@@ -83,17 +90,24 @@ export default function DatePickerForm() {
                       date > new Date() || date < new Date("1900-01-01")
                     }
                     captionLayout="dropdown"
+                    className="text-foreground-secondary font-mono text-xs"
                   />
                 </HudPopoverContent>
               </HudPopover>
-              <FormDescription>
+              <FormDescription className="text-foreground-secondary font-mono text-xs">
                 Your date of birth is used to calculate your age.
               </FormDescription>
-              <FormMessage />
+              <FormMessage className="font-mono text-xs" />
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="outline"
+          className="text-foreground-secondary border-border border bg-black/95 font-mono text-xs uppercase"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

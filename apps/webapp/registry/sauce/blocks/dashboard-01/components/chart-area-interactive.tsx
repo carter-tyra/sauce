@@ -167,12 +167,16 @@ export function ChartAreaInteractive() {
   return (
     <HudCard className="@container/hud-card">
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-foreground-secondary">Total Visitors</HudCardTitle>
-        <HudCardDescription className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary">
-          <span className="hidden @[540px]/card:block text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary">
+        <HudCardTitle className="text-foreground-secondary font-mono text-[12px] tracking-[-0.03em] uppercase">
+          Total Visitors
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em]">
+          <span className="text-foreground-secondary hidden font-mono text-[10px] tracking-[-0.03em] @[540px]/card:block">
             Total for the last 3 months
           </span>
-          <span className="@[540px]/card:hidden text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary">Last 3 months</span>
+          <span className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] @[540px]/card:hidden">
+            Last 3 months
+          </span>
         </HudCardDescription>
         <HudCardAction>
           <HudToggleGroup
@@ -180,28 +184,55 @@ export function ChartAreaInteractive() {
             value={timeRange}
             onValueChange={setTimeRange}
             variant="outline"
-            className="hidden *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+            className="text-foreground-secondary hidden font-mono tracking-[-0.03em] uppercase *:data-[slot=toggle-group-item]:!px-4 @[767px]/card:flex"
           >
-            <HudToggleGroupItem value="90d" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Last 3 months</HudToggleGroupItem>
-            <HudToggleGroupItem value="30d" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Last 30 days</HudToggleGroupItem>
-            <HudToggleGroupItem value="7d" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">Last 7 days</HudToggleGroupItem>
+            <HudToggleGroupItem
+              value="90d"
+              className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+            >
+              Last 3 months
+            </HudToggleGroupItem>
+            <HudToggleGroupItem
+              value="30d"
+              className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+            >
+              Last 30 days
+            </HudToggleGroupItem>
+            <HudToggleGroupItem
+              value="7d"
+              className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+            >
+              Last 7 days
+            </HudToggleGroupItem>
           </HudToggleGroup>
           <HudSelect value={timeRange} onValueChange={setTimeRange}>
             <HudSelectTrigger
-              className="flex w-40 **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+              className="text-foreground-secondary flex w-40 font-mono tracking-[-0.03em] uppercase **:data-[slot=select-value]:block **:data-[slot=select-value]:truncate @[767px]/card:hidden"
               size="sm"
               aria-label="Select a value"
             >
-              <HudSelectValue placeholder="Last 3 months" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase" />
+              <HudSelectValue
+                placeholder="Last 3 months"
+                className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+              />
             </HudSelectTrigger>
             <HudSelectContent className="">
-              <HudSelectItem value="90d" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">
+              <HudSelectItem
+                value="90d"
+                className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+              >
                 Last 3 months
               </HudSelectItem>
-              <HudSelectItem value="30d" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">
+              <HudSelectItem
+                value="30d"
+                className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+              >
                 Last 30 days
               </HudSelectItem>
-              <HudSelectItem value="7d" className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">
+              <HudSelectItem
+                value="7d"
+                className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em] uppercase"
+              >
                 Last 7 days
               </HudSelectItem>
             </HudSelectContent>

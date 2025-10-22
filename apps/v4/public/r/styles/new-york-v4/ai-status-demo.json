@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-status-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-status"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-status-demo.tsx",
+      "content": "import { HudAiStatus } from \"@/registry/sauce/ui/hud-ai-status\"\n\nexport default function AiStatusDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudAiStatus status=\"online\" label=\"AI Online\" />\n      <HudAiStatus status=\"processing\" label=\"Processing\" showPulse />\n      <HudAiStatus status=\"idle\" label=\"Idle\" />\n      <HudAiStatus status=\"error\" label=\"Error\" />\n      <HudAiStatus status=\"offline\" label=\"Offline\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

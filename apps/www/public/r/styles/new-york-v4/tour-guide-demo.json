@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tour-guide-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-tour-guide",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/tour-guide-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudTourGuide, type TourStep } from \"@/registry/sauce/ui/hud-tour-guide\"\n\nexport default function TourGuideDemo() {\n  const [tourOpen, setTourOpen] = useState(false)\n\n  const steps: TourStep[] = [\n    {\n      target: \"#tour-button\",\n      title: \"Welcome to the Tour\",\n      content:\n        \"This button starts the interactive tour. Click next to learn more about the features.\",\n      placement: \"bottom\",\n    },\n    {\n      target: \"#demo-card\",\n      title: \"Main Content Area\",\n      content:\n        \"This is where your primary content lives. Interact with it to perform actions.\",\n      placement: \"right\",\n    },\n    {\n      target: \"#demo-actions\",\n      title: \"Quick Actions\",\n      content:\n        \"Access frequently used actions here for faster workflow navigation.\",\n      placement: \"top\",\n    },\n    {\n      target: \"#demo-settings\",\n      title: \"Settings Panel\",\n      content:\n        \"Customize your experience and manage preferences from this panel.\",\n      placement: \"left\",\n    },\n  ]\n\n  return (\n    <div className=\"relative space-y-4 p-8\">\n      {/* Tour button */}\n      <div id=\"tour-button\">\n        <HudButton onClick={() => setTourOpen(true)}>Start Tour</HudButton>\n      </div>\n\n      {/* Demo content areas */}\n      <div\n        id=\"demo-card\"\n        className=\"border-foreground/20 bg-background rounded border p-6\"\n      >\n        <h3 className=\"text-foreground mb-2 font-mono text-sm tracking-wider uppercase\">\n          Main Content\n        </h3>\n        <p className=\"text-foreground/60 text-sm\">\n          This is a demo content area for the tour guide showcase.\n        </p>\n      </div>\n\n      <div className=\"flex gap-4\">\n        <div\n          id=\"demo-actions\"\n          className=\"border-foreground/20 bg-background flex-1 rounded border p-4\"\n        >\n          <p className=\"text-foreground/60 text-xs\">Quick Actions Panel</p>\n        </div>\n\n        <div\n          id=\"demo-settings\"\n          className=\"border-foreground/20 bg-background flex-1 rounded border p-4\"\n        >\n          <p className=\"text-foreground/60 text-xs\">Settings Panel</p>\n        </div>\n      </div>\n\n      {/* Tour Guide */}\n      <HudTourGuide\n        steps={steps}\n        open={tourOpen}\n        onOpenChange={setTourOpen}\n        variant=\"spotlight\"\n        showProgress={true}\n        onComplete={() => {\n          console.log(\"Tour completed!\")\n        }}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

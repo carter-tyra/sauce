@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "biometric-scan-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-biometric-scan"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/biometric-scan-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudBiometricScan } from \"@/registry/sauce/ui/hud-biometric-scan\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function BiometricScanDemo() {\n  const [status, setStatus] = useState<\n    \"idle\" | \"scanning\" | \"success\" | \"error\"\n  >(\"idle\")\n  const [progress, setProgress] = useState(0)\n\n  const startScan = () => {\n    setStatus(\"scanning\")\n    setProgress(0)\n\n    const interval = setInterval(() => {\n      setProgress((prev) => {\n        if (prev >= 100) {\n          clearInterval(interval)\n          setStatus(\"success\")\n          setTimeout(() => setStatus(\"idle\"), 2000)\n          return 100\n        }\n        return prev + 2\n      })\n    }, 30)\n  }\n\n  return (\n    <div className=\"flex flex-col items-center gap-6\">\n      <HudBiometricScan\n        size={250}\n        type=\"fingerprint\"\n        status={status}\n        progress={progress}\n      />\n      <HudButton onClick={startScan} disabled={status === \"scanning\"}>\n        {status === \"idle\"\n          ? \"Start Scan\"\n          : status === \"scanning\"\n            ? \"Scanning...\"\n            : status === \"success\"\n              ? \"Success!\"\n              : \"Error\"}\n      </HudButton>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

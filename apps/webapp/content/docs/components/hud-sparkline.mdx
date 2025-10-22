@@ -1,0 +1,55 @@
+---
+title: HUD Sparkline
+description: A minimal line chart for showing data trends with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="sparkline-demo"
+  description="A sparkline chart"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-sparkline
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-sparkline" title="components/ui/hud-sparkline.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudSparkline } from "@/components/ui/hud-sparkline"
+```
+
+```tsx showLineNumbers
+const data = [1, 5, 2, 8, 3, 7, 4, 9, 6, 10]
+
+<HudSparkline data={data} width={100} height={30} />
+```
+

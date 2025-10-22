@@ -22,22 +22,33 @@ export default function BreadcrumbWithDropdown() {
       <HudBreadcrumbList>
         <HudBreadcrumbItem>
           <HudBreadcrumbLink asChild>
-            <Link href="/">Home</Link>
+            <Link
+              href="/"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Home
+            </Link>
           </HudBreadcrumbLink>
         </HudBreadcrumbItem>
         <HudBreadcrumbSeparator>
-          <SlashIcon />
+          <SlashIcon className="text-foreground-secondary" />
         </HudBreadcrumbSeparator>
         <HudBreadcrumbItem>
           <HudDropdownMenu>
-            <HudDropdownMenuTrigger className="flex items-center gap-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5">
+            <HudDropdownMenuTrigger className="text-foreground-secondary flex items-center gap-1 font-mono text-xs tracking-[-0.03em] [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5">
               Components
               <ChevronDownIcon />
             </HudDropdownMenuTrigger>
             <HudDropdownMenuContent align="start">
-              <HudDropdownMenuItem>Documentation</HudDropdownMenuItem>
-              <HudDropdownMenuItem>Themes</HudDropdownMenuItem>
-              <HudDropdownMenuItem>GitHub</HudDropdownMenuItem>
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Documentation
+              </HudDropdownMenuItem>
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Themes
+              </HudDropdownMenuItem>
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                GitHub
+              </HudDropdownMenuItem>
             </HudDropdownMenuContent>
           </HudDropdownMenu>
         </HudBreadcrumbItem>
@@ -45,7 +56,9 @@ export default function BreadcrumbWithDropdown() {
           <SlashIcon />
         </HudBreadcrumbSeparator>
         <HudBreadcrumbItem>
-          <HudBreadcrumbPage>HudBreadcrumb</HudBreadcrumbPage>
+          <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            HudBreadcrumb
+          </HudBreadcrumbPage>
         </HudBreadcrumbItem>
       </HudBreadcrumbList>
     </HudBreadcrumb>

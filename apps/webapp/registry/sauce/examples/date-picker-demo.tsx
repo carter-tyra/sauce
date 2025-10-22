@@ -22,20 +22,30 @@ export default function DatePickerDemo() {
         <HudButton
           variant={"outline"}
           className={cn(
-            "w-[240px] justify-start text-left font-normal",
-            !date && "text-muted-foreground"
+            "w-[240px] justify-start text-left font-mono text-xs font-normal uppercase",
+            !date && "text-foreground-secondary"
           )}
         >
-          <CalendarIcon />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          <CalendarIcon className="text-foreground-secondary" />
+          {date ? (
+            format(date, "PPP")
+          ) : (
+            <span className="text-foreground-secondary font-mono text-xs">
+              Pick a date
+            </span>
+          )}
         </HudButton>
       </HudPopoverTrigger>
-      <HudPopoverContent className="w-auto p-0" align="start">
+      <HudPopoverContent
+        className="border-border w-auto rounded-none border p-0"
+        align="start"
+      >
         <HudCalendar
           mode="single"
           selected={date}
           onSelect={setDate}
-          initialFocus
+          autoFocus
+          className="text-foreground-secondary font-mono text-xs"
         />
       </HudPopoverContent>
     </HudPopover>

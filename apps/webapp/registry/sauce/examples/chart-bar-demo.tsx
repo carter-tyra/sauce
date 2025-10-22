@@ -2,7 +2,10 @@
 
 import { Bar, BarChart } from "recharts"
 
-import { HudChartConfig, HudChartContainer } from "@/registry/sauce/ui/hud-chart"
+import {
+  HudChartConfig,
+  HudChartContainer,
+} from "@/registry/sauce/ui/hud-chart"
 
 const chartData = [
   { month: "January", desktop: 186, mobile: 80 },
@@ -28,8 +31,8 @@ export default function Component() {
   return (
     <HudChartContainer config={chartConfig} className="min-h-[200px] w-full">
       <BarChart accessibilityLayer data={chartData}>
-        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={0} />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={0} />
       </BarChart>
     </HudChartContainer>
   )

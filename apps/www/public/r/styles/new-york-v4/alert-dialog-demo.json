@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-dialog-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-alert-dialog",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/alert-dialog-demo.tsx",
+      "content": "import {\n  HudAlertDialog,\n  HudAlertDialogAction,\n  HudAlertDialogCancel,\n  HudAlertDialogContent,\n  HudAlertDialogDescription,\n  HudAlertDialogFooter,\n  HudAlertDialogHeader,\n  HudAlertDialogTitle,\n  HudAlertDialogTrigger,\n} from \"@/registry/sauce/ui/hud-alert-dialog\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function AlertDialogDemo() {\n  return (\n    <HudAlertDialog>\n      <HudAlertDialogTrigger asChild>\n        <HudButton\n          variant=\"bracketed\"\n          className=\"text-foreground-secondary border-border hover:text-primary/90 border bg-black/95 font-mono text-xs tracking-[-0.03em] hover:scale-105 hover:bg-black/90\"\n        >\n          Show HudDialog\n        </HudButton>\n      </HudAlertDialogTrigger>\n      <HudAlertDialogContent>\n        <HudAlertDialogHeader>\n          <HudAlertDialogTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em] uppercase\">\n            Are you absolutely sure?\n          </HudAlertDialogTitle>\n          <HudAlertDialogDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n            This action <span className=\"text-destructive/70\">cannot</span> be\n            undone. This will permanently delete your account and remove your\n            data from our servers.\n          </HudAlertDialogDescription>\n        </HudAlertDialogHeader>\n        <HudAlertDialogFooter>\n          <HudAlertDialogCancel className=\"text-foreground-secondary bg-accent border-border hover:text-primary/90 border font-mono text-xs tracking-[-0.03em] hover:scale-105\">\n            Cancel\n          </HudAlertDialogCancel>\n          <HudAlertDialogAction className=\"text-foreground-secondary border-border hover:text-primary/90 border bg-black/95 font-mono text-xs tracking-[-0.03em] hover:scale-105 hover:bg-black/90\">\n            Continue\n          </HudAlertDialogAction>\n        </HudAlertDialogFooter>\n      </HudAlertDialogContent>\n    </HudAlertDialog>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dropdown-menu-radio-group",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-dropdown-menu",
+    "hud-radio-group"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/dropdown-menu-radio-group.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudDropdownMenu,\n  HudDropdownMenuContent,\n  HudDropdownMenuLabel,\n  HudDropdownMenuRadioGroup,\n  HudDropdownMenuRadioItem,\n  HudDropdownMenuSeparator,\n  HudDropdownMenuTrigger,\n} from \"@/registry/sauce/ui/hud-dropdown-menu\"\n\nexport default function DropdownMenuRadioGroupDemo() {\n  const [position, setPosition] = React.useState(\"bottom\")\n\n  return (\n    <HudDropdownMenu>\n      <HudDropdownMenuTrigger asChild>\n        <HudButton\n          variant=\"outline\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase\"\n        >\n          Open\n        </HudButton>\n      </HudDropdownMenuTrigger>\n      <HudDropdownMenuContent className=\"w-56\">\n        <HudDropdownMenuLabel className=\"text-primary/80 font-mono text-xs uppercase\">\n          Panel Position\n        </HudDropdownMenuLabel>\n        <HudDropdownMenuSeparator />\n        <HudDropdownMenuRadioGroup value={position} onValueChange={setPosition}>\n          <HudDropdownMenuRadioItem\n            value=\"top\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase\"\n          >\n            Top\n          </HudDropdownMenuRadioItem>\n          <HudDropdownMenuRadioItem\n            value=\"bottom\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase\"\n          >\n            Bottom\n          </HudDropdownMenuRadioItem>\n          <HudDropdownMenuRadioItem\n            value=\"right\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase\"\n          >\n            Right\n          </HudDropdownMenuRadioItem>\n        </HudDropdownMenuRadioGroup>\n      </HudDropdownMenuContent>\n    </HudDropdownMenu>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

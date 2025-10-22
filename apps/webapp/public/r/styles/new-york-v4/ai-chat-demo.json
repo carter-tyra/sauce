@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-chat-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-chat"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-chat-demo.tsx",
+      "content": "import { HudAiChat } from \"@/registry/sauce/ui/hud-ai-chat\"\n\nexport default function AiChatDemo() {\n  const messages = [\n    {\n      id: \"1\",\n      role: \"user\" as const,\n      content: \"What is the status of the system?\",\n      timestamp: new Date(Date.now() - 60000),\n    },\n    {\n      id: \"2\",\n      role: \"assistant\" as const,\n      content: \"All systems operational. CPU usage at 45%, memory at 62%.\",\n      timestamp: new Date(Date.now() - 30000),\n    },\n    {\n      id: \"3\",\n      role: \"user\" as const,\n      content: \"Run diagnostic scan\",\n      timestamp: new Date(),\n    },\n  ]\n\n  return (\n    <HudAiChat\n      messages={messages}\n      placeholder=\"Enter command...\"\n      maxHeight=\"400px\"\n      showTimestamps\n      corners\n      className=\"font-sauce\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

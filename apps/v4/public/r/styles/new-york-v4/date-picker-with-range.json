@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-with-range",
+  "type": "registry:example",
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "hud-button",
+    "hud-calendar",
+    "hud-popover"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/date-picker-with-range.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { addDays, format } from \"date-fns\"\nimport { CalendarIcon } from \"lucide-react\"\nimport { DateRange } from \"react-day-picker\"\n\nimport { cn } from \"@/lib/utils\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudPopover,\n  HudPopoverContent,\n  HudPopoverTrigger,\n} from \"@/registry/sauce/ui/hud-popover\"\n\nexport default function DatePickerWithRange({\n  className,\n}: React.HTMLAttributes<HTMLDivElement>) {\n  const [date, setDate] = React.useState<DateRange | undefined>({\n    from: new Date(2022, 0, 20),\n    to: addDays(new Date(2022, 0, 20), 20),\n  })\n\n  return (\n    <div className={cn(\"grid gap-2\", className)}>\n      <HudPopover>\n        <HudPopoverTrigger asChild>\n          <HudButton\n            id=\"date\"\n            variant={\"outline\"}\n            className={cn(\n              \"border-border bg-accent w-[300px] justify-start border text-left font-mono text-xs font-normal uppercase\",\n              !date && \"text-foreground-secondary\"\n            )}\n          >\n            <CalendarIcon className=\"text-foreground-secondary\" />\n            {date?.from ? (\n              date.to ? (\n                <>\n                  {format(date.from, \"LLL dd, y\")} -{\" \"}\n                  {format(date.to, \"LLL dd, y\")}\n                </>\n              ) : (\n                format(date.from, \"LLL dd, y\")\n              )\n            ) : (\n              <span className=\"text-foreground-secondary font-mono text-xs font-normal\">\n                Pick a date\n              </span>\n            )}\n          </HudButton>\n        </HudPopoverTrigger>\n        <HudPopoverContent\n          className=\"border-border w-auto rounded-none border p-0\"\n          align=\"start\"\n        >\n          <HudCalendar\n            autoFocus\n            mode=\"range\"\n            defaultMonth={date?.from}\n            selected={date}\n            onSelect={setDate}\n            numberOfMonths={2}\n            className=\"text-foreground-secondary font-mono text-xs\"\n          />\n        </HudPopoverContent>\n      </HudPopover>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

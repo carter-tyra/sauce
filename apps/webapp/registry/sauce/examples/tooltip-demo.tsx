@@ -1,19 +1,26 @@
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
+  HudTooltip,
+  HudTooltipContent,
+  HudTooltipTrigger,
 } from "@/registry/sauce/ui/hud-tooltip"
 
 export default function TooltipDemo() {
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <HudButton variant="outline">Hover</HudButton>
-      </TooltipTrigger>
-      <TooltipContent>
-        <p>Add to library</p>
-      </TooltipContent>
-    </Tooltip>
+    <HudTooltip>
+      <HudTooltipTrigger asChild>
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary border-border border font-mono text-xs tracking-[-0.03em]"
+        >
+          Hover
+        </HudButton>
+      </HudTooltipTrigger>
+      <HudTooltipContent className="border-border border bg-black/95">
+        <p className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+          Add to library
+        </p>
+      </HudTooltipContent>
+    </HudTooltip>
   )
 }

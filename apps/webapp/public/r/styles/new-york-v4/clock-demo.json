@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "clock-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-clock"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/clock-demo.tsx",
+      "content": "import { HudClock } from \"@/registry/sauce/ui/hud-clock\"\n\nexport default function ClockDemo() {\n  return (\n    <div className=\"flex flex-wrap gap-4\">\n      <HudClock label=\"Local Time\" />\n      <HudClock timezone=\"America/New_York\" label=\"New York\" />\n      <HudClock timezone=\"Europe/London\" label=\"London\" twelveHour={true} />\n      <HudClock\n        timezone=\"Asia/Tokyo\"\n        label=\"Tokyo\"\n        showSeconds={true}\n        glow={true}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

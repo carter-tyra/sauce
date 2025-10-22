@@ -44,8 +44,10 @@ export function HudChartAreaAxes() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Area Chart - Axes</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Area Chart - Axes
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
           Showing total visitors for the last 6 months
         </HudCardDescription>
       </HudCardHeader>
@@ -73,7 +75,10 @@ export function HudChartAreaAxes() {
               tickMargin={8}
               tickCount={3}
             />
-            <HudChartTooltip cursor={false} content={<HudChartTooltipContent />} />
+            <HudChartTooltip
+              cursor={false}
+              content={<HudChartTooltipContent />}
+            />
             <Area
               dataKey="mobile"
               type="natural"

@@ -1,0 +1,159 @@
+---
+title: Portfolio Summary
+description: Financial portfolio summary with total value, holdings breakdown, and allocation visualization.
+component: true
+---
+
+<ComponentPreview name="portfolio-summary-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-portfolio-summary"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-portfolio-summary" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudPortfolioSummary } from "@/components/ui/hud-portfolio-summary"
+```
+
+```tsx
+const holdings = [
+  {
+    symbol: "BTC",
+    name: "Bitcoin",
+    amount: 0.5,
+    value: 24617.84,
+    change: 625.22,
+    changePercent: 2.61,
+    allocation: 45.2,
+  },
+]
+
+<HudPortfolioSummary
+  totalValue={57921.74}
+  totalChange={493.92}
+  totalChangePercent={0.86}
+  holdings={holdings}
+/>
+```
+
+## Examples
+
+### With Styling Options
+
+```tsx
+<HudPortfolioSummary
+  totalValue={57921.74}
+  totalChange={493.92}
+  totalChangePercent={0.86}
+  holdings={holdings}
+  showAllocation
+  corners
+  glow
+/>
+```
+
+### Without Allocation
+
+```tsx
+<HudPortfolioSummary
+  totalValue={57921.74}
+  totalChange={493.92}
+  totalChangePercent={0.86}
+  holdings={holdings}
+  showAllocation={false}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| totalValue | number | - | Total portfolio value (required) |
+| totalChange | number | - | Total value change (required) |
+| totalChangePercent | number | - | Total percentage change (required) |
+| holdings | PortfolioHolding[] | - | Array of holdings (required) |
+| corners | boolean | true | Show corner decorations |
+| glow | boolean | false | Enable glow effect |
+| showAllocation | boolean | true | Show allocation bars and percentages |
+| className | string | - | Additional CSS classes |
+
+### PortfolioHolding Type
+
+```tsx
+interface PortfolioHolding {
+  symbol: string // Asset symbol
+  name: string // Asset name
+  amount: number // Quantity held
+  value: number // Current value
+  change: number // Value change
+  changePercent: number // Percentage change
+  allocation: number // Portfolio allocation percentage
+}
+```
+
+## Features
+
+- Total portfolio value display with animated updates
+- Total gain/loss with trend indicators
+- Individual holdings breakdown
+- Allocation percentage bars
+- Color-coded performance (green up, red down)
+- Animated entry effects (staggered)
+- Hover effects on holdings
+- Icon indicators (Wallet, PieChart, TrendingUp/Down)
+- Formatted currency display
+
+## Use Cases
+
+- Investment portfolio dashboards
+- Crypto wallet summaries
+- Stock portfolio tracking
+- Asset allocation displays
+- Financial management apps
+- Trading platforms
+
+## Design Details
+
+- **Header**: Wallet icon + title + pie chart icon
+- **Total Section**: Large value display with trend indicator
+- **Holdings**: Grid layout with symbol, name, amount, value, change
+- **Allocation Bars**: Animated progress bars showing portfolio weight
+- **Colors**: Green for gains, red for losses
+- **Animations**: Scale on value updates, staggered entry, bar fill
+
+## Formatting
+
+- Currency values use locale formatting with 2 decimal places
+- Percentages displayed with 2 decimal places
+- Allocation percentages shown with 1 decimal place
+- Amount shown with 4 decimal places
+

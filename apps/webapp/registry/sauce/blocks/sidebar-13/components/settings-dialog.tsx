@@ -66,7 +66,12 @@ export function SettingsDialog() {
   return (
     <HudDialog open={open} onOpenChange={setOpen}>
       <HudDialogTrigger asChild>
-        <HudButton size="sm">Open HudDialog</HudButton>
+        <HudButton
+          size="sm"
+          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+        >
+          Open HudDialog
+        </HudButton>
       </HudDialogTrigger>
       <HudDialogContent className="overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]">
         <HudDialogTitle className="sr-only">Settings</HudDialogTitle>
@@ -80,14 +85,20 @@ export function SettingsDialog() {
                 <HudSidebarGroupContent>
                   <HudSidebarMenu>
                     {data.nav.map((item) => (
-                      <HudSidebarMenuItem key={item.name}>
+                      <HudSidebarMenuItem
+                        key={item.name}
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
                         <HudSidebarMenuButton
                           asChild
                           isActive={item.name === "Messages & media"}
+                          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
                         >
                           <a href="#">
-                            <item.icon />
-                            <span>{item.name}</span>
+                            <item.icon className="text-foreground-secondary text-xs" />
+                            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                              {item.name}
+                            </span>
                           </a>
                         </HudSidebarMenuButton>
                       </HudSidebarMenuItem>
@@ -103,11 +114,18 @@ export function SettingsDialog() {
                 <HudBreadcrumb>
                   <HudBreadcrumbList>
                     <HudBreadcrumbItem className="hidden md:block">
-                      <HudBreadcrumbLink href="#">Settings</HudBreadcrumbLink>
+                      <HudBreadcrumbLink
+                        href="#"
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
+                        Settings
+                      </HudBreadcrumbLink>
                     </HudBreadcrumbItem>
                     <HudBreadcrumbSeparator className="hidden md:block" />
                     <HudBreadcrumbItem>
-                      <HudBreadcrumbPage>Messages & media</HudBreadcrumbPage>
+                      <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                        Messages & media
+                      </HudBreadcrumbPage>
                     </HudBreadcrumbItem>
                   </HudBreadcrumbList>
                 </HudBreadcrumb>
@@ -117,7 +135,7 @@ export function SettingsDialog() {
               {Array.from({ length: 10 }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-muted/50 aspect-video max-w-3xl "
+                  className="bg-muted/50 aspect-video max-w-3xl rounded-none"
                 />
               ))}
             </div>

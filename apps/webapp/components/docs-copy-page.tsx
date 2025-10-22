@@ -20,7 +20,7 @@ import { HudSeparator } from "@/registry/sauce/ui/hud-separator"
 
 function getPromptUrl(baseURL: string, url: string) {
   return `${baseURL}?q=${encodeURIComponent(
-    `I’m looking at this shadcn/ui documentation: ${url}.
+    `I’m looking at this sauceui documentation: ${url}.
 Help me understand how to use it. Be ready to explain concepts, give examples, or help debug based on it.
   `
   )}`
@@ -94,11 +94,11 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
 
   const trigger = (
     <HudButton
-      variant="secondary"
+      variant="framed"
       size="sm"
       className="peer -ml-0.5 size-8 shadow-none md:size-7 md:text-[0.8rem]"
     >
-      <IconChevronDown className="rotate-180 sm:rotate-0" />
+      <IconChevronDown className="rotate-180 sm:rotate-0 text-foreground-secondary" />
     </HudButton>
   )
 
@@ -107,21 +107,21 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
       <div className="bg-secondary group/buttons relative flex  *:[[data-slot=button]]:focus-visible:relative *:[[data-slot=button]]:focus-visible:z-10">
         <HudPopoverAnchor />
         <HudButton
-          variant="secondary"
+          variant="framed"
           size="sm"
-          className="h-8 shadow-none md:h-7 md:text-[0.8rem] font-mono uppercase tracking-[-0.03em]"
+          className="h-8 shadow-none md:h-7 md:text-[0.7rem] font-mono uppercase tracking-[-0.03em] text-foreground-secondary"
           onClick={() => copyToClipboard(page)}
         >
-          {isCopied ? <IconCheck /> : <IconCopy />}
+          {isCopied ? <IconCheck className="text-green-500" /> : <IconCopy className="text-foreground-secondary" />}
           Copy Page
         </HudButton>
         <HudDropdownMenu>
-          <HudDropdownMenuTrigger asChild className="hidden sm:flex">
+          <HudDropdownMenuTrigger asChild className="hidden sm:flex text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
             {trigger}
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent align="end" className="shadow-none">
             {Object.entries(menuItems).map(([key, value]) => (
-              <HudDropdownMenuItem key={key} asChild>
+              <HudDropdownMenuItem key={key} asChild className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 {value(url)}
               </HudDropdownMenuItem>
             ))}

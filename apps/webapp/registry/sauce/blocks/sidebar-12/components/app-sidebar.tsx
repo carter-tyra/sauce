@@ -39,7 +39,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar {...props}>
       <HudSidebarHeader className="border-sidebar-border h-16 border-b">
@@ -47,15 +49,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
       </HudSidebarHeader>
       <HudSidebarContent>
         <DatePicker />
-        <HudSidebarSeparator className="mx-0" />
+        <HudSidebarSeparator className="text-foreground-secondary mx-0 text-xs" />
         <Calendars calendars={data.calendars} />
       </HudSidebarContent>
       <HudSidebarFooter>
         <HudSidebarMenu>
-          <HudSidebarMenuItem>
-            <HudSidebarMenuButton>
-              <Plus />
-              <span>New Calendar</span>
+          <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            <HudSidebarMenuButton className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              <Plus className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                New Calendar
+              </span>
             </HudSidebarMenuButton>
           </HudSidebarMenuItem>
         </HudSidebarMenu>

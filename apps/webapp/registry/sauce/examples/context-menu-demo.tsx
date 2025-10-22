@@ -1,11 +1,11 @@
 import {
   HudContextMenu,
-  ContextMenuCheckboxItem,
+  HudContextMenuCheckboxItem,
   HudContextMenuContent,
-  ContextMenuItem,
-  ContextMenuLabel,
-  ContextMenuRadioGroup,
-  ContextMenuRadioItem,
+  HudContextMenuItem,
+  HudContextMenuLabel,
+  HudContextMenuRadioGroup,
+  HudContextMenuRadioItem,
   HudContextMenuSeparator,
   HudContextMenuShortcut,
   HudContextMenuSub,
@@ -17,47 +17,102 @@ import {
 export default function ContextMenuDemo() {
   return (
     <HudContextMenu>
-      <HudContextMenuTrigger className="flex h-[150px] w-[300px] items-center justify-center rounded-md border border-dashed text-sm">
+      <HudContextMenuTrigger className="text-foreground-secondary flex h-[150px] w-[300px] items-center justify-center rounded-none border border-dashed font-mono text-xs uppercase">
         Right click here
       </HudContextMenuTrigger>
       <HudContextMenuContent className="w-52">
-        <ContextMenuItem inset>
+        <HudContextMenuItem
+          inset
+          className="text-foreground-secondary font-mono text-xs"
+        >
           Back
-          <HudContextMenuShortcut>⌘[</HudContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem inset disabled>
+          <HudContextMenuShortcut className="text-foreground-secondary font-mono text-xs">
+            ⌘[
+          </HudContextMenuShortcut>
+        </HudContextMenuItem>
+        <HudContextMenuItem
+          inset
+          disabled
+          className="text-foreground-secondary font-mono text-xs"
+        >
           Forward
-          <HudContextMenuShortcut>⌘]</HudContextMenuShortcut>
-        </ContextMenuItem>
-        <ContextMenuItem inset>
+          <HudContextMenuShortcut className="text-foreground-secondary font-mono text-xs">
+            ⌘]
+          </HudContextMenuShortcut>
+        </HudContextMenuItem>
+        <HudContextMenuItem
+          inset
+          className="text-foreground-secondary font-mono text-xs"
+        >
           Reload
-          <HudContextMenuShortcut>⌘R</HudContextMenuShortcut>
-        </ContextMenuItem>
+          <HudContextMenuShortcut className="text-foreground-secondary font-mono text-xs">
+            ⌘R
+          </HudContextMenuShortcut>
+        </HudContextMenuItem>
         <HudContextMenuSub>
-          <HudContextMenuSubTrigger inset>More Tools</HudContextMenuSubTrigger>
+          <HudContextMenuSubTrigger
+            inset
+            className="text-foreground-secondary font-mono text-xs"
+          >
+            More Tools
+          </HudContextMenuSubTrigger>
           <HudContextMenuSubContent className="w-44">
-            <ContextMenuItem>Save Page...</ContextMenuItem>
-            <ContextMenuItem>Create Shortcut...</ContextMenuItem>
-            <ContextMenuItem>Name Window...</ContextMenuItem>
+            <HudContextMenuItem className="text-foreground-secondary font-mono text-xs">
+              Save Page...
+            </HudContextMenuItem>
+            <HudContextMenuItem className="text-foreground-secondary font-mono text-xs">
+              Create Shortcut...
+            </HudContextMenuItem>
+            <HudContextMenuItem className="text-foreground-secondary font-mono text-xs">
+              Name Window...
+            </HudContextMenuItem>
             <HudContextMenuSeparator />
-            <ContextMenuItem>Developer Tools</ContextMenuItem>
+            <HudContextMenuItem className="text-foreground-secondary font-mono text-xs">
+              Developer Tools
+            </HudContextMenuItem>
             <HudContextMenuSeparator />
-            <ContextMenuItem variant="destructive">Delete</ContextMenuItem>
+            <HudContextMenuItem
+              variant="destructive"
+              className="text-foreground-secondary font-mono text-xs"
+            >
+              Delete
+            </HudContextMenuItem>
           </HudContextMenuSubContent>
         </HudContextMenuSub>
         <HudContextMenuSeparator />
-        <ContextMenuCheckboxItem checked>
+        <HudContextMenuCheckboxItem
+          checked
+          className="text-foreground-secondary font-mono text-xs"
+        >
           Show Bookmarks
-        </ContextMenuCheckboxItem>
-        <ContextMenuCheckboxItem>Show Full URLs</ContextMenuCheckboxItem>
+        </HudContextMenuCheckboxItem>
+        <HudContextMenuCheckboxItem className="text-foreground-secondary font-mono text-xs">
+          Show Full URLs
+        </HudContextMenuCheckboxItem>
         <HudContextMenuSeparator />
-        <ContextMenuRadioGroup value="pedro">
-          <ContextMenuLabel inset>People</ContextMenuLabel>
-          <ContextMenuRadioItem value="pedro">
+        <HudContextMenuRadioGroup
+          value="pedro"
+          className="text-foreground-secondary font-mono text-xs"
+        >
+          <HudContextMenuLabel
+            inset
+            className="text-foreground-secondary font-mono text-xs"
+          >
+            People
+          </HudContextMenuLabel>
+          <HudContextMenuRadioItem
+            value="pedro"
+            className="text-foreground-secondary font-mono text-xs"
+          >
             Pedro Duarte
-          </ContextMenuRadioItem>
-          <ContextMenuRadioItem value="colm">Colm Tuite</ContextMenuRadioItem>
-        </ContextMenuRadioGroup>
+          </HudContextMenuRadioItem>
+          <HudContextMenuRadioItem
+            value="colm"
+            className="text-foreground-secondary font-mono text-xs"
+          >
+            Colm Tuite
+          </HudContextMenuRadioItem>
+        </HudContextMenuRadioGroup>
       </HudContextMenuContent>
     </HudContextMenu>
   )

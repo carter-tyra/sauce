@@ -47,17 +47,17 @@ export function SiteHeader() {
           onClick={toggleSidebar}
           className="gap-2.5 has-[>svg]:px-2"
         >
-          <SidebarIcon />
-          <span className="truncate font-medium">Acme Inc</span>
+          <SidebarIcon className="text-foreground-secondary" />
+          <span className="truncate font-medium font-mono text-sm tracking-[-0.03em] text-foreground-secondary">Acme Inc</span>
         </HudButton>
         <HudSeparator
           orientation="vertical"
-          className="mr-2 data-[orientation=vertical]:h-4"
+          className="mr-2 data-[orientation=vertical]:h-4 bg-foreground-secondary"
         />
-        <HudBreadcrumb className="hidden sm:block">
+        <HudBreadcrumb className="hidden sm:block text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
           <HudBreadcrumbList>
             <HudBreadcrumbItem>
-              <HudBreadcrumbLink href="/" className="capitalize">
+              <HudBreadcrumbLink href="/" className="capitalize text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 Home
               </HudBreadcrumbLink>
             </HudBreadcrumbItem>
@@ -65,7 +65,7 @@ export function SiteHeader() {
             {breadcrumbs.map((breadcrumb, index) =>
               index === breadcrumbs.length - 1 ? (
                 <HudBreadcrumbItem key={index}>
-                  <HudBreadcrumbPage className="capitalize">
+                  <HudBreadcrumbPage className="capitalize text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                     {breadcrumb.label}
                   </HudBreadcrumbPage>
                 </HudBreadcrumbItem>
@@ -74,7 +74,7 @@ export function SiteHeader() {
                   <HudBreadcrumbItem>
                     <HudBreadcrumbLink
                       href={breadcrumb.href}
-                      className="capitalize"
+                      className="capitalize text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                     >
                       {breadcrumb.label}
                     </HudBreadcrumbLink>
@@ -91,7 +91,7 @@ export function SiteHeader() {
           <ModeToggle />
           <NavUser
             user={{
-              name: "shadcn",
+              name: "Rick Anstley",
               email: "m@example.com",
               avatar: "/avatars/shadcn.jpg",
             }}

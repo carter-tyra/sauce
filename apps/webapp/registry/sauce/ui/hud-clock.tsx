@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudClockProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -22,7 +23,7 @@ const HudClock = React.forwardRef<HTMLDivElement, HudClockProps>(
       glow = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     const [now, setNow] = React.useState(() => new Date())
 
@@ -41,7 +42,7 @@ const HudClock = React.forwardRef<HTMLDivElement, HudClockProps>(
           second: showSeconds ? "2-digit" : undefined,
           hour12: twelveHour,
         }),
-      [timezone, showSeconds, twelveHour],
+      [timezone, showSeconds, twelveHour]
     )
 
     const dateFormatter = React.useMemo(
@@ -52,7 +53,7 @@ const HudClock = React.forwardRef<HTMLDivElement, HudClockProps>(
           month: "short",
           day: "2-digit",
         }),
-      [timezone],
+      [timezone]
     )
 
     const timeString = timeFormatter.format(now)
@@ -62,10 +63,10 @@ const HudClock = React.forwardRef<HTMLDivElement, HudClockProps>(
       <div
         ref={ref}
         className={cn(
-          "relative flex flex-col gap-3 border border-hud-border bg-hud-bg p-4 font-mono text-xs uppercase tracking-[0.3em]",
+          "border-hud-border bg-hud-bg relative flex flex-col gap-3 border p-4 font-mono text-xs tracking-[0.3em] uppercase",
           "hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br",
           glow && "shadow-[0_0_20px_rgba(255,255,255,0.15)]",
-          className,
+          className
         )}
         {...props}
       >
@@ -74,14 +75,14 @@ const HudClock = React.forwardRef<HTMLDivElement, HudClockProps>(
           <span>{timezone}</span>
         </div>
         <div className="flex items-end gap-3">
-          <span className="text-2xl font-semibold leading-none tracking-tight text-white">
+          <span className="text-2xl leading-none font-semibold tracking-tight text-white">
             {timeString}
           </span>
           <span className="text-[11px] text-white/40">{dateString}</span>
         </div>
       </div>
     )
-  },
+  }
 )
 HudClock.displayName = "HudClock"
 

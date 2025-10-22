@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-response-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-response"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-response-demo.tsx",
+      "content": "import { HudResponse } from \"@/registry/sauce/ui/hud-ai-response\"\n\nexport default function AiResponseDemo() {\n  const markdown = `# System Status\n\nAll systems are **operational**.\n\n## Metrics\n- CPU: 45%\n- Memory: 62%\n- Disk: 78%`\n\n  return <HudResponse>{markdown}</HudResponse>\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

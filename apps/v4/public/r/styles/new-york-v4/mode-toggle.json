@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mode-toggle",
+  "type": "registry:example",
+  "files": [
+    {
+      "path": "registry/sauce/examples/mode-toggle.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Moon, Sun } from \"lucide-react\"\nimport { useTheme } from \"next-themes\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudDropdownMenu,\n  HudDropdownMenuContent,\n  HudDropdownMenuItem,\n  HudDropdownMenuTrigger,\n} from \"@/registry/sauce/ui/hud-dropdown-menu\"\n\nexport default function ModeToggle() {\n  const { setTheme } = useTheme()\n\n  return (\n    <HudDropdownMenu>\n      <HudDropdownMenuTrigger asChild>\n        <HudButton\n          variant=\"outline\"\n          size=\"icon\"\n          className=\"text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]\"\n        >\n          <Sun className=\"h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90\" />\n          <Moon className=\"absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0\" />\n          <span className=\"sr-only\">Toggle theme</span>\n        </HudButton>\n      </HudDropdownMenuTrigger>\n      <HudDropdownMenuContent\n        align=\"end\"\n        className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n      >\n        <HudDropdownMenuItem onClick={() => setTheme(\"light\")}>\n          Light\n        </HudDropdownMenuItem>\n        <HudDropdownMenuItem onClick={() => setTheme(\"dark\")}>\n          Dark\n        </HudDropdownMenuItem>\n        <HudDropdownMenuItem onClick={() => setTheme(\"system\")}>\n          System\n        </HudDropdownMenuItem>\n      </HudDropdownMenuContent>\n    </HudDropdownMenu>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

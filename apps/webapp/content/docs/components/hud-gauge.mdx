@@ -1,0 +1,53 @@
+---
+title: HUD Gauge
+description: A circular gauge component for displaying progress with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="gauge-demo"
+  description="Gauges with different values"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-gauge
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-gauge" title="components/ui/hud-gauge.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudGauge } from "@/components/ui/hud-gauge"
+```
+
+```tsx showLineNumbers
+<HudGauge value={75} label="CPU" />
+```
+

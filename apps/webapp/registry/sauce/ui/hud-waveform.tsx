@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudWaveformProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -14,14 +15,25 @@ interface HudWaveformProps extends React.HTMLAttributes<HTMLDivElement> {
 const fract = (value: number) => value - Math.floor(value)
 
 const HudWaveform = React.forwardRef<HTMLDivElement, HudWaveformProps>(
-  ({ className, data, height = 100, animated = true, color = "currentColor", bars = 50, ...props }, ref) => {
+  (
+    {
+      className,
+      data,
+      height = 100,
+      animated = true,
+      color = "currentColor",
+      bars = 50,
+      ...props
+    },
+    ref
+  ) => {
     const generateValue = React.useCallback(
       (index: number) => {
         const seed = (index + 1) * 12.9898 + bars * 78.233
         const raw = Math.sin(seed) * 43758.5453
         return fract(Math.abs(raw))
       },
-      [bars],
+      [bars]
     )
 
     const initialData = React.useMemo(() => {
@@ -37,7 +49,9 @@ const HudWaveform = React.forwardRef<HTMLDivElement, HudWaveformProps>(
         setWaveData(data)
         return
       }
-      setWaveData(Array.from({ length: bars }, (_, index) => generateValue(index)))
+      setWaveData(
+        Array.from({ length: bars }, (_, index) => generateValue(index))
+      )
       stepRef.current = bars
     }, [data, bars, generateValue])
 
@@ -61,8 +75,13 @@ const HudWaveform = React.forwardRef<HTMLDivElement, HudWaveformProps>(
     return (
       <div
         ref={ref}
-        className={cn("hud-waveform relative flex items-end gap-[2px] justify-between", className)}
-        style={{ "--hud-waveform-height": `${height}px` } as React.CSSProperties}
+        className={cn(
+          "hud-waveform relative flex items-end justify-between gap-[2px]",
+          className
+        )}
+        style={
+          { "--hud-waveform-height": `${height}px` } as React.CSSProperties
+        }
         {...props}
       >
         {displayData.map((value, i) => {
@@ -73,7 +92,7 @@ const HudWaveform = React.forwardRef<HTMLDivElement, HudWaveformProps>(
           return (
             <div
               key={i}
-              className="flex-1 bg-foreground transition-all duration-100"
+              className="bg-foreground flex-1 transition-all duration-100"
               style={{
                 height: `${heightValue}px`,
                 opacity: parseFloat(opacityValue),
@@ -83,7 +102,7 @@ const HudWaveform = React.forwardRef<HTMLDivElement, HudWaveformProps>(
         })}
       </div>
     )
-  },
+  }
 )
 HudWaveform.displayName = "HudWaveform"
 

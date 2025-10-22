@@ -1,10 +1,10 @@
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import {
   HudDialog,
-  DialogClose,
+  HudDialogClose,
   HudDialogContent,
   HudDialogDescription,
-  DialogFooter,
+  HudDialogFooter,
   HudDialogHeader,
   HudDialogTitle,
   HudDialogTrigger,
@@ -16,12 +16,19 @@ export default function DialogCloseButton() {
   return (
     <HudDialog>
       <HudDialogTrigger asChild>
-        <HudButton variant="outline">Share</HudButton>
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+        >
+          Share
+        </HudButton>
       </HudDialogTrigger>
-      <HudDialogContent className="sm:max-w-md">
+      <HudDialogContent className="border-border rounded-none border bg-black/95 sm:max-w-md">
         <HudDialogHeader>
-          <HudDialogTitle>Share link</HudDialogTitle>
-          <HudDialogDescription>
+          <HudDialogTitle className="text-primary/90 font-mono text-xs uppercase">
+            Share link
+          </HudDialogTitle>
+          <HudDialogDescription className="text-foreground-secondary font-mono text-xs">
             Anyone who has this link will be able to view this.
           </HudDialogDescription>
         </HudDialogHeader>
@@ -32,18 +39,23 @@ export default function DialogCloseButton() {
             </HudLabel>
             <HudInput
               id="link"
-              defaultValue="https://ui.shadcn.com/docs/installation"
+              defaultValue="https://sauceui.com/docs/installation"
               readOnly
+              className="text-foreground-secondary border-border bg-accent border font-mono text-xs"
             />
           </div>
         </div>
-        <DialogFooter className="sm:justify-start">
-          <DialogClose asChild>
-            <HudButton type="button" variant="secondary">
+        <HudDialogFooter className="sm:justify-start">
+          <HudDialogClose asChild>
+            <HudButton
+              type="button"
+              variant="secondary"
+              className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+            >
               Close
             </HudButton>
-          </DialogClose>
-        </DialogFooter>
+          </HudDialogClose>
+        </HudDialogFooter>
       </HudDialogContent>
     </HudDialog>
   )

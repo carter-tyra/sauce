@@ -185,30 +185,30 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
       </HudSidebarHeader>
       <HudSidebarContent>
         <HudSidebarGroup>
-          <HudSidebarGroupLabel>Platform</HudSidebarGroupLabel>
+          <HudSidebarGroupLabel className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Platform</HudSidebarGroupLabel>
           <HudSidebarMenu>
             {data.navMain.map((item) => (
               <HudCollapsible
                 key={item.title}
                 asChild
                 defaultOpen={item.isActive}
-                className="group/collapsible"
+                className="group/collapsible font-mono text-foreground-secondary tracking-[-0.03em] text-xs"
               >
-                <HudSidebarMenuItem>
-                  <HudCollapsibleTrigger asChild>
-                    <HudSidebarMenuButton tooltip={item.title}>
-                      {item.icon && <item.icon />}
-                      <span>{item.title}</span>
+                <HudSidebarMenuItem className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                  <HudCollapsibleTrigger asChild className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                    <HudSidebarMenuButton tooltip={item.title} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                      {item.icon && <item.icon className="text-foreground-secondary tracking-[-0.03em] text-xs" />}
+                      <span className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{item.title}</span>
                       <ChevronRightIcon className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                     </HudSidebarMenuButton>
                   </HudCollapsibleTrigger>
-                  <HudCollapsibleContent>
-                    <HudSidebarMenuSub>
+                  <HudCollapsibleContent className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                    <HudSidebarMenuSub className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                       {item.items?.map((subItem) => (
-                        <HudSidebarMenuSubItem key={subItem.title}>
-                          <HudSidebarMenuSubButton asChild>
-                            <a href={subItem.url}>
-                              <span>{subItem.title}</span>
+                        <HudSidebarMenuSubItem key={subItem.title} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                          <HudSidebarMenuSubButton asChild className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                            <a href={subItem.url} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                              <span className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{subItem.title}</span>
                             </a>
                           </HudSidebarMenuSubButton>
                         </HudSidebarMenuSubItem>
@@ -221,13 +221,13 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
           </HudSidebarMenu>
         </HudSidebarGroup>
         <HudSidebarGroup className="group-data-[collapsible=icon]:hidden">
-          <HudSidebarGroupLabel>Components</HudSidebarGroupLabel>
+          <HudSidebarGroupLabel className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">Components</HudSidebarGroupLabel>
           <HudSidebarMenu>
             {data.components.map((item) => (
-              <HudSidebarMenuItem key={item.name}>
-                <HudSidebarMenuButton asChild>
+              <HudSidebarMenuItem key={item.name} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                <HudSidebarMenuButton asChild className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                   <Link href={`/sink#${item.name}`}>
-                    <span>{getComponentName(item.name)}</span>
+                    <span className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{getComponentName(item.name)}</span>
                   </Link>
                 </HudSidebarMenuButton>
               </HudSidebarMenuItem>

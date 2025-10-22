@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-panel-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-command-panel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/command-panel-demo.tsx",
+      "content": "import { Pause, Play, RotateCcw, Square } from \"lucide-react\"\n\nimport { HudCommandPanel } from \"@/registry/sauce/ui/hud-command-panel\"\n\nconst commands = [\n  {\n    id: \"start\",\n    label: \"Start\",\n    icon: <Play className=\"h-4 w-4\" />,\n    description: \"Start the process\",\n  },\n  {\n    id: \"stop\",\n    label: \"Stop\",\n    icon: <Square className=\"h-4 w-4\" />,\n    variant: \"destructive\" as const,\n  },\n  {\n    id: \"pause\",\n    label: \"Pause\",\n    icon: <Pause className=\"h-4 w-4\" />,\n  },\n  {\n    id: \"restart\",\n    label: \"Restart\",\n    icon: <RotateCcw className=\"h-4 w-4\" />,\n    variant: \"warning\" as const,\n  },\n]\n\nexport default function CommandPanelDemo() {\n  return (\n    <HudCommandPanel\n      title=\"System Controls\"\n      commands={commands}\n      onCommand={(id) => console.log(\"Command:\", id)}\n      columns={2}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

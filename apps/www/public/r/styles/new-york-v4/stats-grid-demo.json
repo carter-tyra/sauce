@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-grid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-stats-grid"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/stats-grid-demo.tsx",
+      "content": "import { DollarSign, ShoppingCart, TrendingUp, Users } from \"lucide-react\"\n\nimport { HudStatsGrid } from \"@/registry/sauce/ui/hud-stats-grid\"\n\nconst stats = [\n  {\n    label: \"Total Revenue\",\n    value: \"$45,231\",\n    change: { value: 20.1, trend: \"up\" as const },\n    icon: <DollarSign className=\"h-4 w-4\" />,\n  },\n  {\n    label: \"Active Users\",\n    value: \"2,350\",\n    change: { value: 180, trend: \"up\" as const },\n    icon: <Users className=\"h-4 w-4\" />,\n  },\n  {\n    label: \"Sales\",\n    value: \"1,254\",\n    change: { value: -4.3, trend: \"down\" as const },\n    icon: <ShoppingCart className=\"h-4 w-4\" />,\n  },\n  {\n    label: \"Growth\",\n    value: \"+12.5%\",\n    icon: <TrendingUp className=\"h-4 w-4\" />,\n  },\n]\n\nexport default function StatsGridDemo() {\n  return <HudStatsGrid stats={stats} columns={4} trend />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

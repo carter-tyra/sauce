@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { HudContainer } from "@/registry/sauce/ui/hud-container"
-import { HudButton } from "@/registry/sauce/ui/hud-button"
+
 import { HudBadge } from "@/registry/sauce/ui/hud-badge"
+import { HudButton } from "@/registry/sauce/ui/hud-button"
+import { HudContainer } from "@/registry/sauce/ui/hud-container"
 import { HudWireframe } from "@/registry/sauce/ui/hud-wireframe"
 
 interface AgentDataOverviewProps {
@@ -69,7 +70,8 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
     },
     {
       timestamp: "",
-      message: "MSG >> '...mission override initiated... awaiting delta node clearance'",
+      message:
+        "MSG >> '...mission override initiated... awaiting delta node clearance'",
     },
     {
       timestamp: "2025-06-17 14:34 UTC",
@@ -97,7 +99,8 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
     },
     {
       timestamp: "",
-      message: "~ DECRYPT LOG: *requesting visual on suspect-41 ~ triangulating path...",
+      message:
+        "~ DECRYPT LOG: *requesting visual on suspect-41 ~ triangulating path...",
     },
     {
       timestamp: "2025-06-17 14:39 UTC",
@@ -119,25 +122,60 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
       <HudContainer variant="panel" className="mb-4">
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-4">
-            <HudButton variant="ghost" size="sm">
+            <HudButton
+              variant="ghost"
+              size="sm"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
               ≪
             </HudButton>
             <div>
-              <h1 className="text-xl font-bold uppercase tracking-wider">AGENT DATA OVERVIEW</h1>
-              <p className="text-xs text-muted-foreground">Last Update 05/06/2025 20:00</p>
+              <h1 className="text-foreground-secondary font-mono text-xl font-bold tracking-[-0.03em] uppercase">
+                AGENT DATA OVERVIEW
+              </h1>
+              <p className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Last Update 05/06/2025 20:00
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <HudBadge variant="outline">JM</HudBadge>
-            <HudBadge variant="outline">SW</HudBadge>
-            <HudBadge variant="outline">RW</HudBadge>
-            <HudButton variant="ghost" size="sm">
+            <HudBadge
+              variant="outline"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              JM
+            </HudBadge>
+            <HudBadge
+              variant="outline"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              SW
+            </HudBadge>
+            <HudBadge
+              variant="outline"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              RW
+            </HudBadge>
+            <HudButton
+              variant="ghost"
+              size="sm"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
               ↻
             </HudButton>
-            <HudButton variant="ghost" size="sm">
+            <HudButton
+              variant="ghost"
+              size="sm"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
               ⇄
             </HudButton>
-            <HudButton variant="ghost" size="sm">
+            <HudButton
+              variant="ghost"
+              size="sm"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
               ⊕
             </HudButton>
           </div>
@@ -149,39 +187,59 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
         {/* Left HudSidebar - Agent Allocation */}
         <div className="col-span-3 space-y-4">
           <HudContainer variant="default" className="p-4">
-            <h2 className="text-sm font-bold uppercase mb-4">Agent Allocation</h2>
-            <div className="grid grid-cols-3 gap-2 mb-4">
+            <h2 className="text-foreground-secondary mb-4 font-mono text-sm font-bold tracking-[-0.03em] uppercase">
+              Agent Allocation
+            </h2>
+            <div className="mb-4 grid grid-cols-3 gap-2">
               <div className="text-center">
-                <div className="text-3xl font-bold">190</div>
-                <div className="text-[10px] text-muted-foreground">Active Field..</div>
+                <div className="text-foreground-secondary font-mono text-3xl font-bold tracking-[-0.03em]">
+                  190
+                </div>
+                <div className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em]">
+                  Active Field..
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold">990</div>
-                <div className="text-[10px] text-muted-foreground">Undercover..</div>
+                <div className="text-foreground-secondary font-mono text-3xl font-bold tracking-[-0.03em]">
+                  990
+                </div>
+                <div className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em]">
+                  Undercover..
+                </div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold">290</div>
-                <div className="text-[10px] text-muted-foreground">Training..</div>
+                <div className="text-foreground-secondary font-mono text-3xl font-bold tracking-[-0.03em]">
+                  290
+                </div>
+                <div className="text-foreground-secondary font-mono text-[10px] tracking-[-0.03em]">
+                  Training..
+                </div>
               </div>
             </div>
           </HudContainer>
 
           <HudContainer variant="default" className="p-4">
-            <div className="grid grid-cols-2 gap-2 text-xs font-bold uppercase mb-3 pb-2 border-b border-border">
-              <div>Agent ID</div>
-              <div>Agent Identifier</div>
+            <div className="border-border mb-3 grid grid-cols-2 gap-2 border-b pb-2 text-xs font-bold uppercase">
+              <div className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                Agent ID
+              </div>
+              <div className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                Agent Identifier
+              </div>
             </div>
-            <div className="space-y-1 max-h-[500px] overflow-y-auto">
+            <div className="max-h-[500px] space-y-1 overflow-y-auto">
               {agents.map((agent) => (
                 <button
                   key={agent.id}
                   onClick={() => setSelectedAgent(agent.id)}
-                  className={`w-full grid grid-cols-2 gap-2 text-xs py-2 px-2 hover:bg-foreground/5 transition-colors ${
+                  className={`hover:bg-foreground/5 grid w-full grid-cols-2 gap-2 px-2 py-2 text-xs transition-colors ${
                     selectedAgent === agent.id ? "bg-foreground/10" : ""
                   }`}
                 >
                   <div className="text-left">{agent.id}</div>
-                  <div className="text-left text-muted-foreground">{agent.name}</div>
+                  <div className="text-foreground-secondary text-left font-mono tracking-[-0.03em]">
+                    {agent.name}
+                  </div>
                 </button>
               ))}
             </div>
@@ -192,19 +250,34 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
         <div className="col-span-6 space-y-4">
           {/* Activity Log */}
           <HudContainer variant="default" className="p-4">
-            <h2 className="text-sm font-bold uppercase mb-4">Activity Log</h2>
+            <h2 className="text-foreground-secondary mb-4 font-mono text-sm font-bold tracking-[-0.03em] uppercase">
+              Activity Log
+            </h2>
             <div className="space-y-2">
               {activityLog.map((log, i) => (
-                <div key={i} className="text-xs py-2 border-b border-border/50 last:border-0">
-                  <span className="text-muted-foreground">{log.timestamp}</span>
+                <div
+                  key={i}
+                  className="border-border/50 border-b py-2 text-xs last:border-0"
+                >
+                  <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                    {log.timestamp}
+                  </span>
                   {" - Agent "}
-                  <span className="font-bold">{log.agent}</span>{" "}
-                  <span className="text-muted-foreground">{log.action}</span>{" "}
-                  <span className="font-bold">{log.location}</span>
+                  <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                    {log.agent}
+                  </span>{" "}
+                  <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                    {log.action}
+                  </span>{" "}
+                  <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                    {log.location}
+                  </span>
                   {log.with && (
                     <>
                       {" with agent "}
-                      <span className="font-bold">{log.with}</span>
+                      <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                        {log.with}
+                      </span>
                     </>
                   )}
                 </div>
@@ -214,26 +287,56 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
 
           {/* Mission Activity Chart */}
           <HudContainer variant="default" className="p-4">
-            <h2 className="text-sm font-bold uppercase mb-4">Mission Activity Overview</h2>
+            <h2 className="text-foreground-secondary mb-4 font-mono text-sm font-bold tracking-[-0.03em] uppercase">
+              Mission Activity Overview
+            </h2>
             <div className="relative h-48">
-              <svg className="w-full h-full" viewBox="0 0 600 200">
+              <svg className="h-full w-full" viewBox="0 0 600 200">
                 {/* Grid lines */}
-                <line x1="0" y1="40" x2="600" y2="40" stroke="currentColor" strokeOpacity="0.1" />
-                <line x1="0" y1="80" x2="600" y2="80" stroke="currentColor" strokeOpacity="0.1" />
-                <line x1="0" y1="120" x2="600" y2="120" stroke="currentColor" strokeOpacity="0.1" />
-                <line x1="0" y1="160" x2="600" y2="160" stroke="currentColor" strokeOpacity="0.1" />
+                <line
+                  x1="0"
+                  y1="40"
+                  x2="600"
+                  y2="40"
+                  stroke="currentColor"
+                  strokeOpacity="0.1"
+                />
+                <line
+                  x1="0"
+                  y1="80"
+                  x2="600"
+                  y2="80"
+                  stroke="currentColor"
+                  strokeOpacity="0.1"
+                />
+                <line
+                  x1="0"
+                  y1="120"
+                  x2="600"
+                  y2="120"
+                  stroke="currentColor"
+                  strokeOpacity="0.1"
+                />
+                <line
+                  x1="0"
+                  y1="160"
+                  x2="600"
+                  y2="160"
+                  stroke="currentColor"
+                  strokeOpacity="0.1"
+                />
 
                 {/* Y-axis labels */}
-                <text x="10" y="35" className="text-[10px] fill-current">
+                <text x="10" y="35" className="fill-current text-[10px]">
                   500
                 </text>
-                <text x="10" y="75" className="text-[10px] fill-current">
+                <text x="10" y="75" className="fill-current text-[10px]">
                   400
                 </text>
-                <text x="10" y="115" className="text-[10px] fill-current">
+                <text x="10" y="115" className="fill-current text-[10px]">
                   300
                 </text>
-                <text x="10" y="155" className="text-[10px] fill-current">
+                <text x="10" y="155" className="fill-current text-[10px]">
                   200
                 </text>
 
@@ -256,10 +359,10 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
                 />
 
                 {/* X-axis labels */}
-                <text x="50" y="190" className="text-[10px] fill-current">
+                <text x="50" y="190" className="fill-current text-[10px]">
                   Jan 28, 2025
                 </text>
-                <text x="480" y="190" className="text-[10px] fill-current">
+                <text x="480" y="190" className="fill-current text-[10px]">
                   Feb 28, 2025
                 </text>
               </svg>
@@ -268,45 +371,73 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
 
           {/* Mission Information */}
           <HudContainer variant="default" className="p-4">
-            <h2 className="text-sm font-bold uppercase mb-4">Mission Information</h2>
+            <h2 className="text-foreground-secondary mb-4 font-mono text-sm font-bold tracking-[-0.03em] uppercase">
+              Mission Information
+            </h2>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <div className="flex items-center gap-2 mb-3">
+                <div className="mb-3 flex items-center gap-2">
                   <span className="text-green-500">▶</span>
-                  <span className="text-xs font-bold uppercase">Successful Missions</span>
+                  <span className="text-xs font-bold uppercase">
+                    Successful Missions
+                  </span>
                 </div>
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">High Risk Mission</span>
-                    <span className="font-bold">190</span>
+                    <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                      High Risk Mission
+                    </span>
+                    <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                      190
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">Medium Risk Mission</span>
-                    <span className="font-bold">426</span>
+                    <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                      Medium Risk Mission
+                    </span>
+                    <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                      426
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">Low Risk Mission</span>
+                    <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                      Low Risk Mission
+                    </span>
                     <span className="font-bold">920</span>
                   </div>
                 </div>
               </div>
               <div>
-                <div className="flex items-center gap-2 mb-3">
+                <div className="mb-3 flex items-center gap-2">
                   <span className="text-red-500">▶</span>
-                  <span className="text-xs font-bold uppercase">Failed Missions</span>
+                  <span className="text-foreground-secondary font-mono text-xs font-bold tracking-[-0.03em] uppercase">
+                    Failed Missions
+                  </span>
                 </div>
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">High Risk Mission</span>
-                    <span className="font-bold">190</span>
+                    <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                      High Risk Mission
+                    </span>
+                    <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                      190
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">Medium Risk Mission</span>
-                    <span className="font-bold">426</span>
+                    <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                      Medium Risk Mission
+                    </span>
+                    <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                      426
+                    </span>
                   </div>
                   <div className="flex justify-between py-1">
-                    <span className="text-muted-foreground">Low Risk Mission</span>
-                    <span className="font-bold">920</span>
+                    <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                      Low Risk Mission
+                    </span>
+                    <span className="text-foreground-secondary font-mono font-bold tracking-[-0.03em]">
+                      920
+                    </span>
                   </div>
                 </div>
               </div>
@@ -317,23 +448,39 @@ export function AgentDataOverview({ className }: AgentDataOverviewProps) {
         {/* Right HudSidebar - Encrypted Chat */}
         <div className="col-span-3 space-y-4">
           <HudContainer variant="default" className="p-4">
-            <h2 className="text-sm font-bold uppercase mb-4">Encrypted Chat Activity</h2>
+            <h2 className="text-foreground-secondary mb-4 font-mono text-sm font-bold tracking-[-0.03em] uppercase">
+              Encrypted Chat Activity
+            </h2>
 
             {/* Wireframe Sphere */}
-            <div className="flex justify-center mb-4">
+            <div className="mb-4 flex justify-center">
               <HudWireframe variant="sphere" size={180} />
             </div>
 
             {/* Chat Log */}
-            <div className="space-y-2 text-[10px] max-h-[400px] overflow-y-auto font-mono">
+            <div className="max-h-[400px] space-y-2 overflow-y-auto font-mono text-[10px]">
               {chatLog.map((log, i) => (
                 <div key={i} className={log.timestamp ? "mt-3" : ""}>
-                  {log.timestamp && <div className="text-muted-foreground mb-1"># {log.timestamp}</div>}
-                  <div className={log.timestamp ? "" : "text-muted-foreground pl-2"}>
+                  {log.timestamp && (
+                    <div className="text-foreground-secondary mb-1 font-mono tracking-[-0.03em]">
+                      # {log.timestamp}
+                    </div>
+                  )}
+                  <div
+                    className={
+                      log.timestamp
+                        ? ""
+                        : "text-foreground-secondary pl-2 font-mono tracking-[-0.03em]"
+                    }
+                  >
                     {log.message.includes("WARNING") ? (
-                      <span className="text-yellow-500">{log.message}</span>
+                      <span className="font-mono tracking-[-0.03em] text-yellow-500">
+                        {log.message}
+                      </span>
                     ) : (
-                      <span>{log.message}</span>
+                      <span className="text-foreground-secondary font-mono tracking-[-0.03em]">
+                        {log.message}
+                      </span>
                     )}
                   </div>
                 </div>

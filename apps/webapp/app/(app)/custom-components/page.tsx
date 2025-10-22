@@ -93,7 +93,7 @@ import { HudRadarChart } from "@/registry/sauce/ui/hud-radar-chart"
 import { HudRadialChart } from "@/registry/sauce/ui/hud-radial-chart"
 import { HudRadio } from "@/registry/sauce/ui/hud-radio"
 import { HudRegionMap } from "@/registry/sauce/ui/hud-region-map"
-import { HudResizable } from "@/registry/sauce/ui/hud-resizable"
+import { HudResizablePanel } from "@/registry/sauce/ui/hud-resizable"
 import { HudReticle } from "@/registry/sauce/ui/hud-reticle"
 import { HudRiskMatrix } from "@/registry/sauce/ui/hud-risk-matrix"
 import { HudScanner } from "@/registry/sauce/ui/hud-scanner"
@@ -116,7 +116,7 @@ import { HudStatusBar } from "@/registry/sauce/ui/hud-status-bar"
 import { HudStepper } from "@/registry/sauce/ui/hud-stepper"
 import { HudSwitch } from "@/registry/sauce/ui/hud-switch"
 import { HudTabs, HudTabsTrigger, HudTabsList, HudTabsContent } from "@/registry/sauce/ui/hud-tabs"
-import { HudTable } from "@/registry/sauce/ui/hud-table"
+import { HudTable, HudTableHeader, HudTableRow, HudTableHead, HudTableCell, HudTableBody } from "@/registry/sauce/ui/hud-table"
 import { HudTaskBoard } from "@/registry/sauce/ui/hud-task-board"
 import { HudTeamSelector } from "@/registry/sauce/ui/hud-team-selector"
 import { HudTerminal } from "@/registry/sauce/ui/hud-terminal"
@@ -821,10 +821,9 @@ function FormControlsDemo() {
 
         <div className="flex items-center justify-between gap-4">
           <HudSwitch
-            label="Auto Resolve"
+            defaultChecked
             checked={switchChecked}
             onCheckedChange={setSwitchChecked}
-            glow
           />
           <HudSlider
             defaultValue={[60]}
@@ -1146,7 +1145,7 @@ function LayoutShowcase() {
               <h3 className="text-xs font-mono uppercase tracking-[0.4em] text-white/60">
                 Telemetry Packet
               </h3>
-              <p className="text-2xl font-brut-bold uppercase tracking-[-0.03em] text-white">
+              <p className="text-2xl font-mono uppercase tracking-[-0.03em] text-white">
                 Delta · 07
               </p>
               <p className="text-xs font-mono text-white/50 uppercase tracking-[0.3em]">
@@ -1191,7 +1190,7 @@ function LayoutShowcase() {
           </div>
         </div>
 
-        <HudResizable
+        <HudResizablePanel
           defaultSize={55}
           minSize={30}
           className="border border-white/10 bg-black/30"
@@ -1230,7 +1229,7 @@ function LayoutShowcase() {
         ></HudDottedBackground>
 
         <div className="flex flex-wrap items-center gap-3">
-          <HudButton onClick={() => setModalOpen(true)}>Open modal</HudButton>
+          <HudButton variant="outline" onClick={() => setModalOpen(true)}>Open modal</HudButton>
           <HudDock
             className="relative ml-auto"
             items={[
@@ -1947,7 +1946,20 @@ export default function Home() {
         openInV0Name: "hud-table",
         category: "Data Displays",
         heightClass: "min-h-[400px]",
-        content: <HudTable columns={[]} data={[]} />,
+        content: <HudTable>
+          <HudTableHeader>
+            <HudTableHead>Table Item 1</HudTableHead>
+            <HudTableHead>Table Item 2</HudTableHead>
+            <HudTableHead>Table Item 3</HudTableHead>
+          </HudTableHeader>
+          <HudTableBody>
+            <HudTableRow>
+              <HudTableCell>Table Item 1</HudTableCell>
+              <HudTableCell>Table Item 2</HudTableCell>
+              <HudTableCell>Table Item 3</HudTableCell>
+            </HudTableRow>
+          </HudTableBody>
+        </HudTable>,
         columns: [
           {
             key: "Table Item 1",
@@ -2474,7 +2486,7 @@ export default function Home() {
 
       <div className="flex-1 space-y-8 overflow-x-hidden">
         <header ref={headerRef} className="flex flex-col gap-1">
-          <h1 className="text-3xl font-brut-bold tracking-[-0.03em] uppercase">
+          <h1 className="text-3xl font-mono tracking-[-0.03em] uppercase">
             SauceUI Registry
           </h1>
           <p className="text-muted-foreground font-mono text-xs uppercase tracking-[-0.03em]">
@@ -2492,7 +2504,7 @@ export default function Home() {
             >
               <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                 <div className="max-w-2xl space-y-3">
-                  <h2 className="font-brut-bold uppercase tracking-[-0.03em] text-foreground">
+                  <h2 className="font-mono uppercase tracking-[-0.03em] text-foreground">
                     {section.label}
                   </h2>
                   <p className="text-[0.7rem] font-mono uppercase tracking-[-0.03em] text-muted-foreground">

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-primary",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-primary.tsx",
+      "content": "import { Star } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketPrimaryDemo() {\n  return (\n    <HudTicket\n      variant=\"primary\"\n      title=\"PREMIUM ACCESS\"\n      price=\"US $99.99\"\n      subtitle=\"EXCLUSIVE TIER\"\n      icon={<Star className=\"h-5 w-5\" />}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

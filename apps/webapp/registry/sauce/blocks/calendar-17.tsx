@@ -3,7 +3,11 @@
 import * as React from "react"
 
 import { HudCalendar } from "@/registry/sauce/ui/hud-calendar"
-import { HudCard, HudCardContent, HudCardFooter } from "@/registry/sauce/ui/hud-card"
+import {
+  HudCard,
+  HudCardContent,
+  HudCardFooter,
+} from "@/registry/sauce/ui/hud-card"
 import { HudInput } from "@/registry/sauce/ui/hud-input"
 import { HudLabel } from "@/registry/sauce/ui/hud-label"
 
@@ -19,7 +23,7 @@ export default function Calendar17() {
           mode="single"
           selected={date}
           onSelect={setDate}
-          className="bg-transparent p-0 [--cell-size:--spacing(10.5)]"
+          className="text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em] [--cell-size:--spacing(10.5)]"
         />
       </HudCardContent>
       <HudCardFooter className="flex gap-2 border-t px-4 !pt-4 *:[div]:w-full">
@@ -32,7 +36,7 @@ export default function Calendar17() {
             type="time"
             step="1"
             defaultValue="10:30:00"
-            className="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+            className="text-foreground-secondary appearance-none font-mono text-xs tracking-[-0.03em] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
           />
         </div>
         <span>-</span>
@@ -45,7 +49,7 @@ export default function Calendar17() {
             type="time"
             step="1"
             defaultValue="12:30:00"
-            className="appearance-none [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+            className="text-foreground-secondary appearance-none font-mono text-xs tracking-[-0.03em] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
           />
         </div>
       </HudCardFooter>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-prompt-input-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-prompt-input"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-prompt-input-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  PromptInput,\n  PromptInputBody,\n  PromptInputProvider,\n  PromptInputSubmit,\n  PromptInputTextarea,\n  PromptInputToolbar,\n} from \"@/registry/sauce/ui/hud-ai-prompt-input\"\n\nexport default function AiPromptInputDemo() {\n  const handleSubmit = (message: { text?: string; files?: any[] }) => {\n    console.log(\"Submitted:\", message)\n  }\n\n  return (\n    <PromptInputProvider>\n      <PromptInput onSubmit={handleSubmit} className=\"w-full\">\n        <PromptInputBody>\n          <PromptInputTextarea placeholder=\"Ask AI anything...\" />\n          <PromptInputToolbar>\n            <PromptInputSubmit />\n          </PromptInputToolbar>\n        </PromptInputBody>\n      </PromptInput>\n    </PromptInputProvider>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

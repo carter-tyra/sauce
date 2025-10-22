@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "price-ticker-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-price-ticker"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/price-ticker-demo.tsx",
+      "content": "import { HudPriceTicker } from \"@/registry/sauce/ui/hud-price-ticker\"\n\nconst items = [\n  {\n    symbol: \"BTC\",\n    name: \"Bitcoin\",\n    price: 49235.67,\n    change: 1250.43,\n    changePercent: 2.61,\n  },\n  {\n    symbol: \"ETH\",\n    name: \"Ethereum\",\n    price: 2345.89,\n    change: -45.23,\n    changePercent: -1.89,\n  },\n  {\n    symbol: \"SOL\",\n    name: \"Solana\",\n    price: 98.45,\n    change: 3.21,\n    changePercent: 3.37,\n  },\n  {\n    symbol: \"ADA\",\n    name: \"Cardano\",\n    price: 0.52,\n    change: 0.02,\n    changePercent: 4.0,\n  },\n  {\n    symbol: \"DOT\",\n    name: \"Polkadot\",\n    price: 7.23,\n    change: -0.15,\n    changePercent: -2.03,\n  },\n]\n\nexport default function PriceTickerDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudPriceTicker items={items} speed=\"slow\" pauseOnHover />\n      <HudPriceTicker items={items} speed=\"normal\" glow />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

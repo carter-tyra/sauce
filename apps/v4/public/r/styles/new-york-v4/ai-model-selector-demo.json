@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-model-selector-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-model-selector"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-model-selector-demo.tsx",
+      "content": "import { HudAiModelSelector } from \"@/registry/sauce/ui/hud-ai-model-selector\"\n\nexport default function AiModelSelectorDemo() {\n  const models = [\n    {\n      id: \"gpt-4\",\n      name: \"GPT-4\",\n      provider: \"OpenAI\",\n      contextWindow: 8192,\n      costPer1kTokens: 0.03,\n    },\n    {\n      id: \"claude-3\",\n      name: \"Claude 3 Opus\",\n      provider: \"Anthropic\",\n      contextWindow: 200000,\n      costPer1kTokens: 0.015,\n    },\n    {\n      id: \"gemini-pro\",\n      name: \"Gemini Pro\",\n      provider: \"Google\",\n      contextWindow: 32768,\n      costPer1kTokens: 0.00125,\n    },\n  ]\n\n  return (\n    <HudAiModelSelector\n      models={models}\n      groupByProvider\n      showDetails\n      corners\n      glow\n      className=\"font-sauce border-border\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

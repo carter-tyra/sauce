@@ -14,7 +14,7 @@ import {
 
 export default function Calendar13() {
   const [dropdown, setDropdown] =
-    React.useState<React.ComponentProps<typeof Calendar>["captionLayout"]>(
+    React.useState<React.ComponentProps<typeof HudCalendar>["captionLayout"]>(
       "dropdown"
     )
   const [date, setDate] = React.useState<Date | undefined>(
@@ -29,31 +29,52 @@ export default function Calendar13() {
         selected={date}
         onSelect={setDate}
         captionLayout={dropdown}
-        className="rounded-lg border shadow-sm"
+        className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
       />
       <div className="flex flex-col gap-3">
-        <HudLabel htmlFor="dropdown" className="px-1">
+        <HudLabel
+          htmlFor="dropdown"
+          className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+        >
           Dropdown
         </HudLabel>
         <HudSelect
           value={dropdown}
           onValueChange={(value) =>
             setDropdown(
-              value as React.ComponentProps<typeof Calendar>["captionLayout"]
+              value as React.ComponentProps<typeof HudCalendar>["captionLayout"]
             )
           }
         >
           <HudSelectTrigger
             id="dropdown"
             size="sm"
-            className="bg-background w-full"
+            className="bg-background text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em]"
           >
-            <HudSelectValue placeholder="Dropdown" />
+            <HudSelectValue
+              placeholder="Dropdown"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            />
           </HudSelectTrigger>
           <HudSelectContent align="center">
-            <HudSelectItem value="dropdown">Month and Year</HudSelectItem>
-            <HudSelectItem value="dropdown-months">Month Only</HudSelectItem>
-            <HudSelectItem value="dropdown-years">Year Only</HudSelectItem>
+            <HudSelectItem
+              value="dropdown"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Month and Year
+            </HudSelectItem>
+            <HudSelectItem
+              value="dropdown-months"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Month Only
+            </HudSelectItem>
+            <HudSelectItem
+              value="dropdown-years"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Year Only
+            </HudSelectItem>
           </HudSelectContent>
         </HudSelect>
       </div>

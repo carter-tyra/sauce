@@ -1,0 +1,55 @@
+---
+title: HUD AI Message
+description: A message component for displaying AI and user messages with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-message-demo"
+  description="AI message components with avatars"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-message
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-message" title="components/ui/hud-ai-message.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudMessage, HudMessageContent } from "@/components/ui/hud-ai-message"
+
+<HudMessage from="assistant">
+  <HudMessageContent>
+    Hello! How can I help you?
+  </HudMessageContent>
+</HudMessage>
+```
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-grid-pyramid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-grid-pyramid-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternGridPyramidDemo() {\n  return <HudPattern variant=\"grid-pyramid\" size=\"md\" color=\"cyan\" />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

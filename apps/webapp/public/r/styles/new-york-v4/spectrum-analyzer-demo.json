@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spectrum-analyzer-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-spectrum-analyzer"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/spectrum-analyzer-demo.tsx",
+      "content": "import { HudSpectrumAnalyzer } from \"@/registry/sauce/ui/hud-spectrum-analyzer\"\n\nexport default function SpectrumAnalyzerDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudSpectrumAnalyzer bars={32} height={200} speed={50} mode=\"bars\" />\n      <HudSpectrumAnalyzer bars={64} height={150} speed={30} mode=\"line\" />\n      <HudSpectrumAnalyzer bars={24} height={200} mode=\"circular\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

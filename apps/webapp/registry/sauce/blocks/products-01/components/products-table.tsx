@@ -38,7 +38,11 @@ import {
   HudTableHeader,
   HudTableRow,
 } from "@/registry/sauce/ui/hud-table"
-import { HudTabs, HudTabsList, HudTabsTrigger } from "@/registry/sauce/ui/hud-tabs"
+import {
+  HudTabs,
+  HudTabsList,
+  HudTabsTrigger,
+} from "@/registry/sauce/ui/hud-tabs"
 
 export function ProductsTable({
   products,
@@ -57,13 +61,37 @@ export function ProductsTable({
       <div className="flex items-center justify-between gap-4">
         <HudTabs defaultValue="all">
           <HudTabsList>
-            <HudTabsTrigger value="all">All Products</HudTabsTrigger>
-            <HudTabsTrigger value="in-stock">In Stock</HudTabsTrigger>
-            <HudTabsTrigger value="low-stock">Low Stock</HudTabsTrigger>
-            <HudTabsTrigger value="archived">Archived</HudTabsTrigger>
-            <HudTabsTrigger value="add-product" asChild>
+            <HudTabsTrigger
+              value="all"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              All Products
+            </HudTabsTrigger>
+            <HudTabsTrigger
+              value="in-stock"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              In Stock
+            </HudTabsTrigger>
+            <HudTabsTrigger
+              value="low-stock"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Low Stock
+            </HudTabsTrigger>
+            <HudTabsTrigger
+              value="archived"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Archived
+            </HudTabsTrigger>
+            <HudTabsTrigger
+              value="add-product"
+              asChild
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
               <button>
-                <PlusIcon />
+                <PlusIcon className="text-foreground-secondary" />
               </button>
             </HudTabsTrigger>
           </HudTabsList>
@@ -71,45 +99,122 @@ export function ProductsTable({
         <div className="flex items-center gap-2 **:data-[slot=button]:size-8 **:data-[slot=select-trigger]:h-8">
           <HudSelect defaultValue="all">
             <HudSelectTrigger>
-              <span className="text-muted-foreground text-sm">Category:</span>
-              <HudSelectValue placeholder="Select a product" />
+              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Category:
+              </span>
+              <HudSelectValue
+                placeholder="Select a product"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              />
             </HudSelectTrigger>
             <HudSelectContent>
-              <HudSelectItem value="all">All</HudSelectItem>
-              <HudSelectItem value="in-stock">In Stock</HudSelectItem>
-              <HudSelectItem value="low-stock">Low Stock</HudSelectItem>
-              <HudSelectItem value="archived">Archived</HudSelectItem>
+              <HudSelectItem
+                value="all"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                All
+              </HudSelectItem>
+              <HudSelectItem
+                value="in-stock"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                In Stock
+              </HudSelectItem>
+              <HudSelectItem
+                value="low-stock"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                Low Stock
+              </HudSelectItem>
+              <HudSelectItem
+                value="archived"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                Archived
+              </HudSelectItem>
             </HudSelectContent>
           </HudSelect>
           <HudSelect defaultValue="all">
             <HudSelectTrigger>
-              <span className="text-muted-foreground text-sm">Price:</span>
+              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Price:
+              </span>
               <HudSelectValue placeholder="Select a product" />
             </HudSelectTrigger>
             <HudSelectContent>
-              <HudSelectItem value="all">$100-$200</HudSelectItem>
-              <HudSelectItem value="in-stock">$200-$300</HudSelectItem>
-              <HudSelectItem value="low-stock">$300-$400</HudSelectItem>
-              <HudSelectItem value="archived">$400-$500</HudSelectItem>
+              <HudSelectItem
+                value="all"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                $100-$200
+              </HudSelectItem>
+              <HudSelectItem
+                value="in-stock"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                $200-$300
+              </HudSelectItem>
+              <HudSelectItem
+                value="low-stock"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                $300-$400
+              </HudSelectItem>
+              <HudSelectItem
+                value="archived"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                $400-$500
+              </HudSelectItem>
             </HudSelectContent>
           </HudSelect>
           <HudSelect defaultValue="all">
             <HudSelectTrigger>
-              <span className="text-muted-foreground text-sm">Status:</span>
+              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Status:
+              </span>
               <HudSelectValue placeholder="Select a product" />
             </HudSelectTrigger>
             <HudSelectContent>
-              <HudSelectItem value="all">In Stock</HudSelectItem>
-              <HudSelectItem value="in-stock">Low Stock</HudSelectItem>
-              <HudSelectItem value="low-stock">Archived</HudSelectItem>
-              <HudSelectItem value="archived">Archived</HudSelectItem>
+              <HudSelectItem
+                value="all"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                In Stock
+              </HudSelectItem>
+              <HudSelectItem
+                value="in-stock"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                Low Stock
+              </HudSelectItem>
+              <HudSelectItem
+                value="low-stock"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                Archived
+              </HudSelectItem>
+              <HudSelectItem
+                value="archived"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                Archived
+              </HudSelectItem>
             </HudSelectContent>
           </HudSelect>
-          <HudButton variant="outline" size="icon">
-            <ListFilterIcon />
+          <HudButton
+            variant="outline"
+            size="icon"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
+            <ListFilterIcon className="text-foreground-secondary" />
           </HudButton>
-          <HudButton variant="outline" size="icon">
-            <ArrowUpDownIcon />
+          <HudButton
+            variant="outline"
+            size="icon"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
+            <ArrowUpDownIcon className="text-foreground-secondary" />
           </HudButton>
         </div>
       </div>
@@ -117,15 +222,25 @@ export function ProductsTable({
         <HudTable>
           <HudTableHeader className="bg-muted/50">
             <HudTableRow className="!border-0">
-              <HudTableHead className="w-12 rounded-l-lg px-4">
-                <HudCheckbox />
+              <HudTableHead className="w-12 px-4">
+                <HudCheckbox className="text-foreground-secondary" />
               </HudTableHead>
-              <HudTableHead>Product</HudTableHead>
-              <HudTableHead className="text-right">Price</HudTableHead>
-              <HudTableHead className="text-right">Stock</HudTableHead>
-              <HudTableHead>Status</HudTableHead>
-              <HudTableHead>Date Added</HudTableHead>
-              <HudTableHead className="rounded-r-lg" />
+              <HudTableHead className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Product
+              </HudTableHead>
+              <HudTableHead className="text-foreground-secondary text-right font-mono text-xs tracking-[-0.03em]">
+                Price
+              </HudTableHead>
+              <HudTableHead className="text-foreground-secondary text-right font-mono text-xs tracking-[-0.03em]">
+                Stock
+              </HudTableHead>
+              <HudTableHead className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Status
+              </HudTableHead>
+              <HudTableHead className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Date Added
+              </HudTableHead>
+              <HudTableHead className="" />
             </HudTableRow>
           </HudTableHeader>
           <HudTableBody className="**:data-[slot=table-cell]:py-2.5">
@@ -134,18 +249,22 @@ export function ProductsTable({
                 <HudTableCell className="px-4">
                   <HudCheckbox />
                 </HudTableCell>
-                <HudTableCell className="font-medium">{product.name}</HudTableCell>
-                <HudTableCell className="text-right">
+                <HudTableCell className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {product.name}
+                </HudTableCell>
+                <HudTableCell className="text-foreground-secondary text-right font-mono text-xs tracking-[-0.03em]">
                   ${product.price.toFixed(2)}
                 </HudTableCell>
-                <HudTableCell className="text-right">{product.stock}</HudTableCell>
+                <HudTableCell className="text-foreground-secondary text-right font-mono text-xs tracking-[-0.03em]">
+                  {product.stock}
+                </HudTableCell>
                 <HudTableCell>
                   <HudBadge
                     variant="secondary"
                     className={
                       product.status === "Low Stock"
-                        ? "border-orange-500 bg-transparent text-orange-500 dark:border-orange-500 dark:bg-transparent dark:text-orange-500"
-                        : "bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-100"
+                        ? "border-orange-500 bg-transparent font-mono text-xs tracking-[-0.03em] text-orange-500 dark:border-orange-500 dark:bg-transparent dark:text-orange-500"
+                        : "bg-green-100 font-mono text-xs tracking-[-0.03em] text-green-800 dark:bg-green-900 dark:text-green-100"
                     }
                   >
                     {product.status}
@@ -161,13 +280,22 @@ export function ProductsTable({
                 <HudTableCell>
                   <HudDropdownMenu>
                     <HudDropdownMenuTrigger asChild>
-                      <HudButton variant="ghost" size="icon" className="size-6">
-                        <EllipsisVerticalIcon />
+                      <HudButton
+                        variant="ghost"
+                        size="icon"
+                        className="text-foreground-secondary size-6 font-mono text-xs tracking-[-0.03em]"
+                      >
+                        <EllipsisVerticalIcon className="text-foreground-secondary" />
                       </HudButton>
                     </HudDropdownMenuTrigger>
                     <HudDropdownMenuContent align="end">
-                      <HudDropdownMenuItem>Edit</HudDropdownMenuItem>
-                      <HudDropdownMenuItem variant="destructive">
+                      <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                        Edit
+                      </HudDropdownMenuItem>
+                      <HudDropdownMenuItem
+                        variant="destructive"
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
                         Delete
                       </HudDropdownMenuItem>
                     </HudDropdownMenuContent>
@@ -182,24 +310,44 @@ export function ProductsTable({
         <HudPagination>
           <HudPaginationContent>
             <HudPaginationItem>
-              <HudPaginationPrevious href="#" />
+              <HudPaginationPrevious
+                href="#"
+                className="text-foreground-secondary text-xs"
+              />
             </HudPaginationItem>
             <HudPaginationItem>
-              <HudPaginationLink href="#">1</HudPaginationLink>
+              <HudPaginationLink
+                href="#"
+                className="text-foreground-secondary font-mono text-xs"
+              >
+                1
+              </HudPaginationLink>
             </HudPaginationItem>
             <HudPaginationItem>
-              <HudPaginationLink href="#" isActive>
+              <HudPaginationLink
+                href="#"
+                isActive
+                className="text-foreground-secondary font-mono text-xs"
+              >
                 2
               </HudPaginationLink>
             </HudPaginationItem>
             <HudPaginationItem>
-              <HudPaginationLink href="#">3</HudPaginationLink>
+              <HudPaginationLink
+                href="#"
+                className="text-foreground-secondary font-mono text-xs"
+              >
+                3
+              </HudPaginationLink>
             </HudPaginationItem>
             <HudPaginationItem>
-              <HudPaginationEllipsis />
+              <HudPaginationEllipsis className="text-foreground-secondary font-mono text-xs" />
             </HudPaginationItem>
             <HudPaginationItem>
-              <HudPaginationNext href="#" />
+              <HudPaginationNext
+                href="#"
+                className="text-foreground-secondary font-mono text-xs"
+              />
             </HudPaginationItem>
           </HudPaginationContent>
         </HudPagination>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-disabled",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-input"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/input-disabled.tsx",
+      "content": "import { HudInput } from \"@/registry/sauce/ui/hud-input\"\n\nexport default function InputDisabled() {\n  return (\n    <HudInput\n      disabled\n      type=\"email\"\n      placeholder=\"Email\"\n      className=\"font-mono text-xs\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

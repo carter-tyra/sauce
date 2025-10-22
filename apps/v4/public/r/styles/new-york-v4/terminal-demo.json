@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "terminal-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-terminal"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/terminal-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudTerminal, TerminalLine } from \"@/registry/sauce/ui/hud-terminal\"\n\nexport default function TerminalDemo() {\n  const [commands, setCommands] = useState<TerminalLine[]>([\n    {\n      content: \"$ ls -la\",\n      type: \"input\",\n    },\n    {\n      content: \"total 48\",\n      type: \"output\",\n    },\n    {\n      content: \"drwxr-xr-x  12 user  staff   384 Jan 15 10:30 .\",\n      type: \"output\",\n    },\n    {\n      content: \"drwxr-xr-x   6 user  staff   192 Jan 14 09:15 ..\",\n      type: \"output\",\n    },\n    {\n      content: \"$ echo 'Hello, World!'\",\n      type: \"input\",\n    },\n    {\n      content: \"Hello, World!\",\n      type: \"output\",\n    },\n  ])\n\n  const handleCommand = (cmd: string) => {\n    setCommands([\n      ...commands,\n      {\n        content: `$ ${cmd}`,\n        type: \"input\",\n      },\n      {\n        content: `Executed: ${cmd}`,\n        type: \"output\",\n      },\n    ])\n  }\n\n  return <HudTerminal lines={commands} onCommand={handleCommand} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

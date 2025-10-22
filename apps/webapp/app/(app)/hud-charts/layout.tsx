@@ -7,7 +7,6 @@ import {
   PageActions,
   PageHeader,
   PageHeaderDescription,
-  PageHeaderHeading,
 } from "@/components/page-header"
 import { PageNav } from "@/components/page-nav"
 import { ThemeSelector } from "@/components/theme-selector"
@@ -50,13 +49,13 @@ export default function ChartsLayout({
     <>
       <PageHeader>
         <Announcement />
-        <PageHeaderHeading>{title}</PageHeaderHeading>
-        <PageHeaderDescription>{description}</PageHeaderDescription>
+        <h1 className="text-4xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">{title}</h1>
+        <PageHeaderDescription className="text-xs text-foreground-secondary font-mono uppercase tracking-[-0.03em]">{description}</PageHeaderDescription>
         <PageActions>
-          <HudButton asChild size="sm">
+          <HudButton asChild size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-black/95 border border-border uppercase">
             <a href="#charts">Browse Charts</a>
           </HudButton>
-          <HudButton asChild variant="ghost" size="sm">
+          <HudButton asChild variant="ghost" size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-accent border border-border uppercase">
             <Link href="/docs/components/chart">Documentation</Link>
           </HudButton>
         </PageActions>

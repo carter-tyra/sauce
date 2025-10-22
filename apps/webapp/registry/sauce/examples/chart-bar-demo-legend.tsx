@@ -45,8 +45,8 @@ export default function Component() {
         />
         <HudChartTooltip content={<HudChartTooltipContent />} />
         <HudChartLegend content={<HudChartLegendContent />} />
-        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={0} />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={0} />
       </BarChart>
     </HudChartContainer>
   )

@@ -42,7 +42,10 @@ export default function Calendar28() {
 
   return (
     <div className="flex flex-col gap-3">
-      <HudLabel htmlFor="date" className="px-1">
+      <HudLabel
+        htmlFor="date"
+        className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+      >
         Subscription Date
       </HudLabel>
       <div className="relative flex gap-2">
@@ -50,7 +53,7 @@ export default function Calendar28() {
           id="date"
           value={value}
           placeholder="June 01, 2025"
-          className="bg-background pr-10"
+          className="bg-background text-foreground-secondary pr-10 font-mono text-xs tracking-[-0.03em]"
           onChange={(e) => {
             const date = new Date(e.target.value)
             setValue(e.target.value)
@@ -71,14 +74,14 @@ export default function Calendar28() {
             <HudButton
               id="date-picker"
               variant="ghost"
-              className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
+              className="text-foreground-secondary absolute top-1/2 right-2 size-6 -translate-y-1/2 font-mono text-xs tracking-[-0.03em]"
             >
-              <CalendarIcon className="size-3.5" />
+              <CalendarIcon className="text-foreground-secondary size-3.5 font-mono text-xs tracking-[-0.03em]" />
               <span className="sr-only">Select date</span>
             </HudButton>
           </HudPopoverTrigger>
           <HudPopoverContent
-            className="w-auto overflow-hidden p-0"
+            className="text-foreground-secondary w-auto overflow-hidden p-0 font-mono text-xs tracking-[-0.03em]"
             align="end"
             alignOffset={-8}
             sideOffset={10}
@@ -94,6 +97,7 @@ export default function Calendar28() {
                 setValue(formatDate(date))
                 setOpen(false)
               }}
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
             />
           </HudPopoverContent>
         </HudPopover>

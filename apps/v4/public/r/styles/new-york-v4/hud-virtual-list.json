@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-virtual-list",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-virtual-list.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudVirtualListProps<T> {\n  items: T[]\n  itemHeight: number\n  height: number\n  buffer?: number\n  renderItem: (item: T, index: number) => React.ReactNode\n  className?: string\n  emptyState?: React.ReactNode\n}\n\nexport function HudVirtualList<T>({\n  items,\n  itemHeight,\n  height,\n  buffer = 5,\n  renderItem,\n  className,\n  emptyState,\n}: HudVirtualListProps<T>) {\n  const [scrollTop, setScrollTop] = React.useState(0)\n  const containerRef = React.useRef<HTMLDivElement>(null)\n\n  const totalHeight = items.length * itemHeight\n  const startIndex = Math.max(0, Math.floor(scrollTop / itemHeight) - buffer)\n  const endIndex = Math.min(\n    items.length - 1,\n    Math.ceil((scrollTop + height) / itemHeight) + buffer\n  )\n\n  const visibleItems = React.useMemo(() => {\n    const result: Array<{ item: T; index: number }> = []\n    for (let i = startIndex; i <= endIndex; i++) {\n      result.push({ item: items[i], index: i })\n    }\n    return result\n  }, [items, startIndex, endIndex])\n\n  const handleScroll = React.useCallback((e: React.UIEvent<HTMLDivElement>) => {\n    setScrollTop(e.currentTarget.scrollTop)\n  }, [])\n\n  if (items.length === 0 && emptyState) {\n    return (\n      <div\n        className={cn(\"border-foreground/20 bg-background border\", className)}\n        style={{ height }}\n      >\n        <div className=\"flex h-full items-center justify-center\">\n          {emptyState}\n        </div>\n      </div>\n    )\n  }\n\n  return (\n    <div\n      ref={containerRef}\n      onScroll={handleScroll}\n      className={cn(\n        \"border-foreground/20 bg-background overflow-auto border\",\n        className\n      )}\n      style={{ height }}\n    >\n      <div style={{ height: totalHeight, position: \"relative\" }}>\n        {visibleItems.map(({ item, index }) => (\n          <div\n            key={index}\n            style={{\n              position: \"absolute\",\n              top: index * itemHeight,\n              height: itemHeight,\n              left: 0,\n              right: 0,\n            }}\n          >\n            {renderItem(item, index)}\n          </div>\n        ))}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

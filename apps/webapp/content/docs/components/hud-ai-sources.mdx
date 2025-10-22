@@ -1,0 +1,56 @@
+---
+title: HUD AI Sources
+description: A sources component for displaying AI response citations with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-sources-demo"
+  description="AI sources with collapsible content"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-sources
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-sources" title="components/ui/hud-ai-sources.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Sources, SourcesTrigger, SourcesContent, Source } from "@/components/ui/hud-ai-sources"
+
+<Sources>
+  <SourcesTrigger count={3}>View Sources</SourcesTrigger>
+  <SourcesContent>
+    <Source href="#" title="Documentation" />
+  </SourcesContent>
+</Sources>
+```
+

@@ -20,9 +20,9 @@ export default function Calendar06() {
         onSelect={setDateRange}
         numberOfMonths={1}
         min={5}
-        className="rounded-lg border shadow-sm"
+        className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
       />
-      <div className="text-muted-foreground text-center text-xs">
+      <div className="text-foreground-secondary text-center font-mono text-xs tracking-[-0.03em]">
         A minimum of 5 days is required
       </div>
     </div>

@@ -1,46 +1,46 @@
-"use client";
+"use client"
 
-import { useControllableState } from "@radix-ui/react-use-controllable-state";
-import { HudBadge } from "@/registry/sauce/ui/hud-badge";
-import {
-  HudCollapsible,
-  HudCollapsibleContent,
-  HudCollapsibleTrigger,
-} from "@/registry/sauce/ui/hud-collapsible";
-import { cn } from "@/lib/utils";
+import type { ComponentProps } from "react"
+import { createContext, memo, useContext, useMemo } from "react"
+import { useControllableState } from "@radix-ui/react-use-controllable-state"
 import {
   BrainIcon,
   ChevronDownIcon,
   DotIcon,
   type LucideIcon,
-} from "lucide-react";
-import type { ComponentProps } from "react";
-import { createContext, memo, useContext, useMemo } from "react";
+} from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { HudBadge } from "@/registry/sauce/ui/hud-badge"
+import {
+  HudCollapsible,
+  HudCollapsibleContent,
+  HudCollapsibleTrigger,
+} from "@/registry/sauce/ui/hud-collapsible"
 
 type HudChainOfThoughtContextValue = {
-  isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
-};
+  isOpen: boolean
+  setIsOpen: (open: boolean) => void
+}
 
-const HudChainOfThoughtContext = createContext<HudChainOfThoughtContextValue | null>(
-  null
-);
+const HudChainOfThoughtContext =
+  createContext<HudChainOfThoughtContextValue | null>(null)
 
 const useHudChainOfThought = () => {
-  const context = useContext(HudChainOfThoughtContext);
+  const context = useContext(HudChainOfThoughtContext)
   if (!context) {
     throw new Error(
       "HudChainOfThought components must be used within HudChainOfThought"
-    );
+    )
   }
-  return context;
-};
+  return context
+}
 
 export type HudChainOfThoughtProps = ComponentProps<"div"> & {
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-};
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+}
 
 export const HudChainOfThought = memo(
   ({
@@ -55,12 +55,12 @@ export const HudChainOfThought = memo(
       prop: open,
       defaultProp: defaultOpen,
       onChange: onOpenChange,
-    });
+    })
 
     const hudChainOfThoughtContext = useMemo(
       () => ({ isOpen: isOpen || false, setIsOpen }),
       [isOpen, setIsOpen]
-    );
+    )
 
     return (
       <HudChainOfThoughtContext.Provider value={hudChainOfThoughtContext}>
@@ -71,23 +71,23 @@ export const HudChainOfThought = memo(
           {children}
         </div>
       </HudChainOfThoughtContext.Provider>
-    );
+    )
   }
-);
+)
 
 export type HudChainOfThoughtHeaderProps = ComponentProps<
   typeof HudCollapsibleTrigger
->;
+>
 
 export const HudChainOfThoughtHeader = memo(
   ({ className, children, ...props }: HudChainOfThoughtHeaderProps) => {
-    const { isOpen, setIsOpen } = useHudChainOfThought();
+    const { isOpen, setIsOpen } = useHudChainOfThought()
 
     return (
       <HudCollapsible onOpenChange={setIsOpen} open={isOpen}>
         <HudCollapsibleTrigger
           className={cn(
-            "flex w-full items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground",
+            "text-muted-foreground hover:text-foreground flex w-full items-center gap-2 text-sm transition-colors",
             className
           )}
           {...props}
@@ -104,16 +104,16 @@ export const HudChainOfThoughtHeader = memo(
           />
         </HudCollapsibleTrigger>
       </HudCollapsible>
-    );
+    )
   }
-);
+)
 
 export type HudChainOfThoughtStepProps = ComponentProps<"div"> & {
-  icon?: LucideIcon;
-  label: string;
-  description?: string;
-  status?: "complete" | "active" | "pending";
-};
+  icon?: LucideIcon
+  label: string
+  description?: string
+  status?: "complete" | "active" | "pending"
+}
 
 export const HudChainOfThoughtStep = memo(
   ({
@@ -129,7 +129,7 @@ export const HudChainOfThoughtStep = memo(
       complete: "text-muted-foreground",
       active: "text-foreground",
       pending: "text-muted-foreground/50",
-    };
+    }
 
     return (
       <div
@@ -143,7 +143,7 @@ export const HudChainOfThoughtStep = memo(
       >
         <div className="relative mt-0.5">
           <Icon className="size-4" />
-          <div className="-mx-px absolute top-7 bottom-0 left-1/2 w-px bg-border" />
+          <div className="bg-border absolute top-7 bottom-0 left-1/2 -mx-px w-px" />
         </div>
         <div className="flex-1 space-y-2">
           <div>{label}</div>
@@ -153,46 +153,46 @@ export const HudChainOfThoughtStep = memo(
           {children}
         </div>
       </div>
-    );
+    )
   }
-);
+)
 
-export type HudChainOfThoughtSearchResultsProps = ComponentProps<"div">;
+export type HudChainOfThoughtSearchResultsProps = ComponentProps<"div">
 
 export const HudChainOfThoughtSearchResults = memo(
   ({ className, ...props }: HudChainOfThoughtSearchResultsProps) => (
     <div className={cn("flex items-center gap-2", className)} {...props} />
   )
-);
+)
 
-export type HudChainOfThoughtSearchResultProps = ComponentProps<typeof HudBadge>;
+export type HudChainOfThoughtSearchResultProps = ComponentProps<typeof HudBadge>
 
 export const HudChainOfThoughtSearchResult = memo(
   ({ className, children, ...props }: HudChainOfThoughtSearchResultProps) => (
     <HudBadge
-      className={cn("gap-1 px-2 py-0.5 font-normal text-xs", className)}
+      className={cn("gap-1 px-2 py-0.5 text-xs font-normal", className)}
       variant="secondary"
       {...props}
     >
       {children}
     </HudBadge>
   )
-);
+)
 
 export type HudChainOfThoughtContentProps = ComponentProps<
   typeof HudCollapsibleContent
->;
+>
 
 export const HudChainOfThoughtContent = memo(
   ({ className, children, ...props }: HudChainOfThoughtContentProps) => {
-    const { isOpen } = useHudChainOfThought();
+    const { isOpen } = useHudChainOfThought()
 
     return (
       <HudCollapsible open={isOpen}>
         <HudCollapsibleContent
           className={cn(
             "mt-2 space-y-3",
-            "data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-popover-foreground outline-none data-[state=closed]:animate-out data-[state=open]:animate-in",
+            "data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-popover-foreground data-[state=closed]:animate-out data-[state=open]:animate-in outline-none",
             className
           )}
           {...props}
@@ -200,30 +200,30 @@ export const HudChainOfThoughtContent = memo(
           {children}
         </HudCollapsibleContent>
       </HudCollapsible>
-    );
+    )
   }
-);
+)
 
 export type HudChainOfThoughtImageProps = ComponentProps<"div"> & {
-  caption?: string;
-};
+  caption?: string
+}
 
 export const HudChainOfThoughtImage = memo(
   ({ className, children, caption, ...props }: HudChainOfThoughtImageProps) => (
     <div className={cn("mt-2 space-y-2", className)} {...props}>
-      <div className="relative flex max-h-[22rem] items-center justify-center overflow-hidden rounded-lg bg-muted p-3">
+      <div className="bg-muted relative flex max-h-[22rem] items-center justify-center overflow-hidden rounded-lg p-3">
         {children}
       </div>
       {caption && <p className="text-muted-foreground text-xs">{caption}</p>}
     </div>
   )
-);
+)
 
-HudChainOfThought.displayName = "HudChainOfThought";
-HudChainOfThoughtContent.displayName = "HudChainOfThoughtContent";
-HudChainOfThoughtHeader.displayName = "HudChainOfThoughtHeader";
-HudChainOfThoughtStep.displayName = "HudChainOfThoughtStep";
-HudChainOfThoughtSearchResults.displayName = "HudChainOfThoughtSearchResults";
-HudChainOfThoughtSearchResult.displayName = "HudChainOfThoughtSearchResult";
-HudChainOfThoughtContent.displayName = "HudChainOfThoughtContent";
-HudChainOfThoughtImage.displayName = "HudChainOfThoughtImage";
+HudChainOfThought.displayName = "HudChainOfThought"
+HudChainOfThoughtContent.displayName = "HudChainOfThoughtContent"
+HudChainOfThoughtHeader.displayName = "HudChainOfThoughtHeader"
+HudChainOfThoughtStep.displayName = "HudChainOfThoughtStep"
+HudChainOfThoughtSearchResults.displayName = "HudChainOfThoughtSearchResults"
+HudChainOfThoughtSearchResult.displayName = "HudChainOfThoughtSearchResult"
+HudChainOfThoughtContent.displayName = "HudChainOfThoughtContent"
+HudChainOfThoughtImage.displayName = "HudChainOfThoughtImage"

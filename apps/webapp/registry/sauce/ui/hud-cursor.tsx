@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudCursorProps {
@@ -127,7 +128,12 @@ export function HudCursor({
     switch (variant) {
       case "crosshair":
         return (
-          <svg width={cursorSize} height={cursorSize} viewBox="0 0 2000 2000" style={{ width: "100%", height: "100%" }}>
+          <svg
+            width={cursorSize}
+            height={cursorSize}
+            viewBox="0 0 2000 2000"
+            style={{ width: "100%", height: "100%" }}
+          >
             <defs>
               {glow && (
                 <filter id="glow">
@@ -154,7 +160,12 @@ export function HudCursor({
 
       case "target":
         return (
-          <svg width={cursorSize} height={cursorSize} viewBox="0 0 100 100" style={{ width: "100%", height: "100%" }}>
+          <svg
+            width={cursorSize}
+            height={cursorSize}
+            viewBox="0 0 100 100"
+            style={{ width: "100%", height: "100%" }}
+          >
             <defs>
               {glow && (
                 <filter id="glow-target">
@@ -225,7 +236,12 @@ export function HudCursor({
 
       case "pointer":
         return (
-          <svg width={cursorSize} height={cursorSize} viewBox="0 0 24 24" style={{ width: "100%", height: "100%" }}>
+          <svg
+            width={cursorSize}
+            height={cursorSize}
+            viewBox="0 0 24 24"
+            style={{ width: "100%", height: "100%" }}
+          >
             <defs>
               {glow && (
                 <filter id="glow-pointer">
@@ -249,7 +265,12 @@ export function HudCursor({
 
       default:
         return (
-          <svg width={cursorSize} height={cursorSize} viewBox="0 0 2000 2000" style={{ width: "100%", height: "100%" }}>
+          <svg
+            width={cursorSize}
+            height={cursorSize}
+            viewBox="0 0 2000 2000"
+            style={{ width: "100%", height: "100%" }}
+          >
             <defs>
               {glow && (
                 <filter id="glow-default">
@@ -283,7 +304,7 @@ export function HudCursor({
         "pointer-events-none fixed z-[9999] mix-blend-difference transition-transform",
         isClicking && "scale-75",
         isPointer && "scale-125",
-        className,
+        className
       )}
       style={{
         left: position.x - cursorSize / 2,

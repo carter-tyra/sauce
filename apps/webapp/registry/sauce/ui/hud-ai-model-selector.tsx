@@ -1,12 +1,15 @@
 "use client"
+
+import { cn } from "@/lib/utils"
+
 import {
   HudSelect,
+  HudSelectContent,
+  HudSelectGroup,
+  HudSelectItem,
+  HudSelectLabel,
   HudSelectTrigger,
   HudSelectValue,
-  HudSelectContent,
-  HudSelectItem,
-  HudSelectGroup,
-  HudSelectLabel,
 } from "./hud-select"
 
 export interface AiModel {
@@ -34,8 +37,6 @@ export function HudAiModelSelector({
   onValueChange,
   groupByProvider = true,
   showDetails = true,
-  corners = true,
-  glow = false,
   className,
 }: HudAiModelSelectorProps) {
   const selectedModel = models.find((m) => m.id === value)
@@ -49,18 +50,21 @@ export function HudAiModelSelector({
         acc[model.provider].push(model)
         return acc
       },
-      {} as Record<string, AiModel[]>,
+      {} as Record<string, AiModel[]>
     )
 
     return (
       <HudSelect value={value} onValueChange={onValueChange}>
-        <HudSelectTrigger className={className}>
-          <HudSelectValue placeholder="Select AI Model">
+        <HudSelectTrigger className={cn("font-sauce border-border", className)}>
+          <HudSelectValue
+            className="font-sauce border-border"
+            placeholder="Select AI Model"
+          >
             {selectedModel && (
               <div className="flex items-center justify-between gap-2">
                 <span>{selectedModel.name}</span>
                 {showDetails && (
-                  <span className="text-xs text-hud-text-secondary">
+                  <span className="text-hud-text-secondary text-xs">
                     {selectedModel.contextWindow.toLocaleString()}k context
                   </span>
                 )}
@@ -71,13 +75,21 @@ export function HudAiModelSelector({
         <HudSelectContent>
           {Object.entries(groupedModels).map(([provider, providerModels]) => (
             <HudSelectGroup key={provider}>
-              <HudSelectLabel>{provider}</HudSelectLabel>
+              <HudSelectLabel className="font-sauce border-border text-primary/90">
+                {provider}
+              </HudSelectLabel>
               {providerModels.map((model) => (
-                <HudSelectItem key={model.id} value={model.id}>
+                <HudSelectItem
+                  key={model.id}
+                  value={model.id}
+                  className="font-sauce border-border"
+                >
                   <div className="flex w-full items-center justify-between gap-4">
                     <span>{model.name}</span>
                     {showDetails && (
-                      <span className="text-xs text-hud-text-secondary">${model.costPer1kTokens}/1k</span>
+                      <span className="text-hud-text-secondary text-xs">
+                        ${model.costPer1kTokens}/1k
+                      </span>
                     )}
                   </div>
                 </HudSelectItem>
@@ -92,7 +104,9 @@ export function HudAiModelSelector({
   return (
     <HudSelect value={value} onValueChange={onValueChange}>
       <HudSelectTrigger className={className}>
-        <HudSelectValue placeholder="Select AI Model">{selectedModel?.name}</HudSelectValue>
+        <HudSelectValue placeholder="Select AI Model">
+          {selectedModel?.name}
+        </HudSelectValue>
       </HudSelectTrigger>
       <HudSelectContent>
         {models.map((model) => (

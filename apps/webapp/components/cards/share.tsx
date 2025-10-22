@@ -51,7 +51,7 @@ export function CardsShare() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Share this document</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide pb-1">Share this document</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em]">
           Anyone with the link can view this document.
         </HudCardDescription>

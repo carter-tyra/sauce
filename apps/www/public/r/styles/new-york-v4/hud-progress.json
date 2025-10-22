@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-progress",
+  "type": "registry:ui",
+  "dependencies": [
+    "@radix-ui/react-progress"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-progress.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as ProgressPrimitive from \"@radix-ui/react-progress\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface HudProgressProps\n  extends React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> {\n  showValue?: boolean\n  showLabel?: boolean\n  label?: string\n  variant?: \"default\" | \"striped\" | \"glow\"\n}\n\nconst HudProgress = React.forwardRef<\n  React.ElementRef<typeof ProgressPrimitive.Root>,\n  HudProgressProps\n>(\n  (\n    {\n      className,\n      value = 0,\n      showValue = false,\n      showLabel = false,\n      label,\n      variant = \"default\",\n      ...props\n    },\n    ref\n  ) => (\n    <div className=\"w-full space-y-2\">\n      {(showLabel || showValue) && (\n        <div className=\"flex items-center justify-between font-mono text-xs tracking-wider uppercase\">\n          {showLabel && label && (\n            <span className=\"text-muted-foreground\">{label}</span>\n          )}\n          {showValue && <span className=\"text-foreground\">{value}%</span>}\n        </div>\n      )}\n      <ProgressPrimitive.Root\n        ref={ref}\n        className={cn(\n          \"border-border bg-background relative h-2 w-full overflow-hidden border\",\n          className\n        )}\n        {...props}\n      >\n        <ProgressPrimitive.Indicator\n          className={cn(\n            \"bg-foreground h-full w-full flex-1 transition-all\",\n            variant === \"striped\" &&\n              \"bg-[linear-gradient(45deg,rgba(0,0,0,0.1)_25%,transparent_25%,transparent_50%,rgba(0,0,0,0.1)_50%,rgba(0,0,0,0.1)_75%,transparent_75%,transparent)] bg-[length:1rem_1rem]\",\n            variant === \"glow\" && \"shadow-[0_0_10px_rgba(255,255,255,0.5)]\"\n          )}\n          style={{ transform: `translateX(-${100 - (value || 0)}%)` }}\n        />\n      </ProgressPrimitive.Root>\n    </div>\n  )\n)\nHudProgress.displayName = \"HudProgress\"\n\nexport { HudProgress }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

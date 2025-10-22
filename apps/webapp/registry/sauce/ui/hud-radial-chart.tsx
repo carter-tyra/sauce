@@ -1,9 +1,16 @@
 "use client"
 
 import * as React from "react"
-import { RadialBar, RadialBarChart, PolarAngleAxis, ResponsiveContainer, Tooltip } from "recharts"
+import {
+  PolarAngleAxis,
+  RadialBar,
+  RadialBarChart,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts"
+
+import { HUD_COLORS, type HudChartDataPoint } from "@/lib/chart-utils"
 import { cn } from "@/lib/utils"
-import { type HudChartDataPoint, HUD_COLORS } from "@/lib/chart-utils"
 
 interface HudRadialChartProps extends React.HTMLAttributes<HTMLDivElement> {
   data: HudChartDataPoint[]
@@ -38,22 +45,28 @@ const HudRadialChart = React.forwardRef<HTMLDivElement, HudRadialChartProps>(
       showValue = true,
       ...props
     },
-    ref,
+    ref
   ) => {
-    const totalValue = data.reduce((sum, item) => sum + (Number(item[dataKey]) || 0), 0)
+    const totalValue = data.reduce(
+      (sum, item) => sum + (Number(item[dataKey]) || 0),
+      0
+    )
 
     return (
       <div
         ref={ref}
-        className={cn("relative w-full font-mono flex items-center justify-center", className)}
+        className={cn(
+          "relative flex w-full items-center justify-center font-mono",
+          className
+        )}
         style={{ height: size }}
         {...props}
       >
         {/* Corner brackets */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-foreground/30" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-foreground/30" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-foreground/30" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-foreground/30" />
+        <div className="border-foreground/30 absolute top-0 left-0 h-3 w-3 border-t border-l" />
+        <div className="border-foreground/30 absolute top-0 right-0 h-3 w-3 border-t border-r" />
+        <div className="border-foreground/30 absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+        <div className="border-foreground/30 absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
 
         <ResponsiveContainer width="100%" height="100%">
           <RadialBarChart
@@ -63,7 +76,12 @@ const HudRadialChart = React.forwardRef<HTMLDivElement, HudRadialChartProps>(
             startAngle={startAngle}
             endAngle={endAngle}
           >
-            <PolarAngleAxis type="number" domain={[0, 100]} angleAxisId={0} tick={false} />
+            <PolarAngleAxis
+              type="number"
+              domain={[0, 100]}
+              angleAxisId={0}
+              tick={false}
+            />
             {showTooltip && (
               <Tooltip
                 contentStyle={{
@@ -81,7 +99,11 @@ const HudRadialChart = React.forwardRef<HTMLDivElement, HudRadialChartProps>(
               cornerRadius={2}
               fill={HUD_COLORS.primary}
               isAnimationActive={animated}
-              style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+              style={
+                glowEffect
+                  ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                  : undefined
+              }
             />
           </RadialBarChart>
         </ResponsiveContainer>
@@ -91,16 +113,18 @@ const HudRadialChart = React.forwardRef<HTMLDivElement, HudRadialChartProps>(
           <div className="absolute inset-0 flex items-center justify-center">
             <div className="text-center">
               <div className="text-3xl font-bold">{totalValue}</div>
-              <div className="text-xs text-muted-foreground uppercase">Total</div>
+              <div className="text-muted-foreground text-xs uppercase">
+                Total
+              </div>
             </div>
           </div>
         )}
 
         {/* Scanline effect */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-foreground/[0.02] to-transparent bg-[length:100%_4px]" />
+        <div className="via-foreground/[0.02] pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-transparent bg-[length:100%_4px]" />
       </div>
     )
-  },
+  }
 )
 HudRadialChart.displayName = "HudRadialChart"
 

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-task-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-task"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-task-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  Task,\n  TaskContent,\n  TaskItem,\n  TaskTrigger,\n} from \"@/registry/sauce/ui/hud-ai-task\"\n\nexport default function AiTaskDemo() {\n  return (\n    <Task>\n      <TaskTrigger title=\"System Diagnostic\" className=\"font-sauce border\" />\n      <TaskContent>\n        <TaskItem className=\"font-sauce\">✓ Check CPU usage</TaskItem>\n        <TaskItem className=\"font-sauce\">✓ Analyze memory allocation</TaskItem>\n        <TaskItem className=\"font-sauce\">⋯ Review network traffic</TaskItem>\n      </TaskContent>\n    </Task>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

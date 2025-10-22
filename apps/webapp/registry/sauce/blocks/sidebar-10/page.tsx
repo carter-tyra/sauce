@@ -20,15 +20,15 @@ export default function Page() {
       <HudSidebarInset>
         <header className="flex h-14 shrink-0 items-center gap-2">
           <div className="flex flex-1 items-center gap-2 px-3">
-            <HudSidebarTrigger />
+            <HudSidebarTrigger className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
             <HudSeparator
               orientation="vertical"
-              className="mr-2 data-[orientation=vertical]:h-4"
+              className="text-foreground-secondary mr-2 data-[orientation=vertical]:h-4"
             />
             <HudBreadcrumb>
               <HudBreadcrumbList>
                 <HudBreadcrumbItem>
-                  <HudBreadcrumbPage className="line-clamp-1">
+                  <HudBreadcrumbPage className="text-foreground-secondary line-clamp-1 font-mono text-xs tracking-[-0.03em]">
                     Project Management & Task Tracking
                   </HudBreadcrumbPage>
                 </HudBreadcrumbItem>
@@ -40,8 +40,8 @@ export default function Page() {
           </div>
         </header>
         <div className="flex flex-1 flex-col gap-4 px-4 py-10">
-          <div className="bg-muted/50 mx-auto h-24 w-full max-w-3xl rounded-xl" />
-          <div className="bg-muted/50 mx-auto h-full w-full max-w-3xl rounded-xl" />
+          <div className="bg-muted/50 mx-auto h-24 w-full max-w-3xl rounded-none" />
+          <div className="bg-muted/50 mx-auto h-full w-full max-w-3xl rounded-none" />
         </div>
       </HudSidebarInset>
     </HudSidebarProvider>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tire-pressure-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-tire-pressure"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/tire-pressure-demo.tsx",
+      "content": "import { HudTirePressure } from \"@/registry/sauce/ui/hud-tire-pressure\"\n\nexport default function TirePressureDemo() {\n  return (\n    <div className=\"flex items-center justify-center gap-8 p-8\">\n      <div className=\"w-48\">\n        <HudTirePressure pressure={35} maxPressure={50} label=\"FRONT LEFT\" />\n      </div>\n      <div className=\"w-48\">\n        <HudTirePressure pressure={42} maxPressure={50} label=\"FRONT RIGHT\" />\n      </div>\n      <div className=\"w-48\">\n        <HudTirePressure pressure={38} maxPressure={50} label=\"REAR LEFT\" />\n      </div>\n      <div className=\"w-48\">\n        <HudTirePressure pressure={40} maxPressure={50} label=\"REAR RIGHT\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

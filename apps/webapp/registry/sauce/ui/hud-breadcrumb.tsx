@@ -8,7 +8,10 @@ function HudBreadcrumb({ ...props }: React.ComponentProps<"nav">) {
   return <nav aria-label="breadcrumb" data-slot="breadcrumb" {...props} />
 }
 
-function HudBreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
+function HudBreadcrumbList({
+  className,
+  ...props
+}: React.ComponentProps<"ol">) {
   return (
     <ol
       data-slot="breadcrumb-list"
@@ -21,7 +24,10 @@ function HudBreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) 
   )
 }
 
-function HudBreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
+function HudBreadcrumbItem({
+  className,
+  ...props
+}: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="breadcrumb-item"
@@ -49,7 +55,10 @@ function HudBreadcrumbLink({
   )
 }
 
-function HudBreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
+function HudBreadcrumbPage({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="breadcrumb-page"

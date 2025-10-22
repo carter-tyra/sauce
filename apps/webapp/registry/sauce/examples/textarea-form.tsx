@@ -51,22 +51,34 @@ export default function TextareaForm() {
           name="bio"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Bio</FormLabel>
+              <FormLabel className="text-primary/90 font-mono text-xs uppercase">
+                Bio
+              </FormLabel>
               <FormControl>
                 <HudTextarea
                   placeholder="Tell us a little bit about yourself"
-                  className="resize-none"
+                  className="text-foreground-secondary border-border placeholder:text-foreground-secondary resize-none border font-mono text-xs placeholder:text-xs"
                   {...field}
                 />
               </FormControl>
-              <FormDescription>
-                You can <span>@mention</span> other users and organizations.
+              <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                You can{" "}
+                <span className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+                  @mention
+                </span>{" "}
+                other users and organizations.
               </FormDescription>
-              <FormMessage />
+              <FormMessage className="font-mono text-xs tracking-[-0.03em]" />
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="secondary"
+          className="text-foreground-secondary border-border border font-mono text-xs uppercase"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

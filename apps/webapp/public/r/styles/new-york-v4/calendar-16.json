@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-16",
+  "type": "registry:block",
+  "description": "With time picker",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-card",
+    "hud-input",
+    "hud-label",
+    "hud-select"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-16.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Clock2Icon } from \"lucide-react\"\n\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardFooter,\n} from \"@/registry/sauce/ui/hud-card\"\nimport { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function Calendar16() {\n  const [date, setDate] = React.useState<Date | undefined>(\n    new Date(2025, 5, 12)\n  )\n\n  return (\n    <HudCard className=\"w-fit py-4\">\n      <HudCardContent className=\"px-4\">\n        <HudCalendar\n          mode=\"single\"\n          selected={date}\n          onSelect={setDate}\n          className=\"text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em]\"\n        />\n      </HudCardContent>\n      <HudCardFooter className=\"flex flex-col gap-6 border-t px-4 !pt-4\">\n        <div className=\"flex w-full flex-col gap-3\">\n          <HudLabel\n            htmlFor=\"time-from\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            Start Time\n          </HudLabel>\n          <div className=\"relative flex w-full items-center gap-2\">\n            <Clock2Icon className=\"text-muted-foreground pointer-events-none absolute left-2.5 size-4 select-none\" />\n            <HudInput\n              id=\"time-from\"\n              type=\"time\"\n              step=\"1\"\n              defaultValue=\"10:30:00\"\n              className=\"appearance-none pl-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none\"\n            />\n          </div>\n        </div>\n        <div className=\"flex w-full flex-col gap-3\">\n          <HudLabel\n            htmlFor=\"time-to\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            End Time\n          </HudLabel>\n          <div className=\"relative flex w-full items-center gap-2\">\n            <Clock2Icon className=\"text-foreground-secondary pointer-events-none absolute left-2.5 size-4 font-mono text-xs tracking-[-0.03em] select-none\" />\n            <HudInput\n              id=\"time-to\"\n              type=\"time\"\n              step=\"1\"\n              defaultValue=\"12:30:00\"\n              className=\"text-foreground-secondary appearance-none pl-8 font-mono text-xs tracking-[-0.03em] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none\"\n            />\n          </div>\n        </div>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start justify-center min-w-0",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glitch-typography-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-glitch-typography"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/glitch-typography-demo.tsx",
+      "content": "import { HudGlitchTypography } from \"../ui/hud-glitch-typography\";\n\nexport default function GlitchTypographyDemo() {\n  return (\n    <div className=\"h-96 w-96\">\n      <HudGlitchTypography width={400} height={400} title=\"Glitch Typography\" />\n    </div>\n  )\n}",
+      "type": "registry:example"
+    }
+  ]
+}

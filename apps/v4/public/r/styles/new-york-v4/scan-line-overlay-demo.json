@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scan-line-overlay-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-scan-line-overlay"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/scan-line-overlay-demo.tsx",
+      "content": "import { HudScanLineOverlay } from \"@/registry/sauce/ui/hud-scan-line-overlay\"\n\nexport default function ScanLineOverlayDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudScanLineOverlay speed={5} intensity=\"low\" showVignette>\n        <div className=\"bg-card flex h-64 items-center justify-center\">\n          <h3 className=\"font-mono text-lg\">Low Intensity Scanlines</h3>\n        </div>\n      </HudScanLineOverlay>\n      <HudScanLineOverlay speed={10} intensity=\"high\" showNoise>\n        <div className=\"bg-card flex h-64 items-center justify-center\">\n          <h3 className=\"font-mono text-lg\">High Intensity with Noise</h3>\n        </div>\n      </HudScanLineOverlay>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

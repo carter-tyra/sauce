@@ -3,6 +3,7 @@
 import type React from "react"
 import { useState } from "react"
 import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 export interface KeyConfig {
@@ -157,15 +158,18 @@ const HudKey: React.FC<{
       className={cn(
         "relative flex flex-col items-center justify-center",
         "h-14 rounded-md",
-        "bg-black/80 border border-white/20",
-        "font-mono text-white uppercase tracking-wider",
+        "border border-white/20 bg-black/80",
+        "font-mono tracking-wider text-white uppercase",
         "transition-all duration-200",
-        "focus:outline-none focus:ring-2 focus:ring-white/50",
-        glowOnHover && "hover:border-white/40 hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]",
-        isPressed && "bg-white/10 border-white/60 shadow-[0_0_15px_rgba(255,255,255,0.5)]",
+        "focus:ring-2 focus:ring-white/50 focus:outline-none",
+        glowOnHover &&
+          "hover:border-white/40 hover:shadow-[0_0_10px_rgba(255,255,255,0.3)]",
+        isPressed &&
+          "border-white/60 bg-white/10 shadow-[0_0_15px_rgba(255,255,255,0.5)]",
         config.variant === "modifier" && "text-xs",
         config.variant === "function" && "text-xs",
-        config.variant === "accent" && "bg-red-900/50 border-red-500/50 hover:border-red-500/70",
+        config.variant === "accent" &&
+          "border-red-500/50 bg-red-900/50 hover:border-red-500/70"
       )}
       style={{ width: `${baseWidth * (config.width || 1)}rem` }}
       aria-label={config.label}
@@ -173,20 +177,28 @@ const HudKey: React.FC<{
       {/* Corner brackets */}
       {showCorners && (
         <>
-          <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-white/40" />
-          <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-white/40" />
-          <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-white/40" />
-          <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-white/40" />
+          <div className="absolute top-0 left-0 h-2 w-2 border-t border-l border-white/40" />
+          <div className="absolute top-0 right-0 h-2 w-2 border-t border-r border-white/40" />
+          <div className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-white/40" />
+          <div className="absolute right-0 bottom-0 h-2 w-2 border-r border-b border-white/40" />
         </>
       )}
 
       {/* Key content */}
       <div className="flex flex-col items-center justify-center gap-0.5">
-        {config.subLabel && <span className="text-[10px] text-white/60">{config.subLabel}</span>}
+        {config.subLabel && (
+          <span className="text-[10px] text-white/60">{config.subLabel}</span>
+        )}
         {config.icon ? (
-          <div className="w-4 h-4">{config.icon}</div>
+          <div className="h-4 w-4">{config.icon}</div>
         ) : (
-          <span className={cn(config.width && config.width > 1.5 ? "text-xs" : "text-sm")}>{config.label}</span>
+          <span
+            className={cn(
+              config.width && config.width > 1.5 ? "text-xs" : "text-sm"
+            )}
+          >
+            {config.label}
+          </span>
         )}
       </div>
 
@@ -216,17 +228,17 @@ export const HudKeyboard: React.FC<HudKeyboardProps> = ({
   return (
     <div
       className={cn(
-        "relative inline-block p-6 rounded-lg",
+        "relative inline-block rounded-lg p-6",
         "bg-gradient-to-br from-black via-gray-900 to-black",
         "border border-white/20",
-        className,
+        className
       )}
     >
       {/* Outer corner brackets */}
-      <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-white/40" />
-      <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-white/40" />
-      <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-white/40" />
-      <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white/40" />
+      <div className="absolute top-0 left-0 h-6 w-6 border-t-2 border-l-2 border-white/40" />
+      <div className="absolute top-0 right-0 h-6 w-6 border-t-2 border-r-2 border-white/40" />
+      <div className="absolute bottom-0 left-0 h-6 w-6 border-b-2 border-l-2 border-white/40" />
+      <div className="absolute right-0 bottom-0 h-6 w-6 border-r-2 border-b-2 border-white/40" />
 
       {/* Keyboard layout */}
       <div className="flex flex-col gap-2">
@@ -246,8 +258,8 @@ export const HudKeyboard: React.FC<HudKeyboardProps> = ({
       </div>
 
       {/* Scanline effect */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden rounded-lg">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent animate-scan" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg">
+        <div className="animate-scan absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.02] to-transparent" />
       </div>
     </div>
   )

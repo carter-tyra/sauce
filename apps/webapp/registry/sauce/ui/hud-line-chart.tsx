@@ -1,9 +1,22 @@
 "use client"
 
 import * as React from "react"
-import { Line, LineChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from "recharts"
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts"
+
+import {
+  HUD_COLORS,
+  type HudChartDataPoint,
+  type HudChartSeries,
+} from "@/lib/chart-utils"
 import { cn } from "@/lib/utils"
-import { type HudChartDataPoint, type HudChartSeries, HUD_COLORS } from "@/lib/chart-utils"
 
 interface HudLineChartProps extends React.HTMLAttributes<HTMLDivElement> {
   data: HudChartDataPoint[]
@@ -40,20 +53,33 @@ const HudLineChart = React.forwardRef<HTMLDivElement, HudLineChartProps>(
       glowEffect = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     return (
-      <div ref={ref} className={cn("relative w-full font-mono", className)} style={{ height }} {...props}>
+      <div
+        ref={ref}
+        className={cn("relative w-full font-mono", className)}
+        style={{ height }}
+        {...props}
+      >
         {/* Corner brackets */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-foreground/30" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-foreground/30" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-foreground/30" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-foreground/30" />
+        <div className="border-foreground/30 absolute top-0 left-0 h-3 w-3 border-t border-l" />
+        <div className="border-foreground/30 absolute top-0 right-0 h-3 w-3 border-t border-r" />
+        <div className="border-foreground/30 absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+        <div className="border-foreground/30 absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
 
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 10 }}>
+          <LineChart
+            data={data}
+            margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
+          >
             {showGrid && (
-              <CartesianGrid strokeDasharray="3 3" stroke={HUD_COLORS.grid} strokeOpacity={0.2} vertical={false} />
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={HUD_COLORS.grid}
+                strokeOpacity={0.2}
+                vertical={false}
+              />
             )}
             {showAxes && (
               <>
@@ -95,20 +121,28 @@ const HudLineChart = React.forwardRef<HTMLDivElement, HudLineChartProps>(
                 stroke={s.color || HUD_COLORS.primary}
                 strokeWidth={s.strokeWidth || strokeWidth}
                 strokeDasharray={s.strokeDasharray}
-                dot={showDots ? { r: dotSize, fill: s.color || HUD_COLORS.primary } : false}
+                dot={
+                  showDots
+                    ? { r: dotSize, fill: s.color || HUD_COLORS.primary }
+                    : false
+                }
                 activeDot={{ r: dotSize + 2 }}
                 isAnimationActive={animated}
-                style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+                style={
+                  glowEffect
+                    ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                    : undefined
+                }
               />
             ))}
           </LineChart>
         </ResponsiveContainer>
 
         {/* Scanline effect */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-foreground/[0.02] to-transparent bg-[length:100%_4px] animate-pulse" />
+        <div className="via-foreground/[0.02] pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent to-transparent bg-[length:100%_4px]" />
       </div>
     )
-  },
+  }
 )
 HudLineChart.displayName = "HudLineChart"
 

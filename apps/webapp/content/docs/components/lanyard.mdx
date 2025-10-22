@@ -1,0 +1,77 @@
+---
+title: Lanyard
+description: Digital event badge and lanyard component with customizable styling and animations.
+component: true
+---
+
+<ComponentPreview name="lanyard-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-lanyard"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-lanyard" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudLanyard } from "@/components/ui/hud-lanyard"
+```
+
+```tsx
+<HudLanyard
+  name="John Doe"
+  title="Software Engineer"
+  mainText="2024"
+  subtitle="Annual Conference"
+  date="Oct 22"
+  showLanyard={true}
+  animated={true}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| name | string | - | Attendee name |
+| title | string | - | Job title or role |
+| mainText | string | - | Large display text |
+| mainTextSize | "sm" \| "md" \| "lg" \| "xl" | "xl" | Main text size |
+| subtitle | string | - | Subtitle text |
+| date | string | - | Event date |
+| logo | ReactNode | - | Event logo |
+| footer | string | - | Footer text |
+| qrCode | boolean | false | Show QR code |
+| variant | "badge" \| "id" \| "access" | "badge" | Badge style |
+| showLanyard | boolean | true | Show lanyard strap |
+| lanyardText | string | "SAUCEUI" | Text on lanyard |
+| animated | boolean | true | Enable animations |
+| particleEffect | boolean | false | Show particle effects |
+

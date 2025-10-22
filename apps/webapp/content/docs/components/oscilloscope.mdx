@@ -1,0 +1,132 @@
+---
+title: Oscilloscope
+description: Animated waveform oscilloscope with multiple channels and waveform types.
+component: true
+---
+
+<ComponentPreview name="oscilloscope-demo" />
+
+## Waveform Types
+
+All available waveforms:
+
+<ComponentPreview name="oscilloscope-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-oscilloscope"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-oscilloscope" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudOscilloscope } from "@/components/ui/hud-oscilloscope"
+```
+
+```tsx
+<HudOscilloscope channels={1} height={200} waveform="sine" />
+```
+
+## Examples
+
+### Multiple Channels
+
+```tsx
+<HudOscilloscope channels={2} waveform="square" />
+```
+
+### Different Waveforms
+
+```tsx
+<HudOscilloscope waveform="sine" />
+<HudOscilloscope waveform="square" />
+<HudOscilloscope waveform="sawtooth" />
+<HudOscilloscope waveform="triangle" />
+```
+
+### Custom Parameters
+
+```tsx
+<HudOscilloscope
+  channels={1}
+  frequency={4}
+  amplitude={0.9}
+  waveform="sine"
+  height={300}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| channels | number | 1 | Number of waveforms to display |
+| height | number | 200 | Canvas height in pixels |
+| frequency | number | 2 | Waveform frequency |
+| amplitude | number | 0.8 | Waveform amplitude (0-1) |
+| waveform | "sine" \| "square" \| "sawtooth" \| "triangle" | "sine" | Waveform type |
+| className | string | - | Additional CSS classes |
+
+## Features
+
+- Real-time animated waveforms
+- Multiple channel support with phase offsets
+- Four waveform types (sine, square, sawtooth, triangle)
+- Grid background for measurement reference
+- Center line indicator
+- Fade trail effect
+- Parameter display overlay
+- Adjustable frequency and amplitude
+
+## Waveform Types
+
+- **Sine**: Smooth sinusoidal wave
+- **Square**: Digital on/off wave pattern
+- **Sawtooth**: Linear ramp wave
+- **Triangle**: Symmetric rise and fall wave
+
+## Use Cases
+
+- Audio signal visualization
+- Electronic signal monitoring
+- Debugging audio applications
+- Music production tools
+- Science education
+- Signal processing demonstrations
+- Technical dashboards
+
+## Technical Details
+
+- Canvas-based rendering for performance
+- Uses requestAnimationFrame for smooth animation
+- Grid divisions: 8 horizontal, 10 vertical
+- Multiple channels have phase offsets for distinction
+- Automatically cleans up animations on unmount
+

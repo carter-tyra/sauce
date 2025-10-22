@@ -1,0 +1,58 @@
+---
+title: HUD AI Artifact
+description: An artifact component for displaying AI-generated content with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-artifact-demo"
+  description="AI artifact with actions"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-artifact
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-artifact" title="components/ui/hud-ai-artifact.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Artifact, ArtifactHeader, ArtifactTitle, ArtifactContent } from "@/components/ui/hud-ai-artifact"
+
+<Artifact>
+  <ArtifactHeader>
+    <ArtifactTitle>System Report</ArtifactTitle>
+  </ArtifactHeader>
+  <ArtifactContent>
+    Content here...
+  </ArtifactContent>
+</Artifact>
+```
+

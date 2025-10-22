@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "donut-chart-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-donut-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/donut-chart-demo.tsx",
+      "content": "import { HudDonutChart } from \"@/registry/sauce/ui/hud-donut-chart\"\n\nconst data = [\n  { name: \"Chrome\", value: 400, color: \"hsl(var(--chart-1))\" },\n  { name: \"Safari\", value: 300, color: \"hsl(var(--chart-2))\" },\n  { name: \"Firefox\", value: 200, color: \"hsl(var(--chart-3))\" },\n  { name: \"Edge\", value: 100, color: \"hsl(var(--chart-4))\" },\n]\n\nexport default function DonutChartDemo() {\n  return (\n    <HudDonutChart\n      data={data}\n      size={300}\n      showLegend\n      showTotal\n      showTooltip\n      animated\n      corners\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

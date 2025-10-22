@@ -1,0 +1,66 @@
+---
+title: HUD AI Chat
+description: A futuristic chat interface component for AI conversations with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-chat-demo"
+  description="AI chat interface with message history"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-chat
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-chat" title="components/ui/hud-ai-chat.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudAiChat } from "@/components/ui/hud-ai-chat"
+
+const messages = [
+  {
+    id: "1",
+    role: "user",
+    content: "What is the system status?",
+    timestamp: new Date(),
+  },
+  {
+    id: "2",
+    role: "assistant",
+    content: "All systems operational.",
+    timestamp: new Date(),
+  },
+]
+
+<HudAiChat messages={messages} corners glow />
+```
+

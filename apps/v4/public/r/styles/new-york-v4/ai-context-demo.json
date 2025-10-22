@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-context-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-context"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-context-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  HudContext,\n  HudContextContent,\n  HudContextContentBody,\n  HudContextContentHeader,\n  HudContextInputUsage,\n  HudContextOutputUsage,\n  HudContextTrigger,\n} from \"@/registry/sauce/ui/hud-ai-context\"\n\nexport default function AiContextDemo() {\n  return (\n    <HudContext usedTokens={1250} maxTokens={4000}>\n      <HudContextTrigger />\n      <HudContextContent>\n        <HudContextContentHeader />\n        <HudContextContentBody>\n          <HudContextInputUsage />\n          <HudContextOutputUsage />\n        </HudContextContentBody>\n      </HudContextContent>\n    </HudContext>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

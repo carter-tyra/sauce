@@ -1,0 +1,54 @@
+---
+title: HUD AI Context
+description: A context display component for showing AI token usage and limits with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-context-demo"
+  description="AI context with token usage"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-context
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-context" title="components/ui/hud-ai-context.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudContext, HudContextTrigger, HudContextContent } from "@/components/ui/hud-ai-context"
+
+<HudContext usedTokens={1250} maxTokens={4000}>
+  <HudContextTrigger />
+  <HudContextContent />
+</HudContext>
+```
+

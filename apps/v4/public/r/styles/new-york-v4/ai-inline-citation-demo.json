@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-inline-citation-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-inline-citation"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-inline-citation-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  HudInlineCitation,\n  HudInlineCitationCard,\n  HudInlineCitationCardBody,\n  HudInlineCitationCardTrigger,\n  HudInlineCitationSource,\n  HudInlineCitationText,\n} from \"@/registry/sauce/ui/hud-ai-inline-citation\"\n\nexport default function AiInlineCitationDemo() {\n  return (\n    <p className=\"text-sm\">\n      <HudInlineCitationText>\n        The system shows optimal performance\n      </HudInlineCitationText>\n      <HudInlineCitation>\n        <HudInlineCitationCard>\n          <HudInlineCitationCardTrigger sources={[\"1\", \"2\"]}>\n            [1,2]\n          </HudInlineCitationCardTrigger>\n          <HudInlineCitationCardBody>\n            <HudInlineCitationSource\n              title=\"Performance Metrics\"\n              url=\"#\"\n              description=\"System diagnostic report\"\n            />\n          </HudInlineCitationCardBody>\n        </HudInlineCitationCard>\n      </HudInlineCitation>\n      <HudInlineCitationText>\n        {\" \"}\n        with all services running normally.\n      </HudInlineCitationText>\n    </p>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

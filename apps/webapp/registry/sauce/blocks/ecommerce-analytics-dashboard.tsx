@@ -1,39 +1,53 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import {
-  Home,
-  DollarSign,
   BarChart3,
-  Users,
-  FileText,
-  Calendar,
-  Mail,
-  Settings,
-  LogOut,
-  Search,
-  Share2,
   Bell,
+  Calendar,
   ChevronDown,
+  DollarSign,
   Download,
+  FileText,
+  Home,
+  LogOut,
+  Mail,
   MoreHorizontal,
+  Search,
+  Settings,
+  Share2,
+  Users,
 } from "lucide-react"
-import { HudStatCard } from "@/registry/sauce/ui/hud-stat-card"
+
+import { cn } from "@/lib/utils"
 import { HudBarChart } from "@/registry/sauce/ui/hud-bar-chart"
-import { HudLineChart } from "@/registry/sauce/ui/hud-line-chart"
-import { HudProductGrid } from "@/registry/sauce/ui/hud-product-grid"
 import { HudDonutChart } from "@/registry/sauce/ui/hud-donut-chart"
 import { HudHeatmap } from "@/registry/sauce/ui/hud-heatmap"
+import { HudLineChart } from "@/registry/sauce/ui/hud-line-chart"
+import { HudProductGrid } from "@/registry/sauce/ui/hud-product-grid"
+import { HudStatCard } from "@/registry/sauce/ui/hud-stat-card"
 
-export interface EcommerceAnalyticsDashboardProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface EcommerceAnalyticsDashboardProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   userName?: string
   userEmail?: string
   userAvatar?: string
 }
 
-const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAnalyticsDashboardProps>(
-  ({ className, userName = "James Anderson", userEmail = "j.anderson@email.com", userAvatar, ...props }, ref) => {
+const EcommerceAnalyticsDashboard = React.forwardRef<
+  HTMLDivElement,
+  EcommerceAnalyticsDashboardProps
+>(
+  (
+    {
+      className,
+      userName = "James Anderson",
+      userEmail = "j.anderson@email.com",
+      userAvatar,
+      ...props
+    },
+    ref
+  ) => {
     const [activeNav, setActiveNav] = React.useState("home")
 
     // Sample data
@@ -72,39 +86,49 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
       {
         id: "1",
         name: "iPhone 16 Pro Max 256GB",
-        image: "https://images.unsplash.com/photo-1592286927505-2fd0d113e4e7?w=200&h=200&fit=crop",
+        image:
+          "https://images.unsplash.com/photo-1592286927505-2fd0d113e4e7?w=200&h=200&fit=crop",
         sales: 1266,
         badge: "hot" as const,
       },
       {
         id: "2",
         name: "Sony WH-1000XM5",
-        image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200&h=200&fit=crop",
+        image:
+          "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=200&h=200&fit=crop",
         sales: 482,
       },
       {
         id: "3",
         name: "Nike Dunk Low",
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&h=200&fit=crop",
+        image:
+          "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&h=200&fit=crop",
         sales: 388,
       },
       {
         id: "4",
         name: "Air Max Terracape",
-        image: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=200&h=200&fit=crop",
+        image:
+          "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=200&h=200&fit=crop",
         sales: 558,
       },
       {
         id: "5",
         name: "Apple Watch Series 10",
-        image: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200&h=200&fit=crop",
+        image:
+          "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=200&h=200&fit=crop",
         sales: 956,
       },
     ]
 
     const categoryData = [
       { name: "Electronics", value: 2284, color: "#ff9f43" },
-      { name: "Fashion", value: 1284, color: "#d4a574", pattern: "striped" as const },
+      {
+        name: "Fashion",
+        value: 1284,
+        color: "#d4a574",
+        pattern: "striped" as const,
+      },
       { name: "Home", value: 1000, color: "#8b7355" },
     ]
 
@@ -128,13 +152,55 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
     ]
 
     const recentSales = [
-      { id: "#152648", name: "iPhone 16 Pro Max 256GB", sales: 12, price: "$800.00", earning: "$9,600.00" },
-      { id: "#136654", name: 'MacBook Air 15" M3 512GB', sales: 14, price: "$1,499.00", earning: "$20,986.00" },
-      { id: "#315484", name: "Nike Air Max 270", sales: 40, price: "$159.95", earning: "$6,398.00" },
-      { id: "#136654", name: "Apple Watch Series 10", sales: 42, price: "$420.26", earning: "$17,650.92" },
-      { id: "#781245", name: 'iPad Pro 12.9" M2 256GB', sales: 27, price: "$1,099.00", earning: "$29,673.00" },
-      { id: "#462164", name: "AirTag (4 Pack)", sales: 50, price: "$99.99", earning: "$4,999.50" },
-      { id: "#846412", name: "Nike Dunk Low Retro", sales: 38, price: "$119.99", earning: "$4,559.62" },
+      {
+        id: "#152648",
+        name: "iPhone 16 Pro Max 256GB",
+        sales: 12,
+        price: "$800.00",
+        earning: "$9,600.00",
+      },
+      {
+        id: "#136654",
+        name: 'MacBook Air 15" M3 512GB',
+        sales: 14,
+        price: "$1,499.00",
+        earning: "$20,986.00",
+      },
+      {
+        id: "#315484",
+        name: "Nike Air Max 270",
+        sales: 40,
+        price: "$159.95",
+        earning: "$6,398.00",
+      },
+      {
+        id: "#136654",
+        name: "Apple Watch Series 10",
+        sales: 42,
+        price: "$420.26",
+        earning: "$17,650.92",
+      },
+      {
+        id: "#781245",
+        name: 'iPad Pro 12.9" M2 256GB',
+        sales: 27,
+        price: "$1,099.00",
+        earning: "$29,673.00",
+      },
+      {
+        id: "#462164",
+        name: "AirTag (4 Pack)",
+        sales: 50,
+        price: "$99.99",
+        earning: "$4,999.50",
+      },
+      {
+        id: "#846412",
+        name: "Nike Dunk Low Retro",
+        sales: 38,
+        price: "$119.99",
+        earning: "$4,559.62",
+      },
     ]
 
     const navItems = [
@@ -148,31 +214,35 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
     ]
 
     return (
-      <div ref={ref} className={cn("min-h-screen bg-[#0a0a0a] text-white", className)} {...props}>
+      <div
+        ref={ref}
+        className={cn("min-h-screen bg-[#0a0a0a] text-white", className)}
+        {...props}
+      >
         {/* HudSidebar */}
-        <div className="fixed left-0 top-0 h-full w-20 bg-[#1a1a1a] border-r border-white/10 flex flex-col items-center py-6 z-50">
+        <div className="fixed top-0 left-0 z-50 flex h-full w-20 flex-col items-center border-r border-white/10 bg-[#1a1a1a] py-6">
           {/* Logo */}
           <div className="mb-8">
-            <div className="w-10 h-10 bg-orange-500 rounded-lg flex items-center justify-center">
-              <div className="text-white text-2xl">✱</div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-900">
+              <div className="text-2xl text-white">✱</div>
             </div>
           </div>
 
           {/* Nav Items */}
-          <nav className="flex-1 flex flex-col gap-4">
+          <nav className="flex flex-1 flex-col gap-4">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setActiveNav(item.id)}
                 className={cn(
-                  "w-12 h-12 rounded-lg flex items-center justify-center transition-all",
+                  "flex h-12 w-12 items-center justify-center rounded-lg transition-all",
                   activeNav === item.id
-                    ? "bg-orange-500 text-white shadow-lg shadow-orange-500/50"
-                    : "text-white/60 hover:text-white hover:bg-white/5",
+                    ? "bg-blue-900 text-white shadow-lg shadow-blue-900/50"
+                    : "text-white/60 hover:bg-white/5 hover:text-white"
                 )}
                 aria-label={item.label}
               >
-                <item.icon className="w-5 h-5" />
+                <item.icon className="h-5 w-5" />
               </button>
             ))}
           </nav>
@@ -180,16 +250,16 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
           {/* Bottom Actions */}
           <div className="flex flex-col gap-4">
             <button
-              className="w-12 h-12 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/5 transition-all"
+              className="flex h-12 w-12 items-center justify-center rounded-lg text-white/60 transition-all hover:bg-white/5 hover:text-white"
               aria-label="Settings"
             >
-              <Settings className="w-5 h-5" />
+              <Settings className="h-5 w-5" />
             </button>
             <button
-              className="w-12 h-12 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/5 transition-all"
+              className="flex h-12 w-12 items-center justify-center rounded-lg text-white/60 transition-all hover:bg-white/5 hover:text-white"
               aria-label="Logout"
             >
-              <LogOut className="w-5 h-5" />
+              <LogOut className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -197,19 +267,24 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
         {/* Main Content */}
         <div className="ml-20 min-h-screen">
           {/* Header */}
-          <header className="sticky top-0 z-40 bg-[#1a1a1a]/95 backdrop-blur-sm border-b border-white/10 px-8 py-4">
+          <header className="sticky top-0 z-40 border-b border-white/10 bg-[#1a1a1a]/95 px-8 py-4 backdrop-blur-sm">
             <div className="flex items-center justify-between">
               {/* Search */}
-              <div className="flex-1 max-w-md">
+              <div className="max-w-md flex-1">
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                  <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-white/40" />
                   <input
                     type="text"
                     placeholder="Search"
-                    className="w-full bg-black/40 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-orange-500/50"
+                    className="w-full rounded-lg border border-white/10 bg-black/40 py-2 pr-4 pl-10 text-sm text-white placeholder:text-white/40 focus:border-orange-500/50 focus:outline-none"
                   />
-                  <button className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white">
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <button className="absolute top-1/2 right-3 -translate-y-1/2 text-white/40 hover:text-white">
+                    <svg
+                      className="h-4 w-4"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                    >
                       <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -223,23 +298,23 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
 
               {/* Actions */}
               <div className="flex items-center gap-4">
-                <button className="px-4 py-2 bg-orange-500 hover:bg-orange-600 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
-                  <Share2 className="w-4 h-4" />
+                <button className="flex items-center gap-2 rounded-lg bg-orange-500 px-4 py-2 text-sm font-medium transition-colors hover:bg-orange-600">
+                  <Share2 className="h-4 w-4" />
                   Share
                 </button>
-                <button className="w-10 h-10 rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/5 transition-all relative">
-                  <Bell className="w-5 h-5" />
-                  <span className="absolute top-2 right-2 w-2 h-2 bg-orange-500 rounded-full" />
+                <button className="relative flex h-10 w-10 items-center justify-center rounded-lg text-white/60 transition-all hover:bg-white/5 hover:text-white">
+                  <Bell className="h-5 w-5" />
+                  <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-orange-500" />
                 </button>
-                <button className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-all">
-                  <div className="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-sm font-bold">
+                <button className="flex items-center gap-3 rounded-lg px-3 py-2 transition-all hover:bg-white/5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-500 text-sm font-bold">
                     JA
                   </div>
                   <div className="text-left">
                     <div className="text-sm font-medium">{userName}</div>
                     <div className="text-xs text-white/60">{userEmail}</div>
                   </div>
-                  <ChevronDown className="w-4 h-4 text-white/60" />
+                  <ChevronDown className="h-4 w-4 text-white/60" />
                 </button>
               </div>
             </div>
@@ -260,12 +335,12 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                   actions={
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-2 text-xs">
-                        <div className="w-3 h-3 bg-orange-500 rounded-sm" />
+                        <div className="h-3 w-3 rounded-sm bg-orange-500" />
                         <span className="text-white/60">Income</span>
                         <span className="font-bold">$444,584</span>
                       </div>
                       <div className="flex items-center gap-2 text-xs">
-                        <div className="w-3 h-3 bg-[#d4a574] rounded-sm" />
+                        <div className="h-3 w-3 rounded-sm bg-[#d4a574]" />
                         <span className="text-white/60">Outcome</span>
                         <span className="font-bold">$112,256</span>
                       </div>
@@ -276,7 +351,11 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                       data={salesData}
                       series={[
                         { dataKey: "income", name: "Income", color: "#ff9f43" },
-                        { dataKey: "outcome", name: "Outcome", color: "#d4a574" },
+                        {
+                          dataKey: "outcome",
+                          name: "Outcome",
+                          color: "#d4a574",
+                        },
                       ]}
                       height={200}
                       barSize={8}
@@ -296,7 +375,7 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                   info
                   corners
                   actions={
-                    <select className="text-xs bg-transparent border border-white/10 rounded px-2 py-1 text-white/60">
+                    <select className="rounded border border-white/10 bg-transparent px-2 py-1 text-xs text-white/60">
                       <option>This year</option>
                       <option>This month</option>
                       <option>This week</option>
@@ -305,7 +384,9 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                   chart={
                     <HudLineChart
                       data={revenueData}
-                      series={[{ dataKey: "value", name: "Revenue", color: "#ff9f43" }]}
+                      series={[
+                        { dataKey: "value", name: "Revenue", color: "#ff9f43" },
+                      ]}
                       height={120}
                       showGrid={false}
                       showAxes={false}
@@ -323,7 +404,7 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                   info
                   corners
                   actions={
-                    <select className="text-xs bg-transparent border border-white/10 rounded px-2 py-1 text-white/60">
+                    <select className="rounded border border-white/10 bg-transparent px-2 py-1 text-xs text-white/60">
                       <option>Month</option>
                       <option>Week</option>
                       <option>Year</option>
@@ -332,7 +413,9 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                   chart={
                     <HudLineChart
                       data={itemsSoldData}
-                      series={[{ dataKey: "value", name: "Items", color: "#ff9f43" }]}
+                      series={[
+                        { dataKey: "value", name: "Items", color: "#ff9f43" },
+                      ]}
                       height={120}
                       showGrid={false}
                       showAxes={false}
@@ -343,12 +426,18 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
 
               {/* Orders Statistics Heatmap */}
               <div className="col-span-4">
-                <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-4 hud-corners">
-                  <div className="flex items-center justify-between mb-4">
+                <div className="hud-corners rounded-lg border border-white/10 bg-[#1a1a1a] p-4">
+                  <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-mono text-white/60 uppercase tracking-wider">Orders Statistics</h3>
+                      <h3 className="font-mono text-xs tracking-wider text-white/60 uppercase">
+                        Orders Statistics
+                      </h3>
                       <button className="text-white/40 hover:text-white">
-                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <svg
+                          className="h-3 w-3"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
                           <path
                             fillRule="evenodd"
                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -358,11 +447,11 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                       </button>
                     </div>
                     <div className="flex gap-2">
-                      <select className="text-xs bg-transparent border border-white/10 rounded px-2 py-1 text-white/60">
+                      <select className="rounded border border-white/10 bg-transparent px-2 py-1 text-xs text-white/60">
                         <option>Month</option>
                         <option>Week</option>
                       </select>
-                      <select className="text-xs bg-transparent border border-white/10 rounded px-2 py-1 text-white/60">
+                      <select className="rounded border border-white/10 bg-transparent px-2 py-1 text-xs text-white/60">
                         <option>Week</option>
                         <option>Day</option>
                       </select>
@@ -382,19 +471,29 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
 
               {/* Product Grid */}
               <div className="col-span-4">
-                <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-4 hud-corners">
-                  <HudProductGrid products={products} columns={2} corners={false} />
+                <div className="hud-corners rounded-lg border border-white/10 bg-[#1a1a1a] p-4">
+                  <HudProductGrid
+                    products={products}
+                    columns={2}
+                    corners={false}
+                  />
                 </div>
               </div>
 
               {/* Recent Sales Table */}
               <div className="col-span-8">
-                <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-4 hud-corners">
-                  <div className="flex items-center justify-between mb-4">
+                <div className="hud-corners rounded-lg border border-white/10 bg-[#1a1a1a] p-4">
+                  <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-mono text-white/60 uppercase tracking-wider">Recent Sales</h3>
+                      <h3 className="font-mono text-xs tracking-wider text-white/60 uppercase">
+                        Recent Sales
+                      </h3>
                       <button className="text-white/40 hover:text-white">
-                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <svg
+                          className="h-3 w-3"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
                           <path
                             fillRule="evenodd"
                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -404,14 +503,14 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                       </button>
                     </div>
                     <div className="flex gap-2">
-                      <button className="w-8 h-8 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5">
-                        <Search className="w-4 h-4" />
+                      <button className="flex h-8 w-8 items-center justify-center rounded text-white/40 hover:bg-white/5 hover:text-white">
+                        <Search className="h-4 w-4" />
                       </button>
-                      <button className="w-8 h-8 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5">
-                        <Download className="w-4 h-4" />
+                      <button className="flex h-8 w-8 items-center justify-center rounded text-white/40 hover:bg-white/5 hover:text-white">
+                        <Download className="h-4 w-4" />
                       </button>
-                      <button className="w-8 h-8 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/5">
-                        <MoreHorizontal className="w-4 h-4" />
+                      <button className="flex h-8 w-8 items-center justify-center rounded text-white/40 hover:bg-white/5 hover:text-white">
+                        <MoreHorizontal className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
@@ -419,24 +518,44 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                     <table className="w-full text-sm">
                       <thead>
                         <tr className="border-b border-white/10">
-                          <th className="text-left py-3 px-4 text-xs font-mono text-white/60 uppercase">ID</th>
-                          <th className="text-left py-3 px-4 text-xs font-mono text-white/60 uppercase">Name</th>
-                          <th className="text-left py-3 px-4 text-xs font-mono text-white/60 uppercase">Sales</th>
-                          <th className="text-left py-3 px-4 text-xs font-mono text-white/60 uppercase">Price</th>
-                          <th className="text-left py-3 px-4 text-xs font-mono text-white/60 uppercase">Earning</th>
+                          <th className="px-4 py-3 text-left font-mono text-xs text-white/60 uppercase">
+                            ID
+                          </th>
+                          <th className="px-4 py-3 text-left font-mono text-xs text-white/60 uppercase">
+                            Name
+                          </th>
+                          <th className="px-4 py-3 text-left font-mono text-xs text-white/60 uppercase">
+                            Sales
+                          </th>
+                          <th className="px-4 py-3 text-left font-mono text-xs text-white/60 uppercase">
+                            Price
+                          </th>
+                          <th className="px-4 py-3 text-left font-mono text-xs text-white/60 uppercase">
+                            Earning
+                          </th>
                         </tr>
                       </thead>
                       <tbody>
                         {recentSales.map((sale, index) => (
                           <tr
                             key={index}
-                            className="border-b border-white/5 hover:bg-white/5 transition-colors cursor-pointer"
+                            className="cursor-pointer border-b border-white/5 transition-colors hover:bg-white/5"
                           >
-                            <td className="py-3 px-4 font-mono text-white/80">{sale.id}</td>
-                            <td className="py-3 px-4 text-white/80">{sale.name}</td>
-                            <td className="py-3 px-4 font-mono text-white/80">{sale.sales}</td>
-                            <td className="py-3 px-4 font-mono text-white/80">{sale.price}</td>
-                            <td className="py-3 px-4 font-mono text-white font-bold">{sale.earning}</td>
+                            <td className="px-4 py-3 font-mono text-white/80">
+                              {sale.id}
+                            </td>
+                            <td className="px-4 py-3 text-white/80">
+                              {sale.name}
+                            </td>
+                            <td className="px-4 py-3 font-mono text-white/80">
+                              {sale.sales}
+                            </td>
+                            <td className="px-4 py-3 font-mono text-white/80">
+                              {sale.price}
+                            </td>
+                            <td className="px-4 py-3 font-mono font-bold text-white">
+                              {sale.earning}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -447,12 +566,18 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
 
               {/* Top Categories */}
               <div className="col-span-4">
-                <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-4 hud-corners">
-                  <div className="flex items-center justify-between mb-4">
+                <div className="hud-corners rounded-lg border border-white/10 bg-[#1a1a1a] p-4">
+                  <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-mono text-white/60 uppercase tracking-wider">Top Categories</h3>
+                      <h3 className="font-mono text-xs tracking-wider text-white/60 uppercase">
+                        Top Categories
+                      </h3>
                       <button className="text-white/40 hover:text-white">
-                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <svg
+                          className="h-3 w-3"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
                           <path
                             fillRule="evenodd"
                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -462,21 +587,33 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                       </button>
                     </div>
                     <button className="text-white/40 hover:text-white">
-                      <MoreHorizontal className="w-4 h-4" />
+                      <MoreHorizontal className="h-4 w-4" />
                     </button>
                   </div>
-                  <HudDonutChart data={categoryData} size={180} showLegend showTotal corners={false} />
+                  <HudDonutChart
+                    data={categoryData}
+                    size={180}
+                    showLegend
+                    showTotal
+                    corners={false}
+                  />
                 </div>
               </div>
 
               {/* Website Traffic */}
               <div className="col-span-4">
-                <div className="bg-[#1a1a1a] border border-white/10 rounded-lg p-4 hud-corners">
-                  <div className="flex items-center justify-between mb-4">
+                <div className="hud-corners rounded-lg border border-white/10 bg-[#1a1a1a] p-4">
+                  <div className="mb-4 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-mono text-white/60 uppercase tracking-wider">Website Traffic</h3>
+                      <h3 className="font-mono text-xs tracking-wider text-white/60 uppercase">
+                        Website Traffic
+                      </h3>
                       <button className="text-white/40 hover:text-white">
-                        <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <svg
+                          className="h-3 w-3"
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
                           <path
                             fillRule="evenodd"
                             d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
@@ -485,21 +622,23 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                         </svg>
                       </button>
                     </div>
-                    <select className="text-xs bg-transparent border border-white/10 rounded px-2 py-1 text-white/60">
+                    <select className="rounded border border-white/10 bg-transparent px-2 py-1 text-xs text-white/60">
                       <option>Week</option>
                       <option>Month</option>
                     </select>
                   </div>
-                  <div className="flex items-center gap-4 mb-4">
+                  <div className="mb-4 flex items-center gap-4">
                     <div className="flex items-center gap-2 text-xs">
-                      <div className="w-3 h-3 bg-orange-500 rounded-sm" />
-                      <span className="text-white/60">Visitors with Purchases</span>
+                      <div className="h-3 w-3 rounded-sm bg-orange-500" />
+                      <span className="text-white/60">
+                        Visitors with Purchases
+                      </span>
                       <span className="font-bold">4,346</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs mb-4">
+                  <div className="mb-4 flex items-center gap-2 text-xs">
                     <div
-                      className="w-3 h-3 rounded-sm"
+                      className="h-3 w-3 rounded-sm"
                       style={{
                         backgroundColor: "#d4a574",
                         backgroundImage:
@@ -512,8 +651,16 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
                   <HudBarChart
                     data={trafficData}
                     series={[
-                      { dataKey: "purchases", name: "Purchases", color: "#ff9f43" },
-                      { dataKey: "visitors", name: "Visitors", color: "#d4a574" },
+                      {
+                        dataKey: "purchases",
+                        name: "Purchases",
+                        color: "#ff9f43",
+                      },
+                      {
+                        dataKey: "visitors",
+                        name: "Visitors",
+                        color: "#d4a574",
+                      },
                     ]}
                     height={180}
                     barSize={16}
@@ -527,7 +674,7 @@ const EcommerceAnalyticsDashboard = React.forwardRef<HTMLDivElement, EcommerceAn
         </div>
       </div>
     )
-  },
+  }
 )
 EcommerceAnalyticsDashboard.displayName = "EcommerceAnalyticsDashboard"
 

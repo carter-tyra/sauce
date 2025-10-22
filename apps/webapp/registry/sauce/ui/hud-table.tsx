@@ -19,7 +19,10 @@ function HudTable({ className, ...props }: React.ComponentProps<"table">) {
   )
 }
 
-function HudTableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+function HudTableHeader({
+  className,
+  ...props
+}: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
@@ -39,7 +42,10 @@ function HudTableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   )
 }
 
-function HudTableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
+function HudTableFooter({
+  className,
+  ...props
+}: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"

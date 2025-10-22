@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-accent",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-accent.tsx",
+      "content": "import { Sparkles } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketAccentDemo() {\n  return (\n    <HudTicket\n      variant=\"accent\"\n      title=\"SPECIAL EDITION\"\n      price=\"US $49.99\"\n      subtitle=\"LIMITED TIME\"\n      icon={<Sparkles className=\"h-5 w-5\" />}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

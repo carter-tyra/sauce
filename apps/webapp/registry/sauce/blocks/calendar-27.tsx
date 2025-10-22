@@ -89,23 +89,31 @@ export default function Calendar27() {
   return (
     <HudCard className="@container/card w-full max-w-xl">
       <HudCardHeader className="flex flex-col border-b @md/card:grid">
-        <HudCardTitle>Web Analytics</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+          Web Analytics
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
           Showing total visitors for this month.
         </HudCardDescription>
         <HudCardAction className="mt-2 @md/card:mt-0">
           <HudPopover>
             <HudPopoverTrigger asChild>
-              <HudButton variant="outline">
-                <CalendarIcon />
+              <HudButton
+                variant="outline"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <CalendarIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
                 {range?.from && range?.to
                   ? `${range.from.toLocaleDateString()} - ${range.to.toLocaleDateString()}`
                   : "June 2025"}
               </HudButton>
             </HudPopoverTrigger>
-            <HudPopoverContent className="w-auto overflow-hidden p-0" align="end">
+            <HudPopoverContent
+              className="w-auto overflow-hidden p-0"
+              align="end"
+            >
               <HudCalendar
-                className="w-full"
+                className="text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em]"
                 mode="range"
                 defaultMonth={range?.from}
                 selected={range}
@@ -169,9 +177,8 @@ export default function Calendar27() {
         </HudChartContainer>
       </HudCardContent>
       <HudCardFooter className="border-t">
-        <div className="text-sm">
-          You had{" "}
-          <span className="font-semibold">{total.toLocaleString()}</span>{" "}
+        <div className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+          You had <span className="font-mono">{total.toLocaleString()}</span>{" "}
           visitors for the month of June.
         </div>
       </HudCardFooter>

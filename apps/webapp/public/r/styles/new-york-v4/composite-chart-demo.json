@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "composite-chart-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-composite-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/composite-chart-demo.tsx",
+      "content": "import { HudCompositeChart } from \"@/registry/sauce/ui/hud-composite-chart\"\n\nconst data = [\n  { month: \"Jan\", revenue: 186, expenses: 80, profit: 106 },\n  { month: \"Feb\", revenue: 305, expenses: 200, profit: 105 },\n  { month: \"Mar\", revenue: 237, expenses: 120, profit: 117 },\n  { month: \"Apr\", revenue: 273, expenses: 190, profit: 83 },\n  { month: \"May\", revenue: 209, expenses: 130, profit: 79 },\n  { month: \"Jun\", revenue: 314, expenses: 140, profit: 174 },\n]\n\nconst lines = [\n  {\n    key: \"profit\",\n    color: \"hsl(var(--chart-1))\",\n    name: \"Profit\",\n    dataKey: \"profit\",\n  },\n]\n\nconst bars = [\n  {\n    key: \"revenue\",\n    color: \"hsl(var(--chart-2))\",\n    name: \"Revenue\",\n    dataKey: \"revenue\",\n  },\n  {\n    key: \"expenses\",\n    color: \"hsl(var(--chart-3))\",\n    name: \"Expenses\",\n    dataKey: \"expenses\",\n  },\n]\n\nexport default function CompositeChartDemo() {\n  return (\n    <HudCompositeChart\n      data={data}\n      lines={lines}\n      bars={bars}\n      xAxisKey=\"month\"\n      height={300}\n      showGrid\n      showAxes\n      showTooltip\n      showLegend\n      animated\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+---
+title: Price Ticker
+description: Scrolling price ticker for displaying cryptocurrency or stock prices with animated trends.
+component: true
+---
+
+<ComponentPreview name="price-ticker-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-price-ticker"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-price-ticker" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudPriceTicker } from "@/components/ui/hud-price-ticker"
+```
+
+```tsx
+const items = [
+  {
+    symbol: "BTC",
+    name: "Bitcoin",
+    price: 49235.67,
+    change: 1250.43,
+    changePercent: 2.61,
+  },
+  {
+    symbol: "ETH",
+    name: "Ethereum",
+    price: 2345.89,
+    change: -45.23,
+    changePercent: -1.89,
+  },
+]
+
+<HudPriceTicker items={items} speed="normal" pauseOnHover />
+```
+
+## Examples
+
+### Speed Variants
+
+See all speed options:
+
+<ComponentPreview name="price-ticker-speeds-demo" />
+
+### Different Speeds
+
+```tsx
+<HudPriceTicker items={items} speed="slow" />
+<HudPriceTicker items={items} speed="normal" />
+<HudPriceTicker items={items} speed="fast" />
+```
+
+### With Glow Effect
+
+```tsx
+<HudPriceTicker items={items} glow pauseOnHover={false} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| items | TickerItem[] | - | Price data to display (required) |
+| speed | "slow" \| "normal" \| "fast" | "normal" | Scroll speed |
+| glow | boolean | false | Enable glow effect |
+| pauseOnHover | boolean | true | Pause animation on hover |
+| className | string | - | Additional CSS classes |
+
+### TickerItem Type
+
+```tsx
+interface TickerItem {
+  symbol: string // Asset symbol (e.g., "BTC")
+  name: string // Asset name (e.g., "Bitcoin")
+  price: number // Current price
+  change: number // Price change amount
+  changePercent: number // Percentage change
+}
+```
+
+## Features
+
+- Infinite horizontal scrolling
+- Color-coded price changes (green up, red down)
+- Trending icons (up/down arrows)
+- Pause on hover functionality
+- Multiple speed options
+- Optional glow effect
+- Backdrop blur for layered designs
+- Tripled item array for seamless looping
+
+## Speed Settings
+
+- **slow**: 60s per loop
+- **normal**: 40s per loop
+- **fast**: 20s per loop
+
+## Use Cases
+
+- Exchange dashboards
+- Financial news sites
+- Portfolio trackers
+- Market overview displays
+- Trading platform headers
+- Crypto price monitoring
+
+## Styling Notes
+
+- Uses monospace font for data consistency
+- Minimal borders for clean integration
+- Responsive text sizing
+- Backdrop blur for modern glass effect
+

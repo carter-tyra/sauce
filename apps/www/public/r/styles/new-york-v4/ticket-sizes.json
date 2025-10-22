@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-sizes",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-sizes.tsx",
+      "content": "import { Download } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketSizesDemo() {\n  return (\n    <div className=\"flex flex-col items-start gap-4\">\n      <HudTicket\n        size=\"sm\"\n        title=\"SMALL\"\n        price=\"$9.99\"\n        subtitle=\"COMPACT\"\n        icon={<Download className=\"h-4 w-4\" />}\n      />\n      <HudTicket\n        size=\"md\"\n        title=\"MEDIUM\"\n        price=\"$19.99\"\n        subtitle=\"STANDARD\"\n        icon={<Download className=\"h-5 w-5\" />}\n      />\n      <HudTicket\n        size=\"lg\"\n        title=\"LARGE\"\n        price=\"$29.99\"\n        subtitle=\"EXPANDED\"\n        icon={<Download className=\"h-6 w-6\" />}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

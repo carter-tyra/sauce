@@ -27,7 +27,7 @@ export default function InputOTPControlled() {
           <HudInputOTPSlot index={5} />
         </HudInputOTPGroup>
       </HudInputOTP>
-      <div className="text-center text-sm">
+      <div className="text-foreground-secondary text-center font-mono text-xs tracking-[-0.03em]">
         {value === "" ? (
           <>Enter your one-time password.</>
         ) : (

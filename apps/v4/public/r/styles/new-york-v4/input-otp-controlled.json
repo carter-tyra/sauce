@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp-controlled",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-input-otp"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/input-otp-controlled.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport {\n  HudInputOTP,\n  HudInputOTPGroup,\n  HudInputOTPSlot,\n} from \"@/registry/sauce/ui/hud-input-otp\"\n\nexport default function InputOTPControlled() {\n  const [value, setValue] = React.useState(\"\")\n\n  return (\n    <div className=\"space-y-2\">\n      <HudInputOTP\n        maxLength={6}\n        value={value}\n        onChange={(value) => setValue(value)}\n      >\n        <HudInputOTPGroup>\n          <HudInputOTPSlot index={0} />\n          <HudInputOTPSlot index={1} />\n          <HudInputOTPSlot index={2} />\n          <HudInputOTPSlot index={3} />\n          <HudInputOTPSlot index={4} />\n          <HudInputOTPSlot index={5} />\n        </HudInputOTPGroup>\n      </HudInputOTP>\n      <div className=\"text-foreground-secondary text-center font-mono text-xs tracking-[-0.03em]\">\n        {value === \"\" ? (\n          <>Enter your one-time password.</>\n        ) : (\n          <>You entered: {value}</>\n        )}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -676,7 +676,7 @@ export default function Playground() {
           <HudSidebarTrigger />
           <HudSidebarSeparator orientation="vertical" className="h-6" />
           <div className="flex flex-col gap-1">
-            <h1 className="font-brut-bold text-sm uppercase tracking-[-0.03em] text-white">
+            <h1 className="font-mono text-sm uppercase tracking-[-0.03em] text-white">
               {selectedOption.label}
             </h1>
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">

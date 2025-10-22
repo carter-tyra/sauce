@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-swatch-picker-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-color-swatch-picker"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/color-swatch-picker-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudColorSwatchPicker } from \"@/registry/sauce/ui/hud-color-swatch-picker\"\n\nconst colors = [\n  \"#ff0000\",\n  \"#00ff00\",\n  \"#0000ff\",\n  \"#ffff00\",\n  \"#ff00ff\",\n  \"#00ffff\",\n  \"#ff8800\",\n  \"#8800ff\",\n]\n\nexport default function ColorSwatchPickerDemo() {\n  const [color, setColor] = useState(\"#ff0000\")\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudColorSwatchPicker\n        colors={colors}\n        value={color}\n        onValueChange={setColor}\n        size=\"md\"\n        columns={4}\n      />\n      <div className=\"flex items-center gap-2\">\n        <span className=\"font-mono text-sm\">Selected:</span>\n        <div\n          className=\"h-8 w-8 rounded border\"\n          style={{ backgroundColor: color }}\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -38,49 +38,73 @@ export function NavProjects({
 
   return (
     <HudSidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <HudSidebarGroupLabel>Projects</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+        Projects
+      </HudSidebarGroupLabel>
       <HudSidebarMenu>
         {projects.map((item) => (
-          <HudSidebarMenuItem key={item.name}>
-            <HudSidebarMenuButton asChild>
-              <a href={item.url}>
-                <item.icon />
-                <span>{item.name}</span>
+          <HudSidebarMenuItem
+            key={item.name}
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
+            <HudSidebarMenuButton
+              asChild
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              <a
+                href={item.url}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <item.icon className="text-foreground-secondary text-xs" />
+                <span className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+                  {item.name}
+                </span>
               </a>
             </HudSidebarMenuButton>
             <HudDropdownMenu>
-              <HudDropdownMenuTrigger asChild>
+              <HudDropdownMenuTrigger
+                asChild
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
                 <HudSidebarMenuAction showOnHover>
-                  <MoreHorizontal />
+                  <MoreHorizontal className="text-foreground-secondary size-4" />
                   <span className="sr-only">More</span>
                 </HudSidebarMenuAction>
               </HudDropdownMenuTrigger>
               <HudDropdownMenuContent
-                className="w-48 "
+                className="text-foreground-secondary w-48 font-mono text-xs tracking-[-0.03em]"
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
                 <HudDropdownMenuItem>
-                  <Folder className="text-muted-foreground" />
-                  <span>View Project</span>
+                  <Folder className="text-foreground-secondary size-4" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    View Project
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuItem>
-                  <Forward className="text-muted-foreground" />
-                  <span>Share Project</span>
+                  <Forward className="text-foreground-secondary size-4" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    Share Project
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuSeparator />
                 <HudDropdownMenuItem>
-                  <Trash2 className="text-muted-foreground" />
-                  <span>Delete Project</span>
+                  <Trash2 className="text-foreground-secondary size-4" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    Delete Project
+                  </span>
                 </HudDropdownMenuItem>
               </HudDropdownMenuContent>
             </HudDropdownMenu>
           </HudSidebarMenuItem>
         ))}
         <HudSidebarMenuItem>
-          <HudSidebarMenuButton className="text-sidebar-foreground/70">
-            <MoreHorizontal className="text-sidebar-foreground/70" />
-            <span>More</span>
+          <HudSidebarMenuButton className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            <MoreHorizontal className="text-foreground-secondary size-4" />
+            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              More
+            </span>
           </HudSidebarMenuButton>
         </HudSidebarMenuItem>
       </HudSidebarMenu>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-wireframe-cone-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-wireframe-cone-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternWireframeConeDemo() {\n  return <HudPattern variant=\"wireframe-cone\" size=\"md\" color=\"cyan\" animated />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

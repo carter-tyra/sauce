@@ -2,7 +2,10 @@
 
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
-import { HudChartConfig, HudChartContainer } from "@/registry/sauce/ui/hud-chart"
+import {
+  HudChartConfig,
+  HudChartContainer,
+} from "@/registry/sauce/ui/hud-chart"
 
 const chartData = [
   { month: "January", desktop: 186, mobile: 80 },
@@ -36,8 +39,8 @@ export default function Component() {
           axisLine={false}
           tickFormatter={(value) => value.slice(0, 3)}
         />
-        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={0} />
+        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={0} />
       </BarChart>
     </HudChartContainer>
   )

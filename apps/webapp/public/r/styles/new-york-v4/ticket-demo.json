@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-demo.tsx",
+      "content": "import { Download } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketDemo() {\n  return (\n    <HudTicket\n      title=\"VECTOR FILES\"\n      price=\"US $34.50\"\n      subtitle=\"DOWNLOAD DIGITAL\"\n      icon={<Download className=\"h-5 w-5\" />}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

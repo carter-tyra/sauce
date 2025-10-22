@@ -74,7 +74,7 @@ export function CardsTeamMembers() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Team Members</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide pb-1">Team Members</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">
           Invite your team members to collaborate.
         </HudCardDescription>
@@ -91,7 +91,7 @@ export function CardsTeamMembers() {
                 <HudAvatarFallback className="text-[11px] font-mono uppercase tracking-[-0.03em]">{member.name.charAt(0)}</HudAvatarFallback>
               </HudAvatar>
               <div className="flex flex-col gap-0.5">
-                <p className="text-sm leading-none font-medium text-[12px] font-brut-bold uppercase -tracking-wide">
+                <p className="text-sm leading-none font-medium text-[12px] font-mono uppercase -tracking-wide">
                   {member.name}
                 </p>
                 <p className="text-muted-foreground text-xs text-[11px] font-mono tracking-[-0.03em]">{member.email}</p>
@@ -109,7 +109,7 @@ export function CardsTeamMembers() {
               </HudPopoverTrigger>
               <HudPopoverContent className="p-0" align="end">
                 <HudCommand>
-                  <HudCommandInput placeholder="Select role..." className="text-[12px] font-brut-bold uppercase -tracking-wide" />
+                  <HudCommandInput placeholder="Select role..." className="text-[12px] font-mono uppercase -tracking-wide" />
                   <HudCommandList>
                     <HudCommandEmpty className="text-[11px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">No roles found.</HudCommandEmpty>
                     <HudCommandGroup>

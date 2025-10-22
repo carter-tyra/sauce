@@ -48,20 +48,22 @@ export function SidebarRight({
       className="sticky top-0 hidden h-svh border-l lg:flex"
       {...props}
     >
-      <HudSidebarHeader className="border-sidebar-border h-16 border-b">
+      <HudSidebarHeader className="border-sidebar-border text-foreground-secondary h-16 border-b font-mono text-xs tracking-[-0.03em]">
         <NavUser user={data.user} />
       </HudSidebarHeader>
       <HudSidebarContent>
         <DatePicker />
-        <HudSidebarSeparator className="mx-0" />
+        <HudSidebarSeparator className="text-foreground-secondary mx-0 text-xs tracking-[-0.03em]" />
         <Calendars calendars={data.calendars} />
       </HudSidebarContent>
       <HudSidebarFooter>
         <HudSidebarMenu>
-          <HudSidebarMenuItem>
+          <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
             <HudSidebarMenuButton>
-              <Plus />
-              <span>New Calendar</span>
+              <Plus className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                New Calendar
+              </span>
             </HudSidebarMenuButton>
           </HudSidebarMenuItem>
         </HudSidebarMenu>

@@ -73,7 +73,7 @@ export function HudDrawerDemo() {
       <HudDrawerContent>
         <div className="mx-auto w-full max-w-sm">
           <HudDrawerHeader>
-            <HudDrawerTitle className="text-foreground uppercase font-brut-bold text-lg tracking-[-0.03em]">Move Goal</HudDrawerTitle>
+            <HudDrawerTitle className="text-foreground uppercase font-mono text-lg tracking-[-0.03em]">Move Goal</HudDrawerTitle>
             <HudDrawerDescription className="text-foreground-secondary uppercase font-mono text-sm tracking-[-0.03em]">Set your daily activity goal.</HudDrawerDescription>
           </HudDrawerHeader>
           <div className="p-4 pb-0">

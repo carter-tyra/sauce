@@ -1,9 +1,10 @@
 "use client"
 
 import type * as React from "react"
-import { motion } from "motion/react"
-import { cn } from "@/lib/utils"
 import { Activity, Clock, DollarSign, Zap } from "lucide-react"
+import { motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
 import { HudCard } from "@/registry/sauce/ui/hud-card"
 
 export interface AiMetric {
@@ -63,8 +64,12 @@ export function HudAiMetrics({
             <HudCard className="p-4">
               <div className="flex items-start justify-between">
                 <div className="space-y-2">
-                  <p className="font-mono text-xs uppercase tracking-wider text-hud-text-secondary">{metric.label}</p>
-                  <p className="font-mono text-2xl font-bold text-hud-text">{metric.value}</p>
+                  <p className="text-hud-text-secondary font-mono text-xs tracking-wider uppercase">
+                    {metric.label}
+                  </p>
+                  <p className="text-hud-text font-mono text-2xl font-bold">
+                    {metric.value}
+                  </p>
                   {metric.change !== undefined && (
                     <p className={cn("font-mono text-xs", trendColor)}>
                       {metric.change > 0 ? "+" : ""}
@@ -73,8 +78,8 @@ export function HudAiMetrics({
                   )}
                 </div>
                 {typeof Icon === "function" && (
-                  <div className="rounded border border-hud-border bg-hud-background p-2">
-                    <Icon className="h-5 w-5 text-hud-accent" />
+                  <div className="border-hud-border bg-hud-background rounded border p-2">
+                    <Icon className="text-hud-accent h-5 w-5" />
                   </div>
                 )}
               </div>

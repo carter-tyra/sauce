@@ -91,7 +91,7 @@ export function ThemeSelector({ className }: React.ComponentProps<"div">) {
           </HudSelectGroup>
           <HudSelectSeparator />
           <HudSelectGroup>
-            <HudSelectLabel className="text-xs font-mono uppercase tracking-[-0.03em] text-foreground-secondary">Colors</HudSelectLabel>
+            <HudSelectLabel className="text-xs font-mono uppercase tracking-[-0.03em] text-primary/90">Colors</HudSelectLabel>
             {COLOR_THEMES.map((theme) => (
               <HudSelectItem
                 key={theme.name}

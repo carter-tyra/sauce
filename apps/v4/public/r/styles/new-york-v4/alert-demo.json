@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-alert"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/alert-demo.tsx",
+      "content": "import { AlertCircleIcon, CheckCircle2Icon, PopcornIcon } from \"lucide-react\"\n\nimport {\n  HudAlert,\n  HudAlertDescription,\n  HudAlertTitle,\n} from \"@/registry/sauce/ui/hud-alert\"\n\nexport default function AlertDemo() {\n  return (\n    <div className=\"grid w-full max-w-xl items-start gap-4\">\n      <HudAlert>\n        <CheckCircle2Icon />\n        <HudAlertTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          Success! Your changes have been saved\n        </HudAlertTitle>\n        <HudAlertDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          This is an alert with icon, title and description.\n        </HudAlertDescription>\n      </HudAlert>\n      <HudAlert>\n        <PopcornIcon />\n        <HudAlertTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          This HudAlert has a title and an icon. No description.\n        </HudAlertTitle>\n      </HudAlert>\n      <HudAlert variant=\"destructive\">\n        <AlertCircleIcon />\n        <HudAlertTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          Unable to process your payment.\n        </HudAlertTitle>\n        <HudAlertDescription>\n          <p className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n            Please verify your billing information and try again.\n          </p>\n          <ul className=\"text-foreground-secondary list-inside list-disc font-mono text-xs tracking-[-0.03em]\">\n            <li>Check your card details</li>\n            <li>Ensure sufficient funds</li>\n            <li>Verify billing address</li>\n          </ul>\n        </HudAlertDescription>\n      </HudAlert>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

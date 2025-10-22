@@ -1,0 +1,65 @@
+---
+title: HUD Dock
+description: A dock component for organizing action buttons with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="dock-demo"
+  description="A dock with multiple action buttons"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-dock
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-dock" title="components/ui/hud-dock.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudDock } from "@/components/ui/hud-dock"
+import { HudButton } from "@/components/ui/hud-button"
+import { HomeIcon, UserIcon, SettingsIcon } from "lucide-react"
+```
+
+```tsx showLineNumbers
+<HudDock>
+  <HudButton variant="ghost" size="icon">
+    <HomeIcon className="h-4 w-4" />
+  </HudButton>
+  <HudButton variant="ghost" size="icon">
+    <UserIcon className="h-4 w-4" />
+  </HudButton>
+  <HudButton variant="ghost" size="icon">
+    <SettingsIcon className="h-4 w-4" />
+  </HudButton>
+</HudDock>
+```
+

@@ -69,7 +69,13 @@ function HudChartContainer({
   )
 }
 
-const HudChartStyle = ({ id, config }: { id: string; config: HudChartConfig }) => {
+const HudChartStyle = ({
+  id,
+  config,
+}: {
+  id: string
+  config: HudChartConfig
+}) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme || config.color
   )

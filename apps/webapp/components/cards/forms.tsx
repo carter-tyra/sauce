@@ -37,7 +37,7 @@ export function CardsForms() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide mb-0 pb-[4px]">Upgrade your subscription</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide mb-0 pb-[4px]">Upgrade your subscription</HudCardTitle>
         <HudCardDescription className="text-balance text-xs font-mono tracking-[-0.03em] text-foreground-secondary">
           You are currently on the free plan. Upgrade to the pro plan to get
           access to all features.
@@ -87,7 +87,7 @@ export function CardsForms() {
                     className="data-[state=checked]:border-primary"
                   />
                   <div className="grid gap-1 font-normal">
-                    <div className="text-[11px] font-brut-bold uppercase tracking-[-0.03em] text-primary/90">{plan.name}</div>
+                    <div className="text-[11px] font-mono uppercase tracking-[-0.03em] text-primary/90">{plan.name}</div>
                     <div className="text-foreground-secondary text-[10px] leading-snug text-balance font-mono tracking-[-0.03em]">
                       {plan.description}
                     </div>

@@ -4,7 +4,11 @@ import * as React from "react"
 
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import { HudCalendar } from "@/registry/sauce/ui/hud-calendar"
-import { HudCard, HudCardContent, HudCardFooter } from "@/registry/sauce/ui/hud-card"
+import {
+  HudCard,
+  HudCardContent,
+  HudCardFooter,
+} from "@/registry/sauce/ui/hud-card"
 
 export default function Calendar20() {
   const [date, setDate] = React.useState<Date | undefined>(
@@ -38,9 +42,10 @@ export default function Calendar20() {
               booked: bookedDates,
             }}
             modifiersClassNames={{
-              booked: "[&>button]:line-through opacity-100",
+              booked:
+                "[&>button]:line-through opacity-100 font-mono text-foreground-secondary tracking-[-0.03em] text-xs",
             }}
-            className="bg-transparent p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
+            className="text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em] [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
             formatters={{
               formatWeekdayName: (date) => {
                 return date.toLocaleString("en-US", { weekday: "short" })
@@ -55,7 +60,7 @@ export default function Calendar20() {
                 key={time}
                 variant={selectedTime === time ? "default" : "outline"}
                 onClick={() => setSelectedTime(time)}
-                className="w-full shadow-none"
+                className="text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em] shadow-none"
               >
                 {time}
               </HudButton>
@@ -64,11 +69,11 @@ export default function Calendar20() {
         </div>
       </HudCardContent>
       <HudCardFooter className="flex flex-col gap-4 border-t px-6 !py-5 md:flex-row">
-        <div className="text-sm">
+        <div className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
           {date && selectedTime ? (
             <>
               Your meeting is booked for{" "}
-              <span className="font-medium">
+              <span className="text-foreground-secondary font-mono text-xs font-medium tracking-[-0.03em]">
                 {" "}
                 {date?.toLocaleDateString("en-US", {
                   weekday: "long",
@@ -76,7 +81,11 @@ export default function Calendar20() {
                   month: "long",
                 })}{" "}
               </span>
-              at <span className="font-medium">{selectedTime}</span>.
+              at{" "}
+              <span className="text-foreground-secondary font-mono text-xs font-medium tracking-[-0.03em]">
+                {selectedTime}
+              </span>
+              .
             </>
           ) : (
             <>Select a date and time for your meeting.</>
@@ -84,7 +93,7 @@ export default function Calendar20() {
         </div>
         <HudButton
           disabled={!date || !selectedTime}
-          className="w-full md:ml-auto md:w-auto"
+          className="text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em] md:ml-auto md:w-auto"
           variant="outline"
         >
           Continue

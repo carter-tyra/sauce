@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ascii-background-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ascii-background"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ascii-background-demo.tsx",
+      "content": "import { HudAsciiBackground } from \"../ui/hud-ascii-background\"\n\nexport default function AsciiBackgroundDemo() {\n  return <HudAsciiBackground width={600} height={400} role=\"presentation\" />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

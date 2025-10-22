@@ -1,18 +1,27 @@
 "use client"
 
 import * as React from "react"
+import { VariantProps } from "class-variance-authority"
 import { Search } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { HudScrollArea } from "./hud-scroll-area"
+
 import { HudBadge } from "./hud-badge"
+import { HudScrollArea } from "./hud-scroll-area"
 import { HudSwitch } from "./hud-switch"
 
 export type LogLevel = "trace" | "debug" | "info" | "warn" | "error" | "fatal"
 
 export interface HudLogTag {
   label: string
-  variant?: "default" | "secondary" | "outline" | "destructive" | "success" | "warning" | "hud"
+  variant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "destructive"
+    | "success"
+    | "warning"
+    | "hud"
 }
 
 export interface HudLogEntry {
@@ -27,7 +36,8 @@ export interface HudLogEntry {
   data?: Record<string, unknown> | React.ReactNode
 }
 
-export interface HudLogViewerProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HudLogViewerProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   title?: string
   description?: string
   entries: HudLogEntry[]
@@ -49,7 +59,14 @@ export interface HudLogViewerProps extends React.HTMLAttributes<HTMLDivElement> 
   footer?: React.ReactNode
 }
 
-const DEFAULT_LEVELS: LogLevel[] = ["fatal", "error", "warn", "info", "debug", "trace"]
+const DEFAULT_LEVELS: LogLevel[] = [
+  "fatal",
+  "error",
+  "warn",
+  "info",
+  "debug",
+  "trace",
+]
 
 const levelAccent: Record<LogLevel, string> = {
   trace: "text-slate-400 border-slate-600/60",
@@ -69,7 +86,9 @@ const levelShortLabel: Record<LogLevel, string> = {
   fatal: "FTL",
 }
 
-const relativeTimeFormatter = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" })
+const relativeTimeFormatter = new Intl.RelativeTimeFormat(undefined, {
+  numeric: "auto",
+})
 const absoluteTimeFormatter = new Intl.DateTimeFormat(undefined, {
   hour: "2-digit",
   minute: "2-digit",
@@ -83,19 +102,22 @@ const formatTimestamp = (timestamp?: string | Date) => {
   if (!timestamp) return "--:--:--"
 
   const date = typeof timestamp === "string" ? new Date(timestamp) : timestamp
-  if (Number.isNaN(date.getTime())) return typeof timestamp === "string" ? timestamp : "--:--:--"
+  if (Number.isNaN(date.getTime()))
+    return typeof timestamp === "string" ? timestamp : "--:--:--"
 
   const diffMs = date.getTime() - Date.now()
   const diffMinutes = diffMs / (1000 * 60)
   const diffHours = diffMs / (1000 * 60 * 60)
 
   if (Math.abs(diffMinutes) < 1) return "Just now"
-  if (Math.abs(diffHours) < 24) return relativeTimeFormatter.format(Math.round(diffMinutes), "minute")
+  if (Math.abs(diffHours) < 24)
+    return relativeTimeFormatter.format(Math.round(diffMinutes), "minute")
 
   return absoluteTimeFormatter.format(date)
 }
 
-const getEntryKey = (entry: HudLogEntry, index: number) => entry.id ?? `${entry.timestamp ?? "ts"}-${index}`
+const getEntryKey = (entry: HudLogEntry, index: number) =>
+  entry.id ?? `${entry.timestamp ?? "ts"}-${index}`
 
 function useControllableBoolean({
   value,
@@ -118,7 +140,7 @@ function useControllableBoolean({
       }
       onChange?.(next)
     },
-    [isControlled, onChange],
+    [isControlled, onChange]
   )
 
   return [current, setValue] as const
@@ -145,7 +167,7 @@ function useControllableArray<T>({
       }
       onChange?.(next)
     },
-    [isControlled, onChange],
+    [isControlled, onChange]
   )
 
   return [current, setValue] as const
@@ -176,7 +198,7 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
       footer,
       ...props
     },
-    ref,
+    ref
   ) => {
     const [localSearch, setLocalSearch] = React.useState(searchValue ?? "")
 
@@ -213,7 +235,9 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
 
     const toggleLevel = (level: LogLevel) => {
       const isActive = selectedLevels.includes(level)
-      const next = isActive ? selectedLevels.filter((item) => item !== level) : [...selectedLevels, level]
+      const next = isActive
+        ? selectedLevels.filter((item) => item !== level)
+        : [...selectedLevels, level]
       setSelectedLevels(next.length > 0 ? next : [level])
     }
 
@@ -228,7 +252,11 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
     const normalizedQuery = (searchValue ?? localSearch).trim().toLowerCase()
 
     const filteredEntries = entries.filter((entry) => {
-      if (entry.level && selectedLevels.length > 0 && !selectedLevels.includes(entry.level)) {
+      if (
+        entry.level &&
+        selectedLevels.length > 0 &&
+        !selectedLevels.includes(entry.level)
+      ) {
         return false
       }
 
@@ -257,20 +285,28 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
       <div
         ref={ref}
         className={cn(
-          "flex h-full flex-col border border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br",
-          className,
+          "border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br flex h-full flex-col border",
+          className
         )}
         {...props}
       >
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border px-4 py-3 bg-black/60">
+        <div className="border-border flex flex-wrap items-start justify-between gap-4 border-b bg-black/60 px-4 py-3">
           <div className="space-y-1">
-            <h3 className="text-sm font-mono font-semibold uppercase tracking-widest text-foreground">{title}</h3>
-            {description && <p className="text-xs font-sans text-muted-foreground">{description}</p>}
+            <h3 className="text-foreground font-mono text-sm font-semibold tracking-widest uppercase">
+              {title}
+            </h3>
+            {description && (
+              <p className="text-muted-foreground font-sans text-xs">
+                {description}
+              </p>
+            )}
           </div>
-          <div className="flex flex-wrap items-center gap-2">{headerActions}</div>
+          <div className="flex flex-wrap items-center gap-2">
+            {headerActions}
+          </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-b border-border/60 bg-black/40 px-4 py-3 md:flex-row md:items-center md:justify-between">
+        <div className="border-border/60 flex flex-col gap-3 border-b bg-black/40 px-4 py-3 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             {levels.map((level) => (
               <button
@@ -278,10 +314,13 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
                 type="button"
                 onClick={() => toggleLevel(level)}
                 className={cn(
-                  "hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br flex items-center gap-2 rounded-sm border px-3 py-1 text-[11px] font-mono uppercase tracking-widest transition",
+                  "hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br flex items-center gap-2 rounded-sm border px-3 py-1 font-mono text-[11px] tracking-widest uppercase transition",
                   selectedLevels.includes(level)
-                    ? cn(levelAccent[level], "bg-white/10 text-white border-white/40 shadow-[0_0_18px_rgba(255,255,255,0.08)]")
-                    : "border-transparent bg-black/60 text-muted-foreground hover:border-white/30 hover:text-foreground",
+                    ? cn(
+                        levelAccent[level],
+                        "border-white/40 bg-white/10 text-white shadow-[0_0_18px_rgba(255,255,255,0.08)]"
+                      )
+                    : "text-muted-foreground hover:text-foreground border-transparent bg-black/60 hover:border-white/30"
                 )}
               >
                 <span>{levelShortLabel[level]}</span>
@@ -290,12 +329,12 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <label className="relative flex items-center">
-              <Search className="absolute left-3 h-3.5 w-3.5 text-muted-foreground/70" />
+              <Search className="text-muted-foreground/70 absolute left-3 h-3.5 w-3.5" />
               <input
                 className={cn(
-                  "h-9 w-60 border border-border bg-black/50 pl-9 pr-3 text-xs font-mono uppercase tracking-widest text-foreground",
-                  "placeholder:text-muted-foreground focus-visible:border-white/40 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40",
-                  "hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br",
+                  "border-border text-foreground h-9 w-60 border bg-black/50 pr-3 pl-9 font-mono text-xs tracking-widest uppercase",
+                  "placeholder:text-muted-foreground focus-visible:border-white/40 focus-visible:ring-1 focus-visible:ring-white/40 focus-visible:outline-none",
+                  "hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br"
                 )}
                 placeholder={searchPlaceholder}
                 value={searchValue ?? localSearch}
@@ -303,24 +342,34 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
               />
             </label>
             <HudSwitch
-              label="Auto scroll"
+              aria-label="Auto scroll"
               checked={autoScrollEnabled}
-              onChange={(event) => setAutoScrollEnabled(event.target.checked)}
+              onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                setAutoScrollEnabled(event.target.checked)
+              }
             />
             {actions}
           </div>
         </div>
 
-        <HudScrollArea ref={scrollAreaRef} className="flex-1 bg-black/40 font-mono text-xs" maxHeight={height}>
-          <ul className="divide-y divide-border/50">
+        <HudScrollArea
+          ref={scrollAreaRef}
+          className="flex-1 bg-black/40 font-mono text-xs"
+          maxHeight={height}
+        >
+          <ul className="divide-border/50 divide-y">
             {filteredEntries.length === 0 ? (
-              <li className="px-6 py-12 text-center text-[11px] uppercase tracking-[0.4em] text-muted-foreground">
+              <li className="text-muted-foreground px-6 py-12 text-center text-[11px] tracking-[0.4em] uppercase">
                 {emptyState || "No log entries."}
               </li>
             ) : (
               filteredEntries.map((entry, index) => {
                 if (renderEntry) {
-                  return <React.Fragment key={getEntryKey(entry, index)}>{renderEntry(entry, index)}</React.Fragment>
+                  return (
+                    <React.Fragment key={getEntryKey(entry, index)}>
+                      {renderEntry(entry, index)}
+                    </React.Fragment>
+                  )
                 }
 
                 const level = entry.level ?? "info"
@@ -329,36 +378,54 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
                 return (
                   <li key={getEntryKey(entry, index)} className="px-5 py-3">
                     <div className="grid gap-3 md:grid-cols-[auto_auto_1fr] md:items-start">
-                      <div className="flex items-center gap-2 text-[11px] uppercase tracking-widest text-muted-foreground">
+                      <div className="text-muted-foreground flex items-center gap-2 text-[11px] tracking-widest uppercase">
                         <span>{timestampLabel}</span>
-                        {entry.source && <span className="hidden md:inline text-muted-foreground/70">{entry.source}</span>}
+                        {entry.source && (
+                          <span className="text-muted-foreground/70 hidden md:inline">
+                            {entry.source}
+                          </span>
+                        )}
                       </div>
                       <div className="flex items-center gap-2">
                         <span
                           className={cn(
-                            "inline-flex min-w-[3.5rem] items-center justify-center rounded-sm border px-2 py-1 text-[11px] font-semibold uppercase tracking-widest",
-                            levelAccent[level],
+                            "inline-flex min-w-[3.5rem] items-center justify-center rounded-sm border px-2 py-1 text-[11px] font-semibold tracking-widest uppercase",
+                            levelAccent[level]
                           )}
                         >
                           {levelShortLabel[level]}
                         </span>
                         {entry.tags?.map((tag, tagIndex) => (
-                          <HudBadge key={`${getEntryKey(entry, index)}-tag-${tagIndex}`} variant={tag.variant ?? "hud"}>
+                          <HudBadge
+                            key={`${getEntryKey(entry, index)}-tag-${tagIndex}`}
+                            variant={
+                              tag.variant as VariantProps<
+                                typeof HudBadge
+                              >["variant"]
+                            }
+                          >
                             {tag.label}
                           </HudBadge>
                         ))}
                       </div>
-                      <div className="space-y-2 text-xs text-foreground md:pl-2">
-                        <div className="whitespace-pre-line break-words text-[12px] uppercase tracking-wide text-foreground">
+                      <div className="text-foreground space-y-2 text-xs md:pl-2">
+                        <div className="text-foreground text-[12px] tracking-wide break-words whitespace-pre-line uppercase">
                           {entry.message}
                         </div>
                         {entry.context && (
-                          <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{entry.context}</div>
+                          <div className="text-muted-foreground text-[11px] tracking-wider uppercase">
+                            {entry.context}
+                          </div>
                         )}
-                        {entry.meta && <div className="text-[11px] text-muted-foreground">{entry.meta}</div>}
+                        {entry.meta && (
+                          <div className="text-muted-foreground text-[11px]">
+                            {entry.meta}
+                          </div>
+                        )}
                         {entry.data && (
-                          <pre className="max-h-40 overflow-auto rounded-sm border border-border/60 bg-black/60 p-3 text-[11px] leading-relaxed text-muted-foreground">
-                            {typeof entry.data === "object" && !React.isValidElement(entry.data)
+                          <pre className="border-border/60 text-muted-foreground max-h-40 overflow-auto rounded-sm border bg-black/60 p-3 text-[11px] leading-relaxed">
+                            {typeof entry.data === "object" &&
+                            !React.isValidElement(entry.data)
                               ? JSON.stringify(entry.data, null, 2)
                               : entry.data}
                           </pre>
@@ -372,10 +439,14 @@ const HudLogViewer = React.forwardRef<HTMLDivElement, HudLogViewerProps>(
           </ul>
         </HudScrollArea>
 
-        {footer && <div className="border-t border-border bg-black/60 px-4 py-3 text-xs text-muted-foreground">{footer}</div>}
+        {footer && (
+          <div className="border-border text-muted-foreground border-t bg-black/60 px-4 py-3 text-xs">
+            {footer}
+          </div>
+        )}
       </div>
     )
-  },
+  }
 )
 HudLogViewer.displayName = "HudLogViewer"
 

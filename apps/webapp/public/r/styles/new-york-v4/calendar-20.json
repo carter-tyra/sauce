@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-20",
+  "type": "registry:block",
+  "description": "With time presets",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-card",
+    "hud-button",
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-20.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardFooter,\n} from \"@/registry/sauce/ui/hud-card\"\n\nexport default function Calendar20() {\n  const [date, setDate] = React.useState<Date | undefined>(\n    new Date(2025, 5, 12)\n  )\n  const [selectedTime, setSelectedTime] = React.useState<string | null>(\"10:00\")\n  const timeSlots = Array.from({ length: 37 }, (_, i) => {\n    const totalMinutes = i * 15\n    const hour = Math.floor(totalMinutes / 60) + 9\n    const minute = totalMinutes % 60\n    return `${hour.toString().padStart(2, \"0\")}:${minute.toString().padStart(2, \"0\")}`\n  })\n\n  const bookedDates = Array.from(\n    { length: 3 },\n    (_, i) => new Date(2025, 5, 17 + i)\n  )\n\n  return (\n    <HudCard className=\"gap-0 p-0\">\n      <HudCardContent className=\"relative p-0 md:pr-48\">\n        <div className=\"p-6\">\n          <HudCalendar\n            mode=\"single\"\n            selected={date}\n            onSelect={setDate}\n            defaultMonth={date}\n            disabled={bookedDates}\n            showOutsideDays={false}\n            modifiers={{\n              booked: bookedDates,\n            }}\n            modifiersClassNames={{\n              booked:\n                \"[&>button]:line-through opacity-100 font-mono text-foreground-secondary tracking-[-0.03em] text-xs\",\n            }}\n            className=\"text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em] [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]\"\n            formatters={{\n              formatWeekdayName: (date) => {\n                return date.toLocaleString(\"en-US\", { weekday: \"short\" })\n              },\n            }}\n          />\n        </div>\n        <div className=\"no-scrollbar inset-y-0 right-0 flex max-h-72 w-full scroll-pb-6 flex-col gap-4 overflow-y-auto border-t p-6 md:absolute md:max-h-none md:w-48 md:border-t-0 md:border-l\">\n          <div className=\"grid gap-2\">\n            {timeSlots.map((time) => (\n              <HudButton\n                key={time}\n                variant={selectedTime === time ? \"default\" : \"outline\"}\n                onClick={() => setSelectedTime(time)}\n                className=\"text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em] shadow-none\"\n              >\n                {time}\n              </HudButton>\n            ))}\n          </div>\n        </div>\n      </HudCardContent>\n      <HudCardFooter className=\"flex flex-col gap-4 border-t px-6 !py-5 md:flex-row\">\n        <div className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          {date && selectedTime ? (\n            <>\n              Your meeting is booked for{\" \"}\n              <span className=\"text-foreground-secondary font-mono text-xs font-medium tracking-[-0.03em]\">\n                {\" \"}\n                {date?.toLocaleDateString(\"en-US\", {\n                  weekday: \"long\",\n                  day: \"numeric\",\n                  month: \"long\",\n                })}{\" \"}\n              </span>\n              at{\" \"}\n              <span className=\"text-foreground-secondary font-mono text-xs font-medium tracking-[-0.03em]\">\n                {selectedTime}\n              </span>\n              .\n            </>\n          ) : (\n            <>Select a date and time for your meeting.</>\n          )}\n        </div>\n        <HudButton\n          disabled={!date || !selectedTime}\n          className=\"text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em] md:ml-auto md:w-auto\"\n          variant=\"outline\"\n        >\n          Continue\n        </HudButton>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start justify-center min-w-0",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

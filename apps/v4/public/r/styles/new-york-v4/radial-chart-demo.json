@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radial-chart-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-radial-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/radial-chart-demo.tsx",
+      "content": "import { HudRadialChart } from \"@/registry/sauce/ui/hud-radial-chart\"\n\nconst data = [\n  { name: \"A\", value: 80 },\n  { name: \"B\", value: 45 },\n  { name: \"C\", value: 25 },\n]\n\nexport default function RadialChartDemo() {\n  return (\n    <HudRadialChart\n      data={data}\n      dataKey=\"value\"\n      nameKey=\"name\"\n      size={300}\n      showTooltip\n      showValue\n      animated\n      glowEffect\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

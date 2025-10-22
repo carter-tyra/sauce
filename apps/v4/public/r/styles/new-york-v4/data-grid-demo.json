@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-grid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-data-grid"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/data-grid-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  HudDataGrid,\n  HudDataGridColumn,\n} from \"@/registry/sauce/ui/hud-data-grid\"\n\ninterface User {\n  id: number\n  name: string\n  email: string\n  role: string\n  status: string\n}\n\nconst data: User[] = [\n  {\n    id: 1,\n    name: \"John Doe\",\n    email: \"john@example.com\",\n    role: \"Admin\",\n    status: \"Active\",\n  },\n  {\n    id: 2,\n    name: \"Jane Smith\",\n    email: \"jane@example.com\",\n    role: \"User\",\n    status: \"Active\",\n  },\n  {\n    id: 3,\n    name: \"Bob Johnson\",\n    email: \"bob@example.com\",\n    role: \"User\",\n    status: \"Inactive\",\n  },\n  {\n    id: 4,\n    name: \"Alice Brown\",\n    email: \"alice@example.com\",\n    role: \"Editor\",\n    status: \"Active\",\n  },\n]\n\nconst columns: HudDataGridColumn<User>[] = [\n  { key: \"id\", header: \"ID\", sortable: true },\n  { key: \"name\", header: \"Name\", sortable: true },\n  { key: \"email\", header: \"Email\", sortable: true },\n  { key: \"role\", header: \"Role\", filterable: true },\n  { key: \"status\", header: \"Status\", filterable: true },\n]\n\nexport default function DataGridDemo() {\n  return (\n    <HudDataGrid\n      data={data}\n      columns={columns}\n      onRowClick={(row) => console.log(\"Clicked:\", row)}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

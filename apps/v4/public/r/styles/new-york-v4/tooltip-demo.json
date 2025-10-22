@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-tooltip"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/tooltip-demo.tsx",
+      "content": "import { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudTooltip,\n  HudTooltipContent,\n  HudTooltipTrigger,\n} from \"@/registry/sauce/ui/hud-tooltip\"\n\nexport default function TooltipDemo() {\n  return (\n    <HudTooltip>\n      <HudTooltipTrigger asChild>\n        <HudButton\n          variant=\"outline\"\n          className=\"text-foreground-secondary border-border border font-mono text-xs tracking-[-0.03em]\"\n        >\n          Hover\n        </HudButton>\n      </HudTooltipTrigger>\n      <HudTooltipContent className=\"border-border border bg-black/95\">\n        <p className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          Add to library\n        </p>\n      </HudTooltipContent>\n    </HudTooltip>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

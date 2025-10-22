@@ -58,11 +58,19 @@ export default function CheckboxReactHookFormSingle() {
               </FormControl>
               <div className="space-y-1 leading-none">
                 <FormLabel>
-                  Use different settings for my mobile devices
+                  <span className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+                    Use different settings for my mobile devices
+                  </span>
                 </FormLabel>
-                <FormDescription>
+                <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                   You can manage your mobile notifications in the{" "}
-                  <Link href="/examples/forms">mobile settings</Link> page.
+                  <Link
+                    href="/examples/forms"
+                    className="text-primary/90 font-mono text-xs tracking-[-0.03em]"
+                  >
+                    mobile settings
+                  </Link>{" "}
+                  page.
                 </FormDescription>
               </div>
             </FormItem>

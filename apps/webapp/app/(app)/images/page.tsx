@@ -15,7 +15,7 @@ export default function ImagesPage() {
     <div className="container mx-auto p-8 space-y-12">
       {/* Header */}
       <div className="space-y-4">
-        <h1 className="text-4xl font-brut-bold text-white/90 uppercase tracking-tight">HUD Image Components</h1>
+        <h1 className="text-4xl font-mono text-white/90 uppercase tracking-tight">HUD Image Components</h1>
         <p className="text-xs text-white/60 font-mono uppercase tracking-[-0.03em]">
           Retro-futuristic image components with scanline effects, geometric masks, and HUD styling
         </p>
@@ -23,7 +23,7 @@ export default function ImagesPage() {
 
       {/* Basic Images */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Basic Images</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Basic Images</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <HudCard>
             <div className="p-6 space-y-4">
@@ -50,7 +50,7 @@ export default function ImagesPage() {
 
       {/* Scanline Effect */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Scanline Effect</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Scanline Effect</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <HudCard>
             <div className="p-6 space-y-4">
@@ -70,7 +70,7 @@ export default function ImagesPage() {
 
       {/* Geometric Masks */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Geometric Masks</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Geometric Masks</h2>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
           <HudCard>
             <div className="p-6 space-y-4">
@@ -111,7 +111,7 @@ export default function ImagesPage() {
 
       {/* Color Tints */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Color Tints</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Color Tints</h2>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
           <HudCard>
             <div className="p-6 space-y-4">
@@ -187,7 +187,7 @@ export default function ImagesPage() {
 
       {/* Image Frame */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Image Frame with Metadata</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Image Frame with Metadata</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <HudImageFrame
             src="images/futuristic-explorer.png"
@@ -224,7 +224,7 @@ export default function ImagesPage() {
 
       {/* Image Comparison */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Image Comparison</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Image Comparison</h2>
         <HudCard>
           <div className="p-6 space-y-4">
             <h3 className="text-sm font-mono text-white/60 uppercase tracking-[-0.03em]">Drag to compare images</h3>
@@ -240,7 +240,7 @@ export default function ImagesPage() {
 
       {/* Image Grid */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Image Grid</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Image Grid</h2>
         <HudImageGrid
           columns={3}
           gap="md"
@@ -257,7 +257,7 @@ export default function ImagesPage() {
 
       {/* Interactive Customizer */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-brut-bold text-white/90 uppercase tracking-tight">Interactive Customizer</h2>
+        <h2 className="text-2xl font-mono text-white/90 uppercase tracking-tight">Interactive Customizer</h2>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <HudCard>
             <div className="p-6 space-y-6">

@@ -22,12 +22,17 @@ export default function Calendar10() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Appointment</HudCardTitle>
-        <HudCardDescription>Find a date</HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Appointment
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+          Find a date
+        </HudCardDescription>
         <HudCardAction>
           <HudButton
             size="sm"
-            variant="outline"
+            variant="hologram"
+            className="text-foreground-secondary border-border border font-mono text-xs tracking-[-0.03em]"
             onClick={() => {
               setMonth(new Date())
               setDate(new Date())
@@ -44,7 +49,7 @@ export default function Calendar10() {
           onMonthChange={setMonth}
           selected={date}
           onSelect={setDate}
-          className="bg-transparent p-0"
+          className="text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em]"
         />
       </HudCardContent>
     </HudCard>

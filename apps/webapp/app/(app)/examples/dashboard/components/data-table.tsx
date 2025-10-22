@@ -661,7 +661,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
       </HudDrawerTrigger>
       <HudDrawerContent>
         <HudDrawerHeader className="gap-1">
-          <HudDrawerTitle className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-foreground-secondary">{item.header}</HudDrawerTitle>
+          <HudDrawerTitle className="text-[12px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">{item.header}</HudDrawerTitle>
           <HudDrawerDescription className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary">
             Showing total visitors for the last 6 months
           </HudDrawerDescription>

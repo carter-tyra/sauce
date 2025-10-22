@@ -20,7 +20,7 @@ import {
 
 export const description = "A radar chart with a custom grid"
 
-const hudChartData = [ 
+const hudChartData = [
   { month: "January", desktop: 186 },
   { month: "February", desktop: 305 },
   { month: "March", desktop: 237 },

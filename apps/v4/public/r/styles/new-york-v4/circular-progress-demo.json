@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "circular-progress-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-circular-progress"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/circular-progress-demo.tsx",
+      "content": "import { HudCircularProgress } from \"@/registry/sauce/ui/hud-circular-progress\"\n\nconst rings = [\n  { value: 65, max: 100, label: \"CPU\", color: \"hsl(var(--chart-1))\" },\n  { value: 80, max: 100, label: \"Memory\", color: \"hsl(var(--chart-2))\" },\n  { value: 45, max: 100, label: \"Disk\", color: \"hsl(var(--chart-3))\" },\n]\n\nexport default function CircularProgressDemo() {\n  return (\n    <HudCircularProgress\n      rings={rings}\n      size={200}\n      strokeWidth={12}\n      showValues\n      animate\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

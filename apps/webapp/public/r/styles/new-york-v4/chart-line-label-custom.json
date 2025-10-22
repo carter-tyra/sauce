@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-line-label-custom",
+  "type": "registry:block",
+  "registryDependencies": [
+    "hud-card",
+    "hud-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/charts/chart-line-label-custom.tsx",
+      "content": "\"use client\"\n\nimport { TrendingUp } from \"lucide-react\"\nimport { CartesianGrid, LabelList, Line, LineChart } from \"recharts\"\n\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardDescription,\n  HudCardFooter,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudChartConfig,\n  HudChartContainer,\n  HudChartTooltip,\n  HudChartTooltipContent,\n} from \"@/registry/sauce/ui/hud-chart\"\n\nexport const description = \"A line chart with a custom label\"\n\nconst hudChartData = [\n  { browser: \"chrome\", visitors: 275, fill: \"var(--color-chrome)\" },\n  { browser: \"safari\", visitors: 200, fill: \"var(--color-safari)\" },\n  { browser: \"firefox\", visitors: 187, fill: \"var(--color-firefox)\" },\n  { browser: \"edge\", visitors: 173, fill: \"var(--color-edge)\" },\n  { browser: \"other\", visitors: 90, fill: \"var(--color-other)\" },\n]\n\nconst hudChartConfig = {\n  visitors: {\n    label: \"Visitors\",\n    color: \"var(--chart-2)\",\n  },\n  chrome: {\n    label: \"Chrome\",\n    color: \"var(--chart-1)\",\n  },\n  safari: {\n    label: \"Safari\",\n    color: \"var(--chart-2)\",\n  },\n  firefox: {\n    label: \"Firefox\",\n    color: \"var(--chart-3)\",\n  },\n  edge: {\n    label: \"Edge\",\n    color: \"var(--chart-4)\",\n  },\n  other: {\n    label: \"Other\",\n    color: \"var(--chart-5)\",\n  },\n} satisfies HudChartConfig\n\nexport function HudChartLineLabelCustom() {\n  return (\n    <HudCard>\n      <HudCardHeader>\n        <HudCardTitle>Line Chart - Custom Label</HudCardTitle>\n        <HudCardDescription>January - June 2024</HudCardDescription>\n      </HudCardHeader>\n      <HudCardContent>\n        <HudChartContainer config={hudChartConfig}>\n          <LineChart\n            accessibilityLayer\n            data={hudChartData}\n            margin={{\n              top: 24,\n              left: 24,\n              right: 24,\n            }}\n          >\n            <CartesianGrid vertical={false} />\n            <HudChartTooltip\n              cursor={false}\n              content={\n                <HudChartTooltipContent\n                  indicator=\"line\"\n                  nameKey=\"visitors\"\n                  hideLabel\n                />\n              }\n            />\n            <Line\n              dataKey=\"visitors\"\n              type=\"natural\"\n              stroke=\"var(--color-visitors)\"\n              strokeWidth={2}\n              dot={{\n                fill: \"var(--color-visitors)\",\n              }}\n              activeDot={{\n                r: 6,\n              }}\n            >\n              <LabelList\n                position=\"top\"\n                offset={12}\n                className=\"fill-foreground\"\n                fontSize={12}\n                dataKey=\"browser\"\n                formatter={(value: keyof typeof hudChartConfig) =>\n                  hudChartConfig[value]?.label\n                }\n              />\n            </Line>\n          </LineChart>\n        </HudChartContainer>\n      </HudCardContent>\n      <HudCardFooter className=\"flex-col items-start gap-2 text-sm\">\n        <div className=\"flex gap-2 leading-none font-medium\">\n          Trending up by 5.2% this month <TrendingUp className=\"h-4 w-4\" />\n        </div>\n        <div className=\"text-muted-foreground leading-none\">\n          Showing total visitors for the last 6 months\n        </div>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ],
+  "categories": [
+    "charts",
+    "charts-line"
+  ]
+}

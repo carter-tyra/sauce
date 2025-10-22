@@ -1,0 +1,139 @@
+---
+title: Order Book
+description: Real-time order book display for trading applications with bids, asks, and depth visualization.
+component: true
+---
+
+<ComponentPreview name="order-book-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-order-book"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-order-book" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudOrderBook } from "@/components/ui/hud-order-book"
+```
+
+```tsx
+const bids = [
+  { price: 49200, amount: 0.245, total: 12.054 },
+  { price: 49190, amount: 0.532, total: 26.161 },
+]
+
+const asks = [
+  { price: 49210, amount: 0.342, total: 16.834 },
+  { price: 49220, amount: 0.567, total: 27.908 },
+]
+
+<HudOrderBook
+  bids={bids}
+  asks={asks}
+  currentPrice={49205}
+  maxDepth={10}
+/>
+```
+
+## Examples
+
+### With Styling Options
+
+```tsx
+<HudOrderBook
+  bids={bids}
+  asks={asks}
+  currentPrice={49205}
+  corners
+  glow
+/>
+```
+
+### Custom Depth Limit
+
+```tsx
+<HudOrderBook
+  bids={bids}
+  asks={asks}
+  maxDepth={5}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| bids | OrderBookEntry[] | - | Buy orders (required) |
+| asks | OrderBookEntry[] | - | Sell orders (required) |
+| currentPrice | number | - | Current market price |
+| maxDepth | number | 10 | Maximum orders to display |
+| corners | boolean | true | Show corner decorations |
+| glow | boolean | false | Enable glow effect |
+| className | string | - | Additional CSS classes |
+
+### OrderBookEntry Type
+
+```tsx
+interface OrderBookEntry {
+  price: number
+  amount: number
+  total: number
+}
+```
+
+## Features
+
+- Real-time bid/ask visualization
+- Color-coded buy (green) and sell (red) orders
+- Depth bar visualization
+- Animated current price display
+- Hover effects on orders
+- Staggered entry animations
+- Responsive grid layout
+- Current price highlight section
+
+## Use Cases
+
+- Cryptocurrency exchanges
+- Stock trading platforms
+- Forex trading interfaces
+- Market depth visualization
+- Order flow analysis tools
+- Trading dashboards
+
+## Design Details
+
+- **Asks**: Displayed above current price in red
+- **Bids**: Displayed below current price in green
+- **Depth Bars**: Visual representation of order volume
+- **Grid Layout**: Three columns (Price, Amount, Total)
+- **Animations**: Scale effect on price updates, fade-in on entry
+

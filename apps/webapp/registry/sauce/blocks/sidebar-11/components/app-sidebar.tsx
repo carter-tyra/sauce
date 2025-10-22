@@ -64,30 +64,41 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar {...props}>
       <HudSidebarContent>
         <HudSidebarGroup>
-          <HudSidebarGroupLabel>Changes</HudSidebarGroupLabel>
+          <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            Changes
+          </HudSidebarGroupLabel>
           <HudSidebarGroupContent>
-            <HudSidebarMenu>
+            <HudSidebarMenu className="text-foreground-secondary gap-2 font-mono text-xs tracking-[-0.03em]">
               {data.changes.map((item, index) => (
-                <HudSidebarMenuItem key={index}>
-                  <HudSidebarMenuButton>
-                    <File />
+                <HudSidebarMenuItem
+                  key={index}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  <HudSidebarMenuButton className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    <File className="text-foreground-secondary size-4 text-xs tracking-[-0.03em]" />
                     {item.file}
                   </HudSidebarMenuButton>
-                  <HudSidebarMenuBadge>{item.state}</HudSidebarMenuBadge>
+                  <HudSidebarMenuBadge className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    {item.state}
+                  </HudSidebarMenuBadge>
                 </HudSidebarMenuItem>
               ))}
             </HudSidebarMenu>
           </HudSidebarGroupContent>
         </HudSidebarGroup>
         <HudSidebarGroup>
-          <HudSidebarGroupLabel>Files</HudSidebarGroupLabel>
+          <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            Files
+          </HudSidebarGroupLabel>
           <HudSidebarGroupContent>
-            <HudSidebarMenu>
+            <HudSidebarMenu className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
               {data.tree.map((item, index) => (
                 <Tree key={index} item={item} />
               ))}
@@ -107,29 +118,32 @@ function Tree({ item }: { item: string | any[] }) {
     return (
       <HudSidebarMenuButton
         isActive={name === "button.tsx"}
-        className="data-[active=true]:bg-transparent"
+        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] hover:bg-transparent data-[active=true]:bg-transparent"
       >
-        <File />
+        <File className="text-foreground-secondary size-4 text-xs tracking-[-0.03em]" />
         {name}
       </HudSidebarMenuButton>
     )
   }
 
   return (
-    <HudSidebarMenuItem>
+    <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
       <HudCollapsible
-        className="group/collapsible [&[data-state=open]>button>svg:first-child]:rotate-90"
+        className="group/collapsible text-foreground-secondary font-mono text-xs tracking-[-0.03em] [&[data-state=open]>button>svg:first-child]:rotate-90"
         defaultOpen={name === "components" || name === "ui"}
       >
-        <HudCollapsibleTrigger asChild>
-          <HudSidebarMenuButton>
-            <ChevronRight className="transition-transform" />
-            <Folder />
+        <HudCollapsibleTrigger
+          asChild
+          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] hover:bg-transparent"
+        >
+          <HudSidebarMenuButton className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] hover:bg-transparent">
+            <ChevronRight className="text-foreground-secondary size-4 text-xs tracking-[-0.03em] transition-transform" />
+            <Folder className="text-foreground-secondary size-4 text-xs tracking-[-0.03em]" />
             {name}
           </HudSidebarMenuButton>
         </HudCollapsibleTrigger>
-        <HudCollapsibleContent>
-          <HudSidebarMenuSub>
+        <HudCollapsibleContent className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+          <HudSidebarMenuSub className="text-foreground-secondary gap-2 font-mono text-xs tracking-[-0.03em]">
             {items.map((subItem, index) => (
               <Tree key={index} item={subItem} />
             ))}

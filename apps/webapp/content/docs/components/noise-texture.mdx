@@ -1,0 +1,99 @@
+---
+title: Noise Texture
+description: Grain noise texture overlay for adding film grain and visual depth to HUD interfaces.
+component: true
+---
+
+<ComponentPreview name="noise-texture-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-noise-texture"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-noise-texture" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudNoiseTexture } from "@/components/ui/hud-noise-texture"
+```
+
+```tsx
+<div className="relative">
+  <HudNoiseTexture width={400} height={400} />
+  {/* Your content here */}
+</div>
+```
+
+## Examples
+
+### As Background Overlay
+
+```tsx
+<div className="relative h-96 w-96">
+  <HudNoiseTexture width={400} height={400} />
+  <div className="relative z-10">
+    {/* Content appears above noise */}
+  </div>
+</div>
+```
+
+### Custom Opacity
+
+```tsx
+<HudNoiseTexture 
+  width={800} 
+  height={600} 
+  className="opacity-30" 
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| width | number | 15 | Texture width in pixels |
+| height | number | 15 | Texture height in pixels |
+| className | string | - | Additional CSS classes |
+
+## Use Cases
+
+- Film grain effects on cards and panels
+- Adding texture to flat backgrounds
+- Retro/analog display aesthetics
+- Visual depth for HUD elements
+- Subtle background noise patterns
+
+## Notes
+
+- Uses absolute positioning with `inset-[-200%]` to extend beyond container
+- Has a high z-index (1000) for overlay effects
+- Default opacity is 50%
+- Background image is loaded from external CDN
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "geometric-icon-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-geometric-icon"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/geometric-icon-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudGeometricIcon } from \"@/registry/sauce/ui/hud-geometric-icon\"\n\nexport default function GeometricIconDemo() {\n  return (\n    <div className=\"grid grid-cols-4 gap-4\">\n      <HudGeometricIcon\n        variant=\"cube-isometric\"\n        size=\"lg\"\n        color=\"cyan\"\n        animated\n      />\n      <HudGeometricIcon\n        variant=\"sphere-gradient\"\n        size=\"lg\"\n        color=\"green\"\n        glow=\"medium\"\n      />\n      <HudGeometricIcon\n        variant=\"wireframe-cube\"\n        size=\"lg\"\n        color=\"red\"\n        animated\n      />\n      <HudGeometricIcon variant=\"concentric-circles\" size=\"lg\" color=\"yellow\" />\n      <HudGeometricIcon\n        variant=\"triangle-nested\"\n        size=\"lg\"\n        color=\"purple\"\n        animated\n      />\n      <HudGeometricIcon\n        variant=\"flower-of-life\"\n        size=\"lg\"\n        color=\"white\"\n        glow=\"subtle\"\n      />\n      <HudGeometricIcon\n        variant=\"atomic-structure\"\n        size=\"lg\"\n        color=\"cyan\"\n        animated\n      />\n      <HudGeometricIcon variant=\"infinity-loop\" size=\"lg\" color=\"green\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

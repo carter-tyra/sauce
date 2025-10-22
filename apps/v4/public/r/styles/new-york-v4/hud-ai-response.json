@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-response",
+  "type": "registry:ui",
+  "dependencies": [
+    "streamdown"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-response.tsx",
+      "content": "\"use client\"\n\nimport { memo, type ComponentProps } from \"react\"\nimport { Streamdown } from \"streamdown\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype HudResponseProps = ComponentProps<typeof Streamdown>\n\nexport const HudResponse = memo(\n  ({ className, ...props }: HudResponseProps) => (\n    <Streamdown\n      className={cn(\n        \"size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0\",\n        className\n      )}\n      {...props}\n    />\n  ),\n  (prevProps, nextProps) => prevProps.children === nextProps.children\n)\n\nHudResponse.displayName = \"HudResponse\"\n",
+      "type": "registry:ui"
+    }
+  ]
+}

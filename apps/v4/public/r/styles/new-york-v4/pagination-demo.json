@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pagination"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pagination-demo.tsx",
+      "content": "import {\n  HudPagination,\n  HudPaginationContent,\n  HudPaginationEllipsis,\n  HudPaginationItem,\n  HudPaginationLink,\n  HudPaginationNext,\n  HudPaginationPrevious,\n} from \"@/registry/sauce/ui/hud-pagination\"\n\nexport default function PaginationDemo() {\n  return (\n    <HudPagination>\n      <HudPaginationContent>\n        <HudPaginationItem>\n          <HudPaginationPrevious\n            href=\"#\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          />\n        </HudPaginationItem>\n        <HudPaginationItem>\n          <HudPaginationLink\n            href=\"#\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            1\n          </HudPaginationLink>\n        </HudPaginationItem>\n        <HudPaginationItem>\n          <HudPaginationLink href=\"#\" isActive>\n            <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n              2\n            </span>\n          </HudPaginationLink>\n        </HudPaginationItem>\n        <HudPaginationItem>\n          <HudPaginationLink\n            href=\"#\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            3\n          </HudPaginationLink>\n        </HudPaginationItem>\n        <HudPaginationItem>\n          <HudPaginationEllipsis className=\"text-foreground-secondary\" />\n        </HudPaginationItem>\n        <HudPaginationItem>\n          <HudPaginationNext\n            href=\"#\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          />\n        </HudPaginationItem>\n      </HudPaginationContent>\n    </HudPagination>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

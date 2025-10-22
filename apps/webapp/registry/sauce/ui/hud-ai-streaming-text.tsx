@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudAiStreamingTextProps {
@@ -42,11 +43,11 @@ export function HudAiStreamingText({
   }, [text, speed, onComplete])
 
   return (
-    <div className={cn("font-mono text-hud-text", className)}>
+    <div className={cn("text-hud-text font-mono", className)}>
       {displayedText}
       {showCursor && !isComplete && (
         <motion.span
-          className="ml-0.5 inline-block h-4 w-2 bg-hud-accent"
+          className="bg-hud-accent ml-0.5 inline-block h-4 w-2"
           animate={{ opacity: [1, 0] }}
           transition={{ duration: 0.5, repeat: Number.POSITIVE_INFINITY }}
         />

@@ -107,36 +107,46 @@ export function NavActions() {
 
   return (
     <div className="flex items-center gap-2 text-sm">
-      <div className="text-muted-foreground hidden font-medium md:inline-block">
+      <div className="text-foreground-secondary hidden font-mono text-xs font-medium tracking-[-0.03em] md:inline-block">
         Edit Oct 08
       </div>
-      <HudButton variant="ghost" size="icon" className="h-7 w-7">
-        <Star />
+      <HudButton
+        variant="ghost"
+        size="icon"
+        className="text-foreground-secondary h-7 w-7 font-mono"
+      >
+        <Star className="text-foreground-secondary text-xs tracking-[-0.03em]" />
       </HudButton>
       <HudPopover open={isOpen} onOpenChange={setIsOpen}>
         <HudPopoverTrigger asChild>
           <HudButton
             variant="ghost"
             size="icon"
-            className="data-[state=open]:bg-accent h-7 w-7"
+            className="data-[state=open]:bg-accent text-foreground-secondary h-7 w-7 font-mono text-xs tracking-[-0.03em]"
           >
-            <MoreHorizontal />
+            <MoreHorizontal className="text-foreground-secondary text-xs tracking-[-0.03em]" />
           </HudButton>
         </HudPopoverTrigger>
         <HudPopoverContent
-          className="w-56 overflow-hidden  p-0"
+          className="text-foreground-secondary w-56 overflow-hidden p-0 font-mono text-xs tracking-[-0.03em]"
           align="end"
         >
           <HudSidebar collapsible="none" className="bg-transparent">
             <HudSidebarContent>
               {data.map((group, index) => (
-                <HudSidebarGroup key={index} className="border-b last:border-none">
+                <HudSidebarGroup
+                  key={index}
+                  className="text-foreground-secondary border-b font-mono text-xs tracking-[-0.03em] last:border-none"
+                >
                   <HudSidebarGroupContent className="gap-0">
                     <HudSidebarMenu>
                       {group.map((item, index) => (
                         <HudSidebarMenuItem key={index}>
                           <HudSidebarMenuButton>
-                            <item.icon /> <span>{item.label}</span>
+                            <item.icon className="text-foreground-secondary tracking-[-0.03em]" />
+                            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                              {item.label}
+                            </span>
                           </HudSidebarMenuButton>
                         </HudSidebarMenuItem>
                       ))}

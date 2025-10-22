@@ -38,54 +38,74 @@ export function NavFavorites({
 
   return (
     <HudSidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <HudSidebarGroupLabel>Favorites</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+        Favorites
+      </HudSidebarGroupLabel>
       <HudSidebarMenu>
         {favorites.map((item) => (
           <HudSidebarMenuItem key={item.name}>
             <HudSidebarMenuButton asChild>
-              <a href={item.url} title={item.name}>
-                <span>{item.emoji}</span>
-                <span>{item.name}</span>
+              <a
+                href={item.url}
+                title={item.name}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <span className="text-foreground-secondary text-xs tracking-[-0.03em]">
+                  {item.emoji}
+                </span>
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {item.name}
+                </span>
               </a>
             </HudSidebarMenuButton>
             <HudDropdownMenu>
               <HudDropdownMenuTrigger asChild>
                 <HudSidebarMenuAction showOnHover>
-                  <MoreHorizontal />
+                  <MoreHorizontal className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                   <span className="sr-only">More</span>
                 </HudSidebarMenuAction>
               </HudDropdownMenuTrigger>
               <HudDropdownMenuContent
-                className="w-56 "
+                className="w-56"
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
                 <HudDropdownMenuItem>
-                  <StarOff className="text-muted-foreground" />
-                  <span>Remove from Favorites</span>
+                  <StarOff className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    Remove from Favorites
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuSeparator />
                 <HudDropdownMenuItem>
-                  <Link className="text-muted-foreground" />
-                  <span>Copy Link</span>
+                  <Link className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary text-xs tracking-[-0.03em]">
+                    Copy Link
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuItem>
-                  <ArrowUpRight className="text-muted-foreground" />
-                  <span>Open in New Tab</span>
+                  <ArrowUpRight className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary text-xs tracking-[-0.03em]">
+                    Open in New Tab
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuSeparator />
                 <HudDropdownMenuItem>
-                  <Trash2 className="text-muted-foreground" />
-                  <span>Delete</span>
+                  <Trash2 className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary text-xs tracking-[-0.03em]">
+                    Delete
+                  </span>
                 </HudDropdownMenuItem>
               </HudDropdownMenuContent>
             </HudDropdownMenu>
           </HudSidebarMenuItem>
         ))}
         <HudSidebarMenuItem>
-          <HudSidebarMenuButton className="text-sidebar-foreground/70">
-            <MoreHorizontal />
-            <span>More</span>
+          <HudSidebarMenuButton className="text-foreground-secondary text-xs tracking-[-0.03em]">
+            <MoreHorizontal className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              More
+            </span>
           </HudSidebarMenuButton>
         </HudSidebarMenuItem>
       </HudSidebarMenu>

@@ -1,9 +1,22 @@
 "use client"
 
 import * as React from "react"
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip } from "recharts"
+import {
+  PolarAngleAxis,
+  PolarGrid,
+  PolarRadiusAxis,
+  Radar,
+  RadarChart,
+  ResponsiveContainer,
+  Tooltip,
+} from "recharts"
+
+import {
+  HUD_COLORS,
+  type HudChartDataPoint,
+  type HudChartSeries,
+} from "@/lib/chart-utils"
 import { cn } from "@/lib/utils"
-import { type HudChartDataPoint, type HudChartSeries, HUD_COLORS } from "@/lib/chart-utils"
 
 interface HudRadarChartProps extends React.HTMLAttributes<HTMLDivElement> {
   data: HudChartDataPoint[]
@@ -36,28 +49,39 @@ const HudRadarChart = React.forwardRef<HTMLDivElement, HudRadarChartProps>(
       glowEffect = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     return (
       <div
         ref={ref}
-        className={cn("relative w-full font-mono flex items-center justify-center", className)}
+        className={cn(
+          "relative flex w-full items-center justify-center font-mono",
+          className
+        )}
         style={{ height: size }}
         {...props}
       >
         {/* Corner brackets */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-foreground/30" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-foreground/30" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-foreground/30" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-foreground/30" />
+        <div className="border-foreground/30 absolute top-0 left-0 h-3 w-3 border-t border-l" />
+        <div className="border-foreground/30 absolute top-0 right-0 h-3 w-3 border-t border-r" />
+        <div className="border-foreground/30 absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+        <div className="border-foreground/30 absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
 
         <ResponsiveContainer width="100%" height="100%">
           <RadarChart data={data}>
-            {showGrid && <PolarGrid stroke={HUD_COLORS.grid} strokeOpacity={0.3} />}
+            {showGrid && (
+              <PolarGrid stroke={HUD_COLORS.grid} strokeOpacity={0.3} />
+            )}
             {showAxes && (
               <>
-                <PolarAngleAxis dataKey={angleKey} tick={{ fill: HUD_COLORS.secondary, fontSize: 10 }} />
-                <PolarRadiusAxis angle={90} tick={{ fill: HUD_COLORS.secondary, fontSize: 10 }} />
+                <PolarAngleAxis
+                  dataKey={angleKey}
+                  tick={{ fill: HUD_COLORS.secondary, fontSize: 10 }}
+                />
+                <PolarRadiusAxis
+                  angle={90}
+                  tick={{ fill: HUD_COLORS.secondary, fontSize: 10 }}
+                />
               </>
             )}
             {showTooltip && (
@@ -82,23 +106,27 @@ const HudRadarChart = React.forwardRef<HTMLDivElement, HudRadarChartProps>(
                 strokeWidth={s.strokeWidth || strokeWidth}
                 fillOpacity={s.opacity || fillOpacity}
                 isAnimationActive={animated}
-                style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+                style={
+                  glowEffect
+                    ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                    : undefined
+                }
               />
             ))}
           </RadarChart>
         </ResponsiveContainer>
 
         {/* Crosshair overlay */}
-        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-          <div className="w-full h-px bg-foreground/10" />
-          <div className="absolute w-px h-full bg-foreground/10" />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="bg-foreground/10 h-px w-full" />
+          <div className="bg-foreground/10 absolute h-full w-px" />
         </div>
 
         {/* Scanline effect */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-foreground/[0.02] to-transparent bg-[length:100%_4px]" />
+        <div className="via-foreground/[0.02] pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-transparent bg-[length:100%_4px]" />
       </div>
     )
-  },
+  }
 )
 HudRadarChart.displayName = "HudRadarChart"
 

@@ -39,7 +39,7 @@ export function NavMain({
 
   return (
     <HudSidebarGroup>
-      <HudSidebarGroupLabel>Dashboard</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="font-mono tracking-[-0.03em] text-foreground-secondary">Dashboard</HudSidebarGroupLabel>
       <HudSidebarMenu>
         {items.map((item) => (
           <HudCollapsible key={item.title} asChild defaultOpen={item.isActive}>
@@ -55,15 +55,15 @@ export function NavMain({
                   data-disabled={item.disabled}
                   className="data-[disabled=true]:opacity-50"
                 >
-                  <item.icon className="text-muted-foreground" />
-                  <span>{item.title}</span>
+                  <item.icon className="text-foreground-secondary" />
+                  <span className="font-mono tracking-[-0.03em] text-foreground-secondary">{item.title}</span>
                 </a>
               </HudSidebarMenuButton>
               {item.items?.length ? (
                 <>
                   <HudCollapsibleTrigger asChild>
                     <HudSidebarMenuAction className="data-[state=open]:rotate-90">
-                      <ChevronRight />
+                      <ChevronRight className="text-foreground-secondary" />
                       <span className="sr-only">Toggle</span>
                     </HudSidebarMenuAction>
                   </HudCollapsibleTrigger>
@@ -72,8 +72,8 @@ export function NavMain({
                       {item.items?.map((subItem) => (
                         <HudSidebarMenuSubItem key={subItem.title}>
                           <HudSidebarMenuSubButton asChild>
-                            <a href={subItem.url}>
-                              <span>{subItem.title}</span>
+                            <a href={subItem.url} className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
+                              <span className="font-mono tracking-[-0.03em] text-foreground-secondary">{subItem.title}</span>
                             </a>
                           </HudSidebarMenuSubButton>
                         </HudSidebarMenuSubItem>

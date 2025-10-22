@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-chart-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-bar-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/bar-chart-demo.tsx",
+      "content": "import { HudBarChart } from \"@/registry/sauce/ui/hud-bar-chart\"\n\nconst data = [\n  { month: \"Jan\", desktop: 186, mobile: 80 },\n  { month: \"Feb\", desktop: 305, mobile: 200 },\n  { month: \"Mar\", desktop: 237, mobile: 120 },\n  { month: \"Apr\", desktop: 273, mobile: 190 },\n  { month: \"May\", desktop: 209, mobile: 130 },\n  { month: \"Jun\", desktop: 314, mobile: 140 },\n]\n\nconst series = [\n  {\n    key: \"desktop\",\n    color: \"hsl(var(--chart-1))\",\n    name: \"Desktop\",\n    dataKey: \"desktop\",\n  },\n  {\n    key: \"mobile\",\n    color: \"hsl(var(--chart-2))\",\n    name: \"Mobile\",\n    dataKey: \"mobile\",\n  },\n]\n\nexport default function BarChartDemo() {\n  return (\n    <HudBarChart\n      data={data}\n      series={series}\n      xAxisKey=\"month\"\n      height={300}\n      showGrid\n      showAxes\n      showTooltip\n      animated\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

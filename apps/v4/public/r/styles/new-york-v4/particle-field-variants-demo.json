@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "particle-field-variants-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-particle-field"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/particle-field-variants-demo.tsx",
+      "content": "import { HudParticleField } from \"@/registry/sauce/ui/hud-particle-field\"\n\nexport default function ParticleFieldVariantsDemo() {\n  return (\n    <div className=\"grid grid-cols-1 gap-6 md:grid-cols-2\">\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Sparse (30 particles)\n        </h4>\n        <HudParticleField\n          particleCount={30}\n          connectionDistance={150}\n          particleSize={2}\n          speed={0.5}\n          interactive\n          height={250}\n        />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Dense (100 particles)\n        </h4>\n        <HudParticleField\n          particleCount={100}\n          connectionDistance={100}\n          particleSize={1.5}\n          speed={0.3}\n          interactive\n          height={250}\n        />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Fast Movement\n        </h4>\n        <HudParticleField\n          particleCount={50}\n          connectionDistance={120}\n          particleSize={2}\n          speed={1.2}\n          interactive\n          height={250}\n        />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Non-Interactive\n        </h4>\n        <HudParticleField\n          particleCount={50}\n          connectionDistance={150}\n          particleSize={2}\n          speed={0.5}\n          interactive={false}\n          height={250}\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

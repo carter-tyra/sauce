@@ -54,7 +54,9 @@ export default function CalendarForm() {
           name="dob"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel>Date of birth</FormLabel>
+              <FormLabel className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+                Date of birth
+              </FormLabel>
               <HudPopover>
                 <HudPopoverTrigger asChild>
                   <FormControl>
@@ -68,13 +70,18 @@ export default function CalendarForm() {
                       {field.value ? (
                         format(field.value, "PPP")
                       ) : (
-                        <span>Pick a date</span>
+                        <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                          Pick a date
+                        </span>
                       )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                      <CalendarIcon className="text-foreground-secondary ml-auto h-4 w-4 opacity-50" />
                     </HudButton>
                   </FormControl>
                 </HudPopoverTrigger>
-                <HudPopoverContent className="w-auto p-0" align="start">
+                <HudPopoverContent
+                  className="w-auto rounded-none p-0"
+                  align="start"
+                >
                   <HudCalendar
                     mode="single"
                     selected={field.value}
@@ -83,17 +90,24 @@ export default function CalendarForm() {
                       date > new Date() || date < new Date("1900-01-01")
                     }
                     captionLayout="dropdown"
+                    className="rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
                   />
                 </HudPopoverContent>
               </HudPopover>
-              <FormDescription>
+              <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                 Your date of birth is used to calculate your age.
               </FormDescription>
-              <FormMessage />
+              <FormMessage className="font-mono text-xs tracking-[-0.03em]" />
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="chamfered"
+          className="border-border text-foreground-secondary border bg-black/95 font-mono text-xs tracking-[-0.03em] uppercase"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

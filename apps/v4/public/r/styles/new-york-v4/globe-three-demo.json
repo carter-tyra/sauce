@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "globe-three-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-globe-three"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/globe-three-demo.tsx",
+      "content": "import { HudGlobeThree } from \"@/registry/sauce/ui/hud-globe-three\"\n\nconst markers = [\n  {\n    lat: 40.7128,\n    lng: -74.006,\n    label: \"New York\",\n    color: \"#ff0000\",\n    pulse: true,\n  },\n  { lat: 51.5074, lng: -0.1278, label: \"London\", color: \"#00ff00\" },\n  {\n    lat: 35.6762,\n    lng: 139.6503,\n    label: \"Tokyo\",\n    color: \"#0000ff\",\n    pulse: true,\n  },\n]\n\nexport default function GlobeThreeDemo() {\n  return (\n    <HudGlobeThree\n      markers={markers}\n      autoRotate\n      rotationSpeed={0.001}\n      className=\"h-[400px]\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

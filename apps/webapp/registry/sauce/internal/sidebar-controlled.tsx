@@ -61,15 +61,22 @@ export default function AppSidebar() {
       <HudSidebar>
         <HudSidebarContent>
           <HudSidebarGroup>
-            <HudSidebarGroupLabel>Projects</HudSidebarGroupLabel>
+            <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              Projects
+            </HudSidebarGroupLabel>
             <HudSidebarGroupContent>
               <HudSidebarMenu>
                 {projects.map((project) => (
-                  <HudSidebarMenuItem key={project.name}>
+                  <HudSidebarMenuItem
+                    key={project.name}
+                    className="font-mono text-xs tracking-[-0.03em]"
+                  >
                     <HudSidebarMenuButton asChild>
                       <a href={project.url}>
-                        <project.icon />
-                        <span>{project.name}</span>
+                        <project.icon className="text-foreground-secondary h-4 w-4" />
+                        <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                          {project.name}
+                        </span>
                       </a>
                     </HudSidebarMenuButton>
                   </HudSidebarMenuItem>
@@ -85,9 +92,16 @@ export default function AppSidebar() {
             onClick={() => setOpen((open) => !open)}
             size="sm"
             variant="ghost"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
           >
-            {open ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
-            <span>{open ? "Close" : "Open"} HudSidebar</span>
+            {open ? (
+              <PanelLeftCloseIcon className="text-foreground-secondary h-4 w-4" />
+            ) : (
+              <PanelLeftOpenIcon className="text-foreground-secondary h-4 w-4" />
+            )}
+            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              {open ? "Close" : "Open"} Sidebar
+            </span>
           </HudButton>
         </header>
       </HudSidebarInset>

@@ -1,9 +1,22 @@
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from "recharts"
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts"
+
+import {
+  HUD_COLORS,
+  type HudChartDataPoint,
+  type HudChartSeries,
+} from "@/lib/chart-utils"
 import { cn } from "@/lib/utils"
-import { type HudChartDataPoint, type HudChartSeries, HUD_COLORS } from "@/lib/chart-utils"
 
 interface HudBarChartProps extends React.HTMLAttributes<HTMLDivElement> {
   data: HudChartDataPoint[]
@@ -40,15 +53,20 @@ const HudBarChart = React.forwardRef<HTMLDivElement, HudBarChartProps>(
       orientation = "vertical",
       ...props
     },
-    ref,
+    ref
   ) => {
     return (
-      <div ref={ref} className={cn("relative w-full font-mono", className)} style={{ height }} {...props}>
+      <div
+        ref={ref}
+        className={cn("relative w-full font-mono", className)}
+        style={{ height }}
+        {...props}
+      >
         {/* Corner brackets */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-foreground/30" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-foreground/30" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-foreground/30" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-foreground/30" />
+        <div className="border-foreground/30 absolute top-0 left-0 h-3 w-3 border-t border-l" />
+        <div className="border-foreground/30 absolute top-0 right-0 h-3 w-3 border-t border-r" />
+        <div className="border-foreground/30 absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+        <div className="border-foreground/30 absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
 
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
@@ -109,17 +127,21 @@ const HudBarChart = React.forwardRef<HTMLDivElement, HudBarChartProps>(
                 opacity={s.opacity || 0.8}
                 maxBarSize={barSize}
                 isAnimationActive={animated}
-                style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+                style={
+                  glowEffect
+                    ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                    : undefined
+                }
               />
             ))}
           </BarChart>
         </ResponsiveContainer>
 
         {/* Scanline effect */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-foreground/[0.02] to-transparent bg-[length:100%_4px]" />
+        <div className="via-foreground/[0.02] pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent to-transparent bg-[length:100%_4px]" />
       </div>
     )
-  },
+  }
 )
 HudBarChart.displayName = "HudBarChart"
 

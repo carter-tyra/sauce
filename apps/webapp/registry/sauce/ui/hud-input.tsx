@@ -1,9 +1,11 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
-export interface HudInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface HudInputProps
+  extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string
   error?: string
   corners?: boolean
@@ -12,33 +14,49 @@ export interface HudInputProps extends React.InputHTMLAttributes<HTMLInputElemen
 }
 
 const HudInput = React.forwardRef<HTMLInputElement, HudInputProps>(
-  ({ className, label, error, corners = true, glow = false, scanline = false, type, ...props }, ref) => {
+  (
+    {
+      className,
+      label,
+      error,
+      corners = true,
+      glow = false,
+      scanline = false,
+      type,
+      ...props
+    },
+    ref
+  ) => {
     return (
       <div className="space-y-2">
-        {label && <label className="text-xs font-mono text-hud-text-secondary uppercase tracking-wider">{label}</label>}
+        {label && (
+          <label className="text-hud-text-secondary font-mono text-xs tracking-wider uppercase">
+            {label}
+          </label>
+        )}
         <div className="relative">
           <input
             type={type}
             className={cn(
-              "flex h-8 w-full border border-hud-border bg-hud-bg px-3 py-2 text-sm font-mono",
+              "border-hud-border bg-hud-bg flex h-8 w-full border px-3 py-2 font-mono text-sm",
               "text-hud-text placeholder:text-hud-text-muted",
-              "focus-visible:outline-none focus-visible:border-hud-accent",
+              "focus-visible:border-hud-accent focus-visible:outline-none",
               "disabled:cursor-not-allowed disabled:opacity-50",
               "transition-colors duration-200",
               corners && "hud-corners",
               glow && "focus-visible:shadow-[0_0_10px_rgba(255,255,255,0.3)]",
               scanline && "hud-scanline",
               error && "border-red-500",
-              className,
+              className
             )}
             ref={ref}
             {...props}
           />
         </div>
-        {error && <p className="text-xs font-mono text-red-500">{error}</p>}
+        {error && <p className="font-mono text-xs text-red-500">{error}</p>}
       </div>
     )
-  },
+  }
 )
 HudInput.displayName = "HudInput"
 

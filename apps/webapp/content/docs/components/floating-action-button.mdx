@@ -1,0 +1,83 @@
+---
+title: Floating Action Button
+description: HUD-styled floating action button with expandable action menu.
+component: true
+---
+
+<ComponentPreview name="floating-action-button-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-floating-action-button"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-floating-action-button" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudFloatingActionButton } from "@/components/ui/hud-floating-action-button"
+```
+
+```tsx
+<HudFloatingActionButton
+  position="bottom-right"
+  actions={[
+    {
+      icon: <Upload />,
+      label: "Upload",
+      onClick: () => console.log("Upload"),
+    },
+    {
+      icon: <Edit />,
+      label: "Edit",
+      onClick: () => console.log("Edit"),
+    },
+  ]}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| icon | ReactNode | `<Plus />` | Main button icon |
+| actions | Action[] | [] | Action menu items |
+| position | "bottom-right" \| "bottom-left" \| "top-right" \| "top-left" | "bottom-right" | Button position |
+| className | string | - | Additional CSS classes |
+
+## Action Type
+
+```tsx
+interface Action {
+  icon: ReactNode
+  label: string
+  onClick: () => void
+}
+```
+

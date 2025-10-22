@@ -41,22 +41,22 @@ export function NavMain({
             key={item.title}
             asChild
             defaultOpen={item.isActive}
-            className="group/collapsible"
+            className="group/collapsible font-mono text-foreground-secondary tracking-[-0.03em] text-xs"
           >
-            <HudSidebarMenuItem>
-              <HudCollapsibleTrigger asChild>
-                <HudSidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <span className="font-mono text-xs uppercase tracking-[-0.03em] text-foreground">{item.title}</span>
+            <HudSidebarMenuItem className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+              <HudCollapsibleTrigger asChild className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                <HudSidebarMenuButton tooltip={item.title} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                  {item.icon && <item.icon className="text-foreground-secondary tracking-[-0.03em] text-xs" />}
+                  <span className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">{item.title}</span>
                   <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                 </HudSidebarMenuButton>
               </HudCollapsibleTrigger>
-              <HudCollapsibleContent>
-                <HudSidebarMenuSub>
+              <HudCollapsibleContent className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                <HudSidebarMenuSub className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                   {item.items?.map((subItem) => (
-                    <HudSidebarMenuSubItem key={subItem.title}>
-                      <HudSidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
+                    <HudSidebarMenuSubItem key={subItem.title} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                      <HudSidebarMenuSubButton asChild className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
+                        <a href={subItem.url} className="font-mono text-foreground-secondary tracking-[-0.03em] text-xs">
                           <span className="font-mono text-xs uppercase tracking-[-0.03em] text-foreground-secondary">{subItem.title}</span>
                         </a>
                       </HudSidebarMenuSubButton>

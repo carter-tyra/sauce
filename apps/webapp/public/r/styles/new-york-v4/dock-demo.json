@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dock-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-dock"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/dock-demo.tsx",
+      "content": "\"use client\"\n\nimport { Bell, Home, Search, Settings, User } from \"lucide-react\"\n\nimport { HudDock } from \"@/registry/sauce/ui/hud-dock\"\n\nconst items = [\n  {\n    label: \"Home\",\n    icon: <Home className=\"h-5 w-5\" />,\n    onClick: () => console.log(\"Home\"),\n  },\n  {\n    label: \"Search\",\n    icon: <Search className=\"h-5 w-5\" />,\n    onClick: () => console.log(\"Search\"),\n  },\n  { label: \"Notifications\", icon: <Bell className=\"h-5 w-5\" />, active: true },\n  { label: \"Settings\", icon: <Settings className=\"h-5 w-5\" /> },\n  { label: \"Profile\", icon: <User className=\"h-5 w-5\" /> },\n]\n\nexport default function DockDemo() {\n  return (\n    <div className=\"relative flex flex-col gap-4\">\n      <HudDock items={items} position=\"bottom\" corners glow />\n      <HudDock items={items.slice(0, 3)} position=\"left\" />\n      <HudDock items={items.slice(0, 3)} position=\"right\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

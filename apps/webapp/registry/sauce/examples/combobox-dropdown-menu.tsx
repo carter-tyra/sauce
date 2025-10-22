@@ -41,36 +41,48 @@ export default function ComboboxDropdownMenu() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <div className="flex w-full flex-col items-start justify-between rounded-md border px-4 py-3 sm:flex-row sm:items-center">
-      <p className="text-sm leading-none font-medium">
-        <span className="bg-primary text-primary-foreground mr-2 rounded-lg px-2 py-1 text-xs">
+    <div className="flex w-full flex-col items-start justify-between rounded-none border px-4 py-3 sm:flex-row sm:items-center">
+      <p className="text-foreground-secondary font-mono text-sm leading-none font-medium tracking-[-0.03em]">
+        <span className="border-border text-primary/90 mr-2 rounded-none border bg-black/95 px-2 py-1 text-xs">
           {label}
         </span>
-        <span className="text-muted-foreground">Create a new project</span>
+        <span className="text-foreground-secondary font-mono text-xs">
+          Create a new project
+        </span>
       </p>
       <HudDropdownMenu open={open} onOpenChange={setOpen}>
         <HudDropdownMenuTrigger asChild>
           <HudButton variant="ghost" size="sm">
-            <MoreHorizontal />
+            <MoreHorizontal className="text-foreground-secondary" />
           </HudButton>
         </HudDropdownMenuTrigger>
         <HudDropdownMenuContent align="end" className="w-[200px]">
-          <HudDropdownMenuLabel>Actions</HudDropdownMenuLabel>
+          <HudDropdownMenuLabel className="text-primary/90 font-mono text-xs uppercase">
+            Actions
+          </HudDropdownMenuLabel>
           <HudDropdownMenuGroup>
-            <HudDropdownMenuItem>Assign to...</HudDropdownMenuItem>
-            <HudDropdownMenuItem>Set due date...</HudDropdownMenuItem>
+            <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs">
+              Assign to...
+            </HudDropdownMenuItem>
+            <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs">
+              Set due date...
+            </HudDropdownMenuItem>
             <HudDropdownMenuSeparator />
             <HudDropdownMenuSub>
-              <HudDropdownMenuSubTrigger>Apply label</HudDropdownMenuSubTrigger>
+              <HudDropdownMenuSubTrigger className="text-foreground-secondary font-mono text-xs">
+                Apply label
+              </HudDropdownMenuSubTrigger>
               <HudDropdownMenuSubContent className="p-0">
                 <HudCommand>
                   <HudCommandInput
                     placeholder="Filter label..."
                     autoFocus={true}
-                    className="h-9"
+                    className="text-foreground-secondary h-9 font-mono text-xs uppercase"
                   />
                   <HudCommandList>
-                    <HudCommandEmpty>No label found.</HudCommandEmpty>
+                    <HudCommandEmpty className="text-destructive font-mono text-xs uppercase">
+                      No label found.
+                    </HudCommandEmpty>
                     <HudCommandGroup>
                       {labels.map((label) => (
                         <HudCommandItem
@@ -80,6 +92,7 @@ export default function ComboboxDropdownMenu() {
                             setLabel(value)
                             setOpen(false)
                           }}
+                          className="text-foreground-secondary font-mono text-xs"
                         >
                           {label}
                         </HudCommandItem>
@@ -89,10 +102,12 @@ export default function ComboboxDropdownMenu() {
                 </HudCommand>
               </HudDropdownMenuSubContent>
             </HudDropdownMenuSub>
-            <HudDropdownMenuSeparator />
-            <HudDropdownMenuItem className="text-red-600">
+            <HudDropdownMenuSeparator className="border-border" />
+            <HudDropdownMenuItem className="font-mono text-xs text-red-600 uppercase">
               Delete
-              <HudDropdownMenuShortcut>⌘⌫</HudDropdownMenuShortcut>
+              <HudDropdownMenuShortcut className="text-foreground-secondary font-mono text-xs">
+                ⌘⌫
+              </HudDropdownMenuShortcut>
             </HudDropdownMenuItem>
           </HudDropdownMenuGroup>
         </HudDropdownMenuContent>

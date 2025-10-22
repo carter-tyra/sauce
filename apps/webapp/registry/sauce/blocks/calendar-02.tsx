@@ -16,7 +16,7 @@ export default function Calendar02() {
       numberOfMonths={2}
       selected={date}
       onSelect={setDate}
-      className="rounded-lg border shadow-sm"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
     />
   )
 }

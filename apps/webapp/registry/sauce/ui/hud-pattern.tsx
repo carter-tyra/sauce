@@ -2,6 +2,7 @@
 
 import React from "react"
 import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudPatternProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -60,7 +61,7 @@ const glowClasses = {
 
 // SVG Pattern Components
 const WireframeSphere = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     <circle cx="100" cy="100" r="80" fill="none" strokeWidth="1" />
     <ellipse cx="100" cy="100" rx="80" ry="40" fill="none" strokeWidth="1" />
     <ellipse cx="100" cy="100" rx="40" ry="80" fill="none" strokeWidth="1" />
@@ -84,11 +85,19 @@ const WireframeSphere = ({ color }: { color: string }) => (
 )
 
 const WireframeTorus = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     <ellipse cx="100" cy="100" rx="70" ry="70" fill="none" strokeWidth="1" />
     <ellipse cx="100" cy="100" rx="50" ry="50" fill="none" strokeWidth="1" />
-    <path d="M 30 100 Q 100 70, 170 100 Q 100 130, 30 100" fill="none" strokeWidth="1" />
-    <path d="M 100 30 Q 130 100, 100 170 Q 70 100, 100 30" fill="none" strokeWidth="1" />
+    <path
+      d="M 30 100 Q 100 70, 170 100 Q 100 130, 30 100"
+      fill="none"
+      strokeWidth="1"
+    />
+    <path
+      d="M 100 30 Q 130 100, 100 170 Q 70 100, 100 30"
+      fill="none"
+      strokeWidth="1"
+    />
     {[...Array(16)].map((_, i) => {
       const angle = (i * 22.5 * Math.PI) / 180
       const r1 = 50
@@ -109,7 +118,7 @@ const WireframeTorus = ({ color }: { color: string }) => (
 )
 
 const CheckeredWave = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {[...Array(10)].map((_, row) =>
       [...Array(10)].map((_, col) => {
         const x = col * 20
@@ -127,13 +136,13 @@ const CheckeredWave = ({ color }: { color: string }) => (
             strokeWidth="0.5"
           />
         )
-      }),
+      })
     )}
   </svg>
 )
 
 const SpiralVortex = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {[...Array(50)].map((_, i) => {
       const t = i / 50
       const angle = t * Math.PI * 8
@@ -145,33 +154,77 @@ const SpiralVortex = ({ color }: { color: string }) => (
       const nextR = nextT * 80
       const nextX = 100 + nextR * Math.cos(nextAngle)
       const nextY = 100 + nextR * Math.sin(nextAngle)
-      return <line key={i} x1={x} y1={y} x2={nextX} y2={nextY} strokeWidth="1" opacity={0.3 + t * 0.7} />
+      return (
+        <line
+          key={i}
+          x1={x}
+          y1={y}
+          x2={nextX}
+          y2={nextY}
+          strokeWidth="1"
+          opacity={0.3 + t * 0.7}
+        />
+      )
     })}
   </svg>
 )
 
 const GridCube = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {/* Front face */}
-    <path d="M 60 80 L 140 80 L 140 160 L 60 160 Z" fill="none" strokeWidth="1" />
+    <path
+      d="M 60 80 L 140 80 L 140 160 L 60 160 Z"
+      fill="none"
+      strokeWidth="1"
+    />
     {/* Top face */}
-    <path d="M 60 80 L 100 50 L 180 50 L 140 80 Z" fill="none" strokeWidth="1" />
+    <path
+      d="M 60 80 L 100 50 L 180 50 L 140 80 Z"
+      fill="none"
+      strokeWidth="1"
+    />
     {/* Right face */}
-    <path d="M 140 80 L 180 50 L 180 130 L 140 160 Z" fill="none" strokeWidth="1" />
+    <path
+      d="M 140 80 L 180 50 L 180 130 L 140 160 Z"
+      fill="none"
+      strokeWidth="1"
+    />
     {/* Grid lines on front face */}
     {[...Array(5)].map((_, i) => (
       <React.Fragment key={i}>
-        <line x1={60 + i * 20} y1="80" x2={60 + i * 20} y2="160" strokeWidth="0.5" opacity="0.5" />
-        <line x1="60" y1={80 + i * 20} x2="140" y2={80 + i * 20} strokeWidth="0.5" opacity="0.5" />
+        <line
+          x1={60 + i * 20}
+          y1="80"
+          x2={60 + i * 20}
+          y2="160"
+          strokeWidth="0.5"
+          opacity="0.5"
+        />
+        <line
+          x1="60"
+          y1={80 + i * 20}
+          x2="140"
+          y2={80 + i * 20}
+          strokeWidth="0.5"
+          opacity="0.5"
+        />
       </React.Fragment>
     ))}
   </svg>
 )
 
 const RadialCircles = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {[...Array(8)].map((_, i) => (
-      <circle key={i} cx="100" cy="100" r={20 + i * 10} fill="none" strokeWidth="1" opacity={1 - i * 0.1} />
+      <circle
+        key={i}
+        cx="100"
+        cy="100"
+        r={20 + i * 10}
+        fill="none"
+        strokeWidth="1"
+        opacity={1 - i * 0.1}
+      />
     ))}
     {[...Array(16)].map((_, i) => {
       const angle = (i * 22.5 * Math.PI) / 180
@@ -191,7 +244,7 @@ const RadialCircles = ({ color }: { color: string }) => (
 )
 
 const PerspectiveGrid = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {/* Vanishing point at center */}
     {[...Array(8)].map((_, i) => {
       const angle = (i * 45 * Math.PI) / 180
@@ -226,7 +279,7 @@ const PerspectiveGrid = ({ color }: { color: string }) => (
 )
 
 const WaveGrid = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {[...Array(20)].map((_, i) => {
       const y = i * 10
       const points = [...Array(21)]
@@ -236,13 +289,21 @@ const WaveGrid = ({ color }: { color: string }) => (
           return `${x},${y + wave}`
         })
         .join(" ")
-      return <polyline key={i} points={points} fill="none" strokeWidth="0.5" opacity={0.5} />
+      return (
+        <polyline
+          key={i}
+          points={points}
+          fill="none"
+          strokeWidth="0.5"
+          opacity={0.5}
+        />
+      )
     })}
   </svg>
 )
 
 const CheckeredFlat = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {[...Array(10)].map((_, row) =>
       [...Array(10)].map((_, col) => {
         const isChecked = (row + col) % 2 === 0
@@ -258,13 +319,13 @@ const CheckeredFlat = ({ color }: { color: string }) => (
             strokeWidth="0.5"
           />
         )
-      }),
+      })
     )}
   </svg>
 )
 
 const WireframeCone = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {/* Base circle */}
     <ellipse cx="100" cy="160" rx="60" ry="20" fill="none" strokeWidth="1" />
     {/* Cone lines */}
@@ -272,7 +333,17 @@ const WireframeCone = ({ color }: { color: string }) => (
       const angle = (i * 22.5 * Math.PI) / 180
       const x = 100 + 60 * Math.cos(angle)
       const y = 160 + 20 * Math.sin(angle)
-      return <line key={i} x1="100" y1="40" x2={x} y2={y} strokeWidth="0.5" opacity="0.5" />
+      return (
+        <line
+          key={i}
+          x1="100"
+          y1="40"
+          x2={x}
+          y2={y}
+          strokeWidth="0.5"
+          opacity="0.5"
+        />
+      )
     })}
     {/* Horizontal circles */}
     {[...Array(5)].map((_, i) => {
@@ -280,13 +351,24 @@ const WireframeCone = ({ color }: { color: string }) => (
       const ry = 20 * t
       const rx = 60 * t
       const cy = 40 + (160 - 40) * t
-      return <ellipse key={i} cx="100" cy={cy} rx={rx} ry={ry} fill="none" strokeWidth="0.5" opacity="0.5" />
+      return (
+        <ellipse
+          key={i}
+          cx="100"
+          cy={cy}
+          rx={rx}
+          ry={ry}
+          fill="none"
+          strokeWidth="0.5"
+          opacity="0.5"
+        />
+      )
     })}
   </svg>
 )
 
 const SpiralTunnel = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {[...Array(20)].map((_, i) => {
       const t = i / 20
       const r = 10 + t * 80
@@ -308,9 +390,13 @@ const SpiralTunnel = ({ color }: { color: string }) => (
 )
 
 const GridPyramid = ({ color }: { color: string }) => (
-  <svg viewBox="0 0 200 200" className={cn("w-full h-full", color)}>
+  <svg viewBox="0 0 200 200" className={cn("h-full w-full", color)}>
     {/* Base */}
-    <path d="M 40 160 L 160 160 L 140 140 L 60 140 Z" fill="none" strokeWidth="1" />
+    <path
+      d="M 40 160 L 160 160 L 140 140 L 60 140 Z"
+      fill="none"
+      strokeWidth="1"
+    />
     {/* Sides */}
     <path d="M 40 160 L 100 40 L 160 160" fill="none" strokeWidth="1" />
     <path d="M 60 140 L 100 40" fill="none" strokeWidth="1" />
@@ -318,8 +404,22 @@ const GridPyramid = ({ color }: { color: string }) => (
     {/* Grid on base */}
     {[...Array(5)].map((_, i) => (
       <React.Fragment key={i}>
-        <line x1={40 + i * 30} y1="160" x2={60 + i * 20} y2="140" strokeWidth="0.5" opacity="0.5" />
-        <line x1="40" y1={160 - i * 5} x2="160" y2={160 - i * 5} strokeWidth="0.5" opacity="0.5" />
+        <line
+          x1={40 + i * 30}
+          y1="160"
+          x2={60 + i * 20}
+          y2="140"
+          strokeWidth="0.5"
+          opacity="0.5"
+        />
+        <line
+          x1="40"
+          y1={160 - i * 5}
+          x2="160"
+          y2={160 - i * 5}
+          strokeWidth="0.5"
+          opacity="0.5"
+        />
       </React.Fragment>
     ))}
   </svg>
@@ -361,27 +461,35 @@ export function HudPattern({
         sizeClasses[size],
         showBorder && "border border-white/20",
         hoverable && "transition-all duration-300",
-        className,
+        className
       )}
       {...props}
     >
       {/* Pattern */}
-      <div className={cn("w-full h-full p-4", glow && glowClasses[color], animated && "animate-pulse")}>
+      <div
+        className={cn(
+          "h-full w-full p-4",
+          glow && glowClasses[color],
+          animated && "animate-pulse"
+        )}
+      >
         <PatternComponent color={colorClasses[color]} />
       </div>
 
       {/* Pattern ID */}
       {patternId && (
-        <div className="absolute top-1 right-1 text-[10px] font-mono text-white/40 tracking-wider">{patternId}</div>
+        <div className="absolute top-1 right-1 font-mono text-[10px] tracking-wider text-white/40">
+          {patternId}
+        </div>
       )}
 
       {/* Corner brackets */}
       {showBorder && (
         <>
-          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white/60" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-white/60" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-white/60" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white/60" />
+          <div className="absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-white/60" />
+          <div className="absolute top-0 right-0 h-3 w-3 border-t-2 border-r-2 border-white/60" />
+          <div className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-white/60" />
+          <div className="absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-white/60" />
         </>
       )}
     </div>
@@ -389,7 +497,11 @@ export function HudPattern({
 
   if (animated && hoverable) {
     return (
-      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} transition={{ duration: 0.2 }}>
+      <motion.div
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ duration: 0.2 }}
+      >
         {content}
       </motion.div>
     )
@@ -399,7 +511,8 @@ export function HudPattern({
 }
 
 // Pattern Grid Component
-export interface HudPatternGridProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
+export interface HudPatternGridProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
   /** Patterns to display */
   patterns: Array<{
     variant: HudPatternProps["variant"]
@@ -442,14 +555,17 @@ export function HudPatternGrid({
         columns === 4 && "grid-cols-4",
         columns === 5 && "grid-cols-5",
         columns === 6 && "grid-cols-6",
-        className,
+        className
       )}
       {...props}
     >
       {patterns.map((pattern) => (
         <div
           key={pattern.id}
-          className={cn(selectable && "cursor-pointer", selectedId === pattern.id && "ring-2 ring-cyan-400")}
+          className={cn(
+            selectable && "cursor-pointer",
+            selectedId === pattern.id && "ring-2 ring-cyan-400"
+          )}
           onClick={() => selectable && onSelect?.(pattern.id)}
         >
           <HudPattern

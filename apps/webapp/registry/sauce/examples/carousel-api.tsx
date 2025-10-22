@@ -36,19 +36,28 @@ export default function CarouselDApiDemo() {
         <HudCarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
             <HudCarouselItem key={index}>
-              <HudCard>
+              <HudCard className="rounded-none border bg-transparent font-mono text-xs tracking-[-0.03em] shadow-sm">
                 <HudCardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-4xl font-semibold">{index + 1}</span>
+                  <span className="text-foreground-secondary font-mono text-4xl font-semibold tracking-[-0.03em]">
+                    {index + 1}
+                  </span>
                 </HudCardContent>
               </HudCard>
             </HudCarouselItem>
           ))}
         </HudCarouselContent>
-        <HudCarouselPrevious />
-        <HudCarouselNext />
+        <HudCarouselPrevious className="text-foreground-secondary rounded-none font-mono text-xs" />
+        <HudCarouselNext className="text-foreground-secondary rounded-none font-mono text-xs" />
       </HudCarousel>
-      <div className="text-muted-foreground py-2 text-center text-sm">
-        Slide {current} of {count}
+      <div className="text-foreground-secondary py-2 text-center font-mono text-xs tracking-[-0.03em]">
+        Slide{" "}
+        <span className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+          {current}
+        </span>{" "}
+        of{" "}
+        <span className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+          {count}
+        </span>
       </div>
     </div>
   )

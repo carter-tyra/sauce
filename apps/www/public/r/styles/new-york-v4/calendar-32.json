@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-32",
+  "type": "registry:block",
+  "description": "Date picker in a drawer",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-button",
+    "hud-drawer"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-32.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CalendarPlusIcon } from \"lucide-react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudDrawer,\n  HudDrawerContent,\n  HudDrawerDescription,\n  HudDrawerHeader,\n  HudDrawerTitle,\n  HudDrawerTrigger,\n} from \"@/registry/sauce/ui/hud-drawer\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function Calendar32() {\n  const [open, setOpen] = React.useState(false)\n  const [date, setDate] = React.useState<Date | undefined>(undefined)\n\n  return (\n    <div className=\"flex flex-col gap-3\">\n      <HudLabel\n        htmlFor=\"date\"\n        className=\"text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]\"\n      >\n        Date of birth\n      </HudLabel>\n      <HudDrawer open={open} onOpenChange={setOpen}>\n        <HudDrawerTrigger asChild>\n          <HudButton\n            variant=\"outline\"\n            id=\"date\"\n            className=\"text-foreground-secondary w-48 justify-between font-mono text-xs font-normal tracking-[-0.03em]\"\n          >\n            {date ? date.toLocaleDateString() : \"Select date\"}\n            <CalendarPlusIcon className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\" />\n          </HudButton>\n        </HudDrawerTrigger>\n        <HudDrawerContent className=\"w-auto overflow-hidden p-0\">\n          <HudDrawerHeader className=\"sr-only\">\n            <HudDrawerTitle className=\"text-foreground-secondary font-mono text-sm tracking-[-0.03em]\">\n              Select date\n            </HudDrawerTitle>\n            <HudDrawerDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n              Set your date of birth\n            </HudDrawerDescription>\n          </HudDrawerHeader>\n          <HudCalendar\n            mode=\"single\"\n            selected={date}\n            captionLayout=\"dropdown\"\n            onSelect={(date) => {\n              setDate(date)\n              setOpen(false)\n            }}\n            className=\"text-foreground-secondary mx-auto font-mono text-xs tracking-[-0.03em] [--cell-size:clamp(0px,calc(100vw/7.5),52px)]\"\n          />\n        </HudDrawerContent>\n      </HudDrawer>\n      <div className=\"text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]\">\n        This example works best on mobile.\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start md:pt-20 justify-center min-w-0 xl:py-24",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

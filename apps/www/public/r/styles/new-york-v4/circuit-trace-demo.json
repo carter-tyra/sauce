@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "circuit-trace-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-circuit-trace"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/circuit-trace-demo.tsx",
+      "content": "import { HudCircuitTrace } from \"@/registry/sauce/ui/hud-circuit-trace\"\n\nconst nodes = [\n  { id: \"1\", x: 50, y: 50, size: 5 },\n  { id: \"2\", x: 150, y: 50, size: 8 },\n  { id: \"3\", x: 250, y: 50, size: 5 },\n  { id: \"4\", x: 150, y: 150, size: 8 },\n  { id: \"5\", x: 50, y: 250, size: 5 },\n  { id: \"6\", x: 250, y: 250, size: 5 },\n]\n\nconst paths = [\n  { from: \"1\", to: \"2\", animated: true },\n  { from: \"2\", to: \"3\", animated: true, delay: 0.5 },\n  { from: \"2\", to: \"4\", animated: true, delay: 1 },\n  { from: \"4\", to: \"5\", animated: true, delay: 1.5 },\n  { from: \"4\", to: \"6\", animated: true, delay: 2 },\n]\n\nexport default function CircuitTraceDemo() {\n  return (\n    <HudCircuitTrace\n      nodes={nodes}\n      paths={paths}\n      width={300}\n      height={300}\n      pulseSpeed={2}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

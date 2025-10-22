@@ -12,13 +12,17 @@ export default function ResizableDemo() {
     >
       <HudResizablePanel defaultSize={25}>
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">Header</span>
+          <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            Header
+          </span>
         </div>
       </HudResizablePanel>
       <HudResizableHandle />
       <HudResizablePanel defaultSize={75}>
         <div className="flex h-full items-center justify-center p-6">
-          <span className="font-semibold">Content</span>
+          <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            Content
+          </span>
         </div>
       </HudResizablePanel>
     </HudResizablePanelGroup>

@@ -6,7 +6,7 @@ export default function CheckboxDisabled() {
       <HudCheckbox id="terms2" disabled />
       <label
         htmlFor="terms2"
-        className="text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+        className="text-foreground-secondary font-mono text-sm leading-none font-medium tracking-[-0.03em] peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
       >
         Accept terms and conditions
       </label>

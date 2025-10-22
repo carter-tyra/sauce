@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-group-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-input-group",
+    "hud-input",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/input-group-demo.tsx",
+      "content": "import { DollarSign, Search, Send } from \"lucide-react\"\n\nimport {\n  HudInputGroup,\n  HudInputGroupAddon,\n  HudInputGroupButton,\n  HudInputGroupInput,\n  HudInputGroupText,\n} from \"@/registry/sauce/ui/hud-input-group\"\n\nexport default function InputGroupDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudInputGroup>\n        <HudInputGroupAddon align=\"inline-start\">\n          <Search className=\"h-4 w-4\" />\n        </HudInputGroupAddon>\n        <HudInputGroupInput placeholder=\"Search...\" />\n      </HudInputGroup>\n\n      <HudInputGroup>\n        <HudInputGroupAddon align=\"inline-start\">\n          <HudInputGroupText>https://</HudInputGroupText>\n        </HudInputGroupAddon>\n        <HudInputGroupInput placeholder=\"example.com\" />\n      </HudInputGroup>\n\n      <HudInputGroup>\n        <HudInputGroupAddon align=\"inline-start\">\n          <DollarSign className=\"h-4 w-4\" />\n        </HudInputGroupAddon>\n        <HudInputGroupInput placeholder=\"0.00\" type=\"number\" />\n        <HudInputGroupAddon align=\"inline-end\">\n          <HudInputGroupText>USD</HudInputGroupText>\n        </HudInputGroupAddon>\n      </HudInputGroup>\n\n      <HudInputGroup>\n        <HudInputGroupInput placeholder=\"Enter message...\" />\n        <HudInputGroupAddon align=\"inline-end\">\n          <HudInputGroupButton>\n            <Send className=\"h-4 w-4\" />\n          </HudInputGroupButton>\n        </HudInputGroupAddon>\n      </HudInputGroup>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

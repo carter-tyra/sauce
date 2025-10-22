@@ -30,11 +30,11 @@ export default function DatePickerWithRange({
             id="date"
             variant={"outline"}
             className={cn(
-              "w-[300px] justify-start text-left font-normal",
-              !date && "text-muted-foreground"
+              "border-border bg-accent w-[300px] justify-start border text-left font-mono text-xs font-normal uppercase",
+              !date && "text-foreground-secondary"
             )}
           >
-            <CalendarIcon />
+            <CalendarIcon className="text-foreground-secondary" />
             {date?.from ? (
               date.to ? (
                 <>
@@ -45,18 +45,24 @@ export default function DatePickerWithRange({
                 format(date.from, "LLL dd, y")
               )
             ) : (
-              <span>Pick a date</span>
+              <span className="text-foreground-secondary font-mono text-xs font-normal">
+                Pick a date
+              </span>
             )}
           </HudButton>
         </HudPopoverTrigger>
-        <HudPopoverContent className="w-auto p-0" align="start">
+        <HudPopoverContent
+          className="border-border w-auto rounded-none border p-0"
+          align="start"
+        >
           <HudCalendar
-            initialFocus
+            autoFocus
             mode="range"
             defaultMonth={date?.from}
             selected={date}
             onSelect={setDate}
             numberOfMonths={2}
+            className="text-foreground-secondary font-mono text-xs"
           />
         </HudPopoverContent>
       </HudPopover>

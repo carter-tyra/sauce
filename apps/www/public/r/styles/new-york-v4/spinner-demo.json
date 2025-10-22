@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/spinner-demo.tsx",
+      "content": "import { HudSpinner } from \"@/registry/sauce/ui/hud-spinner\"\n\nexport default function SpinnerDemo() {\n  return (\n    <div className=\"flex items-center gap-4\">\n      <HudSpinner className=\"h-4 w-4\" />\n      <HudSpinner className=\"h-6 w-6\" />\n      <HudSpinner className=\"h-8 w-8\" />\n      <HudSpinner className=\"h-12 w-12\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

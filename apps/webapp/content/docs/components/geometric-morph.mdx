@@ -1,0 +1,87 @@
+---
+title: Geometric Morph
+description: Animated morphing geometric shapes with canvas rendering for dynamic HUD backgrounds.
+component: true
+---
+
+<ComponentPreview name="geometric-morph-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-geometric-morph"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-geometric-morph" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudGeometricMorph } from "@/components/ui/hud-geometric-morph"
+```
+
+```tsx
+<HudGeometricMorph 
+  size={200} 
+  shapes={6} 
+  speed={0.01} 
+  complexity={3} 
+/>
+```
+
+## Examples
+
+### Simple Morph
+
+```tsx
+<HudGeometricMorph size={200} shapes={6} speed={0.01} complexity={3} />
+```
+
+### Complex Animation
+
+```tsx
+<HudGeometricMorph size={200} shapes={8} speed={0.02} complexity={5} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| size | number | 200 | Canvas size in pixels |
+| shapes | number | 6 | Number of morphing shapes |
+| speed | number | 0.01 | Animation speed |
+| complexity | number | 3 | Shape complexity level |
+| color | string | "cyan" | Primary color |
+| className | string | - | Additional CSS classes |
+
+## Notes
+
+- Uses canvas for performant rendering
+- Continuously animates with requestAnimationFrame
+- Best used as background decoration
+- Adjust complexity and speed for performance
+

@@ -32,13 +32,13 @@ export function ColorFormatSelector({
       <HudSelectTrigger
         size="sm"
         className={cn(
-          "bg-secondary text-secondary-foreground border shadow-none",
+          "bg-accent text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] border border-border shadow-none",
           className
         )}
         {...props}
       >
-        <span className="font-medium">Format: </span>
-        <span className="text-muted-foreground font-mono">{format}</span>
+        <span className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">Format: </span>
+        <span className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">{format}</span>
       </HudSelectTrigger>
       <HudSelectContent align="end" className="">
         {Object.entries(formats).map(([format, value]) => (
@@ -47,8 +47,8 @@ export function ColorFormatSelector({
             value={format}
             className="gap-2  [&>span]:flex [&>span]:items-center [&>span]:gap-2"
           >
-            <span className="font-medium">{format}</span>
-            <span className="text-muted-foreground font-mono text-xs">
+            <span className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">{format}</span>
+            <span className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">
               {value}
             </span>
           </HudSelectItem>

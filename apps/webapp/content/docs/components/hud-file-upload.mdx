@@ -1,0 +1,57 @@
+---
+title: HUD File Upload
+description: A file upload component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="file-upload-demo"
+  description="A file upload component with drag and drop"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-file-upload
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-file-upload" title="components/ui/hud-file-upload.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudFileUpload } from "@/components/ui/hud-file-upload"
+```
+
+```tsx showLineNumbers
+<HudFileUpload
+  accept=".pdf,.doc,.docx"
+  variant="default"
+  onFilesChange={(files) => console.log("Documents:", files)}
+/>
+```
+

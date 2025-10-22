@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "order-book-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-order-book"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/order-book-demo.tsx",
+      "content": "import { HudOrderBook } from \"@/registry/sauce/ui/hud-order-book\"\n\nconst bids = [\n  { price: 49200, amount: 0.245, total: 12.054 },\n  { price: 49190, amount: 0.532, total: 26.161 },\n  { price: 49180, amount: 1.243, total: 61.137 },\n  { price: 49170, amount: 0.876, total: 43.073 },\n  { price: 49160, amount: 0.654, total: 32.147 },\n]\n\nconst asks = [\n  { price: 49210, amount: 0.342, total: 16.834 },\n  { price: 49220, amount: 0.567, total: 27.908 },\n  { price: 49230, amount: 0.891, total: 43.866 },\n  { price: 49240, amount: 1.234, total: 60.762 },\n  { price: 49250, amount: 0.432, total: 21.276 },\n]\n\nexport default function OrderBookDemo() {\n  return (\n    <HudOrderBook\n      bids={bids}\n      asks={asks}\n      currentPrice={49205}\n      maxDepth={10}\n      corners\n      className=\"h-96 w-96 text-xs\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

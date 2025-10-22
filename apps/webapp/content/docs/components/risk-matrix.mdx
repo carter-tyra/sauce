@@ -1,0 +1,128 @@
+---
+title: Risk Matrix
+description: Visual risk assessment matrix with level indicators and bar visualization.
+component: true
+---
+
+<ComponentPreview name="risk-matrix-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-risk-matrix"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-risk-matrix" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudRiskMatrix } from "@/components/ui/hud-risk-matrix"
+```
+
+```tsx
+const risks = [
+  { label: "Critical", count: 3, level: "high" },
+  { label: "High", count: 8, level: "high" },
+  { label: "Medium", count: 15, level: "medium" },
+  { label: "Low", count: 24, level: "low" },
+]
+
+<HudRiskMatrix risks={risks} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| risks | RiskLevel[] | - | Array of risk levels (required) |
+| className | string | - | Additional CSS classes |
+
+### RiskLevel Type
+
+```tsx
+interface RiskLevel {
+  label: string // Risk category label
+  count: number // Number of items in this category
+  level: "high" | "medium" | "low" // Risk severity level
+}
+```
+
+## Features
+
+- Color-coded risk levels (red, orange, gray)
+- Count badges for each risk category
+- Bar visualization (10 segments)
+- Automatic scaling based on count
+- Monospace font for technical aesthetic
+- Uppercase labels
+- Border styling matching risk level
+
+## Risk Level Colors
+
+- **high**: Red/destructive color
+- **medium**: Moderate foreground color
+- **low**: Muted foreground color
+
+## Bar Visualization
+
+- 10 segments per row
+- Filled segments based on count (scaled to 50 max)
+- Color matches risk level
+- Empty segments shown in muted color
+
+## Use Cases
+
+- Security dashboards
+- Vulnerability assessments
+- Project risk management
+- Quality assurance reports
+- Compliance monitoring
+- System health displays
+- Audit summaries
+
+## Layout
+
+Each risk row displays:
+1. **Count Badge**: Bordered box with number
+2. **Label**: Uppercase text description
+3. **Bar Chart**: 10-segment visualization
+
+## Scaling
+
+The bar chart automatically scales counts to fit 10 segments:
+- Formula: `(count / 50) * 10`
+- Adjust denominator if your counts exceed 50
+
+## Styling Notes
+
+- Uses monospace font family
+- Uppercase text for labels
+- Minimal spacing for compact display
+- Border colors match text colors
+- Responsive sizing with flexbox
+

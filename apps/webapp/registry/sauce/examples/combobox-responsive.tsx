@@ -62,11 +62,17 @@ export default function ComboBoxResponsive() {
     return (
       <HudPopover open={open} onOpenChange={setOpen}>
         <HudPopoverTrigger asChild>
-          <HudButton variant="outline" className="w-[150px] justify-start">
+          <HudButton
+            variant="outline"
+            className="text-foreground-secondary border-border w-[150px] justify-start border font-mono text-xs uppercase"
+          >
             {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
           </HudButton>
         </HudPopoverTrigger>
-        <HudPopoverContent className="w-[200px] p-0" align="start">
+        <HudPopoverContent
+          className="text-foreground-secondary w-[200px] p-0 font-mono text-xs uppercase"
+          align="start"
+        >
           <StatusList setOpen={setOpen} setSelectedStatus={setSelectedStatus} />
         </HudPopoverContent>
       </HudPopover>
@@ -76,7 +82,10 @@ export default function ComboBoxResponsive() {
   return (
     <HudDrawer open={open} onOpenChange={setOpen}>
       <HudDrawerTrigger asChild>
-        <HudButton variant="outline" className="w-[150px] justify-start">
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary border-border w-[150px] justify-start border font-mono text-xs uppercase"
+        >
           {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
         </HudButton>
       </HudDrawerTrigger>
@@ -98,9 +107,14 @@ function StatusList({
 }) {
   return (
     <HudCommand>
-      <HudCommandInput placeholder="Filter status..." />
+      <HudCommandInput
+        placeholder="Filter status..."
+        className="text-foreground-secondary font-mono text-xs uppercase"
+      />
       <HudCommandList>
-        <HudCommandEmpty>No results found.</HudCommandEmpty>
+        <HudCommandEmpty className="text-destructive font-mono text-xs uppercase">
+          No results found.
+        </HudCommandEmpty>
         <HudCommandGroup>
           {statuses.map((status) => (
             <HudCommandItem
@@ -112,6 +126,7 @@ function StatusList({
                 )
                 setOpen(false)
               }}
+              className="text-foreground-secondary font-mono text-xs"
             >
               {status.label}
             </HudCommandItem>

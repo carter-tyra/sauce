@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-artifact-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-artifact"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-artifact-demo.tsx",
+      "content": "\"use client\"\n\nimport { Copy, Download } from \"lucide-react\"\n\nimport {\n  Artifact,\n  ArtifactAction,\n  ArtifactActions,\n  ArtifactContent,\n  ArtifactDescription,\n  ArtifactHeader,\n  ArtifactTitle,\n} from \"@/registry/sauce/ui/hud-ai-artifact\"\n\nexport default function AiArtifactDemo() {\n  return (\n    <Artifact>\n      <ArtifactHeader>\n        <div>\n          <ArtifactTitle>System Report</ArtifactTitle>\n          <ArtifactDescription>Generated diagnostic data</ArtifactDescription>\n        </div>\n        <ArtifactActions>\n          <ArtifactAction icon={Copy} tooltip=\"Copy\" />\n          <ArtifactAction icon={Download} tooltip=\"Download\" />\n        </ArtifactActions>\n      </ArtifactHeader>\n      <ArtifactContent>\n        <pre className=\"text-sm\">\n          CPU: 45% | Memory: 62% | Disk: 78%\n          {\"\\n\"}Network: Active | Status: Operational\n        </pre>\n      </ArtifactContent>\n    </Artifact>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

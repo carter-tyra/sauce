@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glitch-text-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-glitch-text"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/glitch-text-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudGlitchText } from \"@/registry/sauce/ui/hud-glitch-text\"\n\nexport default function GlitchTextDemo() {\n  return (\n    <div className=\"flex flex-col items-center gap-8\">\n      <HudGlitchText\n        text=\"HOVER ME\"\n        intensity=\"medium\"\n        trigger=\"hover\"\n        className=\"text-4xl\"\n      />\n      <HudGlitchText\n        text=\"ALWAYS GLITCHING\"\n        intensity=\"high\"\n        trigger=\"always\"\n        className=\"text-2xl\"\n      />\n      <HudGlitchText\n        text=\"ONE TIME EFFECT\"\n        intensity=\"low\"\n        trigger=\"once\"\n        duration={2000}\n        className=\"text-xl\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

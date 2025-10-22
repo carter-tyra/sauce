@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRight, Folder, File, Search } from "lucide-react"
+import { ChevronRight, File, Folder, Search } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
-import { motion, AnimatePresence } from "motion/react"
 
 export interface TreeNode {
   id: string
@@ -52,7 +53,9 @@ export function HudSidebarTree({
   glow = "subtle",
   className,
 }: HudSidebarTreeProps) {
-  const [expandedNodes, setExpandedNodes] = React.useState<Set<string>>(new Set(defaultExpanded))
+  const [expandedNodes, setExpandedNodes] = React.useState<Set<string>>(
+    new Set(defaultExpanded)
+  )
   const [searchQuery, setSearchQuery] = React.useState("")
   const [filteredData, setFilteredData] = React.useState(data)
 
@@ -65,13 +68,16 @@ export function HudSidebarTree({
 
     const filterTree = (nodes: TreeNode[]): TreeNode[] => {
       return nodes.reduce((acc, node) => {
-        const matches = node.label.toLowerCase().includes(searchQuery.toLowerCase())
+        const matches = node.label
+          .toLowerCase()
+          .includes(searchQuery.toLowerCase())
         const filteredChildren = node.children ? filterTree(node.children) : []
 
         if (matches || filteredChildren.length > 0) {
           acc.push({
             ...node,
-            children: filteredChildren.length > 0 ? filteredChildren : node.children,
+            children:
+              filteredChildren.length > 0 ? filteredChildren : node.children,
           })
           // Auto-expand matching nodes
           if (filteredChildren.length > 0) {
@@ -109,37 +115,41 @@ export function HudSidebarTree({
 
   return (
     <div
-      className={cn("relative h-full bg-hud-background border-r border-hud-border", glowClasses[glow], className)}
+      className={cn(
+        "bg-hud-background border-hud-border relative h-full border-r",
+        glowClasses[glow],
+        className
+      )}
       style={{ width }}
     >
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-hud-accent" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-hud-accent" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-hud-accent" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-hud-accent" />
+          <div className="border-hud-accent absolute top-0 left-0 h-3 w-3 border-t border-l" />
+          <div className="border-hud-accent absolute top-0 right-0 h-3 w-3 border-t border-r" />
+          <div className="border-hud-accent absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+          <div className="border-hud-accent absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
         </>
       )}
 
       {/* Search Bar */}
       {searchable && (
-        <div className="p-3 border-b border-hud-border">
+        <div className="border-hud-border border-b p-3">
           <div className="relative">
-            <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-hud-text-muted" />
+            <Search className="text-hud-text-muted absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-hud-background-secondary border border-hud-border rounded text-xs font-mono text-hud-text placeholder:text-hud-text-muted focus:outline-none focus:border-hud-accent"
+              className="bg-hud-background-secondary border-hud-border text-hud-text placeholder:text-hud-text-muted focus:border-hud-accent w-full rounded border py-1.5 pr-3 pl-8 font-mono text-xs focus:outline-none"
             />
           </div>
         </div>
       )}
 
       {/* Tree Content */}
-      <div className="overflow-y-auto h-[calc(100%-60px)] p-2">
+      <div className="h-[calc(100%-60px)] overflow-y-auto p-2">
         <TreeNodeList
           nodes={filteredData}
           expandedNodes={expandedNodes}
@@ -216,44 +226,54 @@ function TreeNodeItem({
   maxDepth,
 }: TreeNodeItemProps) {
   const hasChildren = node.children && node.children.length > 0
-  const Icon = node.icon || (node.type === "folder" || hasChildren ? Folder : File) as React.ElementType
+  const Icon =
+    node.icon ||
+    ((node.type === "folder" || hasChildren
+      ? Folder
+      : File) as React.ElementType)
 
   return (
     <div>
       <button
         onClick={() => onNodeClick(node)}
         className={cn(
-          "w-full flex items-center gap-2 px-2 py-1.5 text-xs font-mono text-hud-text hover:bg-hud-background-secondary rounded transition-colors group",
-          "focus:outline-none focus:bg-hud-background-secondary",
+          "text-hud-text hover:bg-hud-background-secondary group flex w-full items-center gap-2 rounded px-2 py-1.5 font-mono text-xs transition-colors",
+          "focus:bg-hud-background-secondary focus:outline-none"
         )}
         style={{ paddingLeft: `${depth * indentSize + 8}px` }}
       >
         {/* Connection Lines */}
         {showLines && depth > 0 && (
           <div
-            className="absolute left-0 top-0 bottom-0 border-l border-hud-border"
+            className="border-hud-border absolute top-0 bottom-0 left-0 border-l"
             style={{ left: `${(depth - 1) * indentSize + 8}px` }}
           />
         )}
 
         {/* Expand/Collapse Icon */}
         {hasChildren ? (
-          <motion.div initial={false} animate={{ rotate: expanded ? 90 : 0 }} transition={{ duration: 0.2 }}>
-            <ChevronRight className="w-3 h-3 text-hud-text-muted" />
+          <motion.div
+            initial={false}
+            animate={{ rotate: expanded ? 90 : 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ChevronRight className="text-hud-text-muted h-3 w-3" />
           </motion.div>
         ) : (
-          <div className="w-3 h-3" />
+          <div className="h-3 w-3" />
         )}
 
         {/* Node Icon */}
-        {typeof Icon === "function" && <Icon className="w-4 h-4 text-hud-text-muted group-hover:text-hud-accent transition-colors" />}
+        {typeof Icon === "function" && (
+          <Icon className="text-hud-text-muted group-hover:text-hud-accent h-4 w-4 transition-colors" />
+        )}
 
         {/* Node Label */}
-        <span className="flex-1 text-left truncate">{node.label}</span>
+        <span className="flex-1 truncate text-left">{node.label}</span>
 
         {/* Badge */}
         {node.badge !== undefined && (
-          <span className="px-1.5 py-0.5 bg-hud-accent text-hud-background text-[10px] font-mono rounded uppercase tracking-[-0.03em]">
+          <span className="bg-hud-accent text-hud-background rounded px-1.5 py-0.5 font-mono text-[10px] tracking-[-0.03em] uppercase">
             {node.badge}
           </span>
         )}

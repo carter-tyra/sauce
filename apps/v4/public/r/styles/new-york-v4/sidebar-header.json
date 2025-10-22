@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-header",
+  "type": "registry:internal",
+  "files": [
+    {
+      "path": "registry/sauce/internal/sidebar-header.tsx",
+      "content": "\"use client\"\n\nimport { ChevronDownIcon } from \"lucide-react\"\n\nimport {\n  HudDropdownMenu,\n  HudDropdownMenuContent,\n  HudDropdownMenuItem,\n  HudDropdownMenuTrigger,\n} from \"@/registry/sauce/ui/hud-dropdown-menu\"\nimport {\n  HudSidebar,\n  HudSidebarHeader,\n  HudSidebarInset,\n  HudSidebarMenu,\n  HudSidebarMenuButton,\n  HudSidebarMenuItem,\n  HudSidebarProvider,\n  HudSidebarTrigger,\n} from \"@/registry/sauce/ui/hud-sidebar-two\"\n\nexport default function AppSidebar() {\n  return (\n    <HudSidebarProvider>\n      <HudSidebar>\n        <HudSidebarHeader>\n          <HudSidebarMenu>\n            <HudSidebarMenuItem>\n              <HudDropdownMenu>\n                <HudDropdownMenuTrigger asChild>\n                  <HudSidebarMenuButton className=\"data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground font-mono text-xs tracking-[-0.03em]\">\n                    Select Workspace\n                    <ChevronDownIcon className=\"ml-auto\" />\n                  </HudSidebarMenuButton>\n                </HudDropdownMenuTrigger>\n                <HudDropdownMenuContent className=\"w-(--radix-popper-anchor-width)\">\n                  <HudDropdownMenuItem>\n                    <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n                      Acme Inc\n                    </span>\n                  </HudDropdownMenuItem>\n                  <HudDropdownMenuItem>\n                    <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n                      Acme Corp.\n                    </span>\n                  </HudDropdownMenuItem>\n                </HudDropdownMenuContent>\n              </HudDropdownMenu>\n            </HudSidebarMenuItem>\n          </HudSidebarMenu>\n        </HudSidebarHeader>\n      </HudSidebar>\n      <HudSidebarInset>\n        <header className=\"flex h-12 items-center justify-between px-4\">\n          <HudSidebarTrigger />\n        </header>\n      </HudSidebarInset>\n    </HudSidebarProvider>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ]
+}

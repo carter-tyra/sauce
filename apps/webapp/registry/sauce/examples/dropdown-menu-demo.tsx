@@ -5,7 +5,7 @@ import {
   HudDropdownMenuGroup,
   HudDropdownMenuItem,
   HudDropdownMenuLabel,
-  DropdownMenuPortal,
+  HudDropdownMenuPortal,
   HudDropdownMenuSeparator,
   HudDropdownMenuShortcut,
   HudDropdownMenuSub,
@@ -18,55 +18,90 @@ export default function DropdownMenuDemo() {
   return (
     <HudDropdownMenu>
       <HudDropdownMenuTrigger asChild>
-        <HudButton variant="outline">Open</HudButton>
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+        >
+          Open
+        </HudButton>
       </HudDropdownMenuTrigger>
       <HudDropdownMenuContent className="w-56" align="start">
-        <HudDropdownMenuLabel>My Account</HudDropdownMenuLabel>
+        <HudDropdownMenuLabel className="text-primary/90 font-mono text-sm uppercase">
+          My Account
+        </HudDropdownMenuLabel>
         <HudDropdownMenuGroup>
-          <HudDropdownMenuItem>
+          <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
             Profile
-            <HudDropdownMenuShortcut>⇧⌘P</HudDropdownMenuShortcut>
+            <HudDropdownMenuShortcut className="font-mono text-xs uppercase">
+              ⇧⌘P
+            </HudDropdownMenuShortcut>
           </HudDropdownMenuItem>
-          <HudDropdownMenuItem>
+          <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
             Billing
-            <HudDropdownMenuShortcut>⌘B</HudDropdownMenuShortcut>
+            <HudDropdownMenuShortcut className="font-mono text-xs uppercase">
+              ⌘B
+            </HudDropdownMenuShortcut>
           </HudDropdownMenuItem>
-          <HudDropdownMenuItem>
+          <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
             Settings
-            <HudDropdownMenuShortcut>⌘S</HudDropdownMenuShortcut>
+            <HudDropdownMenuShortcut className="font-mono text-xs uppercase">
+              ⌘S
+            </HudDropdownMenuShortcut>
           </HudDropdownMenuItem>
-          <HudDropdownMenuItem>
+          <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
             Keyboard shortcuts
-            <HudDropdownMenuShortcut>⌘K</HudDropdownMenuShortcut>
+            <HudDropdownMenuShortcut className="font-mono text-xs uppercase">
+              ⌘K
+            </HudDropdownMenuShortcut>
           </HudDropdownMenuItem>
         </HudDropdownMenuGroup>
         <HudDropdownMenuSeparator />
         <HudDropdownMenuGroup>
-          <HudDropdownMenuItem>Team</HudDropdownMenuItem>
+          <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+            Team
+          </HudDropdownMenuItem>
           <HudDropdownMenuSub>
-            <HudDropdownMenuSubTrigger>Invite users</HudDropdownMenuSubTrigger>
-            <DropdownMenuPortal>
+            <HudDropdownMenuSubTrigger className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+              Invite users
+            </HudDropdownMenuSubTrigger>
+            <HudDropdownMenuPortal>
               <HudDropdownMenuSubContent>
-                <HudDropdownMenuItem>Email</HudDropdownMenuItem>
-                <HudDropdownMenuItem>Message</HudDropdownMenuItem>
+                <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+                  Email
+                </HudDropdownMenuItem>
+                <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+                  Message
+                </HudDropdownMenuItem>
                 <HudDropdownMenuSeparator />
-                <HudDropdownMenuItem>More...</HudDropdownMenuItem>
+                <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+                  More...
+                </HudDropdownMenuItem>
               </HudDropdownMenuSubContent>
-            </DropdownMenuPortal>
+            </HudDropdownMenuPortal>
           </HudDropdownMenuSub>
-          <HudDropdownMenuItem>
+          <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
             New Team
-            <HudDropdownMenuShortcut>⌘+T</HudDropdownMenuShortcut>
+            <HudDropdownMenuShortcut className="font-mono text-xs uppercase">
+              ⌘+T
+            </HudDropdownMenuShortcut>
           </HudDropdownMenuItem>
         </HudDropdownMenuGroup>
         <HudDropdownMenuSeparator />
-        <HudDropdownMenuItem>GitHub</HudDropdownMenuItem>
-        <HudDropdownMenuItem>Support</HudDropdownMenuItem>
-        <HudDropdownMenuItem disabled>API</HudDropdownMenuItem>
+        <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+          GitHub
+        </HudDropdownMenuItem>
+        <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+          Support
+        </HudDropdownMenuItem>
+        <HudDropdownMenuItem disabled className="font-mono text-xs uppercase">
+          API
+        </HudDropdownMenuItem>
         <HudDropdownMenuSeparator />
-        <HudDropdownMenuItem>
+        <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
           Log out
-          <HudDropdownMenuShortcut>⇧⌘Q</HudDropdownMenuShortcut>
+          <HudDropdownMenuShortcut className="font-mono text-xs uppercase">
+            ⇧⌘Q
+          </HudDropdownMenuShortcut>
         </HudDropdownMenuItem>
       </HudDropdownMenuContent>
     </HudDropdownMenu>

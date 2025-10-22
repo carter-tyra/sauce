@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-floating-action-button",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-floating-action-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Plus, X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { HudButton } from \"./hud-button\"\n\nexport interface HudFloatingActionButtonAction {\n  icon: React.ReactNode\n  label: string\n  onClick: () => void\n}\n\nexport interface HudFloatingActionButtonProps {\n  icon?: React.ReactNode\n  actions?: HudFloatingActionButtonAction[]\n  position?: \"bottom-right\" | \"bottom-left\" | \"top-right\" | \"top-left\"\n  className?: string\n}\n\nexport function HudFloatingActionButton({\n  icon = <Plus className=\"h-5 w-5\" />,\n  actions = [],\n  position = \"bottom-right\",\n  className,\n}: HudFloatingActionButtonProps) {\n  const [isOpen, setIsOpen] = React.useState(false)\n\n  const positionClasses = {\n    \"bottom-right\": \"bottom-6 right-6\",\n    \"bottom-left\": \"bottom-6 left-6\",\n    \"top-right\": \"top-6 right-6\",\n    \"top-left\": \"top-6 left-6\",\n  }\n\n  const actionsDirection = position.startsWith(\"top\") ? \"down\" : \"up\"\n\n  return (\n    <div className={cn(\"fixed z-50\", positionClasses[position], className)}>\n      {/* Actions */}\n      {isOpen && actions.length > 0 && (\n        <div\n          className={cn(\n            \"mb-4 flex flex-col gap-3\",\n            actionsDirection === \"down\" ? \"flex-col-reverse\" : \"flex-col\"\n          )}\n        >\n          {actions.map((action, index) => (\n            <div\n              key={index}\n              className=\"flex items-center gap-3\"\n              style={{\n                animation: `fadeInScale 0.2s ease-out ${index * 0.05}s both`,\n              }}\n            >\n              {position.includes(\"right\") && (\n                <span className=\"border-foreground/20 bg-background text-foreground rounded border px-3 py-1 font-mono text-xs whitespace-nowrap shadow-sm\">\n                  {action.label}\n                </span>\n              )}\n              <HudButton\n                variant=\"outline\"\n                size=\"icon\"\n                onClick={() => {\n                  action.onClick()\n                  setIsOpen(false)\n                }}\n                className=\"h-12 w-12 shadow-lg\"\n              >\n                {action.icon}\n              </HudButton>\n              {position.includes(\"left\") && (\n                <span className=\"border-foreground/20 bg-background text-foreground rounded border px-3 py-1 font-mono text-xs whitespace-nowrap shadow-sm\">\n                  {action.label}\n                </span>\n              )}\n            </div>\n          ))}\n        </div>\n      )}\n\n      {/* Main Button */}\n      <HudButton\n        variant=\"default\"\n        size=\"icon\"\n        onClick={() => setIsOpen(!isOpen)}\n        className=\"h-14 w-14 shadow-lg transition-transform hover:scale-110\"\n      >\n        {isOpen ? <X className=\"h-5 w-5\" /> : icon}\n      </HudButton>\n\n      <style jsx global>{`\n        @keyframes fadeInScale {\n          from {\n            opacity: 0;\n            transform: scale(0.8);\n          }\n          to {\n            opacity: 1;\n            transform: scale(1);\n          }\n        }\n      `}</style>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

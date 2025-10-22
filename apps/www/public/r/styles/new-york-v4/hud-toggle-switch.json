@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-toggle-switch",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-toggle-switch.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudToggleSwitchProps\n  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, \"type\"> {\n  label?: string\n  description?: string\n  variant?: \"default\" | \"accent\"\n}\n\nexport const HudToggleSwitch = React.forwardRef<\n  HTMLInputElement,\n  HudToggleSwitchProps\n>(({ className, label, description, variant = \"default\", ...props }, ref) => {\n  const id = React.useId()\n\n  return (\n    <div className={cn(\"flex items-center justify-between gap-4\", className)}>\n      {(label || description) && (\n        <div className=\"flex-1\">\n          {label && (\n            <label\n              htmlFor={id}\n              className=\"cursor-pointer text-xs font-bold tracking-wider uppercase\"\n            >\n              {label}\n            </label>\n          )}\n          {description && (\n            <div className=\"text-foreground/60 mt-1 text-xs\">{description}</div>\n          )}\n        </div>\n      )}\n      <label className=\"relative inline-block h-6 w-12 cursor-pointer\">\n        <input\n          ref={ref}\n          id={id}\n          type=\"checkbox\"\n          className=\"peer h-0 w-0 opacity-0\"\n          {...props}\n        />\n        <span\n          className={cn(\n            \"border-foreground/20 before:border-foreground/40 before:bg-foreground/20 absolute inset-0 border transition-colors before:absolute before:bottom-1 before:left-1 before:h-4 before:w-4 before:border before:transition-transform before:content-[''] peer-checked:before:translate-x-6\",\n            variant === \"accent\" &&\n              \"peer-checked:border-foreground/60 peer-checked:bg-foreground/10\"\n          )}\n        />\n      </label>\n    </div>\n  )\n})\n\nHudToggleSwitch.displayName = \"HudToggleSwitch\"\n",
+      "type": "registry:ui"
+    }
+  ]
+}

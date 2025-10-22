@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "virtual-list-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-virtual-list"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/virtual-list-demo.tsx",
+      "content": "import { HudVirtualList } from \"@/registry/sauce/ui/hud-virtual-list\"\n\nconst items = Array.from({ length: 10000 }, (_, i) => ({\n  id: i + 1,\n  title: `Item ${i + 1}`,\n  description: `Description for item ${i + 1}`,\n}))\n\nexport default function VirtualListDemo() {\n  return (\n    <HudVirtualList\n      items={items}\n      height={400}\n      itemHeight={60}\n      renderItem={(item) => (\n        <div className=\"border-b p-4\">\n          <h4 className=\"font-mono text-sm font-bold\">{item.title}</h4>\n          <p className=\"text-foreground-secondary font-mono text-xs\">\n            {item.description}\n          </p>\n        </div>\n      )}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -304,7 +304,9 @@ const columns: ColumnDef<z.infer<typeof schema>>[] = [
           <HudDropdownMenuItem>Make a copy</HudDropdownMenuItem>
           <HudDropdownMenuItem>Favorite</HudDropdownMenuItem>
           <HudDropdownMenuSeparator />
-          <HudDropdownMenuItem variant="destructive">Delete</HudDropdownMenuItem>
+          <HudDropdownMenuItem variant="destructive">
+            Delete
+          </HudDropdownMenuItem>
         </HudDropdownMenuContent>
       </HudDropdownMenu>
     ),
@@ -407,45 +409,110 @@ export function DataTable({
       className="w-full flex-col justify-start gap-6"
     >
       <div className="flex items-center justify-between px-4 lg:px-6">
-        <HudLabel htmlFor="view-selector" className="sr-only text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+        <HudLabel
+          htmlFor="view-selector"
+          className="text-foreground-secondary sr-only font-mono tracking-[-0.03em] uppercase"
+        >
           View
         </HudLabel>
         <HudSelect defaultValue="outline">
           <HudSelectTrigger
-            className="flex w-fit @4xl/main:hidden text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-[11px]"
+            className="text-foreground-secondary flex w-fit font-mono text-[11px] tracking-[-0.03em] uppercase @4xl/main:hidden"
             size="sm"
             id="view-selector"
           >
-            <HudSelectValue placeholder="Select a view" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase" />
+            <HudSelectValue
+              placeholder="Select a view"
+              className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+            />
           </HudSelectTrigger>
           <HudSelectContent>
-            <HudSelectItem value="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Outline</HudSelectItem>
-            <HudSelectItem value="past-performance" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Past Performance</HudSelectItem>
-            <HudSelectItem value="key-personnel" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Key Personnel</HudSelectItem>
-            <HudSelectItem value="focus-documents" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Focus Documents</HudSelectItem>
+            <HudSelectItem
+              value="outline"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+            >
+              Outline
+            </HudSelectItem>
+            <HudSelectItem
+              value="past-performance"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+            >
+              Past Performance
+            </HudSelectItem>
+            <HudSelectItem
+              value="key-personnel"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+            >
+              Key Personnel
+            </HudSelectItem>
+            <HudSelectItem
+              value="focus-documents"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+            >
+              Focus Documents
+            </HudSelectItem>
           </HudSelectContent>
         </HudSelect>
-        <HudTabsList className="**:data-[slot=badge]:bg-muted-foreground/30 hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]: **:data-[slot=badge]:px-1 @4xl/main:flex">
-          <HudTabsTrigger value="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Outline</HudTabsTrigger>
-          <HudTabsTrigger value="past-performance" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">
-            Past Performance <HudBadge variant="secondary" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs rounded-none">3</HudBadge>
+        <HudTabsList className="**:data-[slot=badge]:bg-muted-foreground/30 **:data-[slot=badge]: hidden **:data-[slot=badge]:size-5 **:data-[slot=badge]:px-1 @4xl/main:flex">
+          <HudTabsTrigger
+            value="outline"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Outline
           </HudTabsTrigger>
-          <HudTabsTrigger value="key-personnel" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">
-            Key Personnel <HudBadge variant="secondary" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs rounded-none">2</HudBadge>
+          <HudTabsTrigger
+            value="past-performance"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Past Performance{" "}
+            <HudBadge
+              variant="secondary"
+              className="text-foreground-secondary rounded-none font-mono text-xs tracking-[-0.03em] uppercase"
+            >
+              3
+            </HudBadge>
           </HudTabsTrigger>
-          <HudTabsTrigger value="focus-documents" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Focus Documents</HudTabsTrigger>
+          <HudTabsTrigger
+            value="key-personnel"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Key Personnel{" "}
+            <HudBadge
+              variant="secondary"
+              className="text-foreground-secondary rounded-none font-mono text-xs tracking-[-0.03em] uppercase"
+            >
+              2
+            </HudBadge>
+          </HudTabsTrigger>
+          <HudTabsTrigger
+            value="focus-documents"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Focus Documents
+          </HudTabsTrigger>
         </HudTabsList>
         <div className="flex items-center gap-2">
           <HudDropdownMenu>
             <HudDropdownMenuTrigger asChild>
-              <HudButton variant="outline" size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">
+              <HudButton
+                variant="hologram"
+                size="sm"
+                className="text-foreground-secondary border-border border font-mono text-xs tracking-[-0.03em] uppercase"
+              >
                 <IconLayoutColumns className="text-foreground-secondary" />
-                <span className="hidden lg:inline text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Customize Columns</span>
-                <span className="lg:hidden text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">Columns</span>
+                <span className="text-foreground-secondary hidden font-mono text-xs tracking-[-0.03em] uppercase lg:inline">
+                  Customize Columns
+                </span>
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase lg:hidden">
+                  Columns
+                </span>
                 <IconChevronDown className="text-foreground-secondary" />
               </HudButton>
             </HudDropdownMenuTrigger>
-            <HudDropdownMenuContent align="end" className="w-56 text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+            <HudDropdownMenuContent
+              align="end"
+              className="text-foreground-secondary w-56 font-mono tracking-[-0.03em] uppercase"
+            >
               {table
                 .getAllColumns()
                 .filter(
@@ -457,7 +524,7 @@ export function DataTable({
                   return (
                     <HudDropdownMenuCheckboxItem
                       key={column.id}
-                      className="capitalize text-foreground-secondary font-mono tracking-[-0.03em]"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] capitalize"
                       checked={column.getIsVisible()}
                       onCheckedChange={(value) =>
                         column.toggleVisibility(!!value)
@@ -469,9 +536,15 @@ export function DataTable({
                 })}
             </HudDropdownMenuContent>
           </HudDropdownMenu>
-          <HudButton variant="outline" size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+          <HudButton
+            variant="bracketed"
+            size="sm"
+            className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+          >
             <IconPlus className="text-foreground-secondary" />
-            <span className="hidden lg:inline text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Add Section</span>
+            <span className="text-foreground-secondary hidden font-mono tracking-[-0.03em] uppercase lg:inline">
+              Add Section
+            </span>
           </HudButton>
         </div>
       </div>
@@ -493,7 +566,11 @@ export function DataTable({
                   <HudTableRow key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {
                       return (
-                        <HudTableHead key={header.id} colSpan={header.colSpan} className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                        <HudTableHead
+                          key={header.id}
+                          colSpan={header.colSpan}
+                          className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                        >
                           {header.isPlaceholder
                             ? null
                             : flexRender(
@@ -506,7 +583,7 @@ export function DataTable({
                   </HudTableRow>
                 ))}
               </HudTableHeader>
-              <HudTableBody className="**:data-[slot=table-cell]:first:w-8 text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+              <HudTableBody className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase **:data-[slot=table-cell]:first:w-8">
                 {table.getRowModel().rows?.length ? (
                   <SortableContext
                     items={dataIds}
@@ -520,7 +597,7 @@ export function DataTable({
                   <HudTableRow>
                     <HudTableCell
                       colSpan={columns.length}
-                      className="h-24 text-center text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                      className="text-foreground-secondary h-24 text-center font-mono tracking-[-0.03em] uppercase"
                     >
                       No results.
                     </HudTableCell>
@@ -531,13 +608,16 @@ export function DataTable({
           </DndContext>
         </div>
         <div className="flex items-center justify-between px-4">
-          <div className="hidden flex-1 text-sm lg:flex text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+          <div className="text-foreground-secondary hidden flex-1 font-mono text-sm tracking-[-0.03em] uppercase lg:flex">
             {table.getFilteredSelectedRowModel().rows.length} of{" "}
             {table.getFilteredRowModel().rows.length} row(s) selected.
           </div>
           <div className="flex w-full items-center gap-8 lg:w-fit">
             <div className="hidden items-center gap-2 lg:flex">
-              <HudLabel htmlFor="rows-per-page" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+              <HudLabel
+                htmlFor="rows-per-page"
+                className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+              >
                 Rows per page
               </HudLabel>
               <HudSelect
@@ -546,29 +626,40 @@ export function DataTable({
                   table.setPageSize(Number(value))
                 }}
               >
-                <HudSelectTrigger size="sm" className="w-20 text-foreground-secondary font-mono tracking-[-0.03em] uppercase" id="rows-per-page">
+                <HudSelectTrigger
+                  size="sm"
+                  className="text-foreground-secondary w-20 font-mono tracking-[-0.03em] uppercase"
+                  id="rows-per-page"
+                >
                   <HudSelectValue
                     placeholder={table.getState().pagination.pageSize}
                     className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
                   />
                 </HudSelectTrigger>
-                <HudSelectContent side="top" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                <HudSelectContent
+                  side="top"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                >
                   {[10, 20, 30, 40, 50].map((pageSize) => (
-                    <HudSelectItem key={pageSize} value={`${pageSize}`} className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                    <HudSelectItem
+                      key={pageSize}
+                      value={`${pageSize}`}
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
                       {pageSize}
                     </HudSelectItem>
                   ))}
                 </HudSelectContent>
               </HudSelect>
             </div>
-            <div className="flex w-fit items-center justify-center text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+            <div className="text-foreground-secondary flex w-fit items-center justify-center font-mono tracking-[-0.03em] uppercase">
               Page {table.getState().pagination.pageIndex + 1} of{" "}
               {table.getPageCount()}
             </div>
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <HudButton
                 variant="outline"
-                className="hidden h-8 w-8 p-0 lg:flex text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                className="text-foreground-secondary hidden h-8 w-8 p-0 font-mono tracking-[-0.03em] uppercase lg:flex"
                 onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
               >
@@ -577,7 +668,7 @@ export function DataTable({
               </HudButton>
               <HudButton
                 variant="outline"
-                className="size-8 text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                className="text-foreground-secondary size-8 font-mono tracking-[-0.03em] uppercase"
                 size="icon"
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
@@ -587,7 +678,7 @@ export function DataTable({
               </HudButton>
               <HudButton
                 variant="outline"
-                className="size-8 text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                className="text-foreground-secondary size-8 font-mono tracking-[-0.03em] uppercase"
                 size="icon"
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
@@ -597,7 +688,7 @@ export function DataTable({
               </HudButton>
               <HudButton
                 variant="outline"
-                className="hidden size-8 lg:flex text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                className="text-foreground-secondary hidden size-8 font-mono tracking-[-0.03em] uppercase lg:flex"
                 size="icon"
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
@@ -615,7 +706,10 @@ export function DataTable({
       >
         <div className="aspect-video w-full flex-1 border border-dashed"></div>
       </HudTabsContent>
-      <HudTabsContent value="key-personnel" className="flex flex-col px-4 lg:px-6">
+      <HudTabsContent
+        value="key-personnel"
+        className="flex flex-col px-4 lg:px-6"
+      >
         <div className="aspect-video w-full flex-1 border border-dashed"></div>
       </HudTabsContent>
       <HudTabsContent
@@ -654,13 +748,18 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
   return (
     <HudDrawer direction={isMobile ? "bottom" : "right"}>
       <HudDrawerTrigger asChild>
-        <HudButton variant="link" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase w-fit px-0 text-left">
+        <HudButton
+          variant="link"
+          className="text-foreground-secondary w-fit px-0 text-left font-mono tracking-[-0.03em] uppercase"
+        >
           {item.header}
         </HudButton>
       </HudDrawerTrigger>
       <HudDrawerContent>
         <HudDrawerHeader className="gap-1">
-          <HudDrawerTitle className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">{item.header}</HudDrawerTitle>
+          <HudDrawerTitle className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+            {item.header}
+          </HudDrawerTitle>
           <HudDrawerDescription className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
             Showing total visitors for the last 6 months
           </HudDrawerDescription>
@@ -710,9 +809,9 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
               </HudChartContainer>
               <HudSeparator />
               <div className="grid gap-2">
-                <div className="flex gap-2 leading-none text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                <div className="text-foreground-secondary flex gap-2 font-mono leading-none tracking-[-0.03em] uppercase">
                   Trending up by 5.2% this month{" "}
-                  <IconTrendingUp className="size-4 text-foreground-secondary" />
+                  <IconTrendingUp className="text-foreground-secondary size-4" />
                 </div>
                 <div className="text-foreground-secondary font-mono tracking-[-0.03em]">
                   Showing total visitors for the last 6 months. This is just
@@ -725,81 +824,208 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
           )}
           <form className="flex flex-col gap-4">
             <div className="flex flex-col gap-3">
-              <HudLabel htmlFor="header" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Header</HudLabel>
-              <HudInput id="header" defaultValue={item.header} className="text-foreground-secondary font-mono tracking-[-0.03em]" />
+              <HudLabel
+                htmlFor="header"
+                className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+              >
+                Header
+              </HudLabel>
+              <HudInput
+                id="header"
+                defaultValue={item.header}
+                className="text-foreground-secondary font-mono tracking-[-0.03em]"
+              />
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
-                <HudLabel htmlFor="type" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Type</HudLabel>
+                <HudLabel
+                  htmlFor="type"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                >
+                  Type
+                </HudLabel>
                 <HudSelect defaultValue={item.type}>
-                  <HudSelectTrigger id="type" className="w-full text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
-                    <HudSelectValue placeholder="Select a type" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase" />
+                  <HudSelectTrigger
+                    id="type"
+                    className="text-foreground-secondary w-full font-mono tracking-[-0.03em] uppercase"
+                  >
+                    <HudSelectValue
+                      placeholder="Select a type"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    />
                   </HudSelectTrigger>
                   <HudSelectContent>
-                    <HudSelectItem value="Table of Contents" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                    <HudSelectItem
+                      value="Table of Contents"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
                       Table of Contents
                     </HudSelectItem>
-                    <HudSelectItem value="Executive Summary" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                    <HudSelectItem
+                      value="Executive Summary"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
                       Executive Summary
                     </HudSelectItem>
-                    <HudSelectItem value="Technical Approach" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                    <HudSelectItem
+                      value="Technical Approach"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
                       Technical Approach
                     </HudSelectItem>
-                    <HudSelectItem value="Design" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Design</HudSelectItem>
-                    <HudSelectItem value="Capabilities" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Capabilities</HudSelectItem>
-                    <HudSelectItem value="Focus Documents" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                    <HudSelectItem
+                      value="Design"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      Design
+                    </HudSelectItem>
+                    <HudSelectItem
+                      value="Capabilities"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      Capabilities
+                    </HudSelectItem>
+                    <HudSelectItem
+                      value="Focus Documents"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
                       Focus Documents
                     </HudSelectItem>
-                    <HudSelectItem value="Narrative" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Narrative</HudSelectItem>
-                    <HudSelectItem value="Cover Page" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Cover Page</HudSelectItem>
+                    <HudSelectItem
+                      value="Narrative"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      Narrative
+                    </HudSelectItem>
+                    <HudSelectItem
+                      value="Cover Page"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      Cover Page
+                    </HudSelectItem>
                   </HudSelectContent>
                 </HudSelect>
               </div>
               <div className="flex flex-col gap-3">
-                <HudLabel htmlFor="status" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Status</HudLabel>
+                <HudLabel
+                  htmlFor="status"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                >
+                  Status
+                </HudLabel>
                 <HudSelect defaultValue={item.status}>
-                  <HudSelectTrigger id="status" className="w-full text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
-                    <HudSelectValue placeholder="Select a status" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase" />
+                  <HudSelectTrigger
+                    id="status"
+                    className="text-foreground-secondary w-full font-mono tracking-[-0.03em] uppercase"
+                  >
+                    <HudSelectValue
+                      placeholder="Select a status"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    />
                   </HudSelectTrigger>
                   <HudSelectContent>
-                    <HudSelectItem value="Done" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Done</HudSelectItem>
-                    <HudSelectItem value="In Progress" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">In Progress</HudSelectItem>
-                    <HudSelectItem value="Not Started" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Not Started</HudSelectItem>
+                    <HudSelectItem
+                      value="Done"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      Done
+                    </HudSelectItem>
+                    <HudSelectItem
+                      value="In Progress"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      In Progress
+                    </HudSelectItem>
+                    <HudSelectItem
+                      value="Not Started"
+                      className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                    >
+                      Not Started
+                    </HudSelectItem>
                   </HudSelectContent>
                 </HudSelect>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="flex flex-col gap-3">
-                <HudLabel htmlFor="target" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Target</HudLabel>
-                <HudInput id="target" defaultValue={item.target} className="text-foreground-secondary font-mono tracking-[-0.03em]" />
+                <HudLabel
+                  htmlFor="target"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                >
+                  Target
+                </HudLabel>
+                <HudInput
+                  id="target"
+                  defaultValue={item.target}
+                  className="text-foreground-secondary font-mono tracking-[-0.03em]"
+                />
               </div>
               <div className="flex flex-col gap-3">
-                <HudLabel htmlFor="limit" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Limit</HudLabel>
-                <HudInput id="limit" defaultValue={item.limit} className="text-foreground-secondary font-mono tracking-[-0.03em]" />
+                <HudLabel
+                  htmlFor="limit"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                >
+                  Limit
+                </HudLabel>
+                <HudInput
+                  id="limit"
+                  defaultValue={item.limit}
+                  className="text-foreground-secondary font-mono tracking-[-0.03em]"
+                />
               </div>
             </div>
             <div className="flex flex-col gap-3">
-              <HudLabel htmlFor="reviewer" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Reviewer</HudLabel>
+              <HudLabel
+                htmlFor="reviewer"
+                className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+              >
+                Reviewer
+              </HudLabel>
               <HudSelect defaultValue={item.reviewer}>
-                <HudSelectTrigger id="reviewer" className="w-full text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
-                  <HudSelectValue placeholder="Select a reviewer" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase" />
+                <HudSelectTrigger
+                  id="reviewer"
+                  className="text-foreground-secondary w-full font-mono tracking-[-0.03em] uppercase"
+                >
+                  <HudSelectValue
+                    placeholder="Select a reviewer"
+                    className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                  />
                 </HudSelectTrigger>
                 <HudSelectContent>
-                  <HudSelectItem value="Eddie Lake" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Eddie Lake</HudSelectItem>
-                  <HudSelectItem value="Jamik Tashpulatov" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+                  <HudSelectItem
+                    value="Eddie Lake"
+                    className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                  >
+                    Eddie Lake
+                  </HudSelectItem>
+                  <HudSelectItem
+                    value="Jamik Tashpulatov"
+                    className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                  >
                     Jamik Tashpulatov
                   </HudSelectItem>
-                  <HudSelectItem value="Emily Whalen" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Emily Whalen</HudSelectItem>
+                  <HudSelectItem
+                    value="Emily Whalen"
+                    className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+                  >
+                    Emily Whalen
+                  </HudSelectItem>
                 </HudSelectContent>
               </HudSelect>
             </div>
           </form>
         </div>
         <HudDrawerFooter>
-          <HudButton className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Submit</HudButton>
+          <HudButton className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">
+            Submit
+          </HudButton>
           <HudDrawerClose asChild>
-            <HudButton variant="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">Done</HudButton>
+            <HudButton
+              variant="outline"
+              className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+            >
+              Done
+            </HudButton>
           </HudDrawerClose>
         </HudDrawerFooter>
       </HudDrawerContent>

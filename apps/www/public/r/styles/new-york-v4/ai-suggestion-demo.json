@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-suggestion-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-suggestion"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-suggestion-demo.tsx",
+      "content": "\"use client\"\n\nimport { Suggestion, Suggestions } from \"@/registry/sauce/ui/hud-ai-suggestion\"\n\nexport default function AiSuggestionDemo() {\n  return (\n    <Suggestions className=\"h-[200px]\">\n      <div className=\"flex flex-wrap gap-2 p-4\">\n        <Suggestion suggestion=\"Show system status\" />\n        <Suggestion suggestion=\"Run diagnostics\" />\n        <Suggestion suggestion=\"Check performance metrics\" />\n        <Suggestion suggestion=\"View error logs\" />\n      </div>\n    </Suggestions>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

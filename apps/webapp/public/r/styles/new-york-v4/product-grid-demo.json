@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "product-grid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-product-grid"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/product-grid-demo.tsx",
+      "content": "import { HudProductGrid } from \"@/registry/sauce/ui/hud-product-grid\"\n\nconst products = [\n  {\n    id: \"1\",\n    name: \"Product A\",\n    image: \"🎯\",\n    sales: 1234,\n    badge: \"hot\" as const,\n  },\n  {\n    id: \"2\",\n    name: \"Product B\",\n    image: \"⚡\",\n    sales: 856,\n    badge: \"new\" as const,\n  },\n  {\n    id: \"3\",\n    name: \"Product C\",\n    image: \"🚀\",\n    sales: 2145,\n  },\n  {\n    id: \"4\",\n    name: \"Product D\",\n    image: \"💎\",\n    sales: 543,\n    badge: \"sale\" as const,\n  },\n]\n\nexport default function ProductGridDemo() {\n  return (\n    <HudProductGrid\n      products={products}\n      columns={2}\n      onProductClick={(product) => console.log(\"Clicked:\", product)}\n      corners\n      glow\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

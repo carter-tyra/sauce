@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "targeting-system-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-targeting-system"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/targeting-system-demo.tsx",
+      "content": "import { HudTargetingSystem } from \"@/registry/sauce/ui/hud-targeting-system\"\n\nexport default function TargetingSystemDemo() {\n  return (\n    <div className=\"flex items-center justify-center p-8\">\n      <HudTargetingSystem size={300} tracking={true} locked={false} />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

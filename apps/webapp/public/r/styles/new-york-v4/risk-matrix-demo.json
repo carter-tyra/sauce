@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "risk-matrix-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-risk-matrix"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/risk-matrix-demo.tsx",
+      "content": "import { HudRiskMatrix } from \"@/registry/sauce/ui/hud-risk-matrix\"\n\nconst risks = [\n  { label: \"Critical\", count: 3, level: \"high\" as const },\n  { label: \"High\", count: 8, level: \"high\" as const },\n  { label: \"Medium\", count: 15, level: \"medium\" as const },\n  { label: \"Low\", count: 24, level: \"low\" as const },\n]\n\nexport default function RiskMatrixDemo() {\n  return <HudRiskMatrix risks={risks} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

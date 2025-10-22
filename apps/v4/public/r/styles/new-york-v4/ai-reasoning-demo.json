@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-reasoning-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-reasoning"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-reasoning-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  Reasoning,\n  ReasoningContent,\n  ReasoningTrigger,\n} from \"@/registry/sauce/ui/hud-ai-reasoning\"\n\nexport default function AiReasoningDemo() {\n  return (\n    <Reasoning isStreaming={false} duration={1250}>\n      <ReasoningTrigger />\n      <ReasoningContent>\n        Based on the system metrics, I analyzed the CPU usage patterns over the\n        last hour. The spike at 14:30 correlates with the batch processing job,\n        which is expected behavior. Memory usage remains within normal\n        parameters.\n      </ReasoningContent>\n    </Reasoning>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

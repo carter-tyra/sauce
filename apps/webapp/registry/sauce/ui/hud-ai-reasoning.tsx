@@ -1,44 +1,45 @@
-"use client";
+"use client"
 
-import { useControllableState } from "@radix-ui/react-use-controllable-state";
+import type { ComponentProps } from "react"
+import { createContext, memo, useContext, useEffect, useState } from "react"
+import { useControllableState } from "@radix-ui/react-use-controllable-state"
+import { BrainIcon, ChevronDownIcon } from "lucide-react"
+
+import { cn } from "@/lib/utils"
+import { HudResponse } from "@/registry/sauce/ui/hud-ai-response"
 import {
   HudCollapsible,
   HudCollapsibleContent,
   HudCollapsibleTrigger,
-} from "@/registry/sauce/ui/hud-collapsible";
-import { cn } from "@/lib/utils";
-import { BrainIcon, ChevronDownIcon } from "lucide-react";
-import type { ComponentProps } from "react";
-import { createContext, memo, useContext, useEffect, useState } from "react";
-import { HudResponse } from "@/registry/sauce/ui/hud-ai-response";
+} from "@/registry/sauce/ui/hud-collapsible"
 
 type ReasoningContextValue = {
-  isStreaming: boolean;
-  isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
-  duration: number;
-};
+  isStreaming: boolean
+  isOpen: boolean
+  setIsOpen: (open: boolean) => void
+  duration: number
+}
 
-const ReasoningContext = createContext<ReasoningContextValue | null>(null);
+const ReasoningContext = createContext<ReasoningContextValue | null>(null)
 
 const useReasoning = () => {
-  const context = useContext(ReasoningContext);
+  const context = useContext(ReasoningContext)
   if (!context) {
-    throw new Error("Reasoning components must be used within Reasoning");
+    throw new Error("Reasoning components must be used within Reasoning")
   }
-  return context;
-};
+  return context
+}
 
 export type ReasoningProps = ComponentProps<typeof HudCollapsible> & {
-  isStreaming?: boolean;
-  open?: boolean;
-  defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
-  duration?: number;
-};
+  isStreaming?: boolean
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  duration?: number
+}
 
-const AUTO_CLOSE_DELAY = 1000;
-const MS_IN_S = 1000;
+const AUTO_CLOSE_DELAY = 1000
+const MS_IN_S = 1000
 
 export const Reasoning = memo(
   ({
@@ -55,47 +56,52 @@ export const Reasoning = memo(
       prop: open,
       defaultProp: defaultOpen,
       onChange: onOpenChange,
-    });
+    })
     const [duration, setDuration] = useControllableState({
       prop: durationProp,
       defaultProp: 0,
-    });
+    })
 
-    const [hasAutoClosed, setHasAutoClosed] = useState(false);
-    const [startTime, setStartTime] = useState<number | null>(null);
+    const [hasAutoClosed, setHasAutoClosed] = useState(false)
+    const [startTime, setStartTime] = useState<number | null>(null)
 
     // Track duration when streaming starts and ends
     useEffect(() => {
       if (isStreaming) {
         if (startTime === null) {
-          setStartTime(Date.now());
+          setStartTime(Date.now())
         }
       } else if (startTime !== null) {
-        setDuration(Math.ceil((Date.now() - startTime) / MS_IN_S));
-        setStartTime(null);
+        setDuration(Math.ceil((Date.now() - startTime) / MS_IN_S))
+        setStartTime(null)
       }
-    }, [isStreaming, startTime, setDuration]);
+    }, [isStreaming, startTime, setDuration])
 
     // Auto-open when streaming starts, auto-close when streaming ends (once only)
     useEffect(() => {
       if (defaultOpen && !isStreaming && isOpen && !hasAutoClosed) {
         // Add a small delay before closing to allow user to see the content
         const timer = setTimeout(() => {
-          setIsOpen(false);
-          setHasAutoClosed(true);
-        }, AUTO_CLOSE_DELAY);
+          setIsOpen(false)
+          setHasAutoClosed(true)
+        }, AUTO_CLOSE_DELAY)
 
-        return () => clearTimeout(timer);
+        return () => clearTimeout(timer)
       }
-    }, [isStreaming, isOpen, defaultOpen, setIsOpen, hasAutoClosed]);
+    }, [isStreaming, isOpen, defaultOpen, setIsOpen, hasAutoClosed])
 
     const handleOpenChange = (newOpen: boolean) => {
-      setIsOpen(newOpen);
-    };
+      setIsOpen(newOpen)
+    }
 
     return (
       <ReasoningContext.Provider
-        value={{ isStreaming: isStreaming || false, isOpen: isOpen || false, setIsOpen, duration: duration || 0 }}
+        value={{
+          isStreaming: isStreaming || false,
+          isOpen: isOpen || false,
+          setIsOpen,
+          duration: duration || 0,
+        }}
       >
         <HudCollapsible
           className={cn("not-prose mb-4", className)}
@@ -106,30 +112,30 @@ export const Reasoning = memo(
           {children}
         </HudCollapsible>
       </ReasoningContext.Provider>
-    );
+    )
   }
-);
+)
 
-export type ReasoningTriggerProps = ComponentProps<typeof HudCollapsibleTrigger>;
+export type ReasoningTriggerProps = ComponentProps<typeof HudCollapsibleTrigger>
 
 const getThinkingMessage = (isStreaming: boolean, duration?: number) => {
   if (isStreaming || duration === 0) {
-    return <p>Thinking...</p>;
+    return <p>Thinking...</p>
   }
   if (duration === undefined) {
-    return <p>Thought for a few seconds</p>;
+    return <p>Thought for a few seconds</p>
   }
-  return <p>Thought for {duration} seconds</p>;
-};
+  return <p>Thought for {duration} seconds</p>
+}
 
 export const ReasoningTrigger = memo(
   ({ className, children, ...props }: ReasoningTriggerProps) => {
-    const { isStreaming, isOpen, duration } = useReasoning();
+    const { isStreaming, isOpen, duration } = useReasoning()
 
     return (
       <HudCollapsibleTrigger
         className={cn(
-          "flex w-full items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground",
+          "hover:text-foreground flex w-full items-center gap-2 text-sm tracking-[-0.03em] font-mono transition-colors",
           className
         )}
         {...props}
@@ -147,22 +153,22 @@ export const ReasoningTrigger = memo(
           </>
         )}
       </HudCollapsibleTrigger>
-    );
+    )
   }
-);
+)
 
 export type ReasoningContentProps = ComponentProps<
   typeof HudCollapsibleContent
 > & {
-  children: string;
-};
+  children: string
+}
 
 export const ReasoningContent = memo(
   ({ className, children, ...props }: ReasoningContentProps) => (
     <HudCollapsibleContent
       className={cn(
-        "mt-4 text-sm",
-        "data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-muted-foreground outline-none data-[state=closed]:animate-out data-[state=open]:animate-in",
+        "mt-4 text-xs tracking-[-0.03em]",
+        "data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-foreground-secondary font-mono data-[state=closed]:animate-out data-[state=open]:animate-in outline-none",
         className
       )}
       {...props}
@@ -170,8 +176,8 @@ export const ReasoningContent = memo(
       <HudResponse className="grid gap-2">{children}</HudResponse>
     </HudCollapsibleContent>
   )
-);
+)
 
-Reasoning.displayName = "Reasoning";
-ReasoningTrigger.displayName = "ReasoningTrigger";
-ReasoningContent.displayName = "ReasoningContent";
+Reasoning.displayName = "Reasoning"
+ReasoningTrigger.displayName = "ReasoningTrigger"
+ReasoningContent.displayName = "ReasoningContent"

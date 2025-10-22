@@ -7,12 +7,11 @@ import {
   PageActions,
   PageHeader,
   PageHeaderDescription,
-  PageHeaderHeading,
 } from "@/components/page-header"
 import { PageNav } from "@/components/page-nav"
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 
-const title = "Building Blocks for the Web"
+const title = "Blocks"
 const description =
   "Clean, modern building blocks. Copy and paste into your apps. Works with all React frameworks. Open Source. Free forever."
 
@@ -49,13 +48,15 @@ export default function BlocksLayout({
     <>
       <PageHeader>
         <Announcement />
-        <PageHeaderHeading className="font-brut-bold tracking-[-0.03em]">{title}</PageHeaderHeading>
-        <PageHeaderDescription className="text-[11px] font-mono uppercase tracking-[-0.03em]">{description}</PageHeaderDescription>
+        <h1 className="text-4xl md:text-[12rem] font-rubik-wet-paint uppercase leading-[1.05] tracking-[-0.03em] text-foreground-secondary dark:text-foreground">
+          {title}
+        </h1>
+        <PageHeaderDescription className="text-xs text-foreground-secondary font-mono uppercase tracking-[-0.03em]">{description}</PageHeaderDescription>
         <PageActions>
-          <HudButton asChild size="sm" className="text-[11px] font-mono uppercase bg-black/95 hover:scale-105 transition-all duration-300 border border-border hover:bg-accent">
+          <HudButton asChild size="sm" variant="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border uppercase">
             <a href="#blocks">Browse Blocks</a>
           </HudButton>
-          <HudButton asChild variant="ghost" size="sm" className="text-[11px] font-mono uppercase border border-border hover:scale-105 transition-all duration-300">
+          <HudButton asChild variant="ghost" size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs border border-border uppercase">
             <Link href="/docs/blocks">Add a block</Link>
           </HudButton>
         </PageActions>

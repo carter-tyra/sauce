@@ -1,7 +1,10 @@
 import * as React from "react"
 import Image from "next/image"
 
-import { HudScrollArea, HudScrollBar } from "@/registry/sauce/ui/hud-scroll-area"
+import {
+  HudScrollArea,
+  HudScrollBar,
+} from "@/registry/sauce/ui/hud-scroll-area"
 
 export interface Artwork {
   artist: string
@@ -38,9 +41,9 @@ export default function ScrollAreaHorizontalDemo() {
                 height={400}
               />
             </div>
-            <figcaption className="text-muted-foreground pt-2 text-xs">
+            <figcaption className="text-foreground-secondary pt-2 font-mono text-xs tracking-[-0.03em]">
               Photo by{" "}
-              <span className="text-foreground font-semibold">
+              <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                 {artwork.artist}
               </span>
             </figcaption>

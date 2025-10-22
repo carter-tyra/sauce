@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-select"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/select-demo.tsx",
+      "content": "import * as React from \"react\"\n\nimport {\n  HudSelect,\n  HudSelectContent,\n  HudSelectGroup,\n  HudSelectItem,\n  HudSelectLabel,\n  HudSelectTrigger,\n  HudSelectValue,\n} from \"@/registry/sauce/ui/hud-select\"\n\nexport default function SelectDemo() {\n  return (\n    <HudSelect>\n      <HudSelectTrigger className=\"text-foreground-secondary border-border w-[180px] border font-mono text-xs tracking-[-0.03em]\">\n        <HudSelectValue\n          placeholder=\"Select a fruit\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n        />\n      </HudSelectTrigger>\n      <HudSelectContent>\n        <HudSelectGroup>\n          <HudSelectLabel className=\"text-primary/90 font-mono text-xs tracking-[-0.03em]\">\n            Fruits\n          </HudSelectLabel>\n          <HudSelectItem\n            value=\"apple\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            Apple\n          </HudSelectItem>\n          <HudSelectItem\n            value=\"banana\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            Banana\n          </HudSelectItem>\n          <HudSelectItem\n            value=\"blueberry\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            Blueberry\n          </HudSelectItem>\n          <HudSelectItem\n            value=\"grapes\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            Grapes\n          </HudSelectItem>\n          <HudSelectItem\n            value=\"pineapple\"\n            className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n          >\n            Pineapple\n          </HudSelectItem>\n        </HudSelectGroup>\n      </HudSelectContent>\n    </HudSelect>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ export default function AppSidebar() {
                 asChild
                 className="hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
               >
-                <HudCollapsibleTrigger>
+                <HudCollapsibleTrigger className="font-mono text-xs tracking-[-0.03em]">
                   Help
                   <ChevronDownIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
                 </HudCollapsibleTrigger>
@@ -39,14 +39,14 @@ export default function AppSidebar() {
                 <HudSidebarGroupContent>
                   <HudSidebarMenu>
                     <HudSidebarMenuItem>
-                      <HudSidebarMenuButton>
-                        <LifeBuoyIcon />
+                      <HudSidebarMenuButton className="font-mono text-xs tracking-[-0.03em]">
+                        <LifeBuoyIcon className="text-foreground-secondary h-4 w-4" />
                         Support
                       </HudSidebarMenuButton>
                     </HudSidebarMenuItem>
                     <HudSidebarMenuItem>
-                      <HudSidebarMenuButton>
-                        <SendIcon />
+                      <HudSidebarMenuButton className="font-mono text-xs tracking-[-0.03em]">
+                        <SendIcon className="text-foreground-secondary h-4 w-4" />
                         Feedback
                       </HudSidebarMenuButton>
                     </HudSidebarMenuItem>

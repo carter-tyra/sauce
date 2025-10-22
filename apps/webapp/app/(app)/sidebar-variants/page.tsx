@@ -12,7 +12,6 @@ import {
   Mail,
   Calendar,
   Folder,
-  Menu,
   MessageSquare,
   Inbox,
   Star,
@@ -289,13 +288,13 @@ export default function SidebarVariantsPage() {
         <div className="container mx-auto px-6 py-8">
           <div className="flex items-center justify-between mb-4">
             <div>
-              <h1 className="text-4xl font-brut-bold text-hud-text mb-2">HUD SIDEBAR VARIANTS</h1>
+              <h1 className="text-4xl font-mono text-hud-text mb-2">HUD SIDEBAR VARIANTS</h1>
               <p className="text-muted-foreground font-mono text-xs uppercase tracking-[-0.03em]">
                 Creative monochromatic sidebar designs for modern applications
               </p>
             </div>
             <HudBadge variant="default" className="text-[10px] uppercase tracking-[-0.03em] font-mono text-white/60 py-1 px-2">
-              // 7 VARIANTS
+              {'// 7 VARIANTS'}
             </HudBadge>
           </div>
 
@@ -368,7 +367,7 @@ export default function SidebarVariantsPage() {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Normal Width */}
-              <HudCard title="Normal Width" corners grid>
+              <HudCard title="Normal Width">
                 <div className="h-[600px] relative">
                   <HudSidebarCommand
                     sections={commandSections}
@@ -400,7 +399,7 @@ export default function SidebarVariantsPage() {
               </HudCard>
 
               {/* Collapsed */}
-              <HudCard title="Collapsed Mode" corners grid>
+              <HudCard title="Collapsed Mode">
                 <div className="h-[600px] relative">
                   <HudSidebarCommand
                     sections={commandSections}
@@ -428,7 +427,7 @@ export default function SidebarVariantsPage() {
               </p>
             </div>
 
-            <HudCard title="Interactive Demo" corners grid>
+            <HudCard title="Interactive Demo">
               <div className="p-8 space-y-4">
                 <p className="text-sm font-mono text-hud-text-secondary">
                   Click the button below to open the floating sidebar. It appears as an overlay with backdrop blur.
@@ -500,7 +499,7 @@ export default function SidebarVariantsPage() {
               </p>
             </div>
 
-            <HudCard title="Hover to Expand" corners grid>
+            <HudCard title="Hover to Expand">
               <div className="h-[600px] relative">
                 <HudSidebarRail
                   items={railItems}
@@ -543,7 +542,7 @@ export default function SidebarVariantsPage() {
               </p>
             </div>
 
-            <HudCard title="File Explorer Style" corners grid>
+            <HudCard title="File Explorer Style">
               <div className="h-[600px] relative">
                 <HudSidebarTree
                   data={treeData}
@@ -569,7 +568,7 @@ export default function SidebarVariantsPage() {
               </p>
             </div>
 
-            <HudCard title="Live Metrics" corners grid>
+            <HudCard title="Live Metrics">
               <div className="h-[600px] relative">
                 <HudSidebarDashboard
                   widgets={dashboardWidgets}
@@ -596,7 +595,7 @@ export default function SidebarVariantsPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <HudCard title="Horizontal Tabs" corners grid>
+              <HudCard title="Horizontal Tabs">
                 <div className="h-[600px] relative">
                   <HudSidebarTabbed
                     tabs={tabbedTabs}
@@ -609,7 +608,7 @@ export default function SidebarVariantsPage() {
                 </div>
               </HudCard>
 
-              <HudCard title="Vertical Tabs" corners grid>
+              <HudCard title="Vertical Tabs">
                 <div className="h-[600px] relative">
                   <HudSidebarTabbed
                     tabs={tabbedTabs}
@@ -637,13 +636,13 @@ export default function SidebarVariantsPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <HudCard title="With Icons" corners grid>
+              <HudCard title="With Icons">
                 <div className="h-[600px] relative">
                   <HudSidebarMinimal items={minimalItems} width={240} showIcons highlightActive />
                 </div>
               </HudCard>
 
-              <HudCard title="With Dividers" corners grid>
+              <HudCard title="With Dividers">
                 <div className="h-[600px] relative">
                   <HudSidebarMinimal items={minimalItems} width={240} showIcons highlightActive dividers />
                 </div>

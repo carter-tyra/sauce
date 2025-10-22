@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-sonner"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/sonner-demo.tsx",
+      "content": "\"use client\"\n\nimport { toast } from \"sonner\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function SonnerDemo() {\n  return (\n    <HudButton\n      variant=\"hologram\"\n      className=\"text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]\"\n      onClick={() =>\n        toast(\"Event has been created\", {\n          description: \"Sunday, December 03, 2023 at 9:00 AM\",\n          action: {\n            label: \"Undo\",\n            onClick: () => console.log(\"Undo\"),\n          },\n        })\n      }\n    >\n      Show Toast\n    </HudButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

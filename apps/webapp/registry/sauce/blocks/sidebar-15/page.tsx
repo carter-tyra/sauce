@@ -18,17 +18,17 @@ export default function Page() {
     <HudSidebarProvider>
       <SidebarLeft />
       <HudSidebarInset>
-        <header className="bg-background sticky top-0 flex h-14 shrink-0 items-center gap-2">
+        <header className="bg-background text-foreground-secondary sticky top-0 flex h-14 shrink-0 items-center gap-2 font-mono text-xs tracking-[-0.03em]">
           <div className="flex flex-1 items-center gap-2 px-3">
             <HudSidebarTrigger />
             <HudSeparator
               orientation="vertical"
-              className="mr-2 data-[orientation=vertical]:h-4"
+              className="text-foreground-secondary mr-2 text-xs tracking-[-0.03em] data-[orientation=vertical]:h-4"
             />
             <HudBreadcrumb>
               <HudBreadcrumbList>
                 <HudBreadcrumbItem>
-                  <HudBreadcrumbPage className="line-clamp-1">
+                  <HudBreadcrumbPage className="text-foreground-secondary line-clamp-1 font-mono text-xs tracking-[-0.03em]">
                     Project Management & Task Tracking
                   </HudBreadcrumbPage>
                 </HudBreadcrumbItem>
@@ -37,8 +37,8 @@ export default function Page() {
           </div>
         </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
-          <div className="bg-muted/50 mx-auto h-24 w-full max-w-3xl rounded-xl" />
-          <div className="bg-muted/50 mx-auto h-[100vh] w-full max-w-3xl rounded-xl" />
+          <div className="bg-muted/50 text-foreground-secondary mx-auto h-24 w-full max-w-3xl rounded-none font-mono text-xs tracking-[-0.03em]" />
+          <div className="bg-muted/50 text-foreground-secondary mx-auto h-[100vh] w-full max-w-3xl rounded-none font-mono text-xs tracking-[-0.03em]" />
         </div>
       </HudSidebarInset>
       <SidebarRight />

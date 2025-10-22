@@ -203,7 +203,7 @@ export function CardsPayments() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide mb-0 pb-0">Payments</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide mb-0 pb-0">Payments</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">Manage your payments.</HudCardDescription>
         <HudCardAction>
           <HudButton variant="secondary" size="sm" className="shadow-none text-[11px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">

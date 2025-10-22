@@ -30,7 +30,9 @@ export function NavSecondary({
               <HudSidebarMenuButton asChild>
                 <a href={item.url}>
                   <item.icon className="text-foreground-secondary size-4" />
-                  <span className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary uppercase">{item.title}</span>
+                  <span className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase">
+                    {item.title}
+                  </span>
                 </a>
               </HudSidebarMenuButton>
             </HudSidebarMenuItem>

@@ -1,0 +1,79 @@
+---
+title: Crypto Card
+description: Cryptocurrency price card with real-time data, sparklines, and trend indicators.
+component: true
+---
+
+<ComponentPreview name="crypto-card-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-crypto-card"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-crypto-card" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudCryptoCard } from "@/components/ui/hud-crypto-card"
+```
+
+```tsx
+<HudCryptoCard
+  symbol="BTC"
+  name="Bitcoin"
+  price={45000}
+  change={1250}
+  changePercent={2.85}
+  volume={28000000000}
+  marketCap={850000000000}
+  sparklineData={[42000, 43500, 44200, 45000]}
+  corners={true}
+  glow={true}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| symbol | string | - | Cryptocurrency symbol |
+| name | string | - | Full cryptocurrency name |
+| price | number | - | Current price |
+| change | number | - | Price change amount |
+| changePercent | number | - | Price change percentage |
+| volume | number | - | Trading volume |
+| marketCap | number | - | Market capitalization |
+| sparklineData | number[] | - | Price history data |
+| icon | ReactNode | - | Custom icon |
+| corners | boolean | true | Show corner brackets |
+| glow | boolean | false | Enable glow effect |
+| interactive | boolean | false | Enable hover interactions |
+| onSelect | () => void | - | Click handler |
+

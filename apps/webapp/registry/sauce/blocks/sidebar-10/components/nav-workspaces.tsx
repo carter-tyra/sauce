@@ -40,8 +40,12 @@ export function NavWorkspaces({
               <HudSidebarMenuItem>
                 <HudSidebarMenuButton asChild>
                   <a href="#">
-                    <span>{workspace.emoji}</span>
-                    <span>{workspace.name}</span>
+                    <span className="text-foreground-secondary text-xs tracking-[-0.03em]">
+                      {workspace.emoji}
+                    </span>
+                    <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                      {workspace.name}
+                    </span>
                   </a>
                 </HudSidebarMenuButton>
                 <HudCollapsibleTrigger asChild>
@@ -49,11 +53,11 @@ export function NavWorkspaces({
                     className="bg-sidebar-accent text-sidebar-accent-foreground left-2 data-[state=open]:rotate-90"
                     showOnHover
                   >
-                    <ChevronRight />
+                    <ChevronRight className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                   </HudSidebarMenuAction>
                 </HudCollapsibleTrigger>
                 <HudSidebarMenuAction showOnHover>
-                  <Plus />
+                  <Plus className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 </HudSidebarMenuAction>
                 <HudCollapsibleContent>
                   <HudSidebarMenuSub>
@@ -61,8 +65,12 @@ export function NavWorkspaces({
                       <HudSidebarMenuSubItem key={page.name}>
                         <HudSidebarMenuSubButton asChild>
                           <a href="#">
-                            <span>{page.emoji}</span>
-                            <span>{page.name}</span>
+                            <span className="text-foreground-secondary text-xs tracking-[-0.03em]">
+                              {page.emoji}
+                            </span>
+                            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                              {page.name}
+                            </span>
                           </a>
                         </HudSidebarMenuSubButton>
                       </HudSidebarMenuSubItem>
@@ -73,9 +81,9 @@ export function NavWorkspaces({
             </HudCollapsible>
           ))}
           <HudSidebarMenuItem>
-            <HudSidebarMenuButton className="text-sidebar-foreground/70">
-              <MoreHorizontal />
-              <span>More</span>
+            <HudSidebarMenuButton className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              <MoreHorizontal className="text-xs tracking-[-0.03em]" />
+              <span className="font-mono text-xs tracking-[-0.03em]">More</span>
             </HudSidebarMenuButton>
           </HudSidebarMenuItem>
         </HudSidebarMenu>

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-switch"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/switch-demo.tsx",
+      "content": "import { HudLabel } from \"@/registry/sauce/ui/hud-label\"\nimport { HudSwitch } from \"@/registry/sauce/ui/hud-switch\"\n\nexport default function SwitchDemo() {\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <HudSwitch id=\"airplane-mode\" />\n      <HudLabel\n        htmlFor=\"airplane-mode\"\n        className=\"text-primary/70 text-xs tracking-[-0.03em]\"\n      >\n        Airplane Mode\n      </HudLabel>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

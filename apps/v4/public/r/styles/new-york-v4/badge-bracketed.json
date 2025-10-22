@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-bracketed",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/badge-bracketed.tsx",
+      "content": "import { HudBadge } from \"@/registry/sauce/ui/hud-badge\"\n\nexport default function BadgeBracketed() {\n  return <HudBadge variant=\"bracketed\">Bracketed</HudBadge>\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

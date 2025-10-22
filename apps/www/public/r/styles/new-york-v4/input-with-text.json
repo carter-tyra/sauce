@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-with-text",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-input",
+    "hud-button",
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/input-with-text.tsx",
+      "content": "import { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function InputWithText() {\n  return (\n    <div className=\"grid w-full max-w-sm items-center gap-3\">\n      <HudLabel\n        htmlFor=\"email-2\"\n        className=\"text-primary/70 font-mono text-xs tracking-[-0.03em]\"\n      >\n        Email\n      </HudLabel>\n      <HudInput\n        type=\"email\"\n        id=\"email-2\"\n        placeholder=\"Email\"\n        className=\"text-foreground-secondary placeholder:text-foreground-secondary font-mono text-xs tracking-[-0.03em] placeholder:text-xs\"\n      />\n      <p className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n        Enter your email address.\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

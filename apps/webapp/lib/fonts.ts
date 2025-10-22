@@ -1,5 +1,4 @@
 import {
-    Geist_Mono as FontMono,
     Geist as FontSans,
     Inter,
     Rubik_80s_Fade,

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-streaming-text-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-streaming-text"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-streaming-text-demo.tsx",
+      "content": "import { HudAiStreamingText } from \"@/registry/sauce/ui/hud-ai-streaming-text\"\n\nexport default function AiStreamingTextDemo() {\n  return (\n    <HudAiStreamingText\n      text=\"System initialized. Running diagnostics... All systems operational.\"\n      speed={30}\n      showCursor\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

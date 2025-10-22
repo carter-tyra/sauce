@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-message-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-chat-message"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/chat-message-demo.tsx",
+      "content": "import { HudChatMessage } from \"@/registry/sauce/ui/hud-chat-message\"\n\nexport default function ChatMessageDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudChatMessage\n        role=\"user\"\n        content=\"Hello! How can I help you today?\"\n        timestamp=\"10:30 AM\"\n        corners\n      />\n      <HudChatMessage\n        role=\"assistant\"\n        content=\"I'd be happy to help! What do you need assistance with?\"\n        timestamp=\"10:31 AM\"\n        glow\n      />\n      <HudChatMessage\n        role=\"system\"\n        content=\"Connection established\"\n        timestamp=\"10:29 AM\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

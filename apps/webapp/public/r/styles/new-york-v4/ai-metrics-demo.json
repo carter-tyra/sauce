@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-metrics-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-metrics"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-metrics-demo.tsx",
+      "content": "\"use client\"\n\nimport { Clock, Cpu, TrendingUp, Zap } from \"lucide-react\"\n\nimport { HudAiMetrics } from \"@/registry/sauce/ui/hud-ai-metrics\"\n\nexport default function AiMetricsDemo() {\n  const metrics = [\n    {\n      label: \"Tokens\",\n      value: \"2.5K\",\n      change: 12.5,\n      icon: Zap,\n      trend: \"up\" as const,\n    },\n    {\n      label: \"Latency\",\n      value: \"45ms\",\n      change: -8.3,\n      icon: Clock,\n      trend: \"down\" as const,\n    },\n    {\n      label: \"CPU Usage\",\n      value: \"67%\",\n      icon: Cpu,\n      trend: \"neutral\" as const,\n    },\n    {\n      label: \"Success Rate\",\n      value: \"99.2%\",\n      change: 0.5,\n      icon: TrendingUp,\n      trend: \"up\" as const,\n    },\n  ]\n\n  return <HudAiMetrics metrics={metrics} columns={4} animated corners />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

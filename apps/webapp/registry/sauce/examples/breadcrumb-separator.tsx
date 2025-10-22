@@ -16,22 +16,34 @@ export default function BreadcrumbWithCustomSeparator() {
       <HudBreadcrumbList>
         <HudBreadcrumbItem>
           <HudBreadcrumbLink asChild>
-            <Link href="/">Home</Link>
+            <Link
+              href="/"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Home
+            </Link>
           </HudBreadcrumbLink>
         </HudBreadcrumbItem>
         <HudBreadcrumbSeparator>
-          <SlashIcon />
+          <SlashIcon className="text-foreground-secondary" />
         </HudBreadcrumbSeparator>
         <HudBreadcrumbItem>
           <HudBreadcrumbLink asChild>
-            <Link href="/components">Components</Link>
+            <Link
+              href="/components"
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              Components
+            </Link>
           </HudBreadcrumbLink>
         </HudBreadcrumbItem>
         <HudBreadcrumbSeparator>
-          <SlashIcon />
+          <SlashIcon className="text-foreground-secondary" />
         </HudBreadcrumbSeparator>
         <HudBreadcrumbItem>
-          <HudBreadcrumbPage>HudBreadcrumb</HudBreadcrumbPage>
+          <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+            HudBreadcrumb
+          </HudBreadcrumbPage>
         </HudBreadcrumbItem>
       </HudBreadcrumbList>
     </HudBreadcrumb>

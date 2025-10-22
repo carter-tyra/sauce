@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-without-barcode",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-without-barcode.tsx",
+      "content": "import { Download } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketWithoutBarcodeDemo() {\n  return (\n    <HudTicket\n      title=\"CLEAN DESIGN\"\n      price=\"US $24.99\"\n      subtitle=\"NO BARCODE\"\n      barcode={false}\n      icon={<Download className=\"h-5 w-5\" />}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-edge-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-edge"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-edge-demo.tsx",
+      "content": "import { Animated } from \"@/registry/sauce/ui/hud-ai-edge\"\n\nexport default function AiEdgeDemo() {\n  return (\n    <div className=\"border-border h-[200px] w-full rounded-lg border p-4\">\n      <p className=\"text-muted-foreground text-sm\">\n        AI Edge component - Used within React Flow for animated connections\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

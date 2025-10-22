@@ -58,8 +58,8 @@ export function ChartBarMixed() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Bar Chart - Mixed</HudCardTitle>
-        <HudCardDescription>January - June 2024</HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono tracking-[-0.03em] text-sm">Bar Chart - Mixed</HudCardTitle>
+        <HudCardDescription className="text-xs text-foreground-secondary font-mono tracking-[-0.03em] uppercase">January - June 2024</HudCardDescription>
       </HudCardHeader>
       <HudCardContent>
         <HudChartContainer config={chartConfig}>
@@ -84,17 +84,17 @@ export function ChartBarMixed() {
             <XAxis dataKey="visitors" type="number" hide />
             <HudChartTooltip
               cursor={false}
-              content={<HudChartTooltipContent hideLabel />}
+              content={<HudChartTooltipContent className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" hideLabel />}
             />
             <Bar dataKey="visitors" layout="vertical" radius={5} />
           </BarChart>
         </HudChartContainer>
       </HudCardContent>
       <HudCardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+        <div className="flex gap-2 leading-none text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase">
+          Trending up by 5.2% this month <TrendingUp className="h-4 w-4 text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
         </div>
-        <div className="text-muted-foreground leading-none">
+        <div className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase leading-none">
           Showing total visitors for the last 6 months
         </div>
       </HudCardFooter>

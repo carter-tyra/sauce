@@ -79,7 +79,10 @@ export function HudChartTooltipLabelCustom() {
             />
             <HudChartTooltip
               content={
-                <HudChartTooltipContent labelKey="activities" indicator="line" />
+                <HudChartTooltipContent
+                  labelKey="activities"
+                  indicator="line"
+                />
               }
               cursor={false}
               defaultIndex={1}

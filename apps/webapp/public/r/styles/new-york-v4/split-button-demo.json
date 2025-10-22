@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split-button-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-split-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/split-button-demo.tsx",
+      "content": "import { HudSplitButton } from \"@/registry/sauce/ui/hud-split-button\"\n\nconst options = [\n  { label: \"Save as draft\", onClick: () => console.log(\"Draft\") },\n  { label: \"Schedule\", onClick: () => console.log(\"Schedule\") },\n  { label: \"Save template\", onClick: () => console.log(\"Template\") },\n]\n\nexport default function SplitButtonDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudSplitButton\n        primary=\"Publish\"\n        onPrimaryClick={() => console.log(\"Publish\")}\n        options={options}\n        variant=\"default\"\n      />\n      <HudSplitButton\n        primary=\"Deploy\"\n        options={options}\n        variant=\"outline\"\n        size=\"sm\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

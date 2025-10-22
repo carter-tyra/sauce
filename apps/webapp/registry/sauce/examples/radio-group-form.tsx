@@ -48,7 +48,9 @@ export default function RadioGroupForm() {
           name="type"
           render={({ field }) => (
             <FormItem className="space-y-3">
-              <FormLabel>Notify me about...</FormLabel>
+              <FormLabel className="text-primary/70 text-xs tracking-[-0.03em]">
+                Notify me about...
+              </FormLabel>
               <FormControl>
                 <HudRadioGroup
                   onValueChange={field.onChange}
@@ -59,7 +61,7 @@ export default function RadioGroupForm() {
                     <FormControl>
                       <HudRadioGroupItem value="all" />
                     </FormControl>
-                    <FormLabel className="font-normal">
+                    <FormLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                       All new messages
                     </FormLabel>
                   </FormItem>
@@ -67,7 +69,7 @@ export default function RadioGroupForm() {
                     <FormControl>
                       <HudRadioGroupItem value="mentions" />
                     </FormControl>
-                    <FormLabel className="font-normal">
+                    <FormLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                       Direct messages and mentions
                     </FormLabel>
                   </FormItem>
@@ -75,7 +77,9 @@ export default function RadioGroupForm() {
                     <FormControl>
                       <HudRadioGroupItem value="none" />
                     </FormControl>
-                    <FormLabel className="font-normal">Nothing</FormLabel>
+                    <FormLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                      Nothing
+                    </FormLabel>
                   </FormItem>
                 </HudRadioGroup>
               </FormControl>
@@ -83,7 +87,13 @@ export default function RadioGroupForm() {
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="hologram"
+          className="text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

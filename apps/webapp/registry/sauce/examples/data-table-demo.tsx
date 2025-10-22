@@ -86,14 +86,15 @@ export const columns: ColumnDef<Payment>[] = [
           (table.getIsSomePageRowsSelected() && "indeterminate")
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="HudSelect all"
+        aria-label="Select all"
       />
     ),
     cell: ({ row }) => (
       <HudCheckbox
         checked={row.getIsSelected()}
         onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="HudSelect row"
+        aria-label="Select row"
+        className="text-foreground-secondary rounded-none font-mono text-xs"
       />
     ),
     enableSorting: false,
@@ -101,9 +102,13 @@ export const columns: ColumnDef<Payment>[] = [
   },
   {
     accessorKey: "status",
-    header: "Status",
+    header: () => (
+      <div className="text-primary/90 font-mono text-xs uppercase">Status</div>
+    ),
     cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("status")}</div>
+      <div className="text-foreground-secondary font-mono text-xs uppercase">
+        {row.getValue("status")}
+      </div>
     ),
   },
   {
@@ -113,17 +118,26 @@ export const columns: ColumnDef<Payment>[] = [
         <HudButton
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          className="text-primary/90 font-mono text-xs uppercase"
         >
           Email
-          <ArrowUpDown />
+          <ArrowUpDown className="text-foreground-secondary" />
         </HudButton>
       )
     },
-    cell: ({ row }) => <div className="lowercase">{row.getValue("email")}</div>,
+    cell: ({ row }) => (
+      <div className="text-foreground-secondary font-mono text-xs lowercase">
+        @{row.getValue("email")}
+      </div>
+    ),
   },
   {
     accessorKey: "amount",
-    header: () => <div className="text-right">Amount</div>,
+    header: () => (
+      <div className="text-primary/90 text-right font-mono text-xs uppercase">
+        Amount
+      </div>
+    ),
     cell: ({ row }) => {
       const amount = parseFloat(row.getValue("amount"))
 
@@ -133,7 +147,11 @@ export const columns: ColumnDef<Payment>[] = [
         currency: "USD",
       }).format(amount)
 
-      return <div className="text-right font-medium">{formatted}</div>
+      return (
+        <div className="text-foreground-secondary text-right font-mono text-xs font-medium">
+          {formatted}
+        </div>
+      )
     },
   },
   {
@@ -145,21 +163,31 @@ export const columns: ColumnDef<Payment>[] = [
       return (
         <HudDropdownMenu>
           <HudDropdownMenuTrigger asChild>
-            <HudButton variant="ghost" className="h-8 w-8 p-0">
+            <HudButton
+              variant="ghost"
+              className="text-foreground-secondary h-8 w-8 p-0 font-mono text-xs"
+            >
               <span className="sr-only">Open menu</span>
               <MoreHorizontal />
             </HudButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent align="end">
-            <HudDropdownMenuLabel>Actions</HudDropdownMenuLabel>
+            <HudDropdownMenuLabel className="text-primary/90 font-mono text-xs uppercase">
+              Actions
+            </HudDropdownMenuLabel>
             <HudDropdownMenuItem
               onClick={() => navigator.clipboard.writeText(payment.id)}
+              className="text-foreground-secondary font-mono text-xs"
             >
               Copy payment ID
             </HudDropdownMenuItem>
             <HudDropdownMenuSeparator />
-            <HudDropdownMenuItem>View customer</HudDropdownMenuItem>
-            <HudDropdownMenuItem>View payment details</HudDropdownMenuItem>
+            <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs">
+              View customer
+            </HudDropdownMenuItem>
+            <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs">
+              View payment details
+            </HudDropdownMenuItem>
           </HudDropdownMenuContent>
         </HudDropdownMenu>
       )
@@ -204,12 +232,18 @@ export default function DataTableDemo() {
           onChange={(event) =>
             table.getColumn("email")?.setFilterValue(event.target.value)
           }
-          className="max-w-sm"
+          className="text-foreground-secondary border-border bg-accent max-w-sm border font-mono text-xs"
         />
         <HudDropdownMenu>
-          <HudDropdownMenuTrigger asChild>
-            <HudButton variant="outline" className="ml-auto">
-              Columns <ChevronDown />
+          <HudDropdownMenuTrigger
+            asChild
+            className="border-border bg-accent border font-mono text-xs"
+          >
+            <HudButton
+              variant="outline"
+              className="text-foreground-secondary ml-auto font-mono text-xs uppercase"
+            >
+              Columns <ChevronDown className="text-foreground-secondary" />
             </HudButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent align="end">
@@ -220,7 +254,7 @@ export default function DataTableDemo() {
                 return (
                   <HudDropdownMenuCheckboxItem
                     key={column.id}
-                    className="capitalize"
+                    className="text-foreground-secondary font-mono text-xs capitalize"
                     checked={column.getIsVisible()}
                     onCheckedChange={(value) =>
                       column.toggleVisibility(!!value)
@@ -233,11 +267,14 @@ export default function DataTableDemo() {
           </HudDropdownMenuContent>
         </HudDropdownMenu>
       </div>
-      <div className="overflow-hidden rounded-md border">
+      <div className="overflow-hidden rounded-none border">
         <HudTable>
           <HudTableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
-              <HudTableRow key={headerGroup.id}>
+              <HudTableRow
+                key={headerGroup.id}
+                className="text-foreground-secondary font-mono text-sm uppercase"
+              >
                 {headerGroup.headers.map((header) => {
                   return (
                     <HudTableHead key={header.id}>
@@ -261,7 +298,10 @@ export default function DataTableDemo() {
                   data-state={row.getIsSelected() && "selected"}
                 >
                   {row.getVisibleCells().map((cell) => (
-                    <HudTableCell key={cell.id}>
+                    <HudTableCell
+                      key={cell.id}
+                      className="text-foreground-secondary font-mono text-xs"
+                    >
                       {flexRender(
                         cell.column.columnDef.cell,
                         cell.getContext()
@@ -274,7 +314,7 @@ export default function DataTableDemo() {
               <HudTableRow>
                 <HudTableCell
                   colSpan={columns.length}
-                  className="h-24 text-center"
+                  className="text-foreground-secondary h-24 text-center font-mono text-xs"
                 >
                   No results.
                 </HudTableCell>
@@ -284,7 +324,7 @@ export default function DataTableDemo() {
         </HudTable>
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
-        <div className="text-muted-foreground flex-1 text-sm">
+        <div className="text-foreground-secondary flex-1 font-mono text-xs">
           {table.getFilteredSelectedRowModel().rows.length} of{" "}
           {table.getFilteredRowModel().rows.length} row(s) selected.
         </div>
@@ -294,6 +334,7 @@ export default function DataTableDemo() {
             size="sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
+            className="text-foreground-secondary border-border bg-accent border font-mono text-xs"
           >
             Previous
           </HudButton>
@@ -302,6 +343,7 @@ export default function DataTableDemo() {
             size="sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
+            className="text-foreground-secondary border-border bg-accent border font-mono text-xs"
           >
             Next
           </HudButton>

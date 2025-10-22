@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import { motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 export interface Tab {
   id: string
@@ -49,7 +50,9 @@ export function HudSidebarTabbed({
   glow = "subtle",
   className,
 }: HudSidebarTabbedProps) {
-  const [internalActiveTab, setInternalActiveTab] = React.useState(defaultTab || tabs[0]?.id)
+  const [internalActiveTab, setInternalActiveTab] = React.useState(
+    defaultTab || tabs[0]?.id
+  )
 
   const activeTab = controlledActiveTab ?? internalActiveTab
   const activeTabData = tabs.find((tab) => tab.id === activeTab)
@@ -67,20 +70,20 @@ export function HudSidebarTabbed({
   return (
     <div
       className={cn(
-        "relative h-full bg-hud-background border-r border-hud-border flex",
+        "bg-hud-background border-hud-border relative flex h-full border-r",
         isHorizontal ? "flex-col" : "flex-row",
         glowClasses[glow],
-        className,
+        className
       )}
       style={{ width }}
     >
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-hud-accent z-10" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-hud-accent z-10" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-hud-accent z-10" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-hud-accent z-10" />
+          <div className="border-hud-accent absolute top-0 left-0 z-10 h-3 w-3 border-t border-l" />
+          <div className="border-hud-accent absolute top-0 right-0 z-10 h-3 w-3 border-t border-r" />
+          <div className="border-hud-accent absolute bottom-0 left-0 z-10 h-3 w-3 border-b border-l" />
+          <div className="border-hud-accent absolute right-0 bottom-0 z-10 h-3 w-3 border-r border-b" />
         </>
       )}
 
@@ -130,14 +133,22 @@ interface TabBarProps {
   onTabChange: (tabId: string) => void
 }
 
-function TabBar({ tabs, activeTab, orientation, showLabels, onTabChange }: TabBarProps) {
+function TabBar({
+  tabs,
+  activeTab,
+  orientation,
+  showLabels,
+  onTabChange,
+}: TabBarProps) {
   const isHorizontal = orientation === "horizontal"
 
   return (
     <div
       className={cn(
         "bg-hud-background-secondary border-hud-border flex",
-        isHorizontal ? "flex-row border-b overflow-x-auto" : "flex-col border-r overflow-y-auto",
+        isHorizontal
+          ? "flex-row overflow-x-auto border-b"
+          : "flex-col overflow-y-auto border-r"
       )}
     >
       {tabs.map((tab) => {
@@ -150,12 +161,12 @@ function TabBar({ tabs, activeTab, orientation, showLabels, onTabChange }: TabBa
             onClick={() => !tab.disabled && onTabChange(tab.id)}
             disabled={tab.disabled}
             className={cn(
-              "relative flex items-center gap-2 p-3 text-xs font-mono transition-colors",
-              isHorizontal ? "flex-col min-w-[80px]" : "flex-row w-full",
+              "relative flex items-center gap-2 p-3 font-mono text-xs transition-colors",
+              isHorizontal ? "min-w-[80px] flex-col" : "w-full flex-row",
               isActive
                 ? "bg-hud-background text-hud-accent"
                 : "text-hud-text-muted hover:text-hud-text hover:bg-hud-background/50",
-              tab.disabled && "opacity-50 cursor-not-allowed",
+              tab.disabled && "cursor-not-allowed opacity-50"
             )}
           >
             {/* Active Indicator */}
@@ -163,22 +174,24 @@ function TabBar({ tabs, activeTab, orientation, showLabels, onTabChange }: TabBa
               <motion.div
                 layoutId="activeTab"
                 className={cn(
-                  "absolute bg-hud-accent",
-                  isHorizontal ? "bottom-0 left-0 right-0 h-0.5" : "left-0 top-0 bottom-0 w-0.5",
+                  "bg-hud-accent absolute",
+                  isHorizontal
+                    ? "right-0 bottom-0 left-0 h-0.5"
+                    : "top-0 bottom-0 left-0 w-0.5"
                 )}
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
               />
             )}
 
             {/* Icon */}
-            {typeof Icon === "function" && <Icon className="w-4 h-4" />}
+            {typeof Icon === "function" && <Icon className="h-4 w-4" />}
 
             {/* Label */}
             {showLabels && <span className="truncate">{tab.label}</span>}
 
             {/* Badge */}
             {tab.badge !== undefined && tab.badge > 0 && (
-              <span className="absolute top-1 right-1 px-1 py-0.5 bg-hud-accent text-hud-background text-[10px] font-mono rounded">
+              <span className="bg-hud-accent text-hud-background absolute top-1 right-1 rounded px-1 py-0.5 font-mono text-[10px]">
                 {tab.badge > 99 ? "99+" : tab.badge}
               </span>
             )}

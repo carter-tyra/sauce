@@ -1,0 +1,110 @@
+---
+title: Ticket
+description: A visually distinctive ticket component with notched edges and barcode styling.
+component: true
+---
+
+<ComponentPreview name="ticket-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/ticket
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion class-variance-authority
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ticket" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTicket } from "@/components/ui/hud-ticket"
+```
+
+```tsx
+<HudTicket
+  title="VECTOR FILES"
+  price="US $34.50"
+  subtitle="DOWNLOAD DIGITAL"
+/>
+```
+
+## Examples
+
+### Primary
+
+<ComponentPreview name="ticket-primary" />
+
+### Secondary
+
+<ComponentPreview name="ticket-secondary" />
+
+### Accent
+
+<ComponentPreview name="ticket-accent" />
+
+### Outline
+
+<ComponentPreview name="ticket-outline" />
+
+### Cyan
+
+<ComponentPreview name="ticket-cyan" />
+
+### Red
+
+<ComponentPreview name="ticket-red" />
+
+### Sizes
+
+<ComponentPreview name="ticket-sizes" />
+
+### Without Barcode
+
+<ComponentPreview name="ticket-without-barcode" />
+
+## Props
+
+### HudTicket
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"VECTOR FILES"` | The main title text displayed on the ticket |
+| `price` | `string` | `"US $34.50"` | The price displayed vertically on the left side |
+| `subtitle` | `string` | `"DOWNLOAD DIGITAL"` | The subtitle displayed vertically on the right side |
+| `variant` | `"default" \| "primary" \| "secondary" \| "accent" \| "outline" \| "cyan" \| "red"` | `"default"` | The color variant of the ticket |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the ticket |
+| `barcode` | `boolean` | `true` | Whether to show the barcode |
+| `icon` | `ReactNode` | - | Icon to display on the right side |
+| `animated` | `boolean` | `true` | Whether to enable hover animations |
+| `showPunchHole` | `boolean` | `true` | Whether to show the punch hole detail |
+

@@ -1,15 +1,21 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@import "./theme.css";
+
 @custom-variant dark (&:is(.dark *));
 @custom-variant fixed (&:is(.layout-fixed *));
 
 /* SauceUI HUD-inspired monochromatic theme system */
 :root {
+  --radius: 0.125rem;
   /* Base colors - monochromatic palette */
-  --background: oklch(0.8619 0.0261 78.9)
+  
+  --background: oklch(0.7904 0.0254 77.42);
+  /* --background: oklch(0.8619 0.0261 78.9) */
   /* --background: oklch(0.7904 0.0254 77.42); */
   --foreground: oklch(0.95 0 0);
+  --foreground-secondary: oklch(0.8668 0 0);
 
   /* Surface colors */
   --card: oklch(0.12 0 0);
@@ -57,16 +63,13 @@
   --chart-4: oklch(0.4 0 0);
   --chart-5: oklch(0.25 0 0);
 
-  /* Radius - sharp, technical aesthetic */
-  --radius: 0.125rem;
-
   /* Sidebar */
   --sidebar: oklch(0.1 0 0);
   --sidebar-foreground: oklch(0.95 0 0);
   --sidebar-primary: oklch(0.95 0 0);
   --sidebar-primary-foreground: oklch(0.08 0 0);
   --sidebar-accent: oklch(0.18 0 0);
-  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-accent-foreground: var(--foreground-secondary);
   --sidebar-border: oklch(0.2 0 0);
   --sidebar-ring: oklch(0.95 0 0);
   --selection: oklch(0.145 0 0);
@@ -77,6 +80,21 @@
   --code-number: oklch(0.56 0 0);
   --surface: oklch(0.98 0 0);
   --surface-foreground: var(--foreground);
+  --tracking-normal: 0em;
+  --shadow-x: 0;
+  --shadow-y: 1px;
+  --shadow-blur: 3px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.1;
+  --shadow-color: oklch(0 0 0);
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
 }
 
 .dark {
@@ -84,7 +102,7 @@
   /* --background: oklch(0.2654 0.0062 134.94); */
   --foreground: oklch(0.8699 0 0);
   --foreground-secondary: oklch(0.6268 0 0);
-  --card: oklch(0.12 0 0);
+  --card: oklch(19.13% 0.0000 89.88);
   --card-foreground: oklch(0.95 0 0);
   --popover: oklch(0.1 0 0);
   --popover-foreground: oklch(0.95 0 0);
@@ -96,7 +114,7 @@
   --muted-foreground: oklch(0.55 0 0);
   --accent: oklch(0.2 0 0);
   --accent-foreground: oklch(0.95 0 0);
-  --destructive: oklch(0.4 0 0);
+  --destructive: oklch(0.6368 0.2078 25.33);
   --destructive-foreground: oklch(0.95 0 0);
   --border: oklch(0.25 0 0);
   --input: oklch(0.2 0 0);
@@ -192,6 +210,367 @@
   --color-code-number: var(--code-number);
   --color-surface: var(--surface);
   --color-surface-foreground: var(--surface-foreground);
+  --tracking-normal: var(--tracking-normal);
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+}
+
+/* Fixed corner bracket positioning to prevent pseudo-element conflicts and ensure proper alignment */
+  /* Top-left corner bracket */
+  .hud-corner-tl::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 4px;
+    height: 4px;
+    border-top: 1px solid currentColor;
+    border-left: 1px solid currentColor;
+    background-color: transparent;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  * {
+    cursor: none !important;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('https://factory.ai/assets/bg-lines.png');
+    background-repeat: repeat;
+    background-size: auto;
+    /* opacity: 0.10; */
+    /* place under page content, above bg */
+  }
+
+  /* Top-right corner bracket */
+  .hud-corner-tr::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 4px;
+    height: 4px;
+    border-top: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    background-color: transparent;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Bottom-left corner bracket - using a different approach to avoid pseudo-element conflict */
+  .hud-corner-bl {
+    --corner-bl-size: 4px;
+  }
+  
+  p{
+    font-size: 0.7rem;
+  }
+
+  .hud-corner-bl::before {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: -1px;
+    width: var(--corner-bl-size);
+    height: var(--corner-bl-size);
+    border-bottom: 1px solid currentColor;
+    border-left: 1px solid currentColor;
+    background-color: transparent;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Bottom-right corner bracket - using a different approach to avoid pseudo-element conflict */
+  .hud-corner-br {
+    --corner-br-size: 4px;
+  }
+
+  .hud-corner-br::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    right: -1px;
+    width: var(--corner-br-size);
+    height: var(--corner-br-size);
+    border-bottom: 1px solid currentColor;
+    border-right: 1px solid currentColor;
+    background-color: transparent;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Size variants for corner brackets */
+  .hud-corner-sm {
+    --corner-bl-size: 3px;
+    --corner-br-size: 3px;
+  }
+
+  .hud-corner-sm.hud-corner-tl::before,
+  .hud-corner-sm.hud-corner-tr::after {
+    width: 3px;
+    height: 3px;
+  }
+
+  .hud-corner-lg {
+    --corner-bl-size: 6px;
+    --corner-br-size: 6px;
+  }
+
+  .hud-corner-lg.hud-corner-tl::before,
+  .hud-corner-lg.hud-corner-tr::after {
+    width: 6px;
+    height: 6px;
+  }
+
+  /* Ensure corners work with buttons and cards */
+  button.hud-corner-tl::before,
+  button.hud-corner-tr::after,
+  button.hud-corner-bl::before,
+  button.hud-corner-br::after {
+    border-width: 1px;
+  }
+
+  /* Shorthand class for all corners using box-shadow technique */
+  .hud-corners {
+    position: relative;
+    --corner-size: 4px;
+    --corner-thickness: 1px;
+  }
+
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: var(--corner-size);
+    height: var(--corner-size);
+    border-style: solid;
+    border-color: currentColor;
+    border-width: 0;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Top-left */
+  .hud-corners::before {
+    top: -1px;
+    left: -1px;
+    border-top-width: var(--corner-thickness);
+    border-left-width: var(--corner-thickness);
+  }
+
+  /* Top-right */
+  .hud-corners::after {
+    top: -1px;
+    right: -1px;
+    border-top-width: var(--corner-thickness);
+    border-right-width: var(--corner-thickness);
+  }
+
+  /* Bottom corners using box-shadow hack */
+  .hud-corners {
+    box-shadow: 
+      inset calc(var(--corner-size) - 1px) calc(-1 * var(--corner-size) + 1px) 0 calc(-1 * var(--corner-size) + var(--corner-thickness)) currentColor,
+      inset calc(-1 * var(--corner-size) + 1px) calc(-1 * var(--corner-size) + 1px) 0 calc(-1 * var(--corner-size) + var(--corner-thickness)) currentColor;
+  }
+
+
+  @media screen and (max-width:1920px) { html { font-size: calc(0.625rem + 0.41666666666666674vw); } }
+  @media screen and (max-width:1440px) { html { font-size: calc(0.8126951092611863rem + 0.20811654526534862vw); } }
+  @media screen and (max-width:479px) { html { font-size: calc(0.7494769874476988rem + 0.8368200836820083vw); } }
+  
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+
+@media only screen and (min-width: 1920px){
+}
+
+
+@media only screen and (max-width: 480px){
+}
+.type-col-left {
+  overflow-y: hidden;
+}
+
+a:not([data-slot]) {
+  color: inherit;
+}
+
+.btn-clipped::before,
+.btn-clipped::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='109' height='40' viewBox='0 0 109 40' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cpath d='M96.849 0.498904L108.119 12.185L108.119 39.0664L0.499886 39.0664L0.499889 0.498896L96.849 0.498904Z' stroke='rgba(255, 255, 255, 0.2)'/%3E%3C/g%3E%3C/svg%3E"); /* change the stroke to affect the color of the border*/
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.btn-clipped::after {
+  background-color: white; /*affects the color of the whipe*/
+  mask-image: url("data:image/svg+xml,%3Csvg width='109' height='40' viewBox='0 0 109 40' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M96.849 0.498904L108.119 12.185L108.119 39.0664L0.499886 39.0664L0.499889 0.498896L96.849 0.498904Z' fill='black' /%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  z-index: 1;
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  transition: clip-path 0.3s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+.btn-clipped:hover::after {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.btn-clipped[bg-dark]::after{
+  background-color: black; /*added a data attribute to change color of whipe*/
+}
+
+.btn-clipped[bg-pink]::after{
+  background-color: hsla(87, 100%, 19%, 1);
+}
+
+
+.btn-clipped .btn-text.back{
+  color: black;
+}
+
+.wrapper[dark] .nav-bar, .invert{
+	filter: invert(100%);
+}
+
+.invert{
+  color: white;
+}
+
+
+.btn-clipped.full::before,
+.btn-clipped.full::after
+{
+  background-image: url("data:image/svg+xml,%3Csvg width='109' height='40' viewBox='0 0 109 40' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cpath d='M96.849 0.498904L108.119 12.185L108.119 39.0664L0.499886 39.0664L0.499889 0.498896L96.849 0.498904Z' stroke='rgba(255, 255, 255, 0.8)'/%3E%3C/g%3E%3C/svg%3E"); /* change the stroke to affect the color of the border*/
+}
+
+
+.full-width.btn-clipped::before,
+.full-width.btn-clipped::after {
+  background-image: url("data:image/svg+xml,%3Csvg width='220' height='48' viewBox='0 0 220 48' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M205.943 0.499999L218.97 14.7327L218.97 47.5L0.499649 47.5L0.499653 0.499981L205.943 0.499999Z' stroke='rgba(255, 255, 255, 0.2)'/%3E%3C/svg%3E");
+}
+
+.full-width.btn-clipped::after {
+  mask-image: url("data:image/svg+xml,%3Csvg width='220' height='48' viewBox='0 0 220 48' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M205.943 0.499999L218.97 14.7327L218.97 47.5L0.499649 47.5L0.499653 0.499981L205.943 0.499999Z' fill='black'/%3E%3C/svg%3E");
+}
+
+.btn-clipped:hover .download-icon{
+filter: invert(100%);
+}
+
+.nav-mask {
+  clip-path: polygon(
+          0 0,
+          100% 0,
+          100% 100%,
+          calc(100% - 9.75rem) 100%,
+          calc(100% - 9.75rem) 57.5%,
+          calc(100% - 9.75rem - 10.5%) 57.5%,
+          calc(100% - 9.75rem - 10.5% - 1.5%) 90%,
+          48.2% 90%,
+          47% 62.5%,
+          42% 62.5%,
+          41% 90%,
+          16% 90%,
+          14% 62.5%,
+          5% 62.5%,
+          5% 100%,
+          0 100%)
+          ;
+
+}
+/* Scanline effect for retro-futuristic images */
+.hud-scanlines {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+}
+
+/* Color tint overlays */
+.hud-tint-red {
+  position: relative;
+}
+
+.hud-tint-red::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 0, 0, 0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.hud-tint-cyan {
+  position: relative;
+}
+
+.hud-tint-cyan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 255, 0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.hud-tint-green {
+  position: relative;
+}
+
+.hud-tint-green::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 0, 0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.hud-tint-purple {
+  position: relative;
+}
+
+.hud-tint-purple::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(128, 0, 255, 0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Geometric mask shapes using clip-path */
+.clip-hexagon {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.clip-octagon {
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
 }
 
 @layer base {
@@ -205,7 +584,7 @@
     @apply scroll-smooth;
   }
   body {
-    @apply bg-background text-foreground leading-1 font-mono;
+    @apply bg-background text-foreground font-mono;
     overscroll-behavior: none !important;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
@@ -226,9 +605,25 @@
   @apply border-border/50 dark:border-border;
 }
 
+@utility font-xxs {
+  @apply font-mono tracking-[-0.03em] text-[0.625rem];
+}
+
+@utility text-foreground-secondary {
+  color: var(--foreground-secondary);
+}
+  
+@utility font-sauce {
+  @apply font-mono tracking-[-0.03em] text-foreground-secondary;
+}
+
 @utility section-soft {
   @apply from-background to-surface/40 dark:bg-background 3xl:fixed:bg-none bg-gradient-to-b;
 }
+
+/* @utility section-soft {
+  @apply font-mono 3xl:fixed:bg-none bg-gradient-to-b;
+} */
 
 @utility theme-container {
   @apply font-sans;
@@ -487,313 +882,6 @@
     opacity: 0;
   }
 
-  /* Fixed corner bracket positioning to prevent pseudo-element conflicts and ensure proper alignment */
-  /* Top-left corner bracket */
-  .hud-corner-tl::before {
-    content: "";
-    position: absolute;
-    top: -1px;
-    left: -1px;
-    width: 10px;
-    height: 10px;
-    border-top: 2px solid currentColor;
-    border-left: 2px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  * {
-    cursor: none !important;
-  }
-
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: url('https://factory.ai/assets/bg-lines.png');
-    background-repeat: repeat;
-    background-size: auto;
-    /* opacity: 0.10; */
-    /* place under page content, above bg */
-  }
-
-  /* Top-right corner bracket */
-  .hud-corner-tr::after {
-    content: "";
-    position: absolute;
-    top: 1px;
-    right: 1px;
-    width: 8px;
-    height: 8px;
-    border-top: 1px solid currentColor;
-    border-right: 1px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  /* Bottom-left corner bracket - using a different approach to avoid pseudo-element conflict */
-  .hud-corner-bl {
-    --corner-bl-size: 10px;
-  }
-  
-  p{
-    font-size: 0.7rem;
-  }
-
-  .hud-corner-bl::before {
-    content: "";
-    position: absolute;
-    bottom: 1px;
-    left: 1px;
-    width: var(--corner-bl-size);
-    height: var(--corner-bl-size);
-    border-left: 1px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  /* Bottom-right corner bracket - using a different approach to avoid pseudo-element conflict */
-  .hud-corner-br {
-    --corner-br-size: 8px;
-  }
-
-  .hud-corner-br::after {
-    content: "";
-    position: absolute;
-    bottom: 1px;
-    right: 1px;
-    width: var(--corner-br-size);
-    height: var(--corner-br-size);
-    border-right: 1px solid currentColor;
-    background-color: var(--hud-corner-bg, inherit);
-    z-index: 10;
-    pointer-events: none;
-  }
-
-  /* Size variants for corner brackets */
-  .hud-corner-sm {
-    --corner-bl-size: 4px;
-    --corner-br-size: 4px;
-  }
-
-  .hud-corner-sm.hud-corner-tl::before,
-  .hud-corner-sm.hud-corner-tr::after {
-    width: 4px;
-    height: 4px;
-  }
-
-  .hud-corner-lg {
-    --corner-bl-size: 12px;
-    --corner-br-size: 12px;
-  }
-
-  .hud-corner-lg.hud-corner-tl::before,
-  .hud-corner-lg.hud-corner-tr::after {
-    width: 12px;
-    height: 12px;
-  }
-
-  /* Ensure corners work with buttons and cards */
-  button.hud-corner-tl::before,
-  button.hud-corner-tr::after,
-  button.hud-corner-bl::before,
-  button.hud-corner-br::after {
-    border-width: 0.5px;
-  }
-
-
-  @media screen and (max-width:1920px) { html { font-size: calc(0.625rem + 0.41666666666666674vw); } }
-  @media screen and (max-width:1440px) { html { font-size: calc(0.8126951092611863rem + 0.20811654526534862vw); } }
-  @media screen and (max-width:479px) { html { font-size: calc(0.7494769874476988rem + 0.8368200836820083vw); } }
-  
-body {
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
-
-
-@media only screen and (min-width: 1920px){
-}
-
-
-@media only screen and (max-width: 480px){
-}
-.type-col-left {
-  overflow-y: hidden;
-}
-
-a{
-  color: inherit;
-}
-
-.btn-clipped::before,
-.btn-clipped::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: url("data:image/svg+xml,%3Csvg width='109' height='40' viewBox='0 0 109 40' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cpath d='M96.849 0.498904L108.119 12.185L108.119 39.0664L0.499886 39.0664L0.499889 0.498896L96.849 0.498904Z' stroke='rgba(255, 255, 255, 0.2)'/%3E%3C/g%3E%3C/svg%3E"); /* change the stroke to affect the color of the border*/
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
-
-.btn-clipped::after {
-  background-color: white; /*affects the color of the whipe*/
-  mask-image: url("data:image/svg+xml,%3Csvg width='109' height='40' viewBox='0 0 109 40' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M96.849 0.498904L108.119 12.185L108.119 39.0664L0.499886 39.0664L0.499889 0.498896L96.849 0.498904Z' fill='black' /%3E%3C/svg%3E");
-  mask-size: 100% 100%;
-  z-index: 1;
-  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-  transition: clip-path 0.3s cubic-bezier(0.85, 0, 0.15, 1);
-}
-
-.btn-clipped:hover::after {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.btn-clipped[bg-dark]::after{
-  background-color: black; /*added a data attribute to change color of whipe*/
-}
-
-.btn-clipped[bg-pink]::after{
-  background-color: hsla(87, 100%, 19%, 1);
-}
-
-
-.btn-clipped .btn-text.back{
-  color: black;
-}
-
-.wrapper[dark] .nav-bar, .invert{
-	filter: invert(100%);
-}
-
-.invert{
-  color: white;
-}
-
-
-.btn-clipped.full::before,
-.btn-clipped.full::after
-{
-  background-image: url("data:image/svg+xml,%3Csvg width='109' height='40' viewBox='0 0 109 40' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg %3E%3Cpath d='M96.849 0.498904L108.119 12.185L108.119 39.0664L0.499886 39.0664L0.499889 0.498896L96.849 0.498904Z' stroke='rgba(255, 255, 255, 0.8)'/%3E%3C/g%3E%3C/svg%3E"); /* change the stroke to affect the color of the border*/
-}
-
-
-.full-width.btn-clipped::before,
-.full-width.btn-clipped::after {
-  background-image: url("data:image/svg+xml,%3Csvg width='220' height='48' viewBox='0 0 220 48' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M205.943 0.499999L218.97 14.7327L218.97 47.5L0.499649 47.5L0.499653 0.499981L205.943 0.499999Z' stroke='rgba(255, 255, 255, 0.2)'/%3E%3C/svg%3E");
-}
-
-.full-width.btn-clipped::after {
-  mask-image: url("data:image/svg+xml,%3Csvg width='220' height='48' viewBox='0 0 220 48' preserveAspectRatio='none' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M205.943 0.499999L218.97 14.7327L218.97 47.5L0.499649 47.5L0.499653 0.499981L205.943 0.499999Z' fill='black'/%3E%3C/svg%3E");
-}
-
-.btn-clipped:hover .download-icon{
-filter: invert(100%);
-}
-
-.nav-mask {
-  clip-path: polygon(
-          0 0,
-          100% 0,
-          100% 100%,
-          calc(100% - 9.75rem) 100%,
-          calc(100% - 9.75rem) 57.5%,
-          calc(100% - 9.75rem - 10.5%) 57.5%,
-          calc(100% - 9.75rem - 10.5% - 1.5%) 90%,
-          48.2% 90%,
-          47% 62.5%,
-          42% 62.5%,
-          41% 90%,
-          16% 90%,
-          14% 62.5%,
-          5% 62.5%,
-          5% 100%,
-          0 100%)
-          ;
-
-}
-/* Scanline effect for retro-futuristic images */
-.hud-scanlines {
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.15),
-    rgba(0, 0, 0, 0.15) 1px,
-    transparent 1px,
-    transparent 2px
-  );
-  pointer-events: none;
-}
-
-/* Color tint overlays */
-.hud-tint-red {
-  position: relative;
-}
-
-.hud-tint-red::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(255, 0, 0, 0.2);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.hud-tint-cyan {
-  position: relative;
-}
-
-.hud-tint-cyan::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 255, 255, 0.2);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.hud-tint-green {
-  position: relative;
-}
-
-.hud-tint-green::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 255, 0, 0.2);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.hud-tint-purple {
-  position: relative;
-}
-
-.hud-tint-purple::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(128, 0, 255, 0.2);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-/* Geometric mask shapes using clip-path */
-.clip-hexagon {
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-}
-
-.clip-octagon {
-  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
-}
-
 @layer keyframes {
   @keyframes hud-svg-loader-view {
     0%,
@@ -838,3 +926,4 @@ filter: invert(100%);
     animation-fill-mode: both;
   }
 }
+

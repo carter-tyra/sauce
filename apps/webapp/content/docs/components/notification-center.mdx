@@ -1,0 +1,118 @@
+---
+title: Notification Center
+description: A comprehensive notification management center with filtering, pinning, and categorization.
+component: true
+---
+
+<ComponentPreview name="notification-center-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/notification-center
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-notification-center" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudNotificationCenter, type HudNotificationCenterItem } from "@/components/ui/hud-notification-center"
+```
+
+```tsx
+const notifications: HudNotificationCenterItem[] = [
+  {
+    id: "1",
+    title: "System Update",
+    description: "A new update is available",
+    variant: "info",
+    timestamp: new Date(),
+    unread: true,
+    pinned: true,
+  },
+]
+
+<HudNotificationCenter
+  title="NOTIFICATIONS"
+  notifications={notifications}
+  onItemClick={(notification) => console.log(notification)}
+/>
+```
+
+## Props
+
+### HudNotificationCenter
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | - | Center title |
+| `description` | `string` | - | Center description |
+| `notifications` | `HudNotificationCenterItem[]` | - | Array of notifications |
+| `filters` | `HudNotificationCenterFilter[]` | - | Custom filter definitions |
+| `defaultFilterId` | `string` | `"all"` | Default active filter |
+| `onFilterChange` | `(filterId: string) => void` | - | Callback when filter changes |
+| `onItemClick` | `(notification: HudNotificationCenterItem) => void` | - | Callback when notification is clicked |
+| `onDismiss` | `(notificationId: string) => void` | - | Callback when notification is dismissed |
+| `headerActions` | `ReactNode` | - | Actions to display in header |
+| `emptyState` | `ReactNode` | - | Content when no notifications |
+| `maxHeight` | `number \| string` | - | Maximum height of the center |
+| `renderTimestamp` | `(notification: HudNotificationCenterItem) => ReactNode` | - | Custom timestamp renderer |
+| `stickyFilters` | `boolean` | `false` | Keep filters sticky on scroll |
+
+### HudNotificationCenterItem
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique notification identifier |
+| `title` | `string` | Notification title |
+| `description` | `string` | Notification description |
+| `variant` | `"default" \| "info" \| "success" \| "warning" \| "error"` | Visual variant |
+| `timestamp` | `string \| Date` | Notification timestamp |
+| `unread` | `boolean` | Whether notification is unread |
+| `pinned` | `boolean` | Whether notification is pinned |
+| `icon` | `ReactNode` | Custom icon |
+| `tags` | `HudNotificationCenterTag[]` | Notification tags |
+| `metadata` | `ReactNode` | Additional metadata |
+| `actions` | `ReactNode` | Action buttons |
+| `data` | `Record<string, unknown>` | Additional data |
+
+### HudNotificationCenterFilter
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique filter identifier |
+| `label` | `string` | Filter label |
+| `description` | `string` | Filter description |
+| `predicate` | `(notification: HudNotificationCenterItem) => boolean` | Filter predicate function |
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ticket-outline",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ticket"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ticket-outline.tsx",
+      "content": "import { FileText } from \"lucide-react\"\n\nimport { HudTicket } from \"@/registry/sauce/ui/hud-ticket\"\n\nexport default function TicketOutlineDemo() {\n  return (\n    <HudTicket\n      variant=\"outline\"\n      title=\"DOCUMENT PACK\"\n      price=\"US $12.50\"\n      subtitle=\"PDF FORMAT\"\n      icon={<FileText className=\"h-5 w-5\" />}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

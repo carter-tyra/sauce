@@ -90,7 +90,7 @@ export default function DataComponentsPage() {
   const [time, setTime] = useState("14:30")
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8 pt-[100px]">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header */}
         <HudContainer variant="panel" className="p-6">

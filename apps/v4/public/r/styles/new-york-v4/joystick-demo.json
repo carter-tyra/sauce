@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "joystick-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-joystick"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/joystick-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudJoystick } from \"@/registry/sauce/ui/hud-joystick\"\n\nexport default function JoystickDemo() {\n  return (\n    <div className=\"flex gap-8\">\n      <HudJoystick\n        size={180}\n        label=\"Left Stick\"\n        onDirectionChange={(x, y) => console.log(\"Left:\", x, y)}\n      />\n      <HudJoystick\n        size={180}\n        label=\"Right Stick\"\n        onDirectionChange={(x, y) => console.log(\"Right:\", x, y)}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+
 import { cn } from "@/lib/utils"
 
 const skeletonVariants = cva("animate-pulse bg-white/10 font-mono", {
@@ -24,7 +25,9 @@ const skeletonVariants = cva("animate-pulse bg-white/10 font-mono", {
   },
 })
 
-export interface HudSkeletonProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof skeletonVariants> {
+export interface HudSkeletonProps
+  extends React.HTMLAttributes<HTMLDivElement>,
+    VariantProps<typeof skeletonVariants> {
   width?: string | number
   height?: string | number
 }
@@ -43,32 +46,56 @@ const HudSkeleton = React.forwardRef<HTMLDivElement, HudSkeletonProps>(
         {...props}
       />
     )
-  },
+  }
 )
 HudSkeleton.displayName = "HudSkeleton"
 
 // Preset skeleton components
-const HudSkeletonText = React.forwardRef<HTMLDivElement, HudSkeletonProps>(({ className, ...props }, ref) => {
-  return <HudSkeleton ref={ref} className={cn("h-4 rounded", className)} {...props} />
-})
+const HudSkeletonText = React.forwardRef<HTMLDivElement, HudSkeletonProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <HudSkeleton
+        ref={ref}
+        className={cn("h-4 rounded", className)}
+        {...props}
+      />
+    )
+  }
+)
 HudSkeletonText.displayName = "HudSkeletonText"
 
-const HudSkeletonCircle = React.forwardRef<HTMLDivElement, HudSkeletonProps>(({ className, ...props }, ref) => {
-  return <HudSkeleton ref={ref} className={cn("rounded-full aspect-square", className)} {...props} />
-})
+const HudSkeletonCircle = React.forwardRef<HTMLDivElement, HudSkeletonProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <HudSkeleton
+        ref={ref}
+        className={cn("aspect-square rounded-full", className)}
+        {...props}
+      />
+    )
+  }
+)
 HudSkeletonCircle.displayName = "HudSkeletonCircle"
 
-const HudSkeletonCard = React.forwardRef<HTMLDivElement, HudSkeletonProps>(({ className, ...props }, ref) => {
-  return (
-    <div ref={ref} className={cn("space-y-3", className)} {...props}>
-      <HudSkeleton variant="shimmer" corners="all" className="h-48 w-full" />
-      <div className="space-y-2">
-        <HudSkeletonText variant="shimmer" className="w-3/4" />
-        <HudSkeletonText variant="shimmer" className="w-1/2" />
+const HudSkeletonCard = React.forwardRef<HTMLDivElement, HudSkeletonProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div ref={ref} className={cn("space-y-3", className)} {...props}>
+        <HudSkeleton variant="shimmer" corners="all" className="h-48 w-full" />
+        <div className="space-y-2">
+          <HudSkeletonText variant="shimmer" className="w-3/4" />
+          <HudSkeletonText variant="shimmer" className="w-1/2" />
+        </div>
       </div>
-    </div>
-  )
-})
+    )
+  }
+)
 HudSkeletonCard.displayName = "HudSkeletonCard"
 
-export { HudSkeleton, HudSkeletonText, HudSkeletonCircle, HudSkeletonCard, skeletonVariants }
+export {
+  HudSkeleton,
+  HudSkeletonText,
+  HudSkeletonCircle,
+  HudSkeletonCard,
+  skeletonVariants,
+}

@@ -1,9 +1,9 @@
 import {
   HudTable,
   HudTableBody,
-  TableCaption,
+  HudTableCaption,
   HudTableCell,
-  TableFooter,
+  HudTableFooter,
   HudTableHead,
   HudTableHeader,
   HudTableRow,
@@ -14,7 +14,7 @@ const invoices = [
     invoice: "INV001",
     paymentStatus: "Paid",
     totalAmount: "$250.00",
-    paymentMethod: "Credit HudCard",
+    paymentMethod: "Credit Card",
   },
   {
     invoice: "INV002",
@@ -32,7 +32,7 @@ const invoices = [
     invoice: "INV004",
     paymentStatus: "Paid",
     totalAmount: "$450.00",
-    paymentMethod: "Credit HudCard",
+    paymentMethod: "Credit Card",
   },
   {
     invoice: "INV005",
@@ -50,38 +50,63 @@ const invoices = [
     invoice: "INV007",
     paymentStatus: "Unpaid",
     totalAmount: "$300.00",
-    paymentMethod: "Credit HudCard",
+    paymentMethod: "Credit Card",
   },
 ]
 
 export default function TableDemo() {
   return (
     <HudTable>
-      <TableCaption>A list of your recent invoices.</TableCaption>
+      <HudTableCaption className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+        A list of your recent invoices.
+      </HudTableCaption>
       <HudTableHeader>
         <HudTableRow>
-          <HudTableHead className="w-[100px]">Invoice</HudTableHead>
-          <HudTableHead>Status</HudTableHead>
-          <HudTableHead>Method</HudTableHead>
-          <HudTableHead className="text-right">Amount</HudTableHead>
+          <HudTableHead className="text-primary/90 w-[100px] font-mono text-xs tracking-[-0.03em] uppercase">
+            Invoice
+          </HudTableHead>
+          <HudTableHead className="text-primary/90 font-mono text-xs tracking-[-0.03em] uppercase">
+            Status
+          </HudTableHead>
+          <HudTableHead className="text-primary/90 font-mono text-xs tracking-[-0.03em] uppercase">
+            Method
+          </HudTableHead>
+          <HudTableHead className="text-primary/90 text-right font-mono text-xs tracking-[-0.03em] uppercase">
+            Amount
+          </HudTableHead>
         </HudTableRow>
       </HudTableHeader>
       <HudTableBody>
         {invoices.map((invoice) => (
           <HudTableRow key={invoice.invoice}>
-            <HudTableCell className="font-medium">{invoice.invoice}</HudTableCell>
-            <HudTableCell>{invoice.paymentStatus}</HudTableCell>
-            <HudTableCell>{invoice.paymentMethod}</HudTableCell>
-            <HudTableCell className="text-right">{invoice.totalAmount}</HudTableCell>
+            <HudTableCell className="text-foreground-secondary font-mono text-xs font-medium tracking-[-0.03em] uppercase">
+              {invoice.invoice}
+            </HudTableCell>
+            <HudTableCell className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
+              {invoice.paymentStatus}
+            </HudTableCell>
+            <HudTableCell className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              {invoice.paymentMethod}
+            </HudTableCell>
+            <HudTableCell className="text-foreground-secondary text-right font-mono text-xs tracking-[-0.03em] uppercase">
+              {invoice.totalAmount}
+            </HudTableCell>
           </HudTableRow>
         ))}
       </HudTableBody>
-      <TableFooter>
+      <HudTableFooter>
         <HudTableRow>
-          <HudTableCell colSpan={3}>Total</HudTableCell>
-          <HudTableCell className="text-right">$2,500.00</HudTableCell>
+          <HudTableCell
+            colSpan={3}
+            className="text-primary/90 font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Total
+          </HudTableCell>
+          <HudTableCell className="text-primary/90 text-right font-mono text-xs tracking-[-0.03em] uppercase">
+            $2,500.00
+          </HudTableCell>
         </HudTableRow>
-      </TableFooter>
+      </HudTableFooter>
     </HudTable>
   )
 }

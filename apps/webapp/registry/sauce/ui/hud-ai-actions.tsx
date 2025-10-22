@@ -1,27 +1,28 @@
-"use client";
+"use client"
 
-import { HudButton } from "@/registry/sauce/ui/hud-button";
+import type { ComponentProps } from "react"
+
+import { cn } from "@/lib/utils"
+import { HudButton } from "@/registry/sauce/ui/hud-button"
 import {
   HudTooltip,
   HudTooltipContent,
   HudTooltipProvider,
   HudTooltipTrigger,
-} from "@/registry/sauce/ui/hud-tooltip";
-import { cn } from "@/lib/utils";
-import type { ComponentProps } from "react";
+} from "@/registry/sauce/ui/hud-tooltip"
 
-export type ActionsProps = ComponentProps<"div">;
+export type ActionsProps = ComponentProps<"div">
 
 export const Actions = ({ className, children, ...props }: ActionsProps) => (
   <div className={cn("flex items-center gap-1", className)} {...props}>
     {children}
   </div>
-);
+)
 
 export type ActionProps = ComponentProps<typeof HudButton> & {
-  tooltip?: string;
-  label?: string;
-};
+  tooltip?: string
+  label?: string
+}
 
 export const Action = ({
   tooltip,
@@ -35,7 +36,7 @@ export const Action = ({
   const button = (
     <HudButton
       className={cn(
-        "relative size-9 p-1.5 text-muted-foreground hover:text-foreground",
+        "text-muted-foreground hover:text-foreground relative size-9 p-1.5",
         className
       )}
       size={size}
@@ -46,7 +47,7 @@ export const Action = ({
       {children}
       <span className="sr-only">{label || tooltip}</span>
     </HudButton>
-  );
+  )
 
   if (tooltip) {
     return (
@@ -58,8 +59,8 @@ export const Action = ({
           </HudTooltipContent>
         </HudTooltip>
       </HudTooltipProvider>
-    );
+    )
   }
 
-  return button;
-};
+  return button
+}

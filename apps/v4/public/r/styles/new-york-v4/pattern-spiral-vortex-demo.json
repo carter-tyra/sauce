@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-spiral-vortex-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-spiral-vortex-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternSpiralVortexDemo() {\n  return <HudPattern variant=\"spiral-vortex\" size=\"md\" color=\"cyan\" animated />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

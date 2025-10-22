@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-icon",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/button-icon.tsx",
+      "content": "import { ChevronRightIcon } from \"lucide-react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function ButtonIcon() {\n  return (\n    <HudButton\n      variant=\"secondary\"\n      size=\"icon\"\n      className=\"text-foreground-secondary size-8 font-mono text-xs tracking-[-0.03em]\"\n    >\n      <ChevronRightIcon />\n    </HudButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

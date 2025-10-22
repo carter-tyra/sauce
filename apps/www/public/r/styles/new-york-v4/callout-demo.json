@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "callout-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-callout"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/callout-demo.tsx",
+      "content": "import { Info } from \"lucide-react\"\n\nimport { HudCallout } from \"@/registry/sauce/ui/hud-callout\"\n\nexport default function CalloutDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudCallout\n        variant=\"line\"\n        label=\"System Status\"\n        value=\"ONLINE\"\n        position=\"left\"\n      />\n      <HudCallout variant=\"box\" label=\"CPU\" value=\"45%\" sublabel=\"Load\" />\n      <HudCallout\n        variant=\"banner\"\n        label=\"Important\"\n        value=\"Please review the latest updates\"\n        icon={<Info className=\"h-4 w-4\" />}\n      />\n      <HudCallout\n        variant=\"data\"\n        label=\"Temperature\"\n        value=\"72°F\"\n        sublabel=\"Room A\"\n      />\n      <HudCallout variant=\"circular\" label=\"Progress\" value=\"85\" />\n      <HudCallout variant=\"progress\" label=\"Upload\" value=\"65\" progress={65} />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

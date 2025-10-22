@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-file",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-input"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/input-file.tsx",
+      "content": "import { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function InputFile() {\n  return (\n    <div className=\"grid w-full max-w-sm items-center gap-3\">\n      <HudLabel\n        htmlFor=\"picture\"\n        className=\"text-primary/90 font-mono text-xs uppercase\"\n      >\n        Picture\n      </HudLabel>\n      <HudInput\n        id=\"picture\"\n        type=\"file\"\n        className=\"text-foreground-secondary border-border bg-accent border font-mono text-xs\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+---
+title: Infinite Scroll
+description: Infinite scroll container with automatic loading and intersection observer support.
+component: true
+---
+
+<ComponentPreview name="infinite-scroll-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-infinite-scroll"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-infinite-scroll" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudInfiniteScroll } from "@/components/ui/hud-infinite-scroll"
+```
+
+```tsx
+<HudInfiniteScroll
+  loadMore={async () => {
+    // Fetch more data
+  }}
+  hasMore={hasMoreData}
+  threshold={200}
+>
+  {items.map((item) => (
+    <div key={item.id}>{item.content}</div>
+  ))}
+</HudInfiniteScroll>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | - | Content to render |
+| loadMore | `() => Promise<void>` | - | Function to load more data |
+| hasMore | boolean | - | Whether more data is available |
+| loader | ReactNode | - | Custom loading indicator |
+| threshold | number | 200 | Distance from bottom to trigger load |
+| className | string | - | Additional CSS classes |
+

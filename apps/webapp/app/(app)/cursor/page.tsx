@@ -8,6 +8,8 @@ import { HudCard } from "@/registry/sauce/ui/hud-card"
 import { HudSelect } from "@/registry/sauce/ui/hud-select"
 import { HudSwitch } from "@/registry/sauce/ui/hud-switch"
 import { HudCodeBlock } from "@/registry/sauce/ui/hud-code-block"
+import { HudSelectItem } from "@/registry/sauce/ui/hud-select"
+import { HudSelectTrigger } from "@/registry/sauce/ui/hud-select"
 
 export default function CursorPage() {
   const [enabled, setEnabled] = useState(true)
@@ -17,7 +19,7 @@ export default function CursorPage() {
   const [showClickAnimation, setShowClickAnimation] = useState(true)
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8 pt-[100px]">
       {enabled && (
         <HudCursor
           enabled={enabled}
@@ -51,13 +53,12 @@ export default function CursorPage() {
               <HudSelect
                 value={variant}
                 onValueChange={(value) => setVariant(value as any)}
-                options={[
-                  { value: "default", label: "Default" },
-                  { value: "crosshair", label: "Crosshair" },
-                  { value: "target", label: "Target" },
-                  { value: "pointer", label: "Pointer" },
-                ]}
-              />
+              >
+                <HudSelectItem value="default">Default</HudSelectItem>
+                <HudSelectItem value="crosshair">Crosshair</HudSelectItem>
+                <HudSelectItem value="target">Target</HudSelectItem>
+                <HudSelectItem value="pointer">Pointer</HudSelectItem>
+              </HudSelect>
             </div>
 
             <div className="space-y-2">
@@ -65,12 +66,11 @@ export default function CursorPage() {
               <HudSelect
                 value={size}
                 onValueChange={(value) => setSize(value as any)}
-                options={[
-                  { value: "sm", label: "Small" },
-                  { value: "md", label: "Medium" },
-                  { value: "lg", label: "Large" },
-                ]}
-              />
+              >
+                <HudSelectItem value="sm">Small</HudSelectItem>
+                <HudSelectItem value="md">Medium</HudSelectItem>
+                <HudSelectItem value="lg">Large</HudSelectItem>
+              </HudSelect>
             </div>
 
             <div className="space-y-2">

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-area-icons",
+  "type": "registry:block",
+  "registryDependencies": [
+    "hud-card",
+    "hud-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/charts/chart-area-icons.tsx",
+      "content": "\"use client\"\n\nimport { TrendingDown, TrendingUp } from \"lucide-react\"\nimport { Area, AreaChart, CartesianGrid, XAxis } from \"recharts\"\n\nimport {\n  HudCard,\n  HudCardContent,\n  HudCardDescription,\n  HudCardFooter,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudChartConfig,\n  HudChartContainer,\n  HudChartLegend,\n  HudChartLegendContent,\n  HudChartTooltip,\n  HudChartTooltipContent,\n} from \"@/registry/sauce/ui/hud-chart\"\n\nexport const description = \"An area chart with icons\"\n\nconst chartData = [\n  { month: \"January\", desktop: 186, mobile: 80 },\n  { month: \"February\", desktop: 305, mobile: 200 },\n  { month: \"March\", desktop: 237, mobile: 120 },\n  { month: \"April\", desktop: 73, mobile: 190 },\n  { month: \"May\", desktop: 209, mobile: 130 },\n  { month: \"June\", desktop: 214, mobile: 140 },\n]\n\nconst chartConfig = {\n  desktop: {\n    label: \"Desktop\",\n    color: \"var(--chart-1)\",\n    icon: TrendingDown,\n  },\n  mobile: {\n    label: \"Mobile\",\n    color: \"var(--chart-2)\",\n    icon: TrendingUp,\n  },\n} satisfies HudChartConfig\n\nexport function HudChartAreaIcons() {\n  return (\n    <HudCard>\n      <HudCardHeader>\n        <HudCardTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          Area Chart - Icons\n        </HudCardTitle>\n        <HudCardDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase\">\n          Showing total visitors for the last 6 months\n        </HudCardDescription>\n      </HudCardHeader>\n      <HudCardContent>\n        <HudChartContainer config={chartConfig}>\n          <AreaChart\n            accessibilityLayer\n            data={chartData}\n            margin={{\n              left: 12,\n              right: 12,\n            }}\n          >\n            <CartesianGrid vertical={false} />\n            <XAxis\n              dataKey=\"month\"\n              tickLine={false}\n              axisLine={false}\n              tickMargin={8}\n              tickFormatter={(value) => value.slice(0, 3)}\n            />\n            <HudChartTooltip\n              cursor={false}\n              content={<HudChartTooltipContent indicator=\"line\" />}\n            />\n            <Area\n              dataKey=\"mobile\"\n              type=\"natural\"\n              fill=\"var(--color-mobile)\"\n              fillOpacity={0.4}\n              stroke=\"var(--color-mobile)\"\n              stackId=\"a\"\n            />\n            <Area\n              dataKey=\"desktop\"\n              type=\"natural\"\n              fill=\"var(--color-desktop)\"\n              fillOpacity={0.4}\n              stroke=\"var(--color-desktop)\"\n              stackId=\"a\"\n            />\n            <HudChartLegend content={<HudChartLegendContent />} />\n          </AreaChart>\n        </HudChartContainer>\n      </HudCardContent>\n      <HudCardFooter>\n        <div className=\"flex w-full items-start gap-2 text-sm\">\n          <div className=\"grid gap-2\">\n            <div className=\"flex items-center gap-2 leading-none font-medium\">\n              Trending up by 5.2% this month <TrendingUp className=\"h-4 w-4\" />\n            </div>\n            <div className=\"text-muted-foreground flex items-center gap-2 leading-none\">\n              January - June 2024\n            </div>\n          </div>\n        </div>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:block"
+    }
+  ],
+  "categories": [
+    "charts",
+    "charts-area"
+  ]
+}

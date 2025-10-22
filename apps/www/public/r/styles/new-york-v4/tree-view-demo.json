@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree-view-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-tree-view"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/tree-view-demo.tsx",
+      "content": "\"use client\"\n\nimport { FileCode, FileJson, FileText, Folder } from \"lucide-react\"\n\nimport {\n  HudTreeView,\n  type HudTreeNode,\n} from \"@/registry/sauce/ui/hud-tree-view\"\n\nexport default function TreeViewDemo() {\n  const data: HudTreeNode[] = [\n    {\n      id: \"1\",\n      label: \"src\",\n      icon: <Folder className=\"h-4 w-4 text-cyan-400\" />,\n      children: [\n        {\n          id: \"1-1\",\n          label: \"components\",\n          icon: <Folder className=\"h-4 w-4 text-cyan-400\" />,\n          children: [\n            {\n              id: \"1-1-1\",\n              label: \"Button.tsx\",\n              icon: <FileCode className=\"h-4 w-4 text-blue-400\" />,\n            },\n            {\n              id: \"1-1-2\",\n              label: \"Input.tsx\",\n              icon: <FileCode className=\"h-4 w-4 text-blue-400\" />,\n            },\n            {\n              id: \"1-1-3\",\n              label: \"Card.tsx\",\n              icon: <FileCode className=\"h-4 w-4 text-blue-400\" />,\n            },\n          ],\n        },\n        {\n          id: \"1-2\",\n          label: \"utils\",\n          icon: <Folder className=\"h-4 w-4 text-cyan-400\" />,\n          children: [\n            {\n              id: \"1-2-1\",\n              label: \"helpers.ts\",\n              icon: <FileCode className=\"h-4 w-4 text-emerald-400\" />,\n            },\n            {\n              id: \"1-2-2\",\n              label: \"constants.ts\",\n              icon: <FileCode className=\"h-4 w-4 text-emerald-400\" />,\n            },\n          ],\n        },\n        {\n          id: \"1-3\",\n          label: \"index.ts\",\n          icon: <FileCode className=\"h-4 w-4 text-emerald-400\" />,\n        },\n      ],\n    },\n    {\n      id: \"2\",\n      label: \"public\",\n      icon: <Folder className=\"h-4 w-4 text-cyan-400\" />,\n      children: [\n        {\n          id: \"2-1\",\n          label: \"images\",\n          icon: <Folder className=\"h-4 w-4 text-cyan-400\" />,\n          children: [\n            {\n              id: \"2-1-1\",\n              label: \"logo.svg\",\n              icon: <FileText className=\"h-4 w-4 text-purple-400\" />,\n            },\n          ],\n        },\n      ],\n    },\n    {\n      id: \"3\",\n      label: \"package.json\",\n      icon: <FileJson className=\"h-4 w-4 text-yellow-400\" />,\n    },\n    {\n      id: \"4\",\n      label: \"README.md\",\n      icon: <FileText className=\"h-4 w-4 text-amber-400\" />,\n    },\n  ]\n\n  return (\n    <HudTreeView\n      data={data}\n      defaultExpanded={[\"1\", \"1-1\"]}\n      onNodeClick={(node) => {\n        console.log(\"Clicked:\", node.label)\n      }}\n      className=\"h-[400px] w-full max-w-md\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

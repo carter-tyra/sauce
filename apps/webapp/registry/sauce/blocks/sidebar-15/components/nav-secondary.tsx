@@ -22,18 +22,33 @@ export function NavSecondary({
   }[]
 } & React.ComponentPropsWithoutRef<typeof HudSidebarGroup>) {
   return (
-    <HudSidebarGroup {...props}>
+    <HudSidebarGroup
+      {...props}
+      className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+    >
       <HudSidebarGroupContent>
         <HudSidebarMenu>
           {items.map((item) => (
-            <HudSidebarMenuItem key={item.title}>
-              <HudSidebarMenuButton asChild>
+            <HudSidebarMenuItem
+              key={item.title}
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+            >
+              <HudSidebarMenuButton
+                asChild
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
                 <a href={item.url}>
-                  <item.icon />
-                  <span>{item.title}</span>
+                  <item.icon className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    {item.title}
+                  </span>
                 </a>
               </HudSidebarMenuButton>
-              {item.badge && <HudSidebarMenuBadge>{item.badge}</HudSidebarMenuBadge>}
+              {item.badge && (
+                <HudSidebarMenuBadge className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {item.badge}
+                </HudSidebarMenuBadge>
+              )}
             </HudSidebarMenuItem>
           ))}
         </HudSidebarMenu>

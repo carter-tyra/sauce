@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-status-bar",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-status-bar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface StatusItem {\n  label: string\n  value: string | number\n  status?: \"normal\" | \"warning\" | \"critical\" | \"success\"\n  icon?: React.ReactNode\n}\n\ninterface HudStatusBarProps extends React.HTMLAttributes<HTMLDivElement> {\n  items: StatusItem[]\n  position?: \"top\" | \"bottom\"\n}\n\nconst HudStatusBar = React.forwardRef<HTMLDivElement, HudStatusBarProps>(\n  ({ className, items, position = \"bottom\", ...props }, ref) => {\n    const getStatusColor = (status?: StatusItem[\"status\"]) => {\n      switch (status) {\n        case \"warning\":\n          return \"text-warning\"\n        case \"critical\":\n          return \"text-destructive animate-pulse\"\n        case \"success\":\n          return \"text-success\"\n        default:\n          return \"text-foreground\"\n      }\n    }\n\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"border-border bg-background/95 flex items-center justify-between gap-4 border-y px-4 py-2 font-mono text-xs backdrop-blur-sm\",\n          position === \"top\" && \"border-t-0\",\n          position === \"bottom\" && \"border-b-0\",\n          className\n        )}\n        {...props}\n      >\n        {items.map((item, i) => (\n          <div key={i} className=\"flex items-center gap-2\">\n            {item.icon && (\n              <div className=\"text-muted-foreground\">{item.icon}</div>\n            )}\n            <span className=\"text-muted-foreground tracking-wider uppercase\">\n              {item.label}:\n            </span>\n            <span className={cn(\"font-semibold\", getStatusColor(item.status))}>\n              {item.value}\n            </span>\n          </div>\n        ))}\n      </div>\n    )\n  }\n)\nHudStatusBar.displayName = \"HudStatusBar\"\n\nexport { HudStatusBar, type StatusItem }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -34,30 +34,53 @@ export function NavMain({
 }) {
   return (
     <HudSidebarGroup>
-      <HudSidebarGroupLabel>Platform</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+        Platform
+      </HudSidebarGroupLabel>
       <HudSidebarMenu>
         {items.map((item) => (
           <HudCollapsible
             key={item.title}
             asChild
             defaultOpen={item.isActive}
-            className="group/collapsible"
+            className="group/collapsible text-foreground-secondary font-mono text-xs"
           >
-            <HudSidebarMenuItem>
-              <HudCollapsibleTrigger asChild>
-                <HudSidebarMenuButton tooltip={item.title}>
-                  {item.icon && <item.icon />}
-                  <span>{item.title}</span>
+            <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              <HudCollapsibleTrigger
+                asChild
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <HudSidebarMenuButton
+                  tooltip={item.title}
+                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                >
+                  {item.icon && (
+                    <item.icon className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  )}
+                  <span className="text-primary/90 font-mono text-xs tracking-[-0.03em]">
+                    {item.title}
+                  </span>
                   <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
                 </HudSidebarMenuButton>
               </HudCollapsibleTrigger>
-              <HudCollapsibleContent>
-                <HudSidebarMenuSub>
+              <HudCollapsibleContent className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <HudSidebarMenuSub className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                   {item.items?.map((subItem) => (
-                    <HudSidebarMenuSubItem key={subItem.title}>
-                      <HudSidebarMenuSubButton asChild>
-                        <a href={subItem.url}>
-                          <span>{subItem.title}</span>
+                    <HudSidebarMenuSubItem
+                      key={subItem.title}
+                      className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                    >
+                      <HudSidebarMenuSubButton
+                        asChild
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
+                        <a
+                          href={subItem.url}
+                          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                        >
+                          <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                            {subItem.title}
+                          </span>
                         </a>
                       </HudSidebarMenuSubButton>
                     </HudSidebarMenuSubItem>

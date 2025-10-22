@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-menu-badge",
+  "type": "registry:internal",
+  "files": [
+    {
+      "path": "registry/sauce/internal/sidebar-menu-badge.tsx",
+      "content": "\"use client\"\n\nimport {\n  FrameIcon,\n  LifeBuoyIcon,\n  MapIcon,\n  PieChartIcon,\n  SendIcon,\n} from \"lucide-react\"\n\nimport {\n  HudSidebar,\n  HudSidebarContent,\n  HudSidebarGroup,\n  HudSidebarGroupContent,\n  HudSidebarGroupLabel,\n  HudSidebarMenu,\n  HudSidebarMenuBadge,\n  HudSidebarMenuButton,\n  HudSidebarMenuItem,\n  HudSidebarProvider,\n} from \"@/registry/sauce/ui/hud-sidebar-two\"\n\nconst projects = [\n  {\n    name: \"Design\",\n    url: \"#\",\n    icon: FrameIcon,\n    badge: \"24\",\n  },\n  {\n    name: \"Sales & Marketing\",\n    url: \"#\",\n    icon: PieChartIcon,\n    badge: \"12\",\n  },\n  {\n    name: \"Travel\",\n    url: \"#\",\n    icon: MapIcon,\n    badge: \"3\",\n  },\n  {\n    name: \"Support\",\n    url: \"#\",\n    icon: LifeBuoyIcon,\n    badge: \"21\",\n  },\n  {\n    name: \"Feedback\",\n    url: \"#\",\n    icon: SendIcon,\n    badge: \"8\",\n  },\n]\n\nexport default function AppSidebar() {\n  return (\n    <HudSidebarProvider>\n      <HudSidebar>\n        <HudSidebarContent>\n          <HudSidebarGroup>\n            <HudSidebarGroupLabel>Projects</HudSidebarGroupLabel>\n            <HudSidebarGroupContent>\n              <HudSidebarMenu>\n                {projects.map((project) => (\n                  <HudSidebarMenuItem key={project.name}>\n                    <HudSidebarMenuButton\n                      asChild\n                      className=\"group-has-[[data-state=open]]/menu-item:bg-sidebar-accent\"\n                    >\n                      <a href={project.url}>\n                        <project.icon />\n                        <span>{project.name}</span>\n                      </a>\n                    </HudSidebarMenuButton>\n                    <HudSidebarMenuBadge>{project.badge}</HudSidebarMenuBadge>\n                  </HudSidebarMenuItem>\n                ))}\n              </HudSidebarMenu>\n            </HudSidebarGroupContent>\n          </HudSidebarGroup>\n        </HudSidebarContent>\n      </HudSidebar>\n    </HudSidebarProvider>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ]
+}

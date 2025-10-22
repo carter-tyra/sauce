@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-spiral-tunnel-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-spiral-tunnel-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternSpiralTunnelDemo() {\n  return <HudPattern variant=\"spiral-tunnel\" size=\"md\" color=\"cyan\" glow />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ export function ColorPalette({ colorPalette }: { colorPalette: ColorPalette }) {
   return (
     <div id={colorPalette.name} className="scroll-mt-20 ">
       <div className="flex items-center px-4">
-        <div className="flex-1 pl-1 text-sm font-medium">
+        <div className="flex-1 pl-1 text-foreground-secondary font-mono tracking-[-0.03em] text-[12px]">
           <h2 className="uppercase tracking-[-0.03em] text-xs font-mono">{colorPalette.name}</h2>
         </div>
         <ColorFormatSelector

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-announcement-banner",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-announcement-banner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { X } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { HudButton } from \"./hud-button\"\n\nexport interface HudAnnouncementBannerProps {\n  message: React.ReactNode\n  action?: React.ReactNode\n  dismissible?: boolean\n  onDismiss?: () => void\n  variant?: \"default\" | \"info\" | \"success\" | \"warning\" | \"error\"\n  position?: \"top\" | \"bottom\"\n  className?: string\n}\n\nexport function HudAnnouncementBanner({\n  message,\n  action,\n  dismissible = true,\n  onDismiss,\n  variant = \"default\",\n  position = \"top\",\n  className,\n}: HudAnnouncementBannerProps) {\n  const [isDismissed, setIsDismissed] = React.useState(false)\n\n  const handleDismiss = () => {\n    setIsDismissed(true)\n    onDismiss?.()\n  }\n\n  if (isDismissed) return null\n\n  const variantStyles = {\n    default: \"border-foreground/20 bg-background\",\n    info: \"border-blue-500/30 bg-blue-500/10\",\n    success: \"border-green-500/30 bg-green-500/10\",\n    warning: \"border-yellow-500/30 bg-yellow-500/10\",\n    error: \"border-red-500/30 bg-red-500/10\",\n  }\n\n  return (\n    <div\n      className={cn(\n        \"fixed right-0 left-0 z-50 border-b backdrop-blur-sm\",\n        position === \"top\" ? \"top-0\" : \"bottom-0\",\n        variantStyles[variant],\n        className\n      )}\n    >\n      <div className=\"container mx-auto flex items-center justify-between gap-4 px-4 py-3\">\n        <div className=\"flex flex-1 items-center gap-3\">\n          <div className=\"text-foreground text-sm\">{message}</div>\n        </div>\n\n        <div className=\"flex items-center gap-2\">\n          {action}\n          {dismissible && (\n            <HudButton\n              variant=\"ghost\"\n              size=\"icon\"\n              onClick={handleDismiss}\n              className=\"h-6 w-6\"\n            >\n              <X className=\"h-3 w-3\" />\n            </HudButton>\n          )}\n        </div>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

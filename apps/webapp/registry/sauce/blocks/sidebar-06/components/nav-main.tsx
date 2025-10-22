@@ -39,19 +39,25 @@ export function NavMain({
           <HudDropdownMenu key={item.title}>
             <HudSidebarMenuItem>
               <HudDropdownMenuTrigger asChild>
-                <HudSidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
-                  {item.title} <MoreHorizontal className="ml-auto" />
+                <HudSidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {item.title}{" "}
+                  <MoreHorizontal className="text-foreground-secondary ml-auto size-4" />
                 </HudSidebarMenuButton>
               </HudDropdownMenuTrigger>
               {item.items?.length ? (
                 <HudDropdownMenuContent
                   side={isMobile ? "bottom" : "right"}
                   align={isMobile ? "end" : "start"}
-                  className="min-w-56 "
+                  className="text-foreground-secondary min-w-56 font-mono text-xs tracking-[-0.03em]"
                 >
                   {item.items.map((item) => (
                     <HudDropdownMenuItem asChild key={item.title}>
-                      <a href={item.url}>{item.title}</a>
+                      <a
+                        href={item.url}
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
+                        {item.title}
+                      </a>
                     </HudDropdownMenuItem>
                   ))}
                 </HudDropdownMenuContent>

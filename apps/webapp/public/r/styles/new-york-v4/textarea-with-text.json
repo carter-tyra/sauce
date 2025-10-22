@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-with-text",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-textarea",
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/textarea-with-text.tsx",
+      "content": "import { HudLabel } from \"@/registry/sauce/ui/hud-label\"\nimport { HudTextarea } from \"@/registry/sauce/ui/hud-textarea\"\n\nexport default function TextareaWithText() {\n  return (\n    <div className=\"grid w-full gap-3\">\n      <HudLabel\n        htmlFor=\"message-2\"\n        className=\"text-primary/90 font-mono text-xs uppercase\"\n      >\n        Your Message\n      </HudLabel>\n      <HudTextarea\n        placeholder=\"Type your message here.\"\n        id=\"message-2\"\n        className=\"text-foreground-secondary placeholder:text-foreground-secondary border-border border font-mono text-xs placeholder:text-xs\"\n      />\n      <p className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n        Your message will be copied to the support team.\n      </p>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

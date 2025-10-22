@@ -1,0 +1,66 @@
+---
+title: HUD Donut Chart
+description: A donut chart component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="donut-chart-demo"
+  description="A donut chart showing data distribution"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-donut-chart
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install recharts
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-donut-chart" title="components/ui/hud-donut-chart.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudDonutChart } from "@/components/ui/hud-donut-chart"
+```
+
+```tsx showLineNumbers
+const data = [
+  { name: "Group A", value: 400 },
+  { name: "Group B", value: 300 },
+  { name: "Group C", value: 300 },
+  { name: "Group D", value: 200 },
+]
+
+<HudDonutChart data={data} />
+```
+

@@ -440,13 +440,13 @@ export default function RegistryPage() {
                 .map((component) => (
                   <HudCard key={component.name}>
                     <HudCardHeader>
-                      <HudCardTitle>{component.name}</HudCardTitle>
-                      <HudCardDescription>{component.description}</HudCardDescription>
+                      <HudCardTitle className="text-foreground-secondary font-mono tracking-[-0.03em] text-sm">{component.name}</HudCardTitle>
+                      <HudCardDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">{component.description}</HudCardDescription>
                     </HudCardHeader>
                     <HudCardContent>
                       <div className="flex flex-wrap gap-2">
                         {component.features.map((feature) => (
-                          <HudBadge key={feature} variant="outline">
+                          <HudBadge key={feature} variant="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                             {feature}
                           </HudBadge>
                         ))}
@@ -461,43 +461,43 @@ export default function RegistryPage() {
         {/* Design Principles */}
         <HudCard>
           <HudCardHeader>
-            <HudCardTitle>Design Principles</HudCardTitle>
+            <HudCardTitle className="text-foreground-secondary font-mono tracking-[-0.03em] text-sm">Design Principles</HudCardTitle>
           </HudCardHeader>
-          <HudCardContent className="space-y-4 font-sans text-sm">
+          <HudCardContent className="space-y-4 font-mono text-xs">
             <div>
-              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground mb-2">
+              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground-secondary mb-2">
                 Monochromatic Palette
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 Strict black, white, and grayscale color scheme for a cohesive HUD aesthetic. Status colors use
                 grayscale variations.
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground mb-2">
+              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground-secondary mb-2">
                 Technical Typography
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 Monospace fonts for data and labels, uppercase text for emphasis, and wide letter spacing for
                 readability.
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground mb-2">
+              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground-secondary mb-2">
                 Geometric Elements
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 Corner brackets, grid patterns, wireframes, and geometric shapes create the futuristic HUD appearance.
               </p>
             </div>
 
             <div>
-              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground mb-2">
+              <h3 className="font-mono font-semibold uppercase tracking-wider text-foreground-secondary mb-2">
                 Headless & Composable
               </h3>
-              <p className="text-muted-foreground">
+              <p className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                 Built on Radix UI primitives for accessibility and flexibility. Components are highly customizable and
                 composable.
               </p>
@@ -506,7 +506,7 @@ export default function RegistryPage() {
         </HudCard>
 
         {/* Footer */}
-        <footer className="border-t border-border pt-8 text-center text-sm text-muted-foreground font-mono">
+        <footer className="border-t border-border pt-8 text-center text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
           <p>SAUCEUI v1.0.0 // MONOCHROMATIC HUD COMPONENT REGISTRY</p>
           <p className="mt-2">COMPATIBLE WITH REACT 19 // TAILWIND v4 // NEXT.JS 15</p>
         </footer>

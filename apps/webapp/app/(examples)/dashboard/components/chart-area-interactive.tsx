@@ -167,7 +167,7 @@ export function ChartAreaInteractive() {
   return (
     <HudCard className="@container/card">
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-foreground-secondary">Total Visitors</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">Total Visitors</HudCardTitle>
         <HudCardDescription className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary">
           <span className="hidden @[540px]/card:block">
             Total for the last 3 months

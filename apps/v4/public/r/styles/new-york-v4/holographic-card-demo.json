@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "holographic-card-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-holographic-card"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/holographic-card-demo.tsx",
+      "content": "import { HudHolographicCard } from \"@/registry/sauce/ui/hud-holographic-card\"\n\nexport default function HolographicCardDemo() {\n  return (\n    <div className=\"flex gap-4\">\n      <HudHolographicCard layers={3} intensity={10} className=\"p-8\">\n        <h3 className=\"font-mono text-lg font-bold\">Holographic Card</h3>\n        <p className=\"mt-2 font-mono text-sm\">\n          Move your mouse over the card to see the effect\n        </p>\n      </HudHolographicCard>\n      <HudHolographicCard layers={5} intensity={15} className=\"p-8\">\n        <h3 className=\"font-mono text-lg font-bold\">Enhanced Effect</h3>\n        <p className=\"mt-2 font-mono text-sm\">\n          More layers for a stronger effect\n        </p>\n      </HudHolographicCard>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

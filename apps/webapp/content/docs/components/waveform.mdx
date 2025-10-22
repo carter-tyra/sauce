@@ -1,0 +1,89 @@
+---
+title: Waveform
+description: Animated audio waveform visualizer with customizable bars for HUD audio interfaces.
+component: true
+---
+
+<ComponentPreview name="waveform-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-waveform"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-waveform" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudWaveform } from "@/components/ui/hud-waveform"
+```
+
+```tsx
+<HudWaveform bars={32} height={100} animated />
+```
+
+## Examples
+
+### Basic Waveform
+
+```tsx
+<HudWaveform bars={32} height={100} animated />
+```
+
+### High Resolution
+
+```tsx
+<HudWaveform bars={64} height={150} animated />
+```
+
+### Static Display
+
+```tsx
+<HudWaveform bars={32} height={100} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| bars | number | 32 | Number of frequency bars |
+| height | number | 100 | Waveform height in pixels |
+| animated | boolean | false | Enable animations |
+| color | string | "cyan" | Bar color |
+| gap | number | 2 | Gap between bars |
+| className | string | - | Additional CSS classes |
+
+## Use Cases
+
+- Audio players and visualizers
+- Music production interfaces
+- Real-time audio monitoring
+- Sound level indicators
+- Decorative audio elements
+

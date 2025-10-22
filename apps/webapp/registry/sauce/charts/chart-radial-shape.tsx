@@ -17,7 +17,10 @@ import {
   HudCardHeader,
   HudCardTitle,
 } from "@/registry/sauce/ui/hud-card"
-import { HudChartConfig, HudChartContainer } from "@/registry/sauce/ui/hud-chart"
+import {
+  HudChartConfig,
+  HudChartContainer,
+} from "@/registry/sauce/ui/hud-chart"
 
 export const description = "A radial chart with a custom shape"
 

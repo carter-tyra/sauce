@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-group-lg",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-toggle-group"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/toggle-group-lg.tsx",
+      "content": "import { Bold, Italic, Underline } from \"lucide-react\"\n\nimport {\n  HudToggleGroup,\n  HudToggleGroupItem,\n} from \"@/registry/sauce/ui/hud-toggle-group\"\n\nexport default function ToggleGroupDemo() {\n  return (\n    <HudToggleGroup type=\"multiple\" size=\"lg\">\n      <HudToggleGroupItem value=\"bold\" aria-label=\"Toggle bold\">\n        <Bold className=\"text-foreground-secondary h-4 w-4\" />\n      </HudToggleGroupItem>\n      <HudToggleGroupItem value=\"italic\" aria-label=\"Toggle italic\">\n        <Italic className=\"text-foreground-secondary h-4 w-4\" />\n      </HudToggleGroupItem>\n      <HudToggleGroupItem\n        value=\"strikethrough\"\n        aria-label=\"Toggle strikethrough\"\n      >\n        <Underline className=\"text-foreground-secondary h-4 w-4\" />\n      </HudToggleGroupItem>\n    </HudToggleGroup>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

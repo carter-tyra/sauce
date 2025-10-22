@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-comparison-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-feature-comparison"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/feature-comparison-demo.tsx",
+      "content": "import { HudFeatureComparison } from \"@/registry/sauce/ui/hud-feature-comparison\"\n\nconst features = [\n  { name: \"API Access\", category: \"Features\" },\n  { name: \"Storage\", category: \"Resources\" },\n  { name: \"Support\", category: \"Support\" },\n  { name: \"Custom Domain\", category: \"Features\" },\n  { name: \"Analytics\", category: \"Features\" },\n]\n\nconst items = [\n  {\n    name: \"Free\",\n    description: \"For individuals\",\n    features: {\n      \"API Access\": \"Limited\",\n      Storage: \"1 GB\",\n      Support: false,\n      \"Custom Domain\": false,\n      Analytics: false,\n    },\n  },\n  {\n    name: \"Pro\",\n    description: \"For professionals\",\n    highlighted: true,\n    features: {\n      \"API Access\": \"Full\",\n      Storage: \"10 GB\",\n      Support: true,\n      \"Custom Domain\": true,\n      Analytics: \"Basic\",\n    },\n  },\n  {\n    name: \"Enterprise\",\n    description: \"For organizations\",\n    features: {\n      \"API Access\": \"Full\",\n      Storage: \"Unlimited\",\n      Support: true,\n      \"Custom Domain\": true,\n      Analytics: \"Advanced\",\n    },\n  },\n]\n\nexport default function FeatureComparisonDemo() {\n  return <HudFeatureComparison features={features} items={items} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

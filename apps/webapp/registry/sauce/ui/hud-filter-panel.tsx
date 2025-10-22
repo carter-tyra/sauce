@@ -3,12 +3,13 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+
 import { HudBadge } from "./hud-badge"
 import { HudButton } from "./hud-button"
-import { HudCheckbox, type HudCheckboxProps } from "./hud-checkbox"
-import { HudSelect, type HudSelectProps } from "./hud-select"
-import { HudSlider, type HudSliderProps } from "./hud-slider"
-import { HudSwitch, type HudSwitchProps } from "./hud-switch"
+import { HudCheckbox } from "./hud-checkbox"
+import { HudSelect } from "./hud-select"
+import { HudSlider } from "./hud-slider"
+import { HudSwitch } from "./hud-switch"
 
 type ControlWidth = "full" | "half" | "auto"
 
@@ -32,26 +33,26 @@ export interface HudFilterCheckboxControl extends BaseControl {
   label: string
   description?: string
   badge?: string
-  props?: Omit<HudCheckboxProps, "label">
+  props?: Omit<React.ComponentProps<typeof HudCheckbox>, "label">
 }
 
 export interface HudFilterSwitchControl extends BaseControl {
   type: "switch"
   label: string
   description?: string
-  props?: Omit<HudSwitchProps, "type">
+  props?: Omit<React.ComponentProps<typeof HudSwitch>, "type">
 }
 
 export interface HudFilterSliderControl extends BaseControl {
   type: "slider"
   label?: string
   subtitle?: string
-  props: HudSliderProps
+  props: React.ComponentProps<typeof HudSlider>
 }
 
 export interface HudFilterSelectControl extends BaseControl {
   type: "select"
-  props: HudSelectProps
+  props: React.ComponentProps<typeof HudSelect>
   helperText?: string
 }
 
@@ -84,7 +85,8 @@ export type HudFilterControl =
   | HudFilterButtonGroupControl
   | HudFilterCustomControl
 
-export interface HudFilterPanelProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HudFilterPanelProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   title?: string
   description?: string
   sections: HudFilterPanelSection[]
@@ -107,27 +109,50 @@ const resolveWidth = (control: HudFilterControl, columns: number) => {
 }
 
 const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
-  ({ className, title, description, sections, headerActions, footer, onReset, ...props }, ref) => {
+  (
+    {
+      className,
+      title,
+      description,
+      sections,
+      headerActions,
+      footer,
+      onReset,
+      ...props
+    },
+    ref
+  ) => {
     return (
       <div
         ref={ref}
         className={cn(
-          "flex h-full flex-col border border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br",
-          className,
+          "border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br flex h-full flex-col border",
+          className
         )}
         {...props}
       >
         {(title || description || headerActions) && (
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-4 py-3 bg-black/60">
+          <div className="border-border flex flex-wrap items-start justify-between gap-3 border-b bg-black/60 px-4 py-3">
             <div className="space-y-1">
-              {title && <h3 className="text-sm font-mono font-semibold uppercase tracking-[0.4em] text-foreground">{title}</h3>}
+              {title && (
+                <h3 className="text-foreground font-mono text-sm font-semibold tracking-[0.4em] uppercase">
+                  {title}
+                </h3>
+              )}
               {description && (
-                <p className="text-xs font-sans uppercase tracking-widest text-muted-foreground">{description}</p>
+                <p className="text-muted-foreground font-sans text-xs tracking-widest uppercase">
+                  {description}
+                </p>
               )}
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest">
+            <div className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase">
               {onReset && (
-                <HudButton variant="outline" size="sm" corners="all" onClick={onReset}>
+                <HudButton
+                  variant="outline"
+                  size="sm"
+                  corners="all"
+                  onClick={onReset}
+                >
                   Reset
                 </HudButton>
               )}
@@ -149,16 +174,18 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
             return (
               <section
                 key={section.id}
-                className="rounded-sm border border-border/60 bg-black/40 p-4 shadow-[inset_0_0_20px_rgba(255,255,255,0.04)]"
+                className="border-border/60 rounded-sm border bg-black/40 p-4 shadow-[inset_0_0_20px_rgba(255,255,255,0.04)]"
               >
                 {(section.title || section.description || section.accent) && (
                   <header className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div className="space-y-1">
                       {section.title && (
-                        <h4 className="text-xs font-mono uppercase tracking-[0.35em] text-muted-foreground">{section.title}</h4>
+                        <h4 className="text-muted-foreground font-mono text-xs tracking-[0.35em] uppercase">
+                          {section.title}
+                        </h4>
                       )}
                       {section.description && (
-                        <p className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground/80">
+                        <p className="text-muted-foreground/80 font-sans text-[11px] tracking-widest uppercase">
                           {section.description}
                         </p>
                       )}
@@ -172,7 +199,7 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                     "grid gap-4",
                     gridColumns,
                     section.layoutGap === "compact" && "gap-3",
-                    columns === 3 && "xl:gap-6",
+                    columns === 3 && "xl:gap-6"
                   )}
                 >
                   {section.controls.map((control) => {
@@ -189,14 +216,17 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                     if (control.type === "checkbox") {
                       return (
                         <div key={control.id} className={cn("space-y-2", span)}>
-                          <HudCheckbox label={control.label} {...control.props} />
+                          <HudCheckbox {...control.props} />
                           {control.description && (
-                            <p className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground/80">
+                            <p className="text-muted-foreground/80 font-sans text-[11px] tracking-widest uppercase">
                               {control.description}
                             </p>
                           )}
                           {control.badge && (
-                            <HudBadge variant="hud" className="border-transparent bg-black/70 px-2 py-0 text-[10px] font-mono">
+                            <HudBadge
+                              variant="hud"
+                              className="border-transparent bg-black/70 px-2 py-0 font-mono text-[10px]"
+                            >
                               {control.badge}
                             </HudBadge>
                           )}
@@ -207,9 +237,9 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                     if (control.type === "switch") {
                       return (
                         <div key={control.id} className={cn("space-y-2", span)}>
-                          <HudSwitch label={control.label} {...control.props} />
+                          <HudSwitch {...control.props} />
                           {control.description && (
-                            <p className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground/80">
+                            <p className="text-muted-foreground/80 font-sans text-[11px] tracking-widest uppercase">
                               {control.description}
                             </p>
                           )}
@@ -220,9 +250,9 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                     if (control.type === "slider") {
                       return (
                         <div key={control.id} className={cn("space-y-2", span)}>
-                          <HudSlider {...control.props} label={control.label ?? control.props.label} />
+                          <HudSlider {...control.props} />
                           {control.subtitle && (
-                            <p className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground/80">
+                            <p className="text-muted-foreground/80 font-sans text-[11px] tracking-widest uppercase">
                               {control.subtitle}
                             </p>
                           )}
@@ -235,7 +265,7 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                         <div key={control.id} className={cn("space-y-2", span)}>
                           <HudSelect {...control.props} />
                           {control.helperText && (
-                            <p className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground/80">
+                            <p className="text-muted-foreground/80 font-sans text-[11px] tracking-widest uppercase">
                               {control.helperText}
                             </p>
                           )}
@@ -249,12 +279,12 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                           {(control.label || control.description) && (
                             <div className="flex flex-col gap-1">
                               {control.label && (
-                                <span className="text-xs font-mono uppercase tracking-[0.35em] text-muted-foreground">
+                                <span className="text-muted-foreground font-mono text-xs tracking-[0.35em] uppercase">
                                   {control.label}
                                 </span>
                               )}
                               {control.description && (
-                                <p className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground/80">
+                                <p className="text-muted-foreground/80 font-sans text-[11px] tracking-widest uppercase">
                                   {control.description}
                                 </p>
                               )}
@@ -264,22 +294,34 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                           <div
                             className={cn(
                               "flex flex-wrap gap-2",
-                              control.segmented && "rounded-sm border border-border/60 bg-black/40 p-1",
+                              control.segmented &&
+                                "border-border/60 rounded-sm border bg-black/40 p-1"
                             )}
                           >
                             {control.options.map((option) => {
-                              const isActive = control.value ? control.value === option.value : option.active ?? false
+                              const isActive = control.value
+                                ? control.value === option.value
+                                : (option.active ?? false)
                               return (
                                 <HudButton
                                   key={option.value}
                                   type="button"
-                                  variant={isActive ? "default" : control.segmented ? "ghost" : "hud"}
+                                  variant={
+                                    isActive
+                                      ? "default"
+                                      : control.segmented
+                                        ? "ghost"
+                                        : "hud"
+                                  }
                                   size="sm"
                                   corners="all"
-                                  onClick={() => control.onSelect?.(option.value)}
+                                  onClick={() =>
+                                    control.onSelect?.(option.value)
+                                  }
                                   className={cn(
                                     "min-w-[3rem] justify-between",
-                                    isActive && "shadow-[0_0_18px_rgba(255,255,255,0.25)]",
+                                    isActive &&
+                                      "shadow-[0_0_18px_rgba(255,255,255,0.25)]"
                                   )}
                                 >
                                   <span className="flex items-center gap-2">
@@ -287,7 +329,7 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
                                     {option.label}
                                   </span>
                                   {option.hint && (
-                                    <span className="text-[9px] uppercase tracking-[0.35em] text-muted-foreground/80">
+                                    <span className="text-muted-foreground/80 text-[9px] tracking-[0.35em] uppercase">
                                       {option.hint}
                                     </span>
                                   )}
@@ -308,13 +350,13 @@ const HudFilterPanel = React.forwardRef<HTMLDivElement, HudFilterPanelProps>(
         </div>
 
         {footer && (
-          <footer className="border-t border-border bg-black/60 px-4 py-3 text-xs font-sans uppercase tracking-widest text-muted-foreground">
+          <footer className="border-border text-muted-foreground border-t bg-black/60 px-4 py-3 font-sans text-xs tracking-widest uppercase">
             {footer}
           </footer>
         )}
       </div>
     )
-  },
+  }
 )
 HudFilterPanel.displayName = "HudFilterPanel"
 

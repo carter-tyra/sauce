@@ -1,0 +1,106 @@
+---
+title: Transfer List
+description: A dual-list component for transferring items between two lists.
+component: true
+---
+
+<ComponentPreview name="transfer-list-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/transfer-list
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-transfer-list" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTransferList, type TransferListItem } from "@/components/ui/hud-transfer-list"
+```
+
+```tsx
+const [leftItems, setLeftItems] = useState<TransferListItem[]>([
+  { id: "1", label: "Item 1", description: "Description 1" },
+  { id: "2", label: "Item 2", description: "Description 2" },
+])
+
+const [rightItems, setRightItems] = useState<TransferListItem[]>([])
+
+const handleTransfer = (
+  items: TransferListItem[],
+  direction: "left" | "right"
+) => {
+  if (direction === "right") {
+    setLeftItems(prev => prev.filter(item => !items.includes(item)))
+    setRightItems(prev => [...prev, ...items])
+  } else {
+    setRightItems(prev => prev.filter(item => !items.includes(item)))
+    setLeftItems(prev => [...prev, ...items])
+  }
+}
+
+<HudTransferList
+  leftItems={leftItems}
+  rightItems={rightItems}
+  onTransfer={handleTransfer}
+/>
+```
+
+## Props
+
+### HudTransferList
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `leftItems` | `TransferListItem[]` | - | Items in the left list |
+| `rightItems` | `TransferListItem[]` | - | Items in the right list |
+| `onTransfer` | `(items: TransferListItem[], direction: "left" \| "right") => void` | - | Callback when items are transferred |
+| `leftTitle` | `string` | `"Available"` | Title for the left list |
+| `rightTitle` | `string` | `"Selected"` | Title for the right list |
+| `searchable` | `boolean` | `true` | Enable search functionality |
+| `searchPlaceholder` | `string` | `"Search..."` | Search input placeholder |
+| `height` | `number` | `400` | Height of the lists |
+| `className` | `string` | - | Additional CSS classes |
+
+### TransferListItem
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique item identifier |
+| `label` | `string` | Item label |
+| `description` | `string` | Optional item description |
+| `disabled` | `boolean` | Whether the item is disabled |
+| `metadata` | `Record<string, any>` | Additional metadata |
+

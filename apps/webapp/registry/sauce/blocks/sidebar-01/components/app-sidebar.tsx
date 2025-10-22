@@ -147,7 +147,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar {...props}>
       <HudSidebarHeader>
@@ -161,13 +163,24 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
         {/* We create a HudSidebarGroup for each parent. */}
         {data.navMain.map((item) => (
           <HudSidebarGroup key={item.title}>
-            <HudSidebarGroupLabel>{item.title}</HudSidebarGroupLabel>
+            <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              {item.title}
+            </HudSidebarGroupLabel>
             <HudSidebarGroupContent>
               <HudSidebarMenu>
                 {item.items.map((item) => (
                   <HudSidebarMenuItem key={item.title}>
-                    <HudSidebarMenuButton asChild isActive={item.isActive}>
-                      <a href={item.url}>{item.title}</a>
+                    <HudSidebarMenuButton
+                      asChild
+                      isActive={item.isActive}
+                      className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                    >
+                      <a
+                        href={item.url}
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
+                        {item.title}
+                      </a>
                     </HudSidebarMenuButton>
                   </HudSidebarMenuItem>
                 ))}

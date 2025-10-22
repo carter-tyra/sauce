@@ -76,11 +76,11 @@ export function DocsTableOfContents({
       <HudDropdownMenu open={open} onOpenChange={setOpen}>
         <HudDropdownMenuTrigger asChild>
           <HudButton
-            variant="outline"
+            variant="framed"
             size="sm"
-            className={cn("h-8 md:h-7", className)}
+            className={cn("h-8 md:h-7 text-foreground-secondary font-mono text-sm", className)}
           >
-            <IconMenu3 /> On This Page
+            <IconMenu3 className="text-foreground-secondary" /> On This Page
           </HudButton>
         </HudDropdownMenuTrigger>
         <HudDropdownMenuContent
@@ -95,9 +95,9 @@ export function DocsTableOfContents({
                 setOpen(false)
               }}
               data-depth={item.depth}
-              className="data-[depth=3]:pl-6 data-[depth=4]:pl-8"
+              className="data-[depth=3]:pl-6 data-[depth=4]:pl-8 text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
             >
-              <a href={item.url}>{item.title}</a>
+              <a href={item.url} className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">{item.title}</a>
             </HudDropdownMenuItem>
           ))}
         </HudDropdownMenuContent>
@@ -106,15 +106,15 @@ export function DocsTableOfContents({
   }
 
   return (
-    <div className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}>
-      <p className="text-muted-foreground bg-background sticky top-0 h-6 text-xs">
+    <div className={cn("flex flex-col gap-2 p-4 pt-0", className)}>
+      <p className="font-sauce uppercase text-sm sticky top-0 h-6">
         On This Page
       </p>
       {toc.map((item) => (
         <a
           key={item.url}
           href={item.url}
-          className="text-muted-foreground hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
+          className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs hover:text-foreground data-[active=true]:text-foreground text-[0.8rem] no-underline transition-colors data-[depth=3]:pl-4 data-[depth=4]:pl-6"
           data-active={item.url === `#${activeHeading}`}
           data-depth={item.depth}
         >

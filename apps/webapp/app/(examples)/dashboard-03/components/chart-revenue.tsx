@@ -98,10 +98,10 @@ export function ChartRevenue() {
         </HudChartContainer>
       </HudCardContent>
       <HudCardFooter className="flex-col items-start gap-2 text-sm">
-        <div className="flex gap-2 leading-none font-medium">
-          Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
+        <div className="flex gap-2 leading-none text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase">
+          Trending up by 5.2% this month <TrendingUp className="h-4 w-4 text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase" />
         </div>
-        <div className="text-muted-foreground leading-none">
+        <div className="text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase leading-none">
           Showing total visitors for the last 6 months
         </div>
       </HudCardFooter>

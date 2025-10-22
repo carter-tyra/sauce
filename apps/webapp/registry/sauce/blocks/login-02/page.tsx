@@ -7,9 +7,12 @@ export default function LoginPage() {
     <div className="grid min-h-svh lg:grid-cols-2">
       <div className="flex flex-col gap-4 p-6 md:p-10">
         <div className="flex justify-center gap-2 md:justify-start">
-          <a href="#" className="flex items-center gap-2 font-medium">
-            <div className="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md">
-              <GalleryVerticalEnd className="size-4" />
+          <a
+            href="#"
+            className="text-foreground-secondary flex items-center gap-2 font-mono text-xs font-medium tracking-[-0.03em]"
+          >
+            <div className="border-border flex size-6 items-center justify-center rounded-none border bg-black/95">
+              <GalleryVerticalEnd className="text-foreground-secondary size-3" />
             </div>
             Acme Inc.
           </a>

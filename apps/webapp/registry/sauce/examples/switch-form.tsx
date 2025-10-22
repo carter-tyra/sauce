@@ -43,7 +43,9 @@ export default function SwitchForm() {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-6">
         <div>
-          <h3 className="mb-4 text-lg font-medium">Email Notifications</h3>
+          <h3 className="text-primary/90 mb-4 font-mono text-sm tracking-[-0.03em]">
+            Email Notifications
+          </h3>
           <div className="space-y-4">
             <FormField
               control={form.control}
@@ -51,8 +53,10 @@ export default function SwitchForm() {
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
                   <div className="space-y-0.5">
-                    <FormLabel>Marketing emails</FormLabel>
-                    <FormDescription>
+                    <FormLabel className="text-primary/70 text-xs tracking-[-0.03em]">
+                      Marketing emails
+                    </FormLabel>
+                    <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                       Receive emails about new products, features, and more.
                     </FormDescription>
                   </div>
@@ -71,8 +75,10 @@ export default function SwitchForm() {
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
                   <div className="space-y-0.5">
-                    <FormLabel>Security emails</FormLabel>
-                    <FormDescription>
+                    <FormLabel className="text-primary/70 text-xs tracking-[-0.03em]">
+                      Security emails
+                    </FormLabel>
+                    <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                       Receive emails about your account security.
                     </FormDescription>
                   </div>
@@ -89,7 +95,13 @@ export default function SwitchForm() {
             />
           </div>
         </div>
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="hologram"
+          className="text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

@@ -1,13 +1,23 @@
 "use client"
 
 import * as React from "react"
+import { type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { type hudBadgeVariants } from "@/registry/sauce/ui/hud-badge"
+
 import { HudBadge } from "./hud-badge"
 
 export interface HudCompareBadge {
   label: string
-  variant?: "default" | "secondary" | "outline" | "destructive" | "success" | "warning" | "hud"
+  variant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "destructive"
+    | "success"
+    | "warning"
+    | "hud"
 }
 
 export interface HudCompareMetric {
@@ -29,7 +39,8 @@ export interface HudCompareSide {
   content?: React.ReactNode
 }
 
-export interface HudComparePanelProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HudComparePanelProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   title?: string
   description?: string
   left: HudCompareSide
@@ -43,8 +54,20 @@ export interface HudComparePanelProps extends React.HTMLAttributes<HTMLDivElemen
 
 const HudComparePanel = React.forwardRef<HTMLDivElement, HudComparePanelProps>(
   (
-    { className, title, description, left, right, metrics, accent, footer, mode = "horizontal", dividerLabel, ...props },
-    ref,
+    {
+      className,
+      title,
+      description,
+      left,
+      right,
+      metrics,
+      accent,
+      footer,
+      mode = "horizontal",
+      dividerLabel,
+      ...props
+    },
+    ref
   ) => {
     const isVertical = mode === "vertical"
 
@@ -52,18 +75,24 @@ const HudComparePanel = React.forwardRef<HTMLDivElement, HudComparePanelProps>(
       <div
         ref={ref}
         className={cn(
-          "border border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br",
+          "border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br border",
           "shadow-[0_0_40px_rgba(0,0,0,0.45)]",
-          className,
+          className
         )}
         {...props}
       >
         {(title || description || accent) && (
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4 bg-black/60">
+          <div className="border-border flex flex-wrap items-start justify-between gap-3 border-b bg-black/60 px-5 py-4">
             <div className="space-y-1">
-              {title && <h3 className="text-sm font-brut-bold uppercase tracking-[-0.03em] text-foreground">{title}</h3>}
+              {title && (
+                <h3 className="text-foreground font-mono text-sm tracking-[-0.03em] uppercase">
+                  {title}
+                </h3>
+              )}
               {description && (
-                <p className="text-xs font-mono uppercase tracking-[-0.03em] text-muted-foreground">{description}</p>
+                <p className="text-muted-foreground font-mono text-xs tracking-[-0.03em] uppercase">
+                  {description}
+                </p>
               )}
             </div>
             {accent}
@@ -74,7 +103,7 @@ const HudComparePanel = React.forwardRef<HTMLDivElement, HudComparePanelProps>(
           className={cn(
             "flex flex-col lg:grid",
             isVertical ? "lg:grid-cols-1" : "lg:grid-cols-2",
-            "relative overflow-hidden",
+            "relative overflow-hidden"
           )}
         >
           <SideBlock side={left} align="left" />
@@ -85,32 +114,45 @@ const HudComparePanel = React.forwardRef<HTMLDivElement, HudComparePanelProps>(
         </div>
 
         {metrics && metrics.length > 0 && (
-          <div className="border-t border-border/70 px-5 py-4 shadow-[0_0_20px_rgba(0,0,0,0.45)]">
+          <div className="border-border/70 border-t px-5 py-4 shadow-[0_0_20px_rgba(0,0,0,0.45)]">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {metrics.map((metric) => (
                 <article
                   key={metric.id}
                   className={cn(
-                    "rounded-sm border border-border/60 bg-black/40 p-4 transition-colors shadow-[0_0_20px_rgba(0,0,0,0.45)]",
-                    metric.emphasis === "left" && "shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]",
-                    metric.emphasis === "right" && "shadow-[0_0_20px_rgba(255,255,255,0.07)]",
+                    "border-border/60 rounded-sm border bg-black/40 p-4 shadow-[0_0_20px_rgba(0,0,0,0.45)] transition-colors",
+                    metric.emphasis === "left" &&
+                      "shadow-[inset_0_0_20px_rgba(255,255,255,0.05)]",
+                    metric.emphasis === "right" &&
+                      "shadow-[0_0_20px_rgba(255,255,255,0.07)]"
                   )}
                 >
                   <header className="mb-3 flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-mono uppercase tracking-[-0.03em] text-muted-foreground">
+                    <span className="text-muted-foreground font-mono text-[11px] tracking-[-0.03em] uppercase">
                       {metric.label}
                     </span>
                     {metric.hint && (
-                      <HudBadge variant="hud" className="border-transparent bg-black/70 px-2 py-0 text-[10px] font-mono">
+                      <HudBadge
+                        variant="hud"
+                        className="border-transparent bg-black/70 px-2 py-0 font-mono text-[10px]"
+                      >
                         {metric.hint}
                       </HudBadge>
                     )}
                   </header>
-                  <div className="grid grid-cols-2 gap-3 text-sm font-mono uppercase tracking-[-0.03em] text-foreground">
-                    <span className="text-xs font-mono uppercase tracking-[-0.03em] text-muted-foreground">Left</span>
-                    <span className="text-xs font-mono uppercase tracking-[-0.03em] text-muted-foreground text-right">Right</span>
-                    <span className="text-sm font-mono uppercase tracking-[-0.03em]">{metric.left}</span>
-                    <span className="text-sm font-mono uppercase tracking-[-0.03em] text-right">{metric.right}</span>
+                  <div className="text-foreground grid grid-cols-2 gap-3 font-mono text-sm tracking-[-0.03em] uppercase">
+                    <span className="text-muted-foreground font-mono text-xs tracking-[-0.03em] uppercase">
+                      Left
+                    </span>
+                    <span className="text-muted-foreground text-right font-mono text-xs tracking-[-0.03em] uppercase">
+                      Right
+                    </span>
+                    <span className="font-mono text-sm tracking-[-0.03em] uppercase">
+                      {metric.left}
+                    </span>
+                    <span className="text-right font-mono text-sm tracking-[-0.03em] uppercase">
+                      {metric.right}
+                    </span>
                   </div>
                 </article>
               ))}
@@ -119,13 +161,13 @@ const HudComparePanel = React.forwardRef<HTMLDivElement, HudComparePanelProps>(
         )}
 
         {footer && (
-          <footer className="border-t border-border bg-black/60 px-5 py-3 text-xs font-mono uppercase tracking-[-0.03em] text-muted-foreground">
+          <footer className="border-border text-muted-foreground border-t bg-black/60 px-5 py-3 font-mono text-xs tracking-[-0.03em] uppercase">
             {footer}
           </footer>
         )}
       </div>
     )
-  },
+  }
 )
 HudComparePanel.displayName = "HudComparePanel"
 
@@ -139,17 +181,28 @@ const SideBlock = ({ side, align }: SideBlockProps) => {
     <section
       className={cn(
         "relative flex flex-col gap-4 px-5 py-6",
-        align === "left" ? "border-b border-border/60 lg:border-b-0 lg:border-r" : "",
-        align === "right" ? "lg:pl-6" : "lg:pr-6",
+        align === "left"
+          ? "border-border/60 border-b lg:border-r lg:border-b-0"
+          : "",
+        align === "right" ? "lg:pl-6" : "lg:pr-6"
       )}
     >
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h4 className="text-sm font-mono uppercase tracking-[-0.03em] text-foreground">{side.title}</h4>
+          <h4 className="text-foreground font-mono text-sm tracking-[-0.03em] uppercase">
+            {side.title}
+          </h4>
           {side.badges?.length ? (
             <div className="flex flex-wrap items-center gap-2">
               {side.badges.map((badge, index) => (
-                <HudBadge key={`${side.title}-badge-${index}`} variant={badge.variant ?? "hud"}>
+                <HudBadge
+                  key={`${side.title}-badge-${index}`}
+                  variant={
+                    (badge.variant as VariantProps<
+                      typeof hudBadgeVariants
+                    >["variant"]) ?? "hud"
+                  }
+                >
                   {badge.label}
                 </HudBadge>
               ))}
@@ -157,26 +210,30 @@ const SideBlock = ({ side, align }: SideBlockProps) => {
           ) : null}
         </div>
         {side.subtitle && (
-          <p className="text-xs font-mono uppercase tracking-[-0.03em] text-muted-foreground">{side.subtitle}</p>
+          <p className="text-muted-foreground font-mono text-xs tracking-[-0.03em] uppercase">
+            {side.subtitle}
+          </p>
         )}
         {side.value && (
-          <div className="text-3xl font-mono font-semibold uppercase tracking-[-0.03em] text-foreground drop-shadow-[0_0_20px_rgba(255,255,255,0.15)]">
+          <div className="text-foreground font-mono text-3xl font-semibold tracking-[-0.03em] uppercase drop-shadow-[0_0_20px_rgba(255,255,255,0.15)]">
             {side.value}
           </div>
         )}
         {side.description && (
-          <p className="text-xs font-mono uppercase tracking-[-0.03em] text-muted-foreground/90">{side.description}</p>
+          <p className="text-muted-foreground/90 font-mono text-xs tracking-[-0.03em] uppercase">
+            {side.description}
+          </p>
         )}
       </header>
 
       {side.content && (
-        <div className="rounded-sm border border-border/50 bg-black/40 p-4 text-sm text-foreground shadow-[inset_0_0_20px_rgba(255,255,255,0.04)]">
+        <div className="border-border/50 text-foreground rounded-sm border bg-black/40 p-4 text-sm shadow-[inset_0_0_20px_rgba(255,255,255,0.04)]">
           {side.content}
         </div>
       )}
 
       {side.meta && (
-        <div className="rounded-sm border border-border/40 bg-black/30 p-3 text-[11px] font-mono uppercase tracking-[-0.03em] text-muted-foreground">
+        <div className="border-border/40 text-muted-foreground rounded-sm border bg-black/30 p-3 font-mono text-[11px] tracking-[-0.03em] uppercase">
           {side.meta}
         </div>
       )}
@@ -195,10 +252,10 @@ const Divider = ({ isVertical, label }: DividerProps) => {
   }
 
   return (
-    <div className="pointer-events-none absolute left-1/2 top-0 flex h-full w-px -translate-x-1/2 items-center justify-center">
+    <div className="pointer-events-none absolute top-0 left-1/2 flex h-full w-px -translate-x-1/2 items-center justify-center">
       <div className="h-full w-px bg-gradient-to-b from-transparent via-white/20 to-transparent" />
       {label && (
-        <span className="absolute -left-[2.5rem] top-1/2 -translate-y-1/2 rotate-90 rounded-sm border border-border bg-black/80 px-2 py-1 text-[10px] font-mono uppercase tracking-[-0.03em] text-muted-foreground">
+        <span className="border-border text-muted-foreground absolute top-1/2 -left-[2.5rem] -translate-y-1/2 rotate-90 rounded-sm border bg-black/80 px-2 py-1 font-mono text-[10px] tracking-[-0.03em] uppercase">
           {label}
         </span>
       )}

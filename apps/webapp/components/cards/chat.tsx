@@ -105,7 +105,7 @@ export function CardsChat() {
               <HudAvatarFallback>S</HudAvatarFallback>
             </HudAvatar>
             <div className="flex flex-col gap-0.5">
-              <p className="leading-none font-medium text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Sofia Davis</p>
+              <p className="leading-none font-medium text-[12px] font-mono uppercase -tracking-wide pb-1">Sofia Davis</p>
               <p className="text-muted-foreground text-[11px] font-mono tracking-[-0.03em]">m@example.com</p>
             </div>
           </div>

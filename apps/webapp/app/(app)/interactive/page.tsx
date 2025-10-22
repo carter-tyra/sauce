@@ -2,8 +2,8 @@
 
 import { HudContainer } from "@/registry/sauce/ui/hud-container"
 import { HudPopover } from "@/registry/sauce/ui/hud-popover"
-import { HudContextMenu, HudContextMenuItem as ContextMenuItem } from "@/registry/sauce/ui/hud-context-menu"
-import { HudResizable } from "@/registry/sauce/ui/hud-resizable"
+import { HudContextMenu} from "@/registry/sauce/ui/hud-context-menu"
+import { HudResizablePanelGroup, HudResizablePanel, HudResizableHandle } from "@/registry/sauce/ui/hud-resizable"
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import { Copy, Edit, Trash, Share, Download, Settings } from "lucide-react"
 
@@ -170,7 +170,7 @@ export default function InteractivePage() {
           <div className="space-y-6">
             <div>
               <h3 className="text-sm font-bold text-white/80 mb-3">Horizontal Split</h3>
-              <HudResizable direction="horizontal" className="h-64 border-2 border-white/20 hud-corners">
+              <HudResizablePanelGroup direction="horizontal" className="h-64 border-2 border-white/20 hud-corners">
                 <div className="h-full p-4 bg-black/50">
                   <div className="text-sm font-bold text-white mb-2">Left Panel</div>
                   <div className="text-xs text-white/60">Drag the divider to resize</div>

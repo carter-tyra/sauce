@@ -1,0 +1,57 @@
+---
+title: HUD Announcement Banner
+description: A futuristic announcement banner component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="announcement-banner-demo"
+  description="An announcement banner with different variants"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-announcement-banner
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-announcement-banner" title="components/ui/hud-announcement-banner.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudAnnouncementBanner } from "@/components/ui/hud-announcement-banner"
+```
+
+```tsx showLineNumbers
+<HudAnnouncementBanner
+  title="System Alert"
+  message="Unauthorized access detected in Sector Gamma."
+  variant="destructive"
+/>
+```
+

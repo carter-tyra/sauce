@@ -7,7 +7,6 @@ import {
   HudCard,
   HudCardContent,
   HudCardDescription,
-  HudCardFooter,
   HudCardHeader,
   HudCardTitle,
 } from "@/registry/sauce/ui/hud-card"
@@ -158,26 +157,37 @@ export function HudChartAreaInteractive() {
     <HudCard className="pt-0">
       <HudCardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
-          <HudCardTitle>Area Chart - Interactive</HudCardTitle>
-          <HudCardDescription>
+          <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+            Area Chart - Interactive
+          </HudCardTitle>
+          <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
             Showing total visitors for the last 3 months
           </HudCardDescription>
         </div>
         <HudSelect value={timeRange} onValueChange={setTimeRange}>
           <HudSelectTrigger
-            className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
+            className="text-foreground-secondary bg-accent border-border hidden w-[160px] rounded-lg border font-mono text-xs tracking-[-0.03em] uppercase sm:ml-auto sm:flex"
             aria-label="Select a value"
           >
             <HudSelectValue placeholder="Last 3 months" />
           </HudSelectTrigger>
           <HudSelectContent className="rounded-xl">
-            <HudSelectItem value="90d" className="rounded-lg">
+            <HudSelectItem
+              value="90d"
+              className="text-foreground-secondary bg-accent border-border rounded-lg border font-mono text-xs tracking-[-0.03em] uppercase"
+            >
               Last 3 months
             </HudSelectItem>
-            <HudSelectItem value="30d" className="rounded-lg">
+            <HudSelectItem
+              value="30d"
+              className="text-foreground-secondary bg-accent border-border rounded-lg border font-mono text-xs tracking-[-0.03em] uppercase"
+            >
               Last 30 days
             </HudSelectItem>
-            <HudSelectItem value="7d" className="rounded-lg">
+            <HudSelectItem
+              value="7d"
+              className="text-foreground-secondary bg-accent border-border rounded-lg border font-mono text-xs tracking-[-0.03em] uppercase"
+            >
               Last 7 days
             </HudSelectItem>
           </HudSelectContent>
@@ -186,7 +196,7 @@ export function HudChartAreaInteractive() {
       <HudCardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
         <HudChartContainer
           config={hudChartConfig}
-          className="aspect-auto h-[250px] w-full"
+          className="bg-background/95 border-border aspect-auto h-[250px] w-full border"
         >
           <AreaChart data={filteredData}>
             <defs>
@@ -258,7 +268,11 @@ export function HudChartAreaInteractive() {
               stroke="var(--color-desktop)"
               stackId="a"
             />
-            <HudChartLegend content={<HudChartLegendContent />} />
+            <HudChartLegend
+              content={
+                <HudChartLegendContent className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase" />
+              }
+            />
           </AreaChart>
         </HudChartContainer>
       </HudCardContent>

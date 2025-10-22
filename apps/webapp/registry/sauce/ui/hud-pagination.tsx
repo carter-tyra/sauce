@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import {
   ChevronLeftIcon,
@@ -56,7 +58,16 @@ function HudPaginationLink({
       className={cn(
         hudButtonVariants({
           variant: isActive ? "outline" : "ghost",
-          size,
+          size: size as
+            | "sm"
+            | "md"
+            | "lg"
+            | "default"
+            | "xs"
+            | "xl"
+            | "xxl"
+            | null
+            | undefined,
         }),
         className
       )}

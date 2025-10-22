@@ -9,7 +9,11 @@ import {
 import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker"
 
 import { cn } from "@/lib/utils"
-import { HudButton, hudButtonVariants } from "@/registry/sauce/ui/hud-button"
+import {
+  HudButton,
+  hudButtonVariants,
+  hudButtonVariantsV2,
+} from "@/registry/sauce/ui/hud-button"
 
 function HudCalendar({
   className,
@@ -52,12 +56,12 @@ function HudCalendar({
           defaultClassNames.nav
         ),
         button_previous: cn(
-          hudButtonVariants({ variant: buttonVariant }),
+          hudButtonVariantsV2({ variant: buttonVariant }),
           "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none",
           defaultClassNames.button_previous
         ),
         button_next: cn(
-          hudButtonVariants({ variant: buttonVariant }),
+          hudButtonVariantsV2({ variant: buttonVariant }),
           "size-(--cell-size) aria-disabled:opacity-50 p-0 select-none",
           defaultClassNames.button_next
         ),

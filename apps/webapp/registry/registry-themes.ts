@@ -1,6 +1,5 @@
-import { type Registry } from "@/registry/schema"
-
 import { baseColorsV4 } from "@/registry/registry-base-colors"
+import { type Registry } from "@/registry/schema"
 
 // Create a theme for each color in the base colors.
 export const themes: Registry["items"] = Object.keys(baseColorsV4).map(

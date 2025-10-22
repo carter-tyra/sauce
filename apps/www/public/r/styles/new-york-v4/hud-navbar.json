@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-navbar",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-navbar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport Link from \"next/link\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudNavbarProps extends React.HTMLAttributes<HTMLElement> {\n  logo?: React.ReactNode\n  items?: { label: string; href: string; active?: boolean }[]\n  actions?: React.ReactNode\n  corners?: boolean\n  glow?: boolean\n}\n\nconst HudNavbar = React.forwardRef<HTMLElement, HudNavbarProps>(\n  (\n    {\n      className,\n      logo,\n      items = [],\n      actions,\n      corners = true,\n      glow = false,\n      ...props\n    },\n    ref\n  ) => {\n    return (\n      <nav\n        ref={ref}\n        className={cn(\n          \"border-hud-border bg-hud-bg/95 w-full border-b-2 backdrop-blur-sm\",\n          \"relative z-50\",\n          corners && \"hud-corners-top\",\n          className\n        )}\n        {...props}\n      >\n        <div className=\"container mx-auto px-4\">\n          <div className=\"flex h-16 items-center justify-between\">\n            {/* Logo */}\n            {logo && <div className=\"flex-shrink-0\">{logo}</div>}\n\n            {/* Navigation Items */}\n            <div className=\"flex items-center gap-1\">\n              {items.map((item, index) => (\n                <Link\n                  key={index}\n                  href={item.href}\n                  className={cn(\n                    \"px-4 py-2 font-mono text-sm tracking-wider uppercase\",\n                    \"border-2 border-transparent transition-all duration-200\",\n                    item.active\n                      ? \"text-hud-accent border-hud-accent\"\n                      : \"text-hud-text-secondary hover:text-hud-text hover:border-hud-border\",\n                    glow &&\n                      item.active &&\n                      \"shadow-[0_0_10px_rgba(255,255,255,0.2)]\"\n                  )}\n                >\n                  {item.label}\n                </Link>\n              ))}\n            </div>\n\n            {/* Actions */}\n            {actions && (\n              <div className=\"flex items-center gap-2\">{actions}</div>\n            )}\n          </div>\n        </div>\n      </nav>\n    )\n  }\n)\nHudNavbar.displayName = \"HudNavbar\"\n\nexport { HudNavbar }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

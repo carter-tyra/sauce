@@ -1,0 +1,55 @@
+---
+title: HUD Container
+description: A container component with HUD styling for wrapping content.
+component: true
+---
+
+<ComponentPreview
+  name="container-demo"
+  description="A container with HUD styling"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-container
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-container" title="components/ui/hud-container.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudContainer } from "@/components/ui/hud-container"
+```
+
+```tsx showLineNumbers
+<HudContainer>
+  <p>Your content here</p>
+</HudContainer>
+```
+

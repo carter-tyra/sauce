@@ -145,20 +145,29 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar {...props}>
       <HudSidebarHeader>
         <HudSidebarMenu>
           <HudSidebarMenuItem>
             <HudSidebarMenuButton size="lg" asChild>
-              <a href="#">
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center ">
-                  <GalleryVerticalEnd className="size-4" />
+              <a
+                href="#"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <div className="bg-sidebar-primary text-foreground-secondary flex aspect-square size-8 items-center justify-center text-xs tracking-[-0.03em]">
+                  <GalleryVerticalEnd className="text-foreground-secondary size-4" />
                 </div>
                 <div className="flex flex-col gap-0.5 leading-none">
-                  <span className="font-medium">Documentation</span>
-                  <span className="">v1.0.0</span>
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    Documentation
+                  </span>
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    v1.0.0
+                  </span>
                 </div>
               </a>
             </HudSidebarMenuButton>

@@ -18,7 +18,10 @@ export default function Calendar22() {
 
   return (
     <div className="flex flex-col gap-3">
-      <HudLabel htmlFor="date" className="px-1">
+      <HudLabel
+        htmlFor="date"
+        className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+      >
         Date of birth
       </HudLabel>
       <HudPopover open={open} onOpenChange={setOpen}>
@@ -26,10 +29,10 @@ export default function Calendar22() {
           <HudButton
             variant="outline"
             id="date"
-            className="w-48 justify-between font-normal"
+            className="text-foreground-secondary w-48 justify-between font-mono text-xs font-normal tracking-[-0.03em]"
           >
             {date ? date.toLocaleDateString() : "Select date"}
-            <ChevronDownIcon />
+            <ChevronDownIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
           </HudButton>
         </HudPopoverTrigger>
         <HudPopoverContent className="w-auto overflow-hidden p-0" align="start">
@@ -41,6 +44,7 @@ export default function Calendar22() {
               setDate(date)
               setOpen(false)
             }}
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
           />
         </HudPopoverContent>
       </HudPopover>

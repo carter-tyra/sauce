@@ -1,0 +1,51 @@
+---
+title: HUD AI Loader
+description: A loading animation component for AI processing states with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-loader-demo"
+  description="AI loader with different sizes"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-loader
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-loader" title="components/ui/hud-ai-loader.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudLoader } from "@/components/ui/hud-ai-loader"
+
+<HudLoader size={24} />
+```
+

@@ -39,20 +39,22 @@ export function TeamSwitcher({
         <HudDropdownMenu>
           <HudDropdownMenuTrigger asChild>
             <HudSidebarMenuButton className="w-fit px-1.5">
-              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-5 items-center justify-center ">
+              <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-5 items-center justify-center rounded-none">
                 <activeTeam.logo className="size-3" />
               </div>
-              <span className="truncate font-medium">{activeTeam.name}</span>
-              <ChevronDown className="opacity-50" />
+              <span className="text-foreground-secondary truncate font-mono text-sm tracking-[-0.03em]">
+                {activeTeam.name}
+              </span>
+              <ChevronDown className="text-foreground-secondary text-xs tracking-[-0.03em] opacity-50" />
             </HudSidebarMenuButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent
-            className="w-64 "
+            className="text-foreground-secondary w-64 font-mono tracking-[-0.03em]"
             align="start"
             side="bottom"
             sideOffset={4}
           >
-            <HudDropdownMenuLabel className="text-muted-foreground text-xs">
+            <HudDropdownMenuLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
               Teams
             </HudDropdownMenuLabel>
             {teams.map((team, index) => (
@@ -61,19 +63,25 @@ export function TeamSwitcher({
                 onClick={() => setActiveTeam(team)}
                 className="gap-2 p-2"
               >
-                <div className="flex size-6 items-center justify-center  border">
-                  <team.logo className="size-4 shrink-0" />
+                <div className="flex size-6 items-center justify-center rounded-none border">
+                  <team.logo className="text-foreground-secondary size-4 shrink-0 tracking-[-0.03em]" />
                 </div>
-                {team.name}
-                <HudDropdownMenuShortcut>⌘{index + 1}</HudDropdownMenuShortcut>
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {team.name}
+                </span>
+                <HudDropdownMenuShortcut className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  ⌘{index + 1}
+                </HudDropdownMenuShortcut>
               </HudDropdownMenuItem>
             ))}
             <HudDropdownMenuSeparator />
             <HudDropdownMenuItem className="gap-2 p-2">
-              <div className="bg-background flex size-6 items-center justify-center  border">
-                <Plus className="size-4" />
+              <div className="bg-background flex size-6 items-center justify-center rounded-none border">
+                <Plus className="text-foreground-secondary size-4 tracking-[-0.03em]" />
               </div>
-              <div className="text-muted-foreground font-medium">Add team</div>
+              <div className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Add team
+              </div>
             </HudDropdownMenuItem>
           </HudDropdownMenuContent>
         </HudDropdownMenu>

@@ -22,7 +22,7 @@ export function ButtonGroupInputGroup() {
   return (
     <HudButtonGroup className="[--radius:9999rem]">
       <HudButtonGroup>
-        <HudButton variant="outline" size="icon" aria-label="Add">
+        <HudButton variant="outline" size="icon" aria-label="Add" className="text-foreground/90 bg-black/95 border border-border">
           <PlusIcon />
         </HudButton>
       </HudButtonGroup>
@@ -33,6 +33,7 @@ export function ButtonGroupInputGroup() {
               voiceEnabled ? "Record and send audio..." : "Send a message..."
             }
             disabled={voiceEnabled}
+            className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
           />
           <HudInputGroupAddon align="inline-end">
             <HudTooltip>
@@ -48,7 +49,7 @@ export function ButtonGroupInputGroup() {
                   <AudioLinesIcon />
                 </HudInputGroupButton>
               </HudTooltipTrigger>
-              <HudTooltipContent>Voice Mode</HudTooltipContent>
+              <HudTooltipContent className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border">Voice Mode</HudTooltipContent>
             </HudTooltip>
           </HudInputGroupAddon>
         </HudInputGroup>

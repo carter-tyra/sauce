@@ -195,11 +195,11 @@ export function NotionPromptForm() {
         <FieldLabel htmlFor="notion-prompt" className="sr-only">
           Prompt
         </FieldLabel>
-        <HudInputGroup>
+        <HudInputGroup className="border border-border">
           <HudInputGroupTextarea
             id="notion-prompt"
             placeholder="Ask, search, or make anything..."
-            className="text-[11px] font-mono uppercase tracking-[-0.03em]"
+            className="placeholder:text-xs text-xs font-mono tracking-[-0.03em] text-foreground-secondary"
           />
           <HudInputGroupAddon align="block-start">
             <HudPopover
@@ -213,25 +213,26 @@ export function NotionPromptForm() {
                 >
                   <HudPopoverTrigger asChild>
                     <HudInputGroupButton
-                      variant="outline"
+                      variant="default"
                       size={!hasMentions ? "sm" : "icon-sm"}
-                      className="transition-transform"
+                      className="transition-transform text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] bg-accent border border-border"
                     >
-                      <IconAt /> {!hasMentions && "Add context"}
+                      <IconAt className="text-foreground/90" /> {!hasMentions && "Add context"}
                     </HudInputGroupButton>
                   </HudPopoverTrigger>
                 </HudTooltipTrigger>
-                <HudTooltipContent>Mention a person, page, or date</HudTooltipContent>
+                <HudTooltipContent className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border">Mention a person, page, or date</HudTooltipContent>
               </HudTooltip>
-              <HudPopoverContent className="p-0 [--radius:1.2rem]" align="start">
+              <HudPopoverContent className="p-0 radius-md" align="start">
                 <HudCommand>
-                  <HudCommandInput placeholder="Search pages..." />
+                  <HudCommandInput placeholder="Search pages..." className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border" />
                   <HudCommandList>
-                    <HudCommandEmpty>No pages found</HudCommandEmpty>
+                    <HudCommandEmpty className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">No pages found</HudCommandEmpty>
                     {Object.entries(grouped).map(([type, items]) => (
                       <HudCommandGroup
                         key={type}
                         heading={type === "page" ? "Pages" : "Users"}
+                        className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                       >
                         {items.map((item) => (
                           <HudCommandItem
@@ -241,6 +242,7 @@ export function NotionPromptForm() {
                               setMentions((prev) => [...prev, currentValue])
                               setMentionPopoverOpen(false)
                             }}
+                            className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                           >
                             <MentionableIcon item={item} />
                             {item.title}
@@ -266,15 +268,15 @@ export function NotionPromptForm() {
                   <HudInputGroupButton
                     key={mention}
                     size="sm"
-                    variant="secondary"
-                    className="!pl-2"
+                    variant="cornered"
+                    className="!pl-2 text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                     onClick={() => {
                       setMentions((prev) => prev.filter((m) => m !== mention))
                     }}
                   >
                     <MentionableIcon item={item} />
                     {item.title}
-                    <IconX />
+                    <IconX className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
                   </HudInputGroupButton>
                 )
               })}
@@ -287,10 +289,10 @@ export function NotionPromptForm() {
                   size="icon-sm"
                   aria-label="Attach file"
                 >
-                  <IconPaperclip />
+                  <IconPaperclip className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
                 </HudInputGroupButton>
               </HudTooltipTrigger>
-              <HudTooltipContent>Attach file</HudTooltipContent>
+              <HudTooltipContent className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Attach file</HudTooltipContent>
             </HudTooltip>
             <HudDropdownMenu
               open={modelPopoverOpen}
@@ -299,12 +301,12 @@ export function NotionPromptForm() {
               <HudTooltip>
                 <HudTooltipTrigger asChild>
                   <HudDropdownMenuTrigger asChild>
-                    <HudInputGroupButton size="sm">
+                    <HudInputGroupButton size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border">
                       {selectedModel.name}
                     </HudInputGroupButton>
                   </HudDropdownMenuTrigger>
                 </HudTooltipTrigger>
-                <HudTooltipContent>Select AI model</HudTooltipContent>
+                <HudTooltipContent className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Select AI model</HudTooltipContent>
               </HudTooltip>
               <HudDropdownMenuContent
                 side="top"
@@ -312,7 +314,7 @@ export function NotionPromptForm() {
                 className="[--radius:1rem]"
               >
                 <HudDropdownMenuGroup className="w-42">
-                  <HudDropdownMenuLabel className="text-muted-foreground text-xs">
+                  <HudDropdownMenuLabel className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                     Select Agent Mode
                   </HudDropdownMenuLabel>
                   {SAMPLE_DATA.models.map((model) => (
@@ -324,13 +326,13 @@ export function NotionPromptForm() {
                           setSelectedModel(model)
                         }
                       }}
-                      className="pl-2 *:[span:first-child]:right-2 *:[span:first-child]:left-auto"
+                      className="pl-2 *:[span:first-child]:right-2 *:[span:first-child]:left-auto text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                     >
                       {model.name}
                       {model.badge && (
                         <HudBadge
                           variant="secondary"
-                          className="h-5 bg-blue-100 px-1 text-xs text-blue-800 dark:bg-blue-900 dark:text-blue-100"
+                          className="h-5 bg-blue-100 px-1 text-xs text-blue-800 dark:bg-blue-900 dark:text-blue-100 font-mono tracking-[-0.03em]"
                         >
                           {model.badge}
                         </HudBadge>
@@ -342,8 +344,8 @@ export function NotionPromptForm() {
             </HudDropdownMenu>
             <HudDropdownMenu open={scopeMenuOpen} onOpenChange={setScopeMenuOpen}>
               <HudDropdownMenuTrigger asChild>
-                <HudInputGroupButton size="sm">
-                  <IconWorld /> All Sources
+                <HudInputGroupButton size="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border">
+                  <IconWorld className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" /> All Sources
                 </HudInputGroupButton>
               </HudDropdownMenuTrigger>
               <HudDropdownMenuContent
@@ -357,7 +359,7 @@ export function NotionPromptForm() {
                     onSelect={(e) => e.preventDefault()}
                   >
                     <label htmlFor="web-search">
-                      <IconWorld /> Web Search{" "}
+                      <IconWorld className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" /> Web Search{" "}
                       <HudSwitch
                         id="web-search"
                         className="ml-auto"
@@ -373,18 +375,18 @@ export function NotionPromptForm() {
                     onSelect={(e) => e.preventDefault()}
                   >
                     <label htmlFor="apps">
-                      <IconApps /> Apps and Integrations
+                      <IconApps className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" /> Apps and Integrations
                       <HudSwitch id="apps" className="ml-auto" defaultChecked />
                     </label>
                   </HudDropdownMenuItem>
                   <HudDropdownMenuItem>
-                    <IconCircleDashedPlus /> All Sources I can access
+                    <IconCircleDashedPlus className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" /> All Sources I can access
                   </HudDropdownMenuItem>
                   <HudDropdownMenuSub>
                     <HudDropdownMenuSubTrigger>
-                      <HudAvatar className="size-4">
+                      <HudAvatar className="size-4 rounded-none">
                         <HudAvatarImage src="https://github.com/shadcn.png" />
-                        <HudAvatarFallback>CN</HudAvatarFallback>
+                        <HudAvatarFallback className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">CN</HudAvatarFallback>
                       </HudAvatar>
                       shadcn
                     </HudDropdownMenuSubTrigger>
@@ -393,9 +395,10 @@ export function NotionPromptForm() {
                         <HudCommandInput
                           placeholder="Find or use knowledge in..."
                           autoFocus
+                          className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border"
                         />
                         <HudCommandList>
-                          <HudCommandEmpty>No knowledge found</HudCommandEmpty>
+                          <HudCommandEmpty className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">No knowledge found</HudCommandEmpty>
                           <HudCommandGroup>
                             {SAMPLE_DATA.mentionable
                               .filter((item) => item.type === "user")
@@ -407,15 +410,16 @@ export function NotionPromptForm() {
                                     // Handle user selection here
                                     console.log("Selected user:", user.title)
                                   }}
+                                  className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                                 >
-                                  <HudAvatar className="size-4">
+                                  <HudAvatar className="size-4 rounded-none">
                                     <HudAvatarImage src={user.image} />
-                                    <HudAvatarFallback>
+                                    <HudAvatarFallback className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                                       {user.title[0]}
                                     </HudAvatarFallback>
                                   </HudAvatar>
                                   {user.title}{" "}
-                                  <span className="text-muted-foreground">
+                                  <span className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                                     - {user.workspace}
                                   </span>
                                 </HudCommandItem>
@@ -426,15 +430,15 @@ export function NotionPromptForm() {
                     </HudDropdownMenuSubContent>
                   </HudDropdownMenuSub>
                   <HudDropdownMenuItem>
-                    <IconBook /> Help Center
+                    <IconBook className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" /> Help Center
                   </HudDropdownMenuItem>
                 </HudDropdownMenuGroup>
                 <HudDropdownMenuSeparator />
                 <HudDropdownMenuGroup>
                   <HudDropdownMenuItem>
-                    <IconPlus /> Connect Apps
+                    <IconPlus className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" /> Connect Apps
                   </HudDropdownMenuItem>
-                  <HudDropdownMenuLabel className="text-muted-foreground text-xs">
+                  <HudDropdownMenuLabel className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                     We&apos;ll only search in the sources selected here.
                   </HudDropdownMenuLabel>
                 </HudDropdownMenuGroup>
@@ -442,11 +446,11 @@ export function NotionPromptForm() {
             </HudDropdownMenu>
             <HudInputGroupButton
               aria-label="Send"
-              className="ml-auto"
+              className="ml-auto text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border"
               variant="default"
               size="icon-sm"
             >
-              <IconArrowUp />
+              <IconArrowUp className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
             </HudInputGroupButton>
           </HudInputGroupAddon>
         </HudInputGroup>

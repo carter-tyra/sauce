@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "oscilloscope-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-oscilloscope"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/oscilloscope-demo.tsx",
+      "content": "import { HudOscilloscope } from \"@/registry/sauce/ui/hud-oscilloscope\"\n\nexport default function OscilloscopeDemo() {\n  return (\n    <div className=\"flex flex-col gap-6\">\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Sine Wave\n        </h4>\n        <HudOscilloscope channels={1} height={120} waveform=\"sine\" />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Square Wave\n        </h4>\n        <HudOscilloscope channels={1} height={120} waveform=\"square\" />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Sawtooth Wave\n        </h4>\n        <HudOscilloscope channels={1} height={120} waveform=\"sawtooth\" />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Triangle Wave\n        </h4>\n        <HudOscilloscope channels={1} height={120} waveform=\"triangle\" />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Dual Channel\n        </h4>\n        <HudOscilloscope channels={2} height={120} waveform=\"sine\" />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

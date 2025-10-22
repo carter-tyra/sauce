@@ -50,7 +50,7 @@ export function NavUser({
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <HudAvatar className="h-8 w-8 ">
+              <HudAvatar className="h-8 w-8">
                 <HudAvatarImage src={user.avatar} alt={user.name} />
                 <HudAvatarFallback className="">CN</HudAvatarFallback>
               </HudAvatar>
@@ -62,48 +62,54 @@ export function NavUser({
             </HudSidebarMenuButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 "
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
             <HudDropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <HudAvatar className="h-8 w-8 ">
+                <HudAvatar className="h-8 w-8 rounded-none grayscale">
                   <HudAvatarImage src={user.avatar} alt={user.name} />
-                  <HudAvatarFallback className="">CN</HudAvatarFallback>
+                  <HudAvatarFallback className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    CN
+                  </HudAvatarFallback>
                 </HudAvatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  <span className="text-foreground-secondary truncate font-mono text-xs font-medium tracking-[-0.03em]">
+                    {user.name}
+                  </span>
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    {user.email}
+                  </span>
                 </div>
               </div>
             </HudDropdownMenuLabel>
-            <HudDropdownMenuSeparator />
+            <HudDropdownMenuSeparator className="bg-foreground-secondary" />
             <HudDropdownMenuGroup>
-              <HudDropdownMenuItem>
-                <Sparkles />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <Sparkles className="text-foreground-secondary size-4" />
                 Upgrade to Pro
               </HudDropdownMenuItem>
             </HudDropdownMenuGroup>
-            <HudDropdownMenuSeparator />
+            <HudDropdownMenuSeparator className="bg-foreground-secondary" />
             <HudDropdownMenuGroup>
-              <HudDropdownMenuItem>
-                <BadgeCheck />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <BadgeCheck className="text-foreground-secondary size-4" />
                 Account
               </HudDropdownMenuItem>
-              <HudDropdownMenuItem>
-                <CreditCard />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <CreditCard className="text-foreground-secondary size-4" />
                 Billing
               </HudDropdownMenuItem>
-              <HudDropdownMenuItem>
-                <Bell />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <Bell className="text-foreground-secondary size-4" />
                 Notifications
               </HudDropdownMenuItem>
             </HudDropdownMenuGroup>
-            <HudDropdownMenuSeparator />
-            <HudDropdownMenuItem>
-              <LogOut />
+            <HudDropdownMenuSeparator className="bg-foreground-secondary" />
+            <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              <LogOut className="text-foreground-secondary size-4" />
               Log out
             </HudDropdownMenuItem>
           </HudDropdownMenuContent>

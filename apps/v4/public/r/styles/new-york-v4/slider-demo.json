@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-slider"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/slider-demo.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\nimport { HudSlider } from \"@/registry/sauce/ui/hud-slider\"\n\ntype SliderProps = React.ComponentProps<typeof HudSlider>\n\nexport default function SliderDemo({ className, ...props }: SliderProps) {\n  return (\n    <HudSlider\n      defaultValue={[50]}\n      max={100}\n      step={1}\n      className={cn(\"w-[60%]\", className)}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

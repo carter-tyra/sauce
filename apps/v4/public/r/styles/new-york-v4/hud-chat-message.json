@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-chat-message",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-chat-message.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudChatMessageProps\n  extends React.HTMLAttributes<HTMLDivElement> {\n  role: \"user\" | \"assistant\" | \"system\"\n  content: string\n  timestamp?: string\n  avatar?: React.ReactNode\n  corners?: boolean\n  glow?: boolean\n}\n\nconst HudChatMessage = React.forwardRef<HTMLDivElement, HudChatMessageProps>(\n  (\n    {\n      className,\n      role,\n      content,\n      timestamp,\n      avatar,\n      corners = true,\n      glow = false,\n      ...props\n    },\n    ref\n  ) => {\n    const isUser = role === \"user\"\n    const isSystem = role === \"system\"\n\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"animate-in fade-in slide-in-from-bottom-2 flex gap-3 duration-300\",\n          isUser && \"flex-row-reverse\",\n          className\n        )}\n        {...props}\n      >\n        {/* Avatar */}\n        {avatar && <div className=\"flex-shrink-0\">{avatar}</div>}\n\n        {/* Message Content */}\n        <div\n          className={cn(\n            \"flex max-w-[80%] flex-col gap-1\",\n            isUser && \"items-end\"\n          )}\n        >\n          {/* Message Bubble */}\n          <div\n            className={cn(\n              \"border-2 px-4 py-3 font-mono text-sm\",\n              isSystem\n                ? \"border-hud-border bg-hud-bg/50 text-hud-text-secondary text-center\"\n                : isUser\n                  ? \"border-hud-accent bg-hud-accent/5 text-hud-text\"\n                  : \"border-hud-border bg-hud-bg text-hud-text\",\n              corners && !isSystem && \"hud-corners\",\n              glow && isUser && \"shadow-[0_0_10px_rgba(255,255,255,0.1)]\"\n            )}\n          >\n            {content}\n          </div>\n\n          {/* Timestamp */}\n          {timestamp && (\n            <span className=\"text-hud-text-secondary px-2 font-mono text-xs\">\n              {timestamp}\n            </span>\n          )}\n        </div>\n      </div>\n    )\n  }\n)\nHudChatMessage.displayName = \"HudChatMessage\"\n\nexport { HudChatMessage }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

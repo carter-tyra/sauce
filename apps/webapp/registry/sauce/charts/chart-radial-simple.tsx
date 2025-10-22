@@ -66,7 +66,11 @@ export function HudChartRadialSimple() {
           config={hudChartConfig}
           className="mx-auto aspect-square max-h-[250px]"
         >
-          <RadialBarChart data={hudChartData} innerRadius={30} outerRadius={110}>
+          <RadialBarChart
+            data={hudChartData}
+            innerRadius={30}
+            outerRadius={110}
+          >
             <HudChartTooltip
               cursor={false}
               content={<HudChartTooltipContent hideLabel nameKey="browser" />}

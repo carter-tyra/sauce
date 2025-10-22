@@ -1,0 +1,114 @@
+---
+title: Log Viewer
+description: A comprehensive log viewer with filtering, search, and level management.
+component: true
+---
+
+<ComponentPreview name="log-viewer-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/log-viewer
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install lucide-react class-variance-authority
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-log-viewer" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudLogViewer, type HudLogEntry } from "@/components/ui/hud-log-viewer"
+```
+
+```tsx
+const logs: HudLogEntry[] = [
+  {
+    id: "1",
+    timestamp: new Date(),
+    level: "info",
+    source: "app.service",
+    message: "Application started successfully",
+  },
+  {
+    id: "2",
+    timestamp: new Date(),
+    level: "error",
+    source: "database",
+    message: "Connection failed",
+    context: "Timeout after 30 seconds",
+  },
+]
+
+<HudLogViewer entries={logs} />
+```
+
+## Props
+
+### HudLogViewer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Log Viewer"` | Viewer title |
+| `description` | `string` | - | Viewer description |
+| `entries` | `HudLogEntry[]` | - | Array of log entries |
+| `levels` | `LogLevel[]` | `["fatal", "error", "warn", "info", "debug", "trace"]` | Available log levels |
+| `defaultVisibleLevels` | `LogLevel[]` | All levels | Default visible levels |
+| `visibleLevels` | `LogLevel[]` | - | Controlled visible levels |
+| `onVisibleLevelsChange` | `(levels: LogLevel[]) => void` | - | Callback when visible levels change |
+| `defaultAutoScroll` | `boolean` | `true` | Default auto-scroll state |
+| `autoScroll` | `boolean` | - | Controlled auto-scroll state |
+| `onAutoScrollChange` | `(enabled: boolean) => void` | - | Callback when auto-scroll changes |
+| `searchPlaceholder` | `string` | `"Search logs..."` | Search input placeholder |
+| `searchValue` | `string` | - | Controlled search value |
+| `onSearchChange` | `(value: string) => void` | - | Callback when search changes |
+| `headerActions` | `ReactNode` | - | Header action buttons |
+| `actions` | `ReactNode` | - | Control area action buttons |
+| `emptyState` | `ReactNode` | - | Content when no logs match |
+| `height` | `number \| string` | `420` | Viewer height |
+| `renderEntry` | `(entry: HudLogEntry, index: number) => ReactNode` | - | Custom entry renderer |
+| `footer` | `ReactNode` | - | Footer content |
+
+### HudLogEntry
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique log entry identifier |
+| `timestamp` | `string \| Date` | Log timestamp |
+| `level` | `LogLevel` | Log level (trace, debug, info, warn, error, fatal) |
+| `message` | `ReactNode` | Log message |
+| `source` | `string` | Log source/origin |
+| `context` | `ReactNode` | Additional context |
+| `tags` | `HudLogTag[]` | Log tags |
+| `meta` | `ReactNode` | Metadata content |
+| `data` | `Record<string, unknown> \| ReactNode` | Structured data or custom content |
+

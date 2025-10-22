@@ -47,7 +47,7 @@ export default function ThemesLayout({
     <div>
       <PageHeader>
         <Announcement />
-        <PageHeaderHeading className="font-brut-bold tracking-[-0.03em]">{title}</PageHeaderHeading>
+        <PageHeaderHeading className="font-mono tracking-[-0.03em]">{title}</PageHeaderHeading>
         <PageHeaderDescription className="text-[11px] font-mono uppercase tracking-[-0.03em]">{description}</PageHeaderDescription>
         <PageActions>
           <HudButton asChild size="sm" className="text-[11px] font-mono uppercase tracking-[-0.03em] border border-border bg-black/95 hover:scale-105 hover:bg-accent transition-all duration-300">

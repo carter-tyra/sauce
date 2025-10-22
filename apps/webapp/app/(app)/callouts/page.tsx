@@ -5,20 +5,20 @@ import { Activity, Database, Zap, Shield, Cpu } from "lucide-react"
 
 export default function CalloutsPage() {
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8 pt-[100px]">
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Header */}
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold text-white font-mono">HUD CALLOUTS</h1>
-          <p className="text-white/60 font-mono text-sm">
+          <h1 className="text-4xl text-primary/90 tracking-[-0.03em] font-mono">HUD CALLOUTS</h1>
+          <p className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
             Futuristic interface callout components for annotations and labels
           </p>
         </div>
 
         {/* Line Callouts */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white font-mono">LINE CALLOUTS</h2>
-          <div className="grid gap-8 bg-black/50 border border-white/20 p-8">
+          <h2 className="text-2xl text-primary/90 tracking-[-0.03em] font-mono">LINE CALLOUTS</h2>
+          <div className="grid gap-8 p-8">
             <HudCallout variant="line" label="System Status" lineLength={120} />
             <HudCallout variant="line" label="Active Connection" sublabel="192.168.1.1" lineLength={150} />
             <HudCallout variant="line" label="Data Stream" lineStyle="dotted" lineLength={100} showNode={false} />
@@ -28,7 +28,7 @@ export default function CalloutsPage() {
 
         {/* Box Callouts */}
         <section className="space-y-6">
-          <h2 className="text-2xl font-bold text-white font-mono">BOX CALLOUTS</h2>
+          <h2 className="text-2xl text-primary/90 tracking-[-0.03em] font-mono">BOX CALLOUTS</h2>
           <div className="flex flex-wrap gap-6 bg-black/50 border border-white/20 p-8">
             <HudCallout variant="box" label="Status" value="ONLINE" />
             <HudCallout
@@ -36,13 +36,13 @@ export default function CalloutsPage() {
               label="CPU Usage"
               value="47%"
               sublabel="8 cores active"
-              icon={<Cpu className="w-4 h-4" />}
+              icon={<Cpu className="w-4 h-4 text-foreground-secondary" />}
             />
             <HudCallout
               variant="box"
               label="Database"
               value="Connected"
-              icon={<Database className="w-4 h-4" />}
+              icon={<Database className="w-4 h-4 text-foreground-secondary" />}
               size="lg"
             />
             <HudCallout variant="box" label="Security" value="Active" icon={<Shield className="w-4 h-4" />} showGlow />
@@ -173,7 +173,7 @@ export default function CalloutsPage() {
           <div className="bg-black border border-white/20 p-6 font-mono text-sm text-white/80">
             <div className="space-y-2">
               <div>npx sauceui add hud-callout</div>
-              <div className="text-white/40">// or</div>
+              <div className="text-white/40">{"// or"}</div>
               <div>pnpm dlx sauceui add hud-callout</div>
             </div>
           </div>

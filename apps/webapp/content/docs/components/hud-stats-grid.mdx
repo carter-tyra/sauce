@@ -1,0 +1,58 @@
+---
+title: HUD Stats Grid
+description: A grid layout for displaying multiple stat cards with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="stats-grid-demo"
+  description="A stats grid showing multiple metrics"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-stats-grid
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-stats-grid" title="components/ui/hud-stats-grid.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudStatsGrid } from "@/components/ui/hud-stats-grid"
+import { HudStatCard } from "@/components/ui/hud-stat-card"
+```
+
+```tsx showLineNumbers
+<HudStatsGrid>
+  <HudStatCard title="Total Users" value="1,234" change="+12%" />
+  <HudStatCard title="Revenue" value="$56,789" change="-5%" />
+  <HudStatCard title="Active Sessions" value="456" change="+20%" />
+</HudStatsGrid>
+```
+

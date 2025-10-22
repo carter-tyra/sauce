@@ -38,46 +38,64 @@ export default function CommandDialogDemo() {
 
   return (
     <>
-      <p className="text-muted-foreground text-sm">
+      <p className="text-foreground-secondary font-mono text-xs">
         Press{" "}
         <kbd className="bg-muted text-muted-foreground pointer-events-none inline-flex h-5 items-center gap-1 rounded border px-1.5 font-mono text-[10px] font-medium opacity-100 select-none">
-          <span className="text-xs">⌘</span>J
+          <span className="text-foreground-secondary font-mono text-xs">⌘</span>
+          J
         </kbd>
       </p>
       <HudCommandDialog open={open} onOpenChange={setOpen}>
-        <HudCommandInput placeholder="Type a command or search..." />
+        <HudCommandInput
+          placeholder="Type a command or search..."
+          className="text-foreground-secondary font-mono text-xs uppercase"
+        />
         <HudCommandList>
-          <HudCommandEmpty>No results found.</HudCommandEmpty>
-          <HudCommandGroup heading="Suggestions">
-            <HudCommandItem>
+          <HudCommandEmpty className="text-destructive font-mono text-xs uppercase">
+            No results found.
+          </HudCommandEmpty>
+          <HudCommandGroup
+            heading="Suggestions"
+            className="text-primary/90 font-mono text-xs uppercase"
+          >
+            <HudCommandItem className="text-foreground-secondary font-mono text-xs">
               <Calendar />
-              <span>HudCalendar</span>
+              <span>Calendar</span>
             </HudCommandItem>
-            <HudCommandItem>
+            <HudCommandItem className="text-foreground-secondary font-mono text-xs">
               <Smile />
               <span>Search Emoji</span>
             </HudCommandItem>
-            <HudCommandItem>
+            <HudCommandItem className="text-foreground-secondary font-mono text-xs">
               <Calculator />
               <span>Calculator</span>
             </HudCommandItem>
           </HudCommandGroup>
           <HudCommandSeparator />
-          <HudCommandGroup heading="Settings">
-            <HudCommandItem>
+          <HudCommandGroup
+            heading="Settings"
+            className="text-primary/90 font-mono text-xs uppercase"
+          >
+            <HudCommandItem className="text-foreground-secondary font-mono text-xs">
               <User />
               <span>Profile</span>
-              <HudCommandShortcut>⌘P</HudCommandShortcut>
+              <HudCommandShortcut className="text-foreground-secondary font-mono text-xs">
+                ⌘P
+              </HudCommandShortcut>
             </HudCommandItem>
-            <HudCommandItem>
+            <HudCommandItem className="text-foreground-secondary font-mono text-xs">
               <CreditCard />
               <span>Billing</span>
-              <HudCommandShortcut>⌘B</HudCommandShortcut>
+              <HudCommandShortcut className="text-foreground-secondary font-mono text-xs">
+                ⌘B
+              </HudCommandShortcut>
             </HudCommandItem>
-            <HudCommandItem>
+            <HudCommandItem className="text-foreground-secondary font-mono text-xs">
               <Settings />
               <span>Settings</span>
-              <HudCommandShortcut>⌘S</HudCommandShortcut>
+              <HudCommandShortcut className="text-foreground-secondary font-mono text-xs">
+                ⌘S
+              </HudCommandShortcut>
             </HudCommandItem>
           </HudCommandGroup>
         </HudCommandList>

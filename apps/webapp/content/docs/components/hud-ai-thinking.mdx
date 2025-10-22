@@ -1,0 +1,51 @@
+---
+title: HUD AI Thinking
+description: An animated thinking indicator for AI processing states with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-thinking-demo"
+  description="AI thinking indicators with different variants"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-thinking
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-thinking" title="components/ui/hud-ai-thinking.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudAiThinking } from "@/components/ui/hud-ai-thinking"
+
+<HudAiThinking variant="dots" message="Processing..." corners glow />
+```
+

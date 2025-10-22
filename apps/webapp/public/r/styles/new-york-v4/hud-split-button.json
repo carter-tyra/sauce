@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-split-button",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "hud-button",
+    "hud-dropdown-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-split-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { HudButton } from \"./hud-button\"\nimport {\n  HudDropdownMenu,\n  HudDropdownMenuContent,\n  HudDropdownMenuItem,\n  HudDropdownMenuTrigger,\n} from \"./hud-dropdown-menu\"\n\nexport interface SplitButtonOption {\n  label: string\n  onClick: () => void\n  disabled?: boolean\n}\n\nexport interface HudSplitButtonProps {\n  primary: string\n  onPrimaryClick?: () => void\n  options: SplitButtonOption[]\n  variant?: \"default\" | \"outline\" | \"ghost\"\n  size?: \"default\" | \"sm\" | \"lg\"\n  className?: string\n}\n\nexport function HudSplitButton({\n  primary,\n  onPrimaryClick,\n  options,\n  variant = \"default\",\n  size = \"default\",\n  className,\n}: HudSplitButtonProps) {\n  return (\n    <div className={cn(\"inline-flex\", className)}>\n      {/* Primary Button */}\n      <HudButton\n        variant={variant}\n        size={size}\n        onClick={onPrimaryClick}\n        className=\"rounded-r-none border-r-0\"\n      >\n        {primary}\n      </HudButton>\n\n      {/* Dropdown Button */}\n      <HudDropdownMenu>\n        <HudDropdownMenuTrigger asChild>\n          <HudButton\n            variant={variant}\n            size={size}\n            className=\"border-foreground/20 rounded-l-none border-l px-2\"\n          >\n            <ChevronDown className=\"h-4 w-4\" />\n          </HudButton>\n        </HudDropdownMenuTrigger>\n        <HudDropdownMenuContent align=\"end\">\n          {options.map((option, index) => (\n            <HudDropdownMenuItem\n              key={index}\n              onClick={option.onClick}\n              disabled={option.disabled}\n            >\n              {option.label}\n            </HudDropdownMenuItem>\n          ))}\n        </HudDropdownMenuContent>\n      </HudDropdownMenu>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

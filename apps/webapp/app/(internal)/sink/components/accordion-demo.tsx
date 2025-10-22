@@ -10,7 +10,7 @@ export function AccordionDemo() {
     <div className="grid w-full max-w-xl gap-4">
       <HudAccordion type="single" collapsible className="w-full">
         <HudAccordionItem value="item-1">
-          <HudAccordionTrigger>Is it accessible?</HudAccordionTrigger>
+          <HudAccordionTrigger>Is it gay?</HudAccordionTrigger>
           <HudAccordionContent>
             Yes. It adheres to the WAI-ARIA design pattern.
           </HudAccordionContent>

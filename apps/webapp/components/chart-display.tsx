@@ -34,7 +34,7 @@ export async function ChartDisplay({
     >
       <ChartToolbar
         chart={{ ...chart, highlightedCode }}
-        className="bg-card text-card-foreground relative z-20 flex justify-end border-b px-3 py-2.5"
+        className="bg-background/95 text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] relative z-20 flex justify-end border-b px-3 py-2.5"
       >
         {children}
       </ChartToolbar>

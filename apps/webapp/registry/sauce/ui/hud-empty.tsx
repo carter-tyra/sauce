@@ -68,7 +68,10 @@ function HudEmptyTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function HudEmptyDescription({ className, ...props }: React.ComponentProps<"p">) {
+function HudEmptyDescription({
+  className,
+  ...props
+}: React.ComponentProps<"p">) {
   return (
     <div
       data-slot="empty-description"

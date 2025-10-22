@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-destructive",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/badge-destructive.tsx",
+      "content": "import { HudBadge } from \"@/registry/sauce/ui/hud-badge\"\n\nexport default function BadgeDestructive() {\n  return (\n    <HudBadge\n      variant=\"destructive\"\n      className=\"font-mono text-xs tracking-[-0.03em]\"\n    >\n      Destructive\n    </HudBadge>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

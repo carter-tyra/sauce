@@ -41,7 +41,7 @@ export default function AppSidebar() {
                   <HudSidebarMenuButton asChild>
                     <a href="#">
                       <FrameIcon />
-                      <span>Design Engineering</span>
+                      <span>Design </span>
                     </a>
                   </HudSidebarMenuButton>
                 </HudSidebarMenuItem>

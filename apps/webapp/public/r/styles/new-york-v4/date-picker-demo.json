@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-demo",
+  "type": "registry:example",
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "hud-button",
+    "hud-calendar",
+    "hud-popover"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/date-picker-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { format } from \"date-fns\"\nimport { CalendarIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudPopover,\n  HudPopoverContent,\n  HudPopoverTrigger,\n} from \"@/registry/sauce/ui/hud-popover\"\n\nexport default function DatePickerDemo() {\n  const [date, setDate] = React.useState<Date>()\n\n  return (\n    <HudPopover>\n      <HudPopoverTrigger asChild>\n        <HudButton\n          variant={\"outline\"}\n          className={cn(\n            \"w-[240px] justify-start text-left font-mono text-xs font-normal uppercase\",\n            !date && \"text-foreground-secondary\"\n          )}\n        >\n          <CalendarIcon className=\"text-foreground-secondary\" />\n          {date ? (\n            format(date, \"PPP\")\n          ) : (\n            <span className=\"text-foreground-secondary font-mono text-xs\">\n              Pick a date\n            </span>\n          )}\n        </HudButton>\n      </HudPopoverTrigger>\n      <HudPopoverContent\n        className=\"border-border w-auto rounded-none border p-0\"\n        align=\"start\"\n      >\n        <HudCalendar\n          mode=\"single\"\n          selected={date}\n          onSelect={setDate}\n          autoFocus\n          className=\"text-foreground-secondary font-mono text-xs\"\n        />\n      </HudPopoverContent>\n    </HudPopover>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

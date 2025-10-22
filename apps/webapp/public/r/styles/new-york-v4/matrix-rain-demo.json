@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "matrix-rain-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-matrix-rain"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/matrix-rain-demo.tsx",
+      "content": "import { HudMatrixRain } from \"@/registry/sauce/ui/hud-matrix-rain\"\n\nexport default function MatrixRainDemo() {\n  return <HudMatrixRain density={20} speed={50} chars=\"01\" height={400} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

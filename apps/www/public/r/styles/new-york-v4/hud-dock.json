@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-dock",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-dock.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudDockProps extends React.HTMLAttributes<HTMLDivElement> {\n  items?: {\n    label: string\n    icon: React.ReactNode\n    onClick?: () => void\n    active?: boolean\n  }[]\n  position?: \"bottom\" | \"left\" | \"right\"\n  corners?: boolean\n  glow?: boolean\n}\n\nconst HudDock = React.forwardRef<HTMLDivElement, HudDockProps>(\n  (\n    {\n      className,\n      items = [],\n      position = \"bottom\",\n      corners = true,\n      glow = false,\n      ...props\n    },\n    ref\n  ) => {\n    const isHorizontal = position === \"bottom\"\n\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"border-hud-border bg-hud-bg/95 fixed z-50 border-2 backdrop-blur-sm\",\n          isHorizontal\n            ? \"bottom-4 left-1/2 -translate-x-1/2\"\n            : position === \"left\"\n              ? \"top-1/2 left-4 -translate-y-1/2\"\n              : \"top-1/2 right-4 -translate-y-1/2\",\n          corners && \"hud-corners\",\n          className\n        )}\n        {...props}\n      >\n        <div\n          className={cn(\n            \"flex gap-1 p-2\",\n            isHorizontal ? \"flex-row\" : \"flex-col\"\n          )}\n        >\n          {items.map((item, index) => (\n            <button\n              key={index}\n              onClick={item.onClick}\n              className={cn(\n                \"flex h-12 w-12 items-center justify-center\",\n                \"border-2 transition-all duration-200\",\n                item.active\n                  ? \"border-hud-accent text-hud-accent bg-hud-accent/5\"\n                  : \"text-hud-text-secondary hover:text-hud-text hover:border-hud-border border-transparent\",\n                glow && item.active && \"shadow-[0_0_10px_rgba(255,255,255,0.2)]\"\n              )}\n              title={item.label}\n            >\n              {item.icon}\n            </button>\n          ))}\n        </div>\n      </div>\n    )\n  }\n)\nHudDock.displayName = \"HudDock\"\n\nexport { HudDock }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

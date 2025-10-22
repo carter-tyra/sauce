@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-perspective-grid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-perspective-grid-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternPerspectiveGridDemo() {\n  return (\n    <HudPattern variant=\"perspective-grid\" size=\"md\" color=\"cyan\" animated />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

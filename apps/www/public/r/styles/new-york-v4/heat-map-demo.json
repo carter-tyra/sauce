@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "heat-map-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-heat-map"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/heat-map-demo.tsx",
+      "content": "import { HudHeatMap } from \"@/registry/sauce/ui/hud-heat-map\"\n\nconst data = Array.from({ length: 365 }, (_, i) => ({\n  date: new Date(2024, 0, i + 1),\n  value: Math.floor(Math.random() * 100),\n  label: `Day ${i + 1}`,\n}))\n\nexport default function HeatMapDemo() {\n  return (\n    <HudHeatMap\n      data={data}\n      columns={7}\n      cellSize={12}\n      gap={2}\n      maxValue={100}\n      showTooltip\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

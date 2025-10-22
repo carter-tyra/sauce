@@ -1,0 +1,84 @@
+import { HudPattern } from "@/registry/sauce/ui/hud-pattern"
+
+export default function PatternDemo() {
+  return (
+    <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      <HudPattern
+        variant="wireframe-sphere"
+        size="md"
+        color="cyan"
+        animated
+        patternId="01"
+      />
+      <HudPattern
+        variant="wireframe-torus"
+        size="md"
+        color="green"
+        glow
+        patternId="02"
+      />
+      <HudPattern
+        variant="checkered-wave"
+        size="md"
+        color="red"
+        animated
+        patternId="03"
+      />
+      <HudPattern
+        variant="spiral-vortex"
+        size="md"
+        color="yellow"
+        glow
+        patternId="04"
+      />
+      <HudPattern
+        variant="grid-cube"
+        size="md"
+        color="white"
+        animated
+        patternId="05"
+      />
+      <HudPattern
+        variant="radial-circles"
+        size="md"
+        color="cyan"
+        glow
+        patternId="06"
+      />
+      <HudPattern
+        variant="perspective-grid"
+        size="md"
+        color="green"
+        animated
+        patternId="07"
+      />
+      <HudPattern variant="wave-grid" size="md" color="red" patternId="08" />
+      <HudPattern
+        variant="checkered-flat"
+        size="md"
+        color="yellow"
+        patternId="09"
+      />
+      <HudPattern
+        variant="wireframe-cone"
+        size="md"
+        color="white"
+        animated
+        patternId="10"
+      />
+      <HudPattern
+        variant="spiral-tunnel"
+        size="md"
+        color="cyan"
+        glow
+        patternId="11"
+      />
+      <HudPattern
+        variant="grid-pyramid"
+        size="md"
+        color="green"
+        patternId="12"
+      />
+    </div>
+  )
+}

@@ -2,20 +2,24 @@
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { Upload, X, File } from "lucide-react"
+import { File, Upload, X } from "lucide-react"
+
 import { cn } from "@/lib/utils"
 
-const fileUploadVariants = cva("relative font-mono border-2 transition-all duration-300", {
-  variants: {
-    variant: {
-      default: "bg-black/50 border-white/20 text-white",
-      active: "bg-black/70 border-white/40 text-white",
+const fileUploadVariants = cva(
+  "relative font-mono border transition-all duration-300",
+  {
+    variants: {
+      variant: {
+        default: "bg-black/50 border-border text-white",
+        active: "bg-black/70 border-border text-white",
+      },
     },
-  },
-  defaultVariants: {
-    variant: "default",
-  },
-})
+    defaultVariants: {
+      variant: "default",
+    },
+  }
+)
 
 export interface HudFileUploadProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange">,
@@ -28,7 +32,19 @@ export interface HudFileUploadProps
 }
 
 const HudFileUpload = React.forwardRef<HTMLDivElement, HudFileUploadProps>(
-  ({ className, variant, accept, multiple, maxSize, onFilesChange, disabled, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      accept,
+      multiple,
+      maxSize,
+      onFilesChange,
+      disabled,
+      ...props
+    },
+    ref
+  ) => {
     const [files, setFiles] = React.useState<File[]>([])
     const [isDragging, setIsDragging] = React.useState(false)
     const inputRef = React.useRef<HTMLInputElement>(null)
@@ -89,8 +105,8 @@ const HudFileUpload = React.forwardRef<HTMLDivElement, HudFileUploadProps>(
           onClick={() => !disabled && inputRef.current?.click()}
           className={cn(
             fileUploadVariants({ variant: isDragging ? "active" : variant }),
-            "hud-corners p-8 cursor-pointer hover:border-white/30",
-            disabled && "opacity-50 cursor-not-allowed",
+            "hud-corners cursor-pointer p-8 hover:border-border",
+            disabled && "cursor-not-allowed opacity-50"
           )}
         >
           <input
@@ -104,13 +120,16 @@ const HudFileUpload = React.forwardRef<HTMLDivElement, HudFileUploadProps>(
           />
 
           <div className="flex flex-col items-center gap-3 text-center">
-            <Upload className="w-10 h-10 text-white/60" />
+            <Upload className="size-8 text-foreground-secondary" />
             <div>
-              <p className="text-sm font-bold text-white">
-                {isDragging ? "Drop files here" : "Click to upload or drag and drop"}
+              <p className="text-sm font-bold text-foreground">
+                {isDragging
+                  ? "Drop files here"
+                  : "Click to upload or drag and drop"}
               </p>
-              <p className="text-xs text-white/60 mt-1">
-                {accept || "Any file type"} {maxSize && `(max ${(maxSize / 1024 / 1024).toFixed(1)}MB)`}
+              <p className="mt-1 text-xs text-white/60">
+                {accept || "Any file type"}{" "}
+                {maxSize && `(max ${(maxSize / 1024 / 1024).toFixed(1)}MB)`}
               </p>
             </div>
           </div>
@@ -119,17 +138,22 @@ const HudFileUpload = React.forwardRef<HTMLDivElement, HudFileUploadProps>(
         {files.length > 0 && (
           <div className="space-y-2">
             {files.map((file, index) => (
-              <div key={index} className="flex items-center gap-3 p-3 bg-black/50 border border-white/20 hud-corners">
-                <File className="w-4 h-4 text-white/60 flex-shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm text-white truncate">{file.name}</p>
-                  <p className="text-xs text-white/60">{(file.size / 1024).toFixed(1)} KB</p>
+              <div
+                key={index}
+                className="hud-corners flex items-center gap-3 border border-border bg-black/50 p-3"
+              >
+                <File className="size-4 flex-shrink-0 text-foreground-secondary" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm text-foreground font-mono">{file.name}</p>
+                  <p className="text-xs text-foreground-secondary font-mono">
+                    {(file.size / 1024).toFixed(1)} KB
+                  </p>
                 </div>
                 <button
                   onClick={() => removeFile(index)}
-                  className="flex-shrink-0 text-white/60 hover:text-white transition-colors"
+                  className="flex-shrink-0 text-white/60 transition-colors hover:text-white"
                 >
-                  <X className="w-4 h-4" />
+                  <X className="h-4 w-4" />
                 </button>
               </div>
             ))}
@@ -137,7 +161,7 @@ const HudFileUpload = React.forwardRef<HTMLDivElement, HudFileUploadProps>(
         )}
       </div>
     )
-  },
+  }
 )
 HudFileUpload.displayName = "HudFileUpload"
 

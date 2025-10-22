@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-with-label",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-input",
+    "hud-button",
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/input-with-label.tsx",
+      "content": "import { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function InputWithLabel() {\n  return (\n    <div className=\"grid w-full max-w-sm items-center gap-3\">\n      <HudLabel\n        htmlFor=\"email\"\n        className=\"text-primary/70 font-mono text-xs tracking-[-0.03em]\"\n      >\n        Email\n      </HudLabel>\n      <HudInput\n        type=\"email\"\n        id=\"email\"\n        placeholder=\"Email\"\n        className=\"text-foreground-secondary placeholder:text-foreground-secondary font-mono text-xs tracking-[-0.03em] placeholder:text-xs\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

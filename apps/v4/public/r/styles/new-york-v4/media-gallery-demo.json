@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "media-gallery-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-media-gallery"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/media-gallery-demo.tsx",
+      "content": "import { HudMediaGallery } from \"@/registry/sauce/ui/hud-media-gallery\"\n\nconst images = [\n  { src: \"/placeholder.svg\", alt: \"Image 1\", caption: \"First image\" },\n  { src: \"/placeholder.svg\", alt: \"Image 2\", caption: \"Second image\" },\n  { src: \"/placeholder.svg\", alt: \"Image 3\", caption: \"Third image\" },\n  { src: \"/placeholder.svg\", alt: \"Image 4\", caption: \"Fourth image\" },\n  { src: \"/placeholder.svg\", alt: \"Image 5\", caption: \"Fifth image\" },\n  { src: \"/placeholder.svg\", alt: \"Image 6\", caption: \"Sixth image\" },\n]\n\nexport default function MediaGalleryDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudMediaGallery images={images} layout=\"grid\" columns={3} lightbox />\n      <HudMediaGallery\n        images={images.slice(0, 4)}\n        layout=\"masonry\"\n        columns={2}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

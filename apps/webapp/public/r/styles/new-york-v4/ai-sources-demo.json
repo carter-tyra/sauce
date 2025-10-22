@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-sources-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-sources",
+    "hud-collapsible"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-sources-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  Source,\n  Sources,\n  SourcesContent,\n  SourcesTrigger,\n} from \"@/registry/sauce/ui/hud-ai-sources\"\nimport { HudCollapsible } from \"@/registry/sauce/ui/hud-collapsible\"\n\nexport default function AiSourcesDemo() {\n  return (\n    <Sources>\n      <HudCollapsible>\n        <SourcesTrigger count={3}>View Sources</SourcesTrigger>\n        <SourcesContent>\n          <Source href=\"#\" title=\"Documentation - System Architecture\" />\n          <Source href=\"#\" title=\"API Reference - Authentication\" />\n          <Source href=\"#\" title=\"Best Practices Guide\" />\n        </SourcesContent>\n      </HudCollapsible>\n    </Sources>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

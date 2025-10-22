@@ -2,19 +2,24 @@
 
 import * as React from "react"
 import {
-  ComposedChart,
-  Line,
-  Bar,
   Area,
-  XAxis,
-  YAxis,
+  Bar,
   CartesianGrid,
+  ComposedChart,
+  Legend,
+  Line,
   ResponsiveContainer,
   Tooltip,
-  Legend,
+  XAxis,
+  YAxis,
 } from "recharts"
+
+import {
+  HUD_COLORS,
+  type HudChartDataPoint,
+  type HudChartSeries,
+} from "@/lib/chart-utils"
 import { cn } from "@/lib/utils"
-import { type HudChartDataPoint, type HudChartSeries, HUD_COLORS } from "@/lib/chart-utils"
 
 interface HudCompositeChartProps extends React.HTMLAttributes<HTMLDivElement> {
   data: HudChartDataPoint[]
@@ -32,7 +37,10 @@ interface HudCompositeChartProps extends React.HTMLAttributes<HTMLDivElement> {
   glowEffect?: boolean
 }
 
-const HudCompositeChart = React.forwardRef<HTMLDivElement, HudCompositeChartProps>(
+const HudCompositeChart = React.forwardRef<
+  HTMLDivElement,
+  HudCompositeChartProps
+>(
   (
     {
       className,
@@ -51,20 +59,33 @@ const HudCompositeChart = React.forwardRef<HTMLDivElement, HudCompositeChartProp
       glowEffect = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     return (
-      <div ref={ref} className={cn("relative w-full font-mono", className)} style={{ height }} {...props}>
+      <div
+        ref={ref}
+        className={cn("relative w-full font-mono", className)}
+        style={{ height }}
+        {...props}
+      >
         {/* Corner brackets */}
-        <div className="absolute top-0 left-0 w-3 h-3 border-l border-t border-foreground/30 z-10" />
-        <div className="absolute top-0 right-0 w-3 h-3 border-r border-t border-foreground/30 z-10" />
-        <div className="absolute bottom-0 left-0 w-3 h-3 border-l border-b border-foreground/30 z-10" />
-        <div className="absolute bottom-0 right-0 w-3 h-3 border-r border-b border-foreground/30 z-10" />
+        <div className="border-foreground/30 absolute top-0 left-0 z-10 h-3 w-3 border-t border-l" />
+        <div className="border-foreground/30 absolute top-0 right-0 z-10 h-3 w-3 border-t border-r" />
+        <div className="border-foreground/30 absolute bottom-0 left-0 z-10 h-3 w-3 border-b border-l" />
+        <div className="border-foreground/30 absolute right-0 bottom-0 z-10 h-3 w-3 border-r border-b" />
 
         <ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 10 }}>
+          <ComposedChart
+            data={data}
+            margin={{ top: 10, right: 10, left: 0, bottom: 10 }}
+          >
             {showGrid && (
-              <CartesianGrid strokeDasharray="3 3" stroke={HUD_COLORS.grid} strokeOpacity={0.2} vertical={false} />
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke={HUD_COLORS.grid}
+                strokeOpacity={0.2}
+                vertical={false}
+              />
             )}
             {showAxes && (
               <>
@@ -116,7 +137,11 @@ const HudCompositeChart = React.forwardRef<HTMLDivElement, HudCompositeChartProp
                 strokeWidth={s.strokeWidth || 2}
                 fillOpacity={s.opacity || 0.2}
                 isAnimationActive={animated}
-                style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+                style={
+                  glowEffect
+                    ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                    : undefined
+                }
               />
             ))}
             {bars.map((s) => (
@@ -127,7 +152,11 @@ const HudCompositeChart = React.forwardRef<HTMLDivElement, HudCompositeChartProp
                 fill={s.fill || s.color || HUD_COLORS.primary}
                 opacity={s.opacity || 0.8}
                 isAnimationActive={animated}
-                style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+                style={
+                  glowEffect
+                    ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                    : undefined
+                }
               />
             ))}
             {lines.map((s) => (
@@ -141,17 +170,21 @@ const HudCompositeChart = React.forwardRef<HTMLDivElement, HudCompositeChartProp
                 strokeDasharray={s.strokeDasharray}
                 dot={false}
                 isAnimationActive={animated}
-                style={glowEffect ? { filter: "drop-shadow(0 0 4px currentColor)" } : undefined}
+                style={
+                  glowEffect
+                    ? { filter: "drop-shadow(0 0 4px currentColor)" }
+                    : undefined
+                }
               />
             ))}
           </ComposedChart>
         </ResponsiveContainer>
 
         {/* Scanline effect */}
-        <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-transparent via-foreground/[0.02] to-transparent bg-[length:100%_4px] animate-pulse" />
+        <div className="via-foreground/[0.02] pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent to-transparent bg-[length:100%_4px]" />
       </div>
     )
-  },
+  }
 )
 HudCompositeChart.displayName = "HudCompositeChart"
 

@@ -1,0 +1,53 @@
+---
+title: HUD AI Code Block
+description: A code block component with syntax highlighting for AI-generated code with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-code-block-demo"
+  description="AI code block with copy button"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-code-block
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-code-block" title="components/ui/hud-ai-code-block.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudCodeBlock, HudCodeBlockCopyButton } from "@/components/ui/hud-ai-code-block"
+
+<HudCodeBlock code="console.log('Hello')" language="typescript">
+  <HudCodeBlockCopyButton />
+</HudCodeBlock>
+```
+

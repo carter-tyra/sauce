@@ -20,24 +20,24 @@ import {
           <HudInputGroupTextarea
             id="textarea-code-32"
             placeholder="console.log('Hello, world!');"
-            className="min-h-[180px]"
+            className="min-h-[180px] text-foreground-secondary font-mono tracking-[-0.03em] text-xs bg-black/95 border border-border"
           />
           <HudInputGroupAddon align="block-end" className="border-t">
-            <HudInputGroupText>Line 1, Column 1</HudInputGroupText>
+            <HudInputGroupText className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Line 1, Column 1</HudInputGroupText>
             <HudInputGroupButton size="sm" className="ml-auto" variant="default">
-              Run <IconCornerDownLeft />
+              Run <IconCornerDownLeft className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
             </HudInputGroupButton>
           </HudInputGroupAddon>
           <HudInputGroupAddon align="block-start" className="border-b">
-            <HudInputGroupText className="font-mono font-medium">
-              <IconBrandJavascript />
+            <HudInputGroupText className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
+              <IconBrandJavascript className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
               script.js
             </HudInputGroupText>
             <HudInputGroupButton className="ml-auto">
-              <IconRefresh />
+              <IconRefresh className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
             </HudInputGroupButton>
             <HudInputGroupButton variant="ghost">
-              <IconCopy />
+              <IconCopy className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
             </HudInputGroupButton>
           </HudInputGroupAddon>
         </HudInputGroup>

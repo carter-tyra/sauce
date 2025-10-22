@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/button-demo.tsx",
+      "content": "import { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function ButtonDemo() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2 md:flex-row\">\n      <HudButton className=\"font-mono text-xs tracking-[-0.03em] text-black\">\n        Button\n      </HudButton>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

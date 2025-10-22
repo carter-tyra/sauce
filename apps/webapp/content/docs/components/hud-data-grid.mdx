@@ -1,0 +1,65 @@
+---
+title: HUD Data Grid
+description: A data grid component for displaying tabular data with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="data-grid-demo"
+  description="A data grid showing user information"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-data-grid
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-data-grid" title="components/ui/hud-data-grid.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudDataGrid } from "@/components/ui/hud-data-grid"
+```
+
+```tsx showLineNumbers
+const data = [
+  { id: 1, name: "Alice", age: 30, city: "New York" },
+  { id: 2, name: "Bob", age: 24, city: "Los Angeles" },
+]
+
+const columns = [
+  { key: "id", header: "ID" },
+  { key: "name", header: "Name" },
+  { key: "age", header: "Age" },
+  { key: "city", header: "City" },
+]
+
+<HudDataGrid data={data} columns={columns} />
+```
+

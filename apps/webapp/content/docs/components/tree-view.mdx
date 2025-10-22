@@ -1,0 +1,95 @@
+---
+title: Tree View
+description: A collapsible tree structure for displaying hierarchical data.
+component: true
+---
+
+<ComponentPreview name="tree-view-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/tree-view
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-tree-view" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTreeView, type HudTreeNode } from "@/components/ui/hud-tree-view"
+```
+
+```tsx
+const data: HudTreeNode[] = [
+  {
+    id: "1",
+    label: "src",
+    children: [
+      {
+        id: "1-1",
+        label: "components",
+        children: [
+          {
+            id: "1-1-1",
+            label: "Button.tsx",
+          },
+        ],
+      },
+    ],
+  },
+]
+
+<HudTreeView data={data} />
+```
+
+## Props
+
+### HudTreeView
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data` | `HudTreeNode[]` | - | Array of tree nodes to display |
+| `onNodeClick` | `(node: HudTreeNode) => void` | - | Callback when a node is clicked |
+| `defaultExpanded` | `string[]` | - | Array of node IDs that should be expanded by default |
+| `className` | `string` | - | Additional CSS classes |
+
+### HudTreeNode
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `id` | `string` | Unique identifier for the node |
+| `label` | `string` | Display label for the node |
+| `icon` | `ReactNode` | Optional icon to display |
+| `children` | `HudTreeNode[]` | Optional array of child nodes |
+

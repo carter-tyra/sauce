@@ -1,0 +1,105 @@
+---
+title: Matrix Rain
+description: Animated matrix rain effect with customizable characters, speed, and density.
+component: true
+---
+
+<ComponentPreview name="matrix-rain-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-matrix-rain"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-matrix-rain" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudMatrixRain } from "@/components/ui/hud-matrix-rain"
+```
+
+```tsx
+<HudMatrixRain density={20} speed={50} chars="01" height={400} />
+```
+
+## Examples
+
+### Character Variants
+
+Different character sets and configurations:
+
+<ComponentPreview name="matrix-rain-variants-demo" />
+
+### Custom Characters
+
+```tsx
+<HudMatrixRain chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ" density={15} />
+```
+
+### Slower Speed
+
+```tsx
+<HudMatrixRain speed={100} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| density | number | 20 | Column spacing (lower = more columns) |
+| speed | number | 50 | Animation speed in ms (higher = slower) |
+| chars | string | "01" | Characters to display |
+| height | number | 400 | Canvas height |
+| className | string | - | Additional CSS classes |
+
+## Features
+
+- Canvas-based rendering for smooth performance
+- Customizable character set
+- Adjustable column density
+- Variable animation speed
+- Fade trail effect
+- Random character regeneration
+- Respects foreground color
+
+## Use Cases
+
+- Background effects for tech/hacker themes
+- Loading screens
+- Data stream visualizations
+- Terminal emulators
+- Cyberpunk aesthetics
+- Digital rain effects
+
+## Performance Notes
+
+- Uses requestAnimationFrame for smooth animation
+- Fade effect creates trailing characters
+- Automatically cleans up on unmount
+

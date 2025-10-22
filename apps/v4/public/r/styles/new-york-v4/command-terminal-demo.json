@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "command-terminal-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-command-terminal"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/command-terminal-demo.tsx",
+      "content": "import { HudCommandTerminal } from \"@/registry/sauce/ui/hud-command-terminal\"\n\nconst lines = [\n  { type: \"command\" as const, content: \"npm install\" },\n  { type: \"output\" as const, content: \"Installing dependencies...\" },\n  { type: \"success\" as const, content: \"✓ Installed successfully\" },\n  { type: \"command\" as const, content: \"npm run build\" },\n  { type: \"output\" as const, content: \"Building project...\" },\n  { type: \"error\" as const, content: \"✗ Build failed: Missing module\" },\n]\n\nexport default function CommandTerminalDemo() {\n  return (\n    <HudCommandTerminal\n      lines={lines}\n      prompt=\"$\"\n      height={400}\n      autoScroll\n      onCommand={(cmd) => console.log(\"Command:\", cmd)}\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

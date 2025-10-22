@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox-disabled",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-checkbox"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/checkbox-disabled.tsx",
+      "content": "import { HudCheckbox } from \"@/registry/sauce/ui/hud-checkbox\"\n\nexport default function CheckboxDisabled() {\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <HudCheckbox id=\"terms2\" disabled />\n      <label\n        htmlFor=\"terms2\"\n        className=\"text-foreground-secondary font-mono text-sm leading-none font-medium tracking-[-0.03em] peer-disabled:cursor-not-allowed peer-disabled:opacity-70\"\n      >\n        Accept terms and conditions\n      </label>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

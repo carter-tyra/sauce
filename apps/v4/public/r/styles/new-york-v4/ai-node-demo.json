@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-node-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-node"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-node-demo.tsx",
+      "content": "import {\n  Node,\n  NodeContent,\n  NodeDescription,\n  NodeHeader,\n  NodeTitle,\n} from \"@/registry/sauce/ui/hud-ai-node\"\n\nexport default function AiNodeDemo() {\n  return (\n    <Node handles={{ target: true, source: true }}>\n      <NodeHeader>\n        <NodeTitle>AI Processing Node</NodeTitle>\n        <NodeDescription>Transforms input data</NodeDescription>\n      </NodeHeader>\n      <NodeContent>\n        <div className=\"text-xs\">\n          <div>Input: Raw data</div>\n          <div>Output: Processed data</div>\n        </div>\n      </NodeContent>\n    </Node>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

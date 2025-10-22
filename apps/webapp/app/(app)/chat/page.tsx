@@ -61,17 +61,17 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <h1 className="text-4xl font-brut text-hud-text uppercase tracking-wider">AI Chat Interface</h1>
-        <p className="font-mono text-hud-dim mt-1 mb-6 uppercase">
+        <h1 className="text-4xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">AI Chat Interface</h1>
+        <p className="text-xs text-foreground-secondary font-mono uppercase tracking-[-0.03em] mt-1 mb-6">
           HUD-inspired chat components for AI interactions
         </p>
 
         <div className="space-y-8">
           {/* Individual Components */}
-          <h1 className="text-2xl font-brut text-hud-text uppercase tracking-wider">Default Chat</h1>
+          <h1 className="text-2xl font-mono tracking-[-0.03em] text-foreground-secondary dark:text-foreground">Default Chat</h1>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <HudContainer variant="default" label="Chat Messages">
@@ -81,21 +81,21 @@ export default function ChatPage() {
                   content="What is the current mission status?"
                   timestamp="14:25:30"
                   avatar={
-                    <div className="w-8 h-8 border-1 border-hud-border text-hud-accent flex items-center justify-center text-xs font-mono">
+                    <div className="w-8 h-8 border border-border text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] flex items-center justify-center">
                       U
                     </div>
                   }
                   corners
                   glow
-                  className="text-xs"
-                />
+                  className="text-[11px] text-foreground-secondary font-mono tracking-[-0.03em]"
+                /> 
 
                 <HudChatMessage
                   role="assistant"
                   content="Mission Alpha is currently in progress. All agents are operational and on schedule."
                   timestamp="14:25:35"
                   avatar={
-                    <div className="w-8 h-8 border-1 border-hud-border text-hud-text flex items-center justify-center text-xs font-mono">
+                    <div className="w-8 h-8 border border-border text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] flex items-center justify-center">
                       AI
                     </div>
                   }
@@ -160,7 +160,7 @@ export default function ChatPage() {
                 <h2 className="text-sm text-muted-foreground sm:pl-3 font-mono uppercase">
                   A simple HUD AI chat interface component
                 </h2>
-                <OpenInV0Button name="hud-chat-interface-single" className="w-fit" />
+                <OpenInV0Button name="hud-chat-interface-single" className="w-fit bg-black/95 border border-border" />
               </div>
               <div className="flex items-center justify-center min-h-[400px] relative">
 
@@ -173,10 +173,10 @@ export default function ChatPage() {
                       header={
                         <div className="flex items-center justify-between">
                           <div>
-                            <h3 className="text-xs font-mono text-hud-text uppercase">HUD AI Assistant</h3>
-                            <p className="text-xs font-mono text-hud-text-secondary">Status: Online</p>
+                            <h3 className="text-xs text-foreground-secondary font-mono tracking-[-0.03em] text-[11px] uppercase">HUD AI Assistant</h3>
+                            <p className="text-xs text-foreground-secondary font-mono tracking-[-0.03em] text-[11px]">Status: Online</p>
                           </div>
-                          <HudButton variant="outline" size="sm" corners="all" onClick={handleClearChat} className="text-xs">
+                          <HudButton variant="outline" size="sm" onClick={handleClearChat} className="text-xs bg-black/95 border border-border">
                             Clear
                           </HudButton>
                         </div>

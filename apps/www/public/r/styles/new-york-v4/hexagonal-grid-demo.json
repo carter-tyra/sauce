@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hexagonal-grid-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-hexagonal-grid"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/hexagonal-grid-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\nimport { Activity, Cpu, Database, Gauge, Server, Wifi } from \"lucide-react\"\n\nimport { HudHexagonalGrid } from \"@/registry/sauce/ui/hud-hexagonal-grid\"\n\nexport default function HexagonalGridDemo() {\n  const [selectedId, setSelectedId] = useState<string | null>(null)\n\n  const cells = [\n    { id: \"1\", content: <Cpu className=\"h-6 w-6\" /> },\n    { id: \"2\", content: <Server className=\"h-6 w-6\" /> },\n    { id: \"3\", content: <Database className=\"h-6 w-6\" /> },\n    { id: \"4\", content: <Wifi className=\"h-6 w-6\" /> },\n    { id: \"5\", content: <Activity className=\"h-6 w-6\" /> },\n    { id: \"6\", content: <Gauge className=\"h-6 w-6\" /> },\n    { id: \"7\", content: <div className=\"font-mono text-xs\">A7</div> },\n    { id: \"8\", content: <div className=\"font-mono text-xs\">B8</div> },\n    {\n      id: \"9\",\n      content: <div className=\"font-mono text-xs\">C9</div>,\n      disabled: true,\n    },\n    { id: \"10\", content: <div className=\"font-mono text-xs\">D10</div> },\n    { id: \"11\", content: <div className=\"font-mono text-xs\">E11</div> },\n    { id: \"12\", content: <div className=\"font-mono text-xs\">F12</div> },\n  ]\n\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <HudHexagonalGrid\n        cells={cells}\n        columns={6}\n        hexSize={50}\n        gap={6}\n        onCellClick={(id) => setSelectedId(id)}\n      />\n      {selectedId && (\n        <div className=\"text-muted-foreground font-mono text-sm\">\n          Selected: <span className=\"text-foreground\">{selectedId}</span>\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

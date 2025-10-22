@@ -11,7 +11,6 @@ import {
   HudCardHeader,
   HudCardTitle,
 } from "@/registry/sauce/ui/hud-card"
-
 import {
   HudChartConfig,
   HudChartContainer,
@@ -104,7 +103,7 @@ export function HudChartLineDotsColors() {
               }}
             />
           </LineChart>
-          </HudChartContainer>
+        </HudChartContainer>
       </HudCardContent>
       <HudCardFooter className="flex-col items-start gap-2 text-sm">
         <div className="flex gap-2 leading-none font-medium">

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pattern-wireframe-sphere-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pattern"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pattern-wireframe-sphere-demo.tsx",
+      "content": "import { HudPattern } from \"@/registry/sauce/ui/hud-pattern\"\n\nexport default function PatternWireframeSphereDemo() {\n  return (\n    <HudPattern variant=\"wireframe-sphere\" size=\"md\" color=\"cyan\" animated />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

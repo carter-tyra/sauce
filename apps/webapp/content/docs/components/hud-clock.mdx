@@ -1,0 +1,53 @@
+---
+title: HUD Clock
+description: A real-time clock component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="clock-demo"
+  description="A real-time clock display"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-clock
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-clock" title="components/ui/hud-clock.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudClock } from "@/components/ui/hud-clock"
+```
+
+```tsx showLineNumbers
+<HudClock />
+```
+

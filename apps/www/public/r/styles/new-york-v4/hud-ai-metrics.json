@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-metrics",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react",
+    "motion/react"
+  ],
+  "registryDependencies": [
+    "hud-card"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-metrics.tsx",
+      "content": "\"use client\"\n\nimport type * as React from \"react\"\nimport { Activity, Clock, DollarSign, Zap } from \"lucide-react\"\nimport { motion } from \"motion/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { HudCard } from \"@/registry/sauce/ui/hud-card\"\n\nexport interface AiMetric {\n  label: string\n  value: string | number\n  change?: number\n  icon?: React.ElementType\n  trend?: \"up\" | \"down\" | \"neutral\"\n}\n\nexport interface HudAiMetricsProps {\n  metrics: AiMetric[]\n  columns?: 2 | 3 | 4\n  animated?: boolean\n  corners?: boolean\n  className?: string\n}\n\nconst defaultIcons = {\n  requests: Activity,\n  latency: Clock,\n  cost: DollarSign,\n  tokens: Zap,\n}\n\nexport function HudAiMetrics({\n  metrics,\n  columns = 4,\n  animated = true,\n  corners = true,\n  className,\n}: HudAiMetricsProps) {\n  const gridCols = {\n    2: \"grid-cols-1 md:grid-cols-2\",\n    3: \"grid-cols-1 md:grid-cols-3\",\n    4: \"grid-cols-1 md:grid-cols-2 lg:grid-cols-4\",\n  }\n\n  return (\n    <div className={cn(\"grid gap-4\", gridCols[columns], className)}>\n      {metrics.map((metric, index) => {\n        const Icon: React.ElementType = metric.icon as React.ElementType\n        const trendColor =\n          metric.trend === \"up\"\n            ? \"text-green-500\"\n            : metric.trend === \"down\"\n              ? \"text-red-500\"\n              : \"text-hud-text-secondary\"\n\n        return (\n          <motion.div\n            key={metric.label}\n            initial={animated ? { opacity: 0, y: 20 } : undefined}\n            animate={animated ? { opacity: 1, y: 0 } : undefined}\n            transition={animated ? { delay: index * 0.1 } : undefined}\n          >\n            <HudCard className=\"p-4\">\n              <div className=\"flex items-start justify-between\">\n                <div className=\"space-y-2\">\n                  <p className=\"text-hud-text-secondary font-mono text-xs tracking-wider uppercase\">\n                    {metric.label}\n                  </p>\n                  <p className=\"text-hud-text font-mono text-2xl font-bold\">\n                    {metric.value}\n                  </p>\n                  {metric.change !== undefined && (\n                    <p className={cn(\"font-mono text-xs\", trendColor)}>\n                      {metric.change > 0 ? \"+\" : \"\"}\n                      {metric.change}%\n                    </p>\n                  )}\n                </div>\n                {typeof Icon === \"function\" && (\n                  <div className=\"border-hud-border bg-hud-background rounded border p-2\">\n                    <Icon className=\"text-hud-accent h-5 w-5\" />\n                  </div>\n                )}\n              </div>\n            </HudCard>\n          </motion.div>\n        )\n      })}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

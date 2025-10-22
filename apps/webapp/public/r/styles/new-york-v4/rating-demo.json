@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-rating"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/rating-demo.tsx",
+      "content": "import { HudRating } from \"@/registry/sauce/ui/hud-rating\"\n\nexport default function RatingDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudRating value={3} max={5} readOnly showValue size=\"sm\" />\n      <HudRating value={4.5} max={5} precision={0.5} showValue size=\"md\" />\n      <HudRating value={0} max={5} showValue size=\"lg\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

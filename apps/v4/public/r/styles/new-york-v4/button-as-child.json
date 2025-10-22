@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-as-child",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/button-as-child.tsx",
+      "content": "import Link from \"next/link\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function ButtonAsChild() {\n  return (\n    <HudButton asChild>\n      <Link\n        href=\"/login\"\n        className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n      >\n        Login\n      </Link>\n    </HudButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

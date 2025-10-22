@@ -16,7 +16,7 @@ type HudCarouselPlugin = UseHudCarouselParameters[1]
 
 type HudCarouselProps = {
   opts?: HudCarouselOptions
-plugins?: HudCarouselPlugin
+  plugins?: HudCarouselPlugin
   orientation?: "horizontal" | "vertical"
   setApi?: (api: HudCarouselApi) => void
 }
@@ -30,7 +30,9 @@ type HudCarouselContextProps = {
   canScrollNext: boolean
 } & HudCarouselProps
 
-const HudCarouselContext = React.createContext<HudCarouselContextProps | null>(null)
+const HudCarouselContext = React.createContext<HudCarouselContextProps | null>(
+  null
+)
 
 function useHudCarousel() {
   const context = React.useContext(HudCarouselContext)
@@ -132,7 +134,10 @@ function HudCarousel({
   )
 }
 
-function HudCarouselContent({ className, ...props }: React.ComponentProps<"div">) {
+function HudCarouselContent({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   const { carouselRef, orientation } = useHudCarousel()
 
   return (

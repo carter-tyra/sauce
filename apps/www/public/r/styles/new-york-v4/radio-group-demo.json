@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radio-group-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-radio-group"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/radio-group-demo.tsx",
+      "content": "import { HudLabel } from \"@/registry/sauce/ui/hud-label\"\nimport {\n  HudRadioGroup,\n  HudRadioGroupItem,\n} from \"@/registry/sauce/ui/hud-radio-group\"\n\nexport default function RadioGroupDemo() {\n  return (\n    <HudRadioGroup defaultValue=\"comfortable\">\n      <div className=\"flex items-center gap-3\">\n        <HudRadioGroupItem value=\"default\" id=\"r1\" />\n        <HudLabel\n          htmlFor=\"r1\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n        >\n          Default\n        </HudLabel>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <HudRadioGroupItem value=\"comfortable\" id=\"r2\" />\n        <HudLabel\n          htmlFor=\"r2\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n        >\n          Comfortable\n        </HudLabel>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <HudRadioGroupItem value=\"compact\" id=\"r3\" />\n        <HudLabel\n          htmlFor=\"r3\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n        >\n          Compact\n        </HudLabel>\n      </div>\n    </HudRadioGroup>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

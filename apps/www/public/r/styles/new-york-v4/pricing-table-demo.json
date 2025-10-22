@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pricing-table-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-pricing-table"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/pricing-table-demo.tsx",
+      "content": "import { HudPricingTable } from \"@/registry/sauce/ui/hud-pricing-table\"\n\nconst plans = [\n  {\n    name: \"Basic\",\n    description: \"Perfect for getting started\",\n    price: { amount: 9, currency: \"$\", period: \"/month\" },\n    features: [\n      { name: \"5 Projects\", included: true },\n      { name: \"Basic Support\", included: true },\n      { name: \"1 GB Storage\", included: true },\n      { name: \"Advanced Features\", included: false },\n    ],\n    cta: { label: \"Get Started\", onClick: () => console.log(\"Basic\") },\n  },\n  {\n    name: \"Pro\",\n    description: \"For professional use\",\n    price: { amount: 29, currency: \"$\", period: \"/month\" },\n    badge: \"Popular\",\n    features: [\n      { name: \"Unlimited Projects\", included: true },\n      { name: \"Priority Support\", included: true },\n      { name: \"10 GB Storage\", included: true },\n      { name: \"Advanced Features\", included: true },\n    ],\n    cta: { label: \"Get Started\", onClick: () => console.log(\"Pro\") },\n    highlighted: true,\n  },\n  {\n    name: \"Enterprise\",\n    description: \"For large organizations\",\n    price: { amount: \"Custom\", currency: \"\", period: \"\" },\n    features: [\n      { name: \"Unlimited Everything\", included: true },\n      { name: \"24/7 Support\", included: true },\n      { name: \"Unlimited Storage\", included: true },\n      { name: \"Custom Integrations\", included: true },\n    ],\n    cta: { label: \"Contact Sales\", onClick: () => console.log(\"Enterprise\") },\n  },\n]\n\nexport default function PricingTableDemo() {\n  return <HudPricingTable plans={plans} columns={3} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

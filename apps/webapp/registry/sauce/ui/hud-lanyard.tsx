@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { motion, type Variants } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudLanyardProps {
@@ -43,7 +44,6 @@ export function HudLanyard({
   title,
   footer,
   qrCode = false,
-  variant = "badge",
   showLanyard = true,
   lanyardText = "SAUCEUI",
   className,
@@ -104,59 +104,59 @@ export function HudLanyard({
           className="relative mb-4"
         >
           {/* Lanyard fabric */}
-          <div className="w-12 h-24 bg-gradient-to-b from-zinc-800 to-zinc-900 rounded-sm relative overflow-hidden">
+          <div className="relative h-24 w-12 overflow-hidden rounded-sm bg-gradient-to-b from-zinc-800 to-zinc-900">
             {/* Stitching effect */}
-            <div className="absolute inset-0 border-l border-r border-zinc-700/50" />
+            <div className="absolute inset-0 border-r border-l border-zinc-700/50" />
 
             {/* Text on lanyard */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-[8px] font-mono text-white/70 tracking-widest [writing-mode:vertical-lr] rotate-180">
+              <span className="rotate-180 font-mono text-[8px] tracking-widest text-white/70 [writing-mode:vertical-lr]">
                 {lanyardText}
               </span>
             </div>
           </div>
 
           {/* Metal ring */}
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full border-2 border-zinc-600 bg-gradient-to-br from-zinc-700 to-zinc-800 shadow-lg">
+          <div className="absolute -bottom-2 left-1/2 h-8 w-8 -translate-x-1/2 rounded-full border-2 border-zinc-600 bg-gradient-to-br from-zinc-700 to-zinc-800 shadow-lg">
             <div className="absolute inset-1 rounded-full border border-zinc-500/50" />
           </div>
 
           {/* Clip attachment */}
-          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-4 h-6 bg-zinc-800 rounded-b-sm border border-zinc-700">
-            <div className="absolute top-1 left-1/2 -translate-x-1/2 w-1 h-3 bg-zinc-600 rounded-full" />
+          <div className="absolute -bottom-6 left-1/2 h-6 w-4 -translate-x-1/2 rounded-b-sm border border-zinc-700 bg-zinc-800">
+            <div className="absolute top-1 left-1/2 h-3 w-1 -translate-x-1/2 rounded-full bg-zinc-600" />
           </div>
         </motion.div>
       )}
 
       {/* Badge Card */}
       <motion.div
-        variants={animated ? cardVariants as Variants : undefined}
+        variants={animated ? (cardVariants as Variants) : undefined}
         initial={animated ? "initial" : undefined}
         animate={animated ? "animate" : undefined}
         whileHover={animated ? "hover" : undefined}
-        className="relative w-80 h-[28rem] bg-gradient-to-br from-zinc-900 to-black rounded-lg overflow-hidden"
+        className="relative h-[28rem] w-80 overflow-hidden rounded-lg bg-gradient-to-br from-zinc-900 to-black"
         style={{ perspective: 1000 }}
       >
         {/* Corner brackets */}
-        <div className="absolute top-2 left-2 w-4 h-4 border-l-2 border-t-2 border-white/30" />
-        <div className="absolute top-2 right-2 w-4 h-4 border-r-2 border-t-2 border-white/30" />
-        <div className="absolute bottom-2 left-2 w-4 h-4 border-l-2 border-b-2 border-white/30" />
-        <div className="absolute bottom-2 right-2 w-4 h-4 border-r-2 border-b-2 border-white/30" />
+        <div className="absolute top-2 left-2 h-4 w-4 border-t-2 border-l-2 border-white/30" />
+        <div className="absolute top-2 right-2 h-4 w-4 border-t-2 border-r-2 border-white/30" />
+        <div className="absolute bottom-2 left-2 h-4 w-4 border-b-2 border-l-2 border-white/30" />
+        <div className="absolute right-2 bottom-2 h-4 w-4 border-r-2 border-b-2 border-white/30" />
 
         {/* Scanline effect */}
-        <div className="absolute inset-0 bg-[linear-gradient(0deg,transparent_50%,rgba(255,255,255,0.02)_50%)] bg-[length:100%_4px] pointer-events-none" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,transparent_50%,rgba(255,255,255,0.02)_50%)] bg-[length:100%_4px]" />
 
         {/* Content */}
-        <div className="relative h-full p-6 flex flex-col">
+        <div className="relative flex h-full flex-col p-6">
           {/* Header */}
-          <div className="flex items-start justify-between mb-8">
+          <div className="mb-8 flex items-start justify-between">
             <div className="text-white">{logo}</div>
             {date && (
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.4 }}
-                className="text-xs font-mono text-white/70 tracking-wider"
+                className="font-mono text-xs tracking-wider text-white/70"
               >
                 {date}
               </motion.div>
@@ -164,14 +164,17 @@ export function HudLanyard({
           </div>
 
           {/* Main Content */}
-          <div className="flex-1 flex flex-col items-center justify-center relative">
+          <div className="relative flex flex-1 flex-col items-center justify-center">
             {mainText && (
               <div className="relative">
                 <motion.h2
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 0.3, duration: 0.5 }}
-                  className={cn("font-bold text-white tracking-tight leading-none", mainTextSizes[mainTextSize])}
+                  className={cn(
+                    "leading-none font-bold tracking-tight text-white",
+                    mainTextSizes[mainTextSize]
+                  )}
                   style={{ fontFamily: "var(--font-geist-sans)" }}
                 >
                   {mainText}
@@ -182,9 +185,9 @@ export function HudLanyard({
                   <motion.div
                     variants={particleVariants as Variants}
                     animate="animate"
-                    className="absolute -right-8 top-1/2 -translate-y-1/2 w-16 h-16"
+                    className="absolute top-1/2 -right-8 h-16 w-16 -translate-y-1/2"
                   >
-                    <svg viewBox="0 0 100 100" className="w-full h-full">
+                    <svg viewBox="0 0 100 100" className="h-full w-full">
                       {Array.from({ length: 30 }).map((_, i) => {
                         const angle = (i / 30) * Math.PI * 2
                         const radius = 20 + Math.random() * 20
@@ -192,7 +195,14 @@ export function HudLanyard({
                         const y = 50 + Math.sin(angle) * radius
                         const size = 1 + Math.random() * 2
                         return (
-                          <circle key={i} cx={x} cy={y} r={size} fill="white" opacity={0.3 + Math.random() * 0.4} />
+                          <circle
+                            key={i}
+                            cx={x}
+                            cy={y}
+                            r={size}
+                            fill="white"
+                            opacity={0.3 + Math.random() * 0.4}
+                          />
                         )
                       })}
                     </svg>
@@ -206,7 +216,7 @@ export function HudLanyard({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.5 }}
-                className="text-sm font-mono text-white/60 tracking-wider mt-4"
+                className="mt-4 font-mono text-sm tracking-wider text-white/60"
               >
                 {subtitle}
               </motion.p>
@@ -220,10 +230,17 @@ export function HudLanyard({
             transition={{ delay: 0.6 }}
             className="mb-6"
           >
-            <h3 className="text-2xl font-bold text-white mb-1" style={{ fontFamily: "var(--font-geist-sans)" }}>
+            <h3
+              className="mb-1 text-2xl font-bold text-white"
+              style={{ fontFamily: "var(--font-geist-sans)" }}
+            >
               {name}
             </h3>
-            {title && <p className="text-xs font-mono text-white/70 tracking-widest uppercase">{title}</p>}
+            {title && (
+              <p className="font-mono text-xs tracking-widest text-white/70 uppercase">
+                {title}
+              </p>
+            )}
           </motion.div>
 
           {/* Footer */}
@@ -233,10 +250,14 @@ export function HudLanyard({
             transition={{ delay: 0.7 }}
             className="flex items-end justify-between"
           >
-            {footer && <div className="text-xs font-mono text-white/60 tracking-wider">{footer}</div>}
+            {footer && (
+              <div className="font-mono text-xs tracking-wider text-white/60">
+                {footer}
+              </div>
+            )}
             {qrCode && (
-              <div className="w-12 h-12 bg-white/90 rounded-sm flex items-center justify-center">
-                <div className="w-10 h-10 bg-black/10 rounded-sm" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-white/90">
+                <div className="h-10 w-10 rounded-sm bg-black/10" />
               </div>
             )}
           </motion.div>
@@ -244,7 +265,7 @@ export function HudLanyard({
 
         {/* Glow effect on hover */}
         <motion.div
-          className="absolute inset-0 bg-gradient-to-t from-white/5 to-transparent opacity-0 pointer-events-none"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white/5 to-transparent opacity-0"
           whileHover={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
         />

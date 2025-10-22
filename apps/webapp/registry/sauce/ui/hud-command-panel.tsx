@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
+
 import { HudButton } from "./hud-button"
 
 interface Command {
@@ -26,14 +28,16 @@ const HudCommandPanel = React.forwardRef<HTMLDivElement, HudCommandPanelProps>(
       <div
         ref={ref}
         className={cn(
-          "border border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br",
-          className,
+          "border-border bg-card hud-corner-tl hud-corner-tr hud-corner-bl hud-corner-br border",
+          className
         )}
         {...props}
       >
         {title && (
-          <div className="border-b border-border px-4 py-3 bg-muted/30">
-            <h3 className="font-mono text-sm font-semibold uppercase tracking-wider">{title}</h3>
+          <div className="border-border bg-muted/30 border-b px-4 py-3">
+            <h3 className="font-mono text-sm font-semibold tracking-wider uppercase">
+              {title}
+            </h3>
           </div>
         )}
 
@@ -42,7 +46,7 @@ const HudCommandPanel = React.forwardRef<HTMLDivElement, HudCommandPanelProps>(
             "grid gap-3 p-4",
             columns === 2 && "grid-cols-1 sm:grid-cols-2",
             columns === 3 && "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
-            columns === 4 && "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4",
+            columns === 4 && "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
           )}
         >
           {commands.map((command) => (
@@ -52,12 +56,16 @@ const HudCommandPanel = React.forwardRef<HTMLDivElement, HudCommandPanelProps>(
               corners="all"
               disabled={command.disabled}
               onClick={() => onCommand?.(command.id)}
-              className="h-auto py-4 flex-col gap-2"
+              className="h-auto flex-col gap-2 py-4"
             >
-              {command.icon && <div className="text-2xl font-mono">{command.icon}</div>}
-              <div className="text-xs font-mono uppercase tracking-wider">{command.label}</div>
+              {command.icon && (
+                <div className="font-mono text-2xl">{command.icon}</div>
+              )}
+              <div className="font-mono text-xs tracking-wider uppercase">
+                {command.label}
+              </div>
               {command.description && (
-                <div className="text-[10px] text-muted-foreground normal-case font-mono tracking-normal">
+                <div className="text-muted-foreground font-mono text-[10px] tracking-normal normal-case">
                   {command.description}
                 </div>
               )}
@@ -66,7 +74,7 @@ const HudCommandPanel = React.forwardRef<HTMLDivElement, HudCommandPanelProps>(
         </div>
       </div>
     )
-  },
+  }
 )
 HudCommandPanel.displayName = "HudCommandPanel"
 

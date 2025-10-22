@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color-picker-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-color-picker"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/color-picker-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudColorPicker } from \"@/registry/sauce/ui/hud-color-picker\"\n\nexport default function ColorPickerDemo() {\n  const [color, setColor] = useState(\"#ff0000\")\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudColorPicker value={color} onValueChange={setColor} />\n      <div className=\"flex items-center gap-2\">\n        <span className=\"font-mono text-sm\">Selected color:</span>\n        <div\n          className=\"h-8 w-8 rounded border\"\n          style={{ backgroundColor: color }}\n        />\n        <span className=\"font-mono text-sm\">{color}</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "compare-panel-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-compare-panel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/compare-panel-demo.tsx",
+      "content": "import { HudComparePanel } from \"@/registry/sauce/ui/hud-compare-panel\"\n\nconst left = {\n  title: \"Basic Plan\",\n  subtitle: \"For individuals\",\n  value: \"$9/month\",\n  badges: [{ label: \"Popular\", variant: \"default\" as const }],\n  description: \"Perfect for getting started\",\n}\n\nconst right = {\n  title: \"Pro Plan\",\n  subtitle: \"For teams\",\n  value: \"$29/month\",\n  badges: [{ label: \"Best Value\", variant: \"success\" as const }],\n  description: \"Advanced features for professionals\",\n}\n\nconst metrics = [\n  {\n    id: \"1\",\n    label: \"Projects\",\n    left: \"5\",\n    right: \"Unlimited\",\n    emphasis: \"right\" as const,\n  },\n  {\n    id: \"2\",\n    label: \"Storage\",\n    left: \"1 GB\",\n    right: \"10 GB\",\n    emphasis: \"right\" as const,\n  },\n  {\n    id: \"3\",\n    label: \"Support\",\n    left: \"Email\",\n    right: \"24/7\",\n    emphasis: \"right\" as const,\n  },\n  {\n    id: \"4\",\n    label: \"Team Members\",\n    left: \"1\",\n    right: \"10\",\n    emphasis: \"right\" as const,\n  },\n]\n\nexport default function ComparePanelDemo() {\n  return (\n    <HudComparePanel\n      title=\"Compare Plans\"\n      description=\"Choose the right plan for your needs\"\n      left={left}\n      right={right}\n      metrics={metrics}\n      mode=\"horizontal\"\n      dividerLabel=\"VS\"\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

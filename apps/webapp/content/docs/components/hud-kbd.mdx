@@ -1,0 +1,53 @@
+---
+title: HUD Kbd
+description: A keyboard key component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="kbd-demo"
+  description="Keyboard key combinations"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-kbd
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-kbd" title="components/ui/hud-kbd.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudKbd } from "@/components/ui/hud-kbd"
+```
+
+```tsx showLineNumbers
+<HudKbd>⌘ + K</HudKbd>
+```
+

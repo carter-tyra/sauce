@@ -1,0 +1,147 @@
+---
+title: Particle Field
+description: Interactive particle field with dynamic connections and mouse interaction.
+component: true
+---
+
+<ComponentPreview name="particle-field-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-particle-field"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-particle-field" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudParticleField } from "@/components/ui/hud-particle-field"
+```
+
+```tsx
+<HudParticleField
+  particleCount={50}
+  connectionDistance={150}
+  interactive
+/>
+```
+
+## Examples
+
+### Configuration Variants
+
+Different particle field configurations:
+
+<ComponentPreview name="particle-field-variants-demo" />
+
+### Dense Field
+
+```tsx
+<HudParticleField
+  particleCount={100}
+  connectionDistance={100}
+  particleSize={1}
+  speed={0.3}
+/>
+```
+
+### Non-Interactive
+
+```tsx
+<HudParticleField
+  particleCount={30}
+  interactive={false}
+  speed={1}
+/>
+```
+
+### Custom Height
+
+```tsx
+<HudParticleField
+  particleCount={50}
+  height={600}
+  connectionDistance={200}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| particleCount | number | 50 | Number of particles |
+| connectionDistance | number | 150 | Max distance for particle connections |
+| particleSize | number | 2 | Particle radius in pixels |
+| speed | number | 0.5 | Particle movement speed |
+| interactive | boolean | true | Enable mouse interaction |
+| height | number | 400 | Canvas height |
+| className | string | - | Additional CSS classes |
+
+## Features
+
+- Canvas-based rendering for smooth performance
+- Dynamic particle connections based on proximity
+- Mouse interaction with repulsion effect
+- Edge bounce physics
+- Fade-out connections based on distance
+- Customizable particle count and behavior
+- Respects foreground color for styling
+
+## Interaction
+
+When `interactive={true}`:
+- Particles are repelled by mouse cursor
+- Repulsion radius: 100px
+- Gentle force application for natural movement
+
+## Use Cases
+
+- Background animations
+- Data network visualizations
+- Connection diagrams
+- Interactive landing pages
+- Tech-themed backgrounds
+- Neural network representations
+- Constellation effects
+
+## Performance Notes
+
+- Uses requestAnimationFrame for animation
+- Optimized connection algorithm (checks each pair once)
+- Fade trail effect via semi-transparent fill
+- Automatically cleans up on unmount
+- Canvas size: 1000×HEIGHT scaled to container
+
+## Technical Details
+
+- Particles have independent velocities
+- Edge collision detection with velocity reversal
+- Connection opacity based on distance ratio
+- Mouse tracking via relative canvas coordinates
+

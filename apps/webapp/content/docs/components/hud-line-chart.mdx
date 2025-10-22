@@ -1,0 +1,69 @@
+---
+title: HUD Line Chart
+description: A line chart component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="line-chart-demo"
+  description="A line chart showing desktop vs mobile traffic"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-line-chart
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install recharts
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-line-chart" title="components/ui/hud-line-chart.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudLineChart } from "@/components/ui/hud-line-chart"
+```
+
+```tsx showLineNumbers
+const data = [
+  { name: "Jan", desktop: 4000, mobile: 2400 },
+  { name: "Feb", desktop: 3000, mobile: 1398 },
+]
+
+const series = [
+  { key: "desktop", color: "hsl(var(--chart-1))", name: "Desktop", dataKey: "desktop" },
+  { key: "mobile", color: "hsl(var(--chart-2))", name: "Mobile", dataKey: "mobile" },
+]
+
+<HudLineChart data={data} series={series} />
+```
+

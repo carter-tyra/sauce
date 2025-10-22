@@ -8,7 +8,7 @@ import { HudContainer } from "@/registry/sauce/ui/hud-container"
 
 export default function WidgetsPage() {
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8 pt-[100px]">
       <div className="max-w-7xl mx-auto space-y-2">
         {/* Header */}
           <h1 className="text-2xl font-mono text-hud-text uppercase">Data Visualization Widgets</h1>
@@ -17,12 +17,12 @@ export default function WidgetsPage() {
           </p>
 
         {/* Stat Cards */}
-        <HudContainer variant="default" label="Stat Cards">
+        <HudContainer variant="accent" label="Stat Cards" className="text-foreground-secondary">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <HudStatCard
               label="Active Agents"
               value="1,247"
-              change={{ value: 12.5, trend: "up" }}
+              change={{ value: "12.5", trend: "up" }}
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2" />
@@ -36,7 +36,7 @@ export default function WidgetsPage() {
             <HudStatCard
               label="Mission Success"
               value="94.2%"
-              change={{ value: 3.1, trend: "up" }}
+              change={{ value: "3.1", trend: "up" }}
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
@@ -50,7 +50,7 @@ export default function WidgetsPage() {
             <HudStatCard
               label="Threat Level"
               value="Medium"
-              change={{ value: -5.3, trend: "down" }}
+              change={{ value: "-5.3", trend: "down" }}
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path
@@ -68,7 +68,7 @@ export default function WidgetsPage() {
             <HudStatCard
               label="Intel Reports"
               value="342"
-              change={{ value: 0, trend: "neutral" }}
+              change={{ value: "0", trend: "neutral" }}
               icon={
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M4 4H14L20 10V20H4V4Z" stroke="currentColor" strokeWidth="2" />
@@ -150,9 +150,9 @@ export default function WidgetsPage() {
         <HudContainer variant="accent" label="Metrics Dashboard">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="space-y-6">
-              <HudStatCard label="Total Operations" value="2,847" change={{ value: 8.2, trend: "up" }} corners glow />
-              <HudStatCard label="Active Missions" value="127" change={{ value: -2.1, trend: "down" }} corners />
-              <HudStatCard label="Completed Today" value="45" change={{ value: 15.3, trend: "up" }} corners glow />
+              <HudStatCard label="Total Operations" value="2,847" change={{ value: "8.2", trend: "up" }} corners glow />
+              <HudStatCard label="Active Missions" value="127" change={{ value: "-2.1", trend: "down" }} corners />
+              <HudStatCard label="Completed Today" value="45" change={{ value: "15.3", trend: "up" }} corners glow />
             </div>
 
             <div className="flex flex-col items-center justify-center gap-6">

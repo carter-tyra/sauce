@@ -36,7 +36,10 @@ export default function Calendar29() {
 
   return (
     <div className="flex flex-col gap-3">
-      <HudLabel htmlFor="date" className="px-1">
+      <HudLabel
+        htmlFor="date"
+        className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+      >
         Schedule Date
       </HudLabel>
       <div className="relative flex gap-2">
@@ -44,7 +47,7 @@ export default function Calendar29() {
           id="date"
           value={value}
           placeholder="Tomorrow or next week"
-          className="bg-background pr-10"
+          className="bg-background text-foreground-secondary pr-10 font-mono text-xs tracking-[-0.03em]"
           onChange={(e) => {
             setValue(e.target.value)
             const date = parseDate(e.target.value)
@@ -65,13 +68,16 @@ export default function Calendar29() {
             <HudButton
               id="date-picker"
               variant="ghost"
-              className="absolute top-1/2 right-2 size-6 -translate-y-1/2"
+              className="text-foreground-secondary absolute top-1/2 right-2 size-6 -translate-y-1/2 font-mono text-xs tracking-[-0.03em]"
             >
-              <CalendarIcon className="size-3.5" />
+              <CalendarIcon className="text-foreground-secondary size-3.5 font-mono text-xs tracking-[-0.03em]" />
               <span className="sr-only">Select date</span>
             </HudButton>
           </HudPopoverTrigger>
-          <HudPopoverContent className="w-auto overflow-hidden p-0" align="end">
+          <HudPopoverContent
+            className="text-foreground-secondary w-auto overflow-hidden p-0 font-mono text-xs tracking-[-0.03em]"
+            align="end"
+          >
             <HudCalendar
               mode="single"
               selected={date}
@@ -83,13 +89,14 @@ export default function Calendar29() {
                 setValue(formatDate(date))
                 setOpen(false)
               }}
+              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
             />
           </HudPopoverContent>
         </HudPopover>
       </div>
-      <div className="text-muted-foreground px-1 text-sm">
+      <div className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]">
         Your post will be published on{" "}
-        <span className="font-medium">{formatDate(date)}</span>.
+        <span className="font-mono">{formatDate(date)}</span>.
       </div>
     </div>
   )

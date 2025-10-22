@@ -1,0 +1,75 @@
+---
+title: Tire Pressure
+description: A visual tire pressure gauge display with animated needle indicator.
+component: true
+---
+
+<ComponentPreview name="tire-pressure-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/tire-pressure
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-tire-pressure" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTirePressure } from "@/components/ui/hud-tire-pressure"
+```
+
+```tsx
+<HudTirePressure
+  pressure={40}
+  maxPressure={50}
+  label="FRONT LEFT"
+/>
+```
+
+## Examples
+
+### Low Pressure
+
+<ComponentPreview name="tire-pressure-low" />
+
+### High Pressure
+
+<ComponentPreview name="tire-pressure-high" />
+
+## Props
+
+### HudTirePressure
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `pressure` | `number` | `40` | Current tire pressure |
+| `maxPressure` | `number` | `50` | Maximum pressure for the gauge |
+| `label` | `string` | `"AVERAGE OF 40 PSI"` | Label to display below the gauge |
+| `className` | `string` | - | Additional CSS classes for custom styling |
+

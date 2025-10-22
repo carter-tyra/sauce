@@ -160,23 +160,36 @@ export default function AppSidebar() {
                 {items.map((item, index) => (
                   <HudCollapsible
                     key={index}
-                    className="group/collapsible"
+                    className="group/collapsible text-foreground-secondary text-xs"
                     defaultOpen={index === 0}
                   >
-                    <HudSidebarMenuItem>
+                    <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                       <HudCollapsibleTrigger asChild>
-                        <HudSidebarMenuButton>
-                          <span>{item.title}</span>
+                        <HudSidebarMenuButton className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                          <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                            {item.title}
+                          </span>
                           <ChevronRightIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
                         </HudSidebarMenuButton>
                       </HudCollapsibleTrigger>
                       <HudCollapsibleContent>
                         <HudSidebarMenuSub>
                           {item.items.map((subItem, subIndex) => (
-                            <HudSidebarMenuSubItem key={subIndex}>
-                              <HudSidebarMenuSubButton asChild>
-                                <a href={subItem.url}>
-                                  <span>{subItem.title}</span>
+                            <HudSidebarMenuSubItem
+                              key={subIndex}
+                              className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                            >
+                              <HudSidebarMenuSubButton
+                                asChild
+                                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                              >
+                                <a
+                                  href={subItem.url}
+                                  className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                                >
+                                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                                    {subItem.title}
+                                  </span>
                                 </a>
                               </HudSidebarMenuSubButton>
                             </HudSidebarMenuSubItem>

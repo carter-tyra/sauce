@@ -107,11 +107,11 @@ export default function GeometricIconsPage() {
   })
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8">
       <div className="mx-auto max-w-7xl space-y-8">
         {/* Header */}
         <div className="space-y-2">
-          <h1 className="text-4xl font-brut-bold uppercase tracking-tight text-white">Geometric Icons</h1>
+          <h1 className="text-4xl font-mono uppercase tracking-tight text-white">Geometric Icons</h1>
           <p className="font-mono text-xs text-white/60 tracking-[-0.03em] uppercase">
             {filteredIcons.length} retro-futuristic HUD icons for your interface
           </p>
@@ -138,59 +138,59 @@ export default function GeometricIconsPage() {
 
             {/* Category Filter */}
             <div className="space-y-2">
-              <HudLabel htmlFor="category" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60">Category</HudLabel>
+              <HudLabel htmlFor="category" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60 text-foreground-secondary">Category</HudLabel>
               <HudSelect
                 value={selectedCategory}
                 onValueChange={(value: string) => setSelectedCategory(value as IconCategory | "all")}
               >
-                <HudSelectTrigger id="category">
-                  <HudSelectValue placeholder="Select category" />
+                <HudSelectTrigger id="category" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase border border-border">
+                  <HudSelectValue placeholder="Select category" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
                 </HudSelectTrigger>
                 <HudSelectContent>
-                  <HudSelectItem value="all">All Categories</HudSelectItem>
-                  <HudSelectItem value="3d">3D Forms</HudSelectItem>
-                  <HudSelectItem value="wireframe">Wireframe</HudSelectItem>
-                  <HudSelectItem value="radial">Radial</HudSelectItem>
-                  <HudSelectItem value="sacred">Sacred Geometry</HudSelectItem>
-                  <HudSelectItem value="pattern">Patterns</HudSelectItem>
-                  <HudSelectItem value="abstract">Abstract</HudSelectItem>
-                  <HudSelectItem value="gradient">Gradient</HudSelectItem>
+                  <HudSelectItem value="all" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">All Categories</HudSelectItem>
+                  <HudSelectItem value="3d" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">3D Forms</HudSelectItem>
+                  <HudSelectItem value="wireframe" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Wireframe</HudSelectItem>
+                  <HudSelectItem value="radial" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Radial</HudSelectItem>
+                  <HudSelectItem value="sacred" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Sacred Geometry</HudSelectItem>
+                  <HudSelectItem value="pattern" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Patterns</HudSelectItem>
+                  <HudSelectItem value="abstract" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Abstract</HudSelectItem>
+                  <HudSelectItem value="gradient" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Gradient</HudSelectItem>
                 </HudSelectContent>
               </HudSelect>
             </div>
 
             {/* Size */}
             <div className="space-y-2">
-              <HudLabel htmlFor="size" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60">Size</HudLabel>
+              <HudLabel htmlFor="size" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60 text-foreground-secondary">Size</HudLabel>
               <HudSelect value={size} onValueChange={(value: string) => setSize(value as typeof size)}>
-                <HudSelectTrigger id="size">
-                  <HudSelectValue placeholder="Select size" />
+                <HudSelectTrigger id="size" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase border border-border">
+                  <HudSelectValue placeholder="Select size" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
                 </HudSelectTrigger>
                 <HudSelectContent>
-                  <HudSelectItem value="xs">Extra Small</HudSelectItem>
-                  <HudSelectItem value="sm">Small</HudSelectItem>
-                  <HudSelectItem value="md">Medium</HudSelectItem>
-                  <HudSelectItem value="lg">Large</HudSelectItem>
-                  <HudSelectItem value="xl">Extra Large</HudSelectItem>
-                  <HudSelectItem value="2xl">2X Large</HudSelectItem>
+                  <HudSelectItem value="xs" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Extra Small</HudSelectItem>
+                  <HudSelectItem value="sm" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Small</HudSelectItem>
+                  <HudSelectItem value="md" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Medium</HudSelectItem>
+                  <HudSelectItem value="lg" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Large</HudSelectItem>
+                  <HudSelectItem value="xl" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Extra Large</HudSelectItem>
+                  <HudSelectItem value="2xl" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">2X Large</HudSelectItem>
                 </HudSelectContent>
               </HudSelect>
             </div>
 
             {/* Color */}
             <div className="space-y-2">
-              <HudLabel htmlFor="color" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60">Color</HudLabel>
+              <HudLabel htmlFor="color" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60 text-foreground-secondary">Color</HudLabel>
               <HudSelect value={color} onValueChange={(value: string) => setColor(value as typeof color)}>
-                <HudSelectTrigger id="color">
-                  <HudSelectValue placeholder="Select color" />
+                <HudSelectTrigger id="color" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase border border-border">
+                  <HudSelectValue placeholder="Select color" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
                 </HudSelectTrigger>
-                <HudSelectContent>
-                  <HudSelectItem value="white">White</HudSelectItem>
-                  <HudSelectItem value="cyan">Cyan</HudSelectItem>
-                  <HudSelectItem value="green">Green</HudSelectItem>
-                  <HudSelectItem value="red">Red</HudSelectItem>
-                  <HudSelectItem value="yellow">Yellow</HudSelectItem>
-                  <HudSelectItem value="purple">Purple</HudSelectItem>
+                <HudSelectContent className="bg-background border border-border">
+                  <HudSelectItem value="white" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">White</HudSelectItem>
+                  <HudSelectItem value="cyan" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Cyan</HudSelectItem>
+                  <HudSelectItem value="green" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Green</HudSelectItem>
+                  <HudSelectItem value="red" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Red</HudSelectItem>
+                  <HudSelectItem value="yellow" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Yellow</HudSelectItem>
+                  <HudSelectItem value="purple" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Purple</HudSelectItem>
                 </HudSelectContent>
               </HudSelect>
             </div>
@@ -199,36 +199,36 @@ export default function GeometricIconsPage() {
 
             {/* Glow */}
             <div className="space-y-2">
-              <HudLabel htmlFor="glow" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60">Glow Effect</HudLabel>
+              <HudLabel htmlFor="glow" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60 text-foreground-secondary">Glow Effect</HudLabel>
               <HudSelect value={glow} onValueChange={(value: string) => setGlow(value as typeof glow)}>
-                <HudSelectTrigger id="glow">
-                  <HudSelectValue placeholder="Select glow" />
+                <HudSelectTrigger id="glow" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase border border-border">
+                  <HudSelectValue placeholder="Select glow" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
                 </HudSelectTrigger>
-                <HudSelectContent>
-                  <HudSelectItem value="none">None</HudSelectItem>
-                  <HudSelectItem value="subtle">Subtle</HudSelectItem>
-                  <HudSelectItem value="medium">Medium</HudSelectItem>
-                  <HudSelectItem value="strong">Strong</HudSelectItem>
+                <HudSelectContent className="bg-background border border-border text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">
+                  <HudSelectItem value="none" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">None</HudSelectItem>
+                  <HudSelectItem value="subtle" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Subtle</HudSelectItem>
+                  <HudSelectItem value="medium" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Medium</HudSelectItem>
+                  <HudSelectItem value="strong" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase">Strong</HudSelectItem>
                 </HudSelectContent>
               </HudSelect>
             </div>
 
             {/* Animated */}
             <div className="flex items-center space-x-2">
-              <HudSwitch id="animated" checked={animated} onCheckedChange={setAnimated} />
-              <HudLabel htmlFor="animated" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60">Animated</HudLabel>
+              <HudSwitch id="animated" checked={animated} onCheckedChange={setAnimated} className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
+              <HudLabel htmlFor="animated" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60 text-foreground-secondary">Animated</HudLabel>
             </div>
 
             {/* Show Labels */}
             <div className="flex items-center space-x-2">
-              <HudSwitch id="labels" checked={showLabels} onCheckedChange={setShowLabels} />
-              <HudLabel htmlFor="labels" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60">Show Labels</HudLabel>
+              <HudSwitch id="labels" checked={showLabels} onCheckedChange={setShowLabels} className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase" />
+                <HudLabel htmlFor="labels" className="text-xs font-mono tracking-[-0.03em] uppercase opacity-60 text-foreground-secondary">Show Labels</HudLabel>
             </div>
 
             {/* Reset */}
             <div className="flex items-end">
               <HudButton
-                variant="outline"
+                variant="outline" className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs uppercase border border-border bg-black/95"
                 onClick={() => {
                   setSelectedCategory("all")
                   setSearchQuery("")
@@ -280,11 +280,11 @@ export default function GeometricIconsPage() {
                 interactive={false}
               />
               <div className="space-y-2">
-                <h3 className="text-2xl font-brut-bold uppercase tracking-tight text-white">
+                <h3 className="text-xl font-mono tracking-[-0.03em] uppercase text-foreground-secondary">
                   {allIcons.find((i) => i.id === selectedIcon)!.variant}
                 </h3>
-                <p className="font-mono text-sm text-white/60 tracking-[-0.03em] uppercase">ID: {selectedIcon}</p>
-                <p className="font-mono text-sm text-white/60 tracking-[-0.03em] uppercase">
+                <p className="font-mono text-sm text-foreground-secondary/60 tracking-[-0.03em] uppercase">ID: {selectedIcon}</p>
+                <p className="font-mono text-sm text-foreground-secondary/60 tracking-[-0.03em] uppercase">
                   Category: {getIconCategory(allIcons.find((i) => i.id === selectedIcon)!.variant)}
                 </p>
                 <div className="pt-4">
@@ -300,7 +300,7 @@ export default function GeometricIconsPage() {
         {/* Category Showcases */}
         <div className="space-y-8">
           <HudContainer className="p-6">
-            <h2 className="mb-4 text-xl font-brut-bold uppercase tracking-tight text-white">3D Forms</h2>
+            <h2 className="mb-4 text-xl font-mono tracking-[-0.03em] uppercase text-foreground-secondary">3D Forms</h2>
             <div className="flex flex-wrap gap-4">
               {allIcons
                 .filter((icon) => getIconCategory(icon.variant) === "3d")
@@ -318,7 +318,7 @@ export default function GeometricIconsPage() {
           </HudContainer>
 
           <HudContainer className="p-6">
-            <h2 className="mb-4 text-xl font-brut-bold uppercase tracking-tight text-white">Wireframe Structures</h2>
+            <h2 className="mb-4 text-xl font-mono tracking-[-0.03em] uppercase text-foreground-secondary">Wireframe Structures</h2>
             <div className="flex flex-wrap gap-4">
               {allIcons
                 .filter((icon) => getIconCategory(icon.variant) === "wireframe")
@@ -336,7 +336,7 @@ export default function GeometricIconsPage() {
           </HudContainer>
 
           <HudContainer className="p-6">
-            <h2 className="mb-4 text-xl font-brut-bold uppercase tracking-tight text-white">Sacred Geometry</h2>
+            <h2 className="mb-4 text-xl font-mono tracking-[-0.03em] uppercase text-foreground-secondary">Sacred Geometry</h2>
             <div className="flex flex-wrap gap-4">
               {allIcons
                 .filter((icon) => getIconCategory(icon.variant) === "sacred")

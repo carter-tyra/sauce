@@ -1,0 +1,51 @@
+---
+title: HUD AI Token Usage
+description: A token usage visualization component with progress indicators and HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-token-usage-demo"
+  description="Token usage displays with different variants"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-token-usage
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-token-usage" title="components/ui/hud-ai-token-usage.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudAiTokenUsage } from "@/components/ui/hud-ai-token-usage"
+
+<HudAiTokenUsage used={750} limit={1000} variant="bar" corners glow />
+```
+

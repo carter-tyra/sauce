@@ -19,7 +19,7 @@ export default function Calendar09() {
       onSelect={setDateRange}
       numberOfMonths={2}
       disabled={{ dayOfWeek: [0, 6] }}
-      className="rounded-lg border shadow-sm"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
       excludeDisabled
     />
   )

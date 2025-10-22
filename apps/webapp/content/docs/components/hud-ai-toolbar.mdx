@@ -1,0 +1,59 @@
+---
+title: HUD AI Toolbar
+description: A toolbar component for AI canvas actions with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-toolbar-demo"
+  description="AI toolbar with actions"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-toolbar
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install reactflow
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-toolbar" title="components/ui/hud-ai-toolbar.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudToolbar } from "@/components/ui/hud-ai-toolbar"
+
+<HudToolbar position="top">
+  {/* Toolbar buttons */}
+</HudToolbar>
+```
+

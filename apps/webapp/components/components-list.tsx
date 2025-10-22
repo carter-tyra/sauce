@@ -22,7 +22,7 @@ export function ComponentsList() {
         <Link
           key={component.$id}
           href={component.url}
-          className="inline-flex items-center gap-2 text-lg font-mono underline-offset-4 hover:underline md:text-base"
+          className="inline-flex items-center gap-2 text-lg font-mono text-foreground-secondary underline-offset-4 hover:underline md:text-xs"
         >
           {component.name}
           {PAGES_NEW.includes(component.url) && (

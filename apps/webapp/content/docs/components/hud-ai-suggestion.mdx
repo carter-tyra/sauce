@@ -1,0 +1,54 @@
+---
+title: HUD AI Suggestion
+description: A suggestion component for displaying AI-powered recommendations with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-suggestion-demo"
+  description="AI suggestion chips"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-suggestion
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-suggestion" title="components/ui/hud-ai-suggestion.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Suggestions, Suggestion } from "@/components/ui/hud-ai-suggestion"
+
+<Suggestions>
+  <Suggestion suggestion="Show system status" />
+  <Suggestion suggestion="Run diagnostics" />
+</Suggestions>
+```
+

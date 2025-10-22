@@ -1,0 +1,65 @@
+---
+title: HUD Empty
+description: An empty state component with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="empty-demo"
+  description="An empty state with title and description"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-empty
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-empty" title="components/ui/hud-empty.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  HudEmpty,
+  HudEmptyDescription,
+  HudEmptyHeader,
+  HudEmptyTitle,
+} from "@/components/ui/hud-empty"
+```
+
+```tsx showLineNumbers
+<HudEmpty>
+  <HudEmptyHeader>
+    <HudEmptyTitle>No Messages</HudEmptyTitle>
+    <HudEmptyDescription>
+      You don&apos;t have any messages yet.
+    </HudEmptyDescription>
+  </HudEmptyHeader>
+</HudEmpty>
+```
+

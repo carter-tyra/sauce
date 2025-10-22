@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-file-upload"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/file-upload-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudFileUpload } from \"@/registry/sauce/ui/hud-file-upload\"\n\nexport default function FileUploadDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudFileUpload\n        accept=\"image/*\"\n        multiple\n        maxSize={5 * 1024 * 1024}\n        onFilesChange={(files) => console.log(\"Files:\", files)}\n      />\n      <HudFileUpload\n        accept=\".pdf,.doc,.docx\"\n        variant=\"default\"\n        onFilesChange={(files) => console.log(\"Documents:\", files)}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

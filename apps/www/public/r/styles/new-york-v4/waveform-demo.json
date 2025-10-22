@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "waveform-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-waveform"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/waveform-demo.tsx",
+      "content": "import { HudWaveform } from \"@/registry/sauce/ui/hud-waveform\"\n\nexport default function WaveformDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudWaveform bars={32} height={100} animated />\n      <HudWaveform bars={64} height={150} animated />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

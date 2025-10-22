@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-suggestion",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "hud-button",
+    "hud-scroll-area"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-suggestion.tsx",
+      "content": "\"use client\"\n\nimport type { ComponentProps } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudScrollArea,\n  HudScrollBar,\n} from \"@/registry/sauce/ui/hud-scroll-area\"\n\nexport type SuggestionsProps = ComponentProps<typeof HudScrollArea>\n\nexport const Suggestions = ({\n  className,\n  children,\n  ...props\n}: SuggestionsProps) => (\n  <HudScrollArea\n    className=\"w-full overflow-x-auto whitespace-nowrap\"\n    {...props}\n  >\n    <div className={cn(\"flex w-max flex-nowrap items-center gap-2\", className)}>\n      {children}\n    </div>\n    <HudScrollBar className=\"hidden\" orientation=\"horizontal\" />\n  </HudScrollArea>\n)\n\nexport type SuggestionProps = Omit<\n  ComponentProps<typeof HudButton>,\n  \"onClick\"\n> & {\n  suggestion: string\n  onClick?: (suggestion: string) => void\n}\n\nexport const Suggestion = ({\n  suggestion,\n  onClick,\n  className,\n  variant = \"outline\",\n  size = \"sm\",\n  children,\n  ...props\n}: SuggestionProps) => {\n  const handleClick = () => {\n    onClick?.(suggestion)\n  }\n\n  return (\n    <HudButton\n      className={cn(\"cursor-pointer rounded-full px-4\", className)}\n      onClick={handleClick}\n      size={size}\n      type=\"button\"\n      variant={variant}\n      {...props}\n    >\n      {children || suggestion}\n    </HudButton>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

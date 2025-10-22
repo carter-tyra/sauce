@@ -1,0 +1,56 @@
+---
+title: HUD AI Node
+description: A node component for AI workflow diagrams with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-node-demo"
+  description="AI node with handles"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-node
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-node" title="components/ui/hud-ai-node.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Node, NodeHeader, NodeTitle, NodeContent } from "@/components/ui/hud-ai-node"
+
+<Node handles={{ target: true, source: true }}>
+  <NodeHeader>
+    <NodeTitle>AI Node</NodeTitle>
+  </NodeHeader>
+  <NodeContent>Content</NodeContent>
+</Node>
+```
+

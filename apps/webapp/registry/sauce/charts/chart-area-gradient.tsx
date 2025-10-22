@@ -44,8 +44,10 @@ export function HudChartAreaGradient() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Area Chart - Gradient</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Area Chart - Gradient
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
           Showing total visitors for the last 6 months
         </HudCardDescription>
       </HudCardHeader>
@@ -67,7 +69,12 @@ export function HudChartAreaGradient() {
               tickMargin={8}
               tickFormatter={(value) => value.slice(0, 3)}
             />
-            <HudChartTooltip cursor={false} content={<HudChartTooltipContent />} />
+            <HudChartTooltip
+              cursor={false}
+              content={
+                <HudChartTooltipContent className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase" />
+              }
+            />
             <defs>
               <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
                 <stop

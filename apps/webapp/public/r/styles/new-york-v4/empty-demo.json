@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-empty",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/empty-demo.tsx",
+      "content": "import { Inbox } from \"lucide-react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudEmpty,\n  HudEmptyContent,\n  HudEmptyDescription,\n  HudEmptyHeader,\n  HudEmptyMedia,\n  HudEmptyTitle,\n} from \"@/registry/sauce/ui/hud-empty\"\n\nexport default function EmptyDemo() {\n  return (\n    <HudEmpty className=\"py-12\">\n      <HudEmptyHeader>\n        <HudEmptyMedia variant=\"default\">\n          <Inbox className=\"h-10 w-10\" />\n        </HudEmptyMedia>\n        <HudEmptyTitle className=\"font-mono text-lg tracking-[-0.03em]\">\n          No messages\n        </HudEmptyTitle>\n        <HudEmptyDescription className=\"font-mono text-sm tracking-[-0.03em]\">\n          You don&apos;t have any messages yet. Start a conversation to get\n          started.\n        </HudEmptyDescription>\n      </HudEmptyHeader>\n      <HudEmptyContent>\n        <HudButton variant=\"outline\" className=\"font-mono text-xs\">\n          New Message\n        </HudButton>\n      </HudEmptyContent>\n    </HudEmpty>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

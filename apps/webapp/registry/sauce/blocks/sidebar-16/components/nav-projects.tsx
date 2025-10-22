@@ -38,49 +38,67 @@ export function NavProjects({
 
   return (
     <HudSidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <HudSidebarGroupLabel>Projects</HudSidebarGroupLabel>
+      <HudSidebarGroupLabel className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+        Projects
+      </HudSidebarGroupLabel>
       <HudSidebarMenu>
         {projects.map((item) => (
-          <HudSidebarMenuItem key={item.name}>
+          <HudSidebarMenuItem
+            key={item.name}
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+          >
             <HudSidebarMenuButton asChild>
-              <a href={item.url}>
-                <item.icon />
-                <span>{item.name}</span>
+              <a
+                href={item.url}
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <item.icon className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                  {item.name}
+                </span>
               </a>
             </HudSidebarMenuButton>
             <HudDropdownMenu>
               <HudDropdownMenuTrigger asChild>
                 <HudSidebarMenuAction showOnHover>
-                  <MoreHorizontal />
+                  <MoreHorizontal className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                   <span className="sr-only">More</span>
                 </HudSidebarMenuAction>
               </HudDropdownMenuTrigger>
               <HudDropdownMenuContent
-                className="w-48"
+                className="text-foreground-secondary w-48 font-mono text-xs tracking-[-0.03em]"
                 side={isMobile ? "bottom" : "right"}
                 align={isMobile ? "end" : "start"}
               >
                 <HudDropdownMenuItem>
-                  <Folder className="text-muted-foreground" />
-                  <span>View Project</span>
+                  <Folder className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    View Project
+                  </span>
                 </HudDropdownMenuItem>
                 <HudDropdownMenuItem>
-                  <Share className="text-muted-foreground" />
-                  <span>Share Project</span>
+                  <Share className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    Share Project
+                  </span>
                 </HudDropdownMenuItem>
-                <HudDropdownMenuSeparator />
+                <HudDropdownMenuSeparator className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 <HudDropdownMenuItem>
-                  <Trash2 className="text-muted-foreground" />
-                  <span>Delete Project</span>
+                  <Trash2 className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+                  <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    Delete Project
+                  </span>
                 </HudDropdownMenuItem>
               </HudDropdownMenuContent>
             </HudDropdownMenu>
           </HudSidebarMenuItem>
         ))}
-        <HudSidebarMenuItem>
+        <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
           <HudSidebarMenuButton>
-            <MoreHorizontal />
-            <span>More</span>
+            <MoreHorizontal className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+            <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              More
+            </span>
           </HudSidebarMenuButton>
         </HudSidebarMenuItem>
       </HudSidebarMenu>

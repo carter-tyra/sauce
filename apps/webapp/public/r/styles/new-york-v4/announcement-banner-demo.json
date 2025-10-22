@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "announcement-banner-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-announcement-banner",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/announcement-banner-demo.tsx",
+      "content": "import { HudAnnouncementBanner } from \"@/registry/sauce/ui/hud-announcement-banner\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function AnnouncementBannerDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudAnnouncementBanner\n        message=\"New features available! Check out our latest updates.\"\n        variant=\"default\"\n      />\n      <HudAnnouncementBanner\n        message=\"System maintenance scheduled for tonight at 10 PM.\"\n        variant=\"info\"\n        dismissible={false}\n      />\n      <HudAnnouncementBanner\n        message=\"Your profile has been successfully updated.\"\n        variant=\"success\"\n        action={\n          <HudButton variant=\"ghost\" size=\"icon\" className=\"font-mono text-xs\">\n            View\n          </HudButton>\n        }\n      />\n      <HudAnnouncementBanner\n        message=\"Warning: Low disk space detected.\"\n        variant=\"warning\"\n      />\n      <HudAnnouncementBanner\n        message=\"Error: Failed to connect to server.\"\n        variant=\"error\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-message-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-message"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-message-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  HudMessage,\n  HudMessageAvatar,\n  HudMessageContent,\n} from \"@/registry/sauce/ui/hud-ai-message\"\n\nexport default function AiMessageDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudMessage from=\"user\">\n        <HudMessageAvatar src=\"/placeholder.svg\" name=\"User\" />\n        <HudMessageContent className=\"font-sauce\">\n          What is the current system status?\n        </HudMessageContent>\n      </HudMessage>\n\n      <HudMessage from=\"assistant\">\n        <HudMessageAvatar src=\"/placeholder.svg\" name=\"AI\" />\n        <HudMessageContent className=\"font-sauce\">\n          All systems are operational. CPU usage at 45%, memory at 62%.\n        </HudMessageContent>\n      </HudMessage>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

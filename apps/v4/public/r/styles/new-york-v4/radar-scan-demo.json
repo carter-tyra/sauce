@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "radar-scan-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-radar-scan"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/radar-scan-demo.tsx",
+      "content": "import { HudRadarScan } from \"@/registry/sauce/ui/hud-radar-scan\"\n\nconst blips = [\n  { id: \"1\", angle: 45, distance: 0.6, label: \"Contact 1\", pulse: true },\n  { id: \"2\", angle: 120, distance: 0.4, label: \"Contact 2\" },\n  { id: \"3\", angle: 270, distance: 0.8, label: \"Contact 3\", pulse: true },\n]\n\nexport default function RadarScanDemo() {\n  return (\n    <HudRadarScan size={300} blips={blips} scanSpeed={3} rings={4} showLabels />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

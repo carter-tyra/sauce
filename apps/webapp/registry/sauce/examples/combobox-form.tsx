@@ -72,7 +72,9 @@ export default function ComboboxForm() {
           name="language"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel>Language</FormLabel>
+              <FormLabel className="text-primary/90 font-mono text-sm tracking-[-0.03em] uppercase">
+                Language
+              </FormLabel>
               <HudPopover>
                 <HudPopoverTrigger asChild>
                   <FormControl>
@@ -80,7 +82,7 @@ export default function ComboboxForm() {
                       variant="outline"
                       role="combobox"
                       className={cn(
-                        "w-[200px] justify-between",
+                        "text-foreground-secondary border-border w-[200px] justify-between border font-mono text-xs uppercase",
                         !field.value && "text-muted-foreground"
                       )}
                     >
@@ -97,13 +99,16 @@ export default function ComboboxForm() {
                   <HudCommand>
                     <HudCommandInput
                       placeholder="Search framework..."
-                      className="h-9"
+                      className="text-foreground-secondary h-9 font-mono text-xs uppercase"
                     />
                     <HudCommandList>
-                      <HudCommandEmpty>No framework found.</HudCommandEmpty>
+                      <HudCommandEmpty className="text-destructive font-mono text-xs uppercase">
+                        No framework found.
+                      </HudCommandEmpty>
                       <HudCommandGroup>
                         {languages.map((language) => (
                           <HudCommandItem
+                            className="text-foreground-secondary font-mono text-xs"
                             value={language.label}
                             key={language.value}
                             onSelect={() => {
@@ -126,14 +131,20 @@ export default function ComboboxForm() {
                   </HudCommand>
                 </HudPopoverContent>
               </HudPopover>
-              <FormDescription>
+              <FormDescription className="text-foreground-secondary font-mono text-xs">
                 This is the language that will be used in the dashboard.
               </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="outline"
+          className="text-foreground-secondary border-border border bg-black/95 font-mono text-xs uppercase"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

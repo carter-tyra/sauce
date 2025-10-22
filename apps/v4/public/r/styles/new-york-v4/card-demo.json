@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-card",
+    "hud-button",
+    "hud-switch"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/card-demo.tsx",
+      "content": "import { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudCard,\n  HudCardAction,\n  HudCardContent,\n  HudCardDescription,\n  HudCardFooter,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\nimport { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\n\nexport default function CardDemo() {\n  return (\n    <HudCard className=\"w-full max-w-sm\">\n      <HudCardHeader>\n        <HudCardTitle className=\"text-primary/90 font-mono text-sm tracking-[-0.03em]\">\n          Login to your account\n        </HudCardTitle>\n        <HudCardDescription className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n          Enter your email below to login to your account\n        </HudCardDescription>\n        <HudCardAction>\n          <HudButton\n            variant=\"link\"\n            className=\"font-mono text-xs tracking-[-0.03em] uppercase\"\n          >\n            Sign Up\n          </HudButton>\n        </HudCardAction>\n      </HudCardHeader>\n      <HudCardContent>\n        <form>\n          <div className=\"flex flex-col gap-6\">\n            <div className=\"grid gap-2\">\n              <HudLabel\n                htmlFor=\"email\"\n                className=\"text-foreground-secondary font-mono text-sm tracking-[-0.03em]\"\n              >\n                Email\n              </HudLabel>\n              <HudInput\n                id=\"email\"\n                type=\"email\"\n                placeholder=\"m@example.com\"\n                required\n                className=\"font-mono text-xs tracking-[-0.03em]\"\n              />\n            </div>\n            <div className=\"grid gap-2\">\n              <div className=\"flex items-center\">\n                <HudLabel\n                  htmlFor=\"password\"\n                  className=\"text-foreground-secondary font-mono text-sm tracking-[-0.03em]\"\n                >\n                  Password\n                </HudLabel>\n                <a\n                  href=\"#\"\n                  className=\"text-foreground-secondary ml-auto inline-block font-mono text-[10px] tracking-[-0.03em] underline-offset-4 hover:underline\"\n                >\n                  Forgot your password?\n                </a>\n              </div>\n              <HudInput\n                id=\"password\"\n                type=\"password\"\n                required\n                className=\"font-mono text-xs tracking-[-0.03em]\"\n              />\n            </div>\n          </div>\n        </form>\n      </HudCardContent>\n      <HudCardFooter className=\"flex-col gap-2\">\n        <HudButton\n          type=\"submit\"\n          variant=\"outline\"\n          className=\"border-border text-primary/90 w-full border bg-black/95 font-mono text-xs tracking-[-0.03em] uppercase\"\n        >\n          Login\n        </HudButton>\n        <HudButton\n          variant=\"outline\"\n          className=\"border-border text-primary/90 w-full border font-mono text-xs tracking-[-0.03em] uppercase\"\n        >\n          Login with Google\n        </HudButton>\n      </HudCardFooter>\n    </HudCard>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

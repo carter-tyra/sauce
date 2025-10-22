@@ -17,7 +17,7 @@ export default function Calendar04() {
       defaultMonth={dateRange?.from}
       selected={dateRange}
       onSelect={setDateRange}
-      className="rounded-lg border shadow-sm"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
     />
   )
 }

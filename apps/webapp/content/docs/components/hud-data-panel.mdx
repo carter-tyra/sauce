@@ -1,0 +1,60 @@
+---
+title: HUD Data Panel
+description: A panel component for displaying key-value data with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="data-panel-demo"
+  description="A data panel showing system metrics"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-data-panel
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-data-panel" title="components/ui/hud-data-panel.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudDataPanel } from "@/components/ui/hud-data-panel"
+```
+
+```tsx showLineNumbers
+<HudDataPanel
+  title="System Metrics"
+  data={[
+    { label: "CPU Usage", value: "75%" },
+    { label: "Memory Usage", value: "60%" },
+    { label: "Disk I/O", value: "120 MB/s" },
+  ]}
+/>
+```
+

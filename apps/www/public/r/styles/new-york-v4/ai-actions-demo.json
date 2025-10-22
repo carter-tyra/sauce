@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-actions-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-actions"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-actions-demo.tsx",
+      "content": "import { Copy, Download, Share } from \"lucide-react\"\n\nimport { Action, Actions } from \"@/registry/sauce/ui/hud-ai-actions\"\n\nexport default function AiActionsDemo() {\n  return (\n    <Actions>\n      <Action tooltip=\"Copy\" label=\"Copy\">\n        <Copy className=\"h-4 w-4\" />\n      </Action>\n      <Action tooltip=\"Download\" label=\"Download\">\n        <Download className=\"h-4 w-4\" />\n      </Action>\n      <Action tooltip=\"Share\" label=\"Share\">\n        <Share className=\"h-4 w-4\" />\n      </Action>\n    </Actions>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -21,7 +21,10 @@ export default function Calendar32() {
 
   return (
     <div className="flex flex-col gap-3">
-      <HudLabel htmlFor="date" className="px-1">
+      <HudLabel
+        htmlFor="date"
+        className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]"
+      >
         Date of birth
       </HudLabel>
       <HudDrawer open={open} onOpenChange={setOpen}>
@@ -29,16 +32,20 @@ export default function Calendar32() {
           <HudButton
             variant="outline"
             id="date"
-            className="w-48 justify-between font-normal"
+            className="text-foreground-secondary w-48 justify-between font-mono text-xs font-normal tracking-[-0.03em]"
           >
             {date ? date.toLocaleDateString() : "Select date"}
-            <CalendarPlusIcon />
+            <CalendarPlusIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
           </HudButton>
         </HudDrawerTrigger>
         <HudDrawerContent className="w-auto overflow-hidden p-0">
           <HudDrawerHeader className="sr-only">
-            <HudDrawerTitle>Select date</HudDrawerTitle>
-            <HudDrawerDescription>Set your date of birth</HudDrawerDescription>
+            <HudDrawerTitle className="text-foreground-secondary font-mono text-sm tracking-[-0.03em]">
+              Select date
+            </HudDrawerTitle>
+            <HudDrawerDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              Set your date of birth
+            </HudDrawerDescription>
           </HudDrawerHeader>
           <HudCalendar
             mode="single"
@@ -48,11 +55,11 @@ export default function Calendar32() {
               setDate(date)
               setOpen(false)
             }}
-            className="mx-auto [--cell-size:clamp(0px,calc(100vw/7.5),52px)]"
+            className="text-foreground-secondary mx-auto font-mono text-xs tracking-[-0.03em] [--cell-size:clamp(0px,calc(100vw/7.5),52px)]"
           />
         </HudDrawerContent>
       </HudDrawer>
-      <div className="text-muted-foreground px-1 text-sm">
+      <div className="text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]">
         This example works best on mobile.
       </div>
     </div>

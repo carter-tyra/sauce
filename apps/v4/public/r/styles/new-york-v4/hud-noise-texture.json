@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-noise-texture",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-noise-texture.tsx",
+      "content": "import { cn } from \"@/lib/utils\"\n\nfunction HudNoiseTexture({\n  className,\n  width = 15,\n  height = 15,\n  ...props\n}: React.HTMLAttributes<HTMLDivElement> & {\n  className?: string\n  width?: number\n  height?: number\n}) {\n  return (\n    <div\n      className={cn(\n        `absolute inset-[-200%] z-[1000] h-[${height}px] w-[${width}px] bg-[url('https://framerusercontent.com/images/rR6HYXBrMmX4cRpXfXUOvpvpB0.png')] bg-cover bg-center opacity-50`,\n        className\n      )}\n      {...props}\n    ></div>\n  )\n}\n\nHudNoiseTexture.displayName = \"HudNoiseTexture\"\n\nexport { HudNoiseTexture }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

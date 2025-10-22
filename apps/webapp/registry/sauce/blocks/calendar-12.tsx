@@ -43,8 +43,10 @@ export default function Calendar12() {
   return (
     <HudCard>
       <HudCardHeader className="border-b">
-        <HudCardTitle>{localizedStrings[locale].title}</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          {localizedStrings[locale].title}
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
           {localizedStrings[locale].description}
         </HudCardDescription>
         <HudCardAction>
@@ -54,12 +56,25 @@ export default function Calendar12() {
               setLocale(value as keyof typeof localizedStrings)
             }
           >
-            <HudSelectTrigger className="w-[100px]">
-              <HudSelectValue placeholder="Language" />
+            <HudSelectTrigger className="text-foreground-secondary border-border w-[100px] border font-mono text-xs tracking-[-0.03em]">
+              <HudSelectValue
+                placeholder="Language"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              />
             </HudSelectTrigger>
             <HudSelectContent align="end">
-              <HudSelectItem value="es">Español</HudSelectItem>
-              <HudSelectItem value="en">English</HudSelectItem>
+              <HudSelectItem
+                value="es"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                Español
+              </HudSelectItem>
+              <HudSelectItem
+                value="en"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                English
+              </HudSelectItem>
             </HudSelectContent>
           </HudSelect>
         </HudCardAction>
@@ -72,7 +87,7 @@ export default function Calendar12() {
           defaultMonth={dateRange?.from}
           numberOfMonths={2}
           locale={locale === "es" ? es : enUS}
-          className="bg-transparent p-0"
+          className="bg-transparent p-0 font-mono text-xs tracking-[-0.03em]"
           buttonVariant="outline"
         />
       </HudCardContent>

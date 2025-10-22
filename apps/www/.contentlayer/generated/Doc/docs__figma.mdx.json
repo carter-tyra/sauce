@@ -1,0 +1,23 @@
+{
+  "title": "Figma",
+  "description": "Every component recreated in Figma. With customizable props, typography and icons.",
+  "published": true,
+  "featured": false,
+  "component": false,
+  "toc": true,
+  "body": {
+    "raw": "\n## Paid\n\n- [shadcn/ui kit](https://shadcndesign.com) by [ Matt Wierzbicki](https://x.com/matsugfx) - A premium, always up-to-date UI kit for Figma - shadcn/ui compatible and optimized for smooth design-to-dev handoff.\n\n## Free\n\n- [shadcn/ui design system](https://www.figma.com/community/file/1203061493325953101) by [Pietro Schirano](https://twitter.com/skirano) - A design companion for shadcn/ui. Each component was painstakingly crafted to perfectly match the code implementation.\n- [Obra shadcn/ui](https://www.figma.com/community/file/1514746685758799870/obra-shadcn-ui) by [Obra Studio](https://https://obra.studio/) - Carefully crafted kit designed in the philosophy of shadcn, tracks v4, MIT licensed\n",
+    "code": "var Component=(()=>{var m=Object.create;var c=Object.defineProperty;var p=Object.getOwnPropertyDescriptor;var f=Object.getOwnPropertyNames;var u=Object.getPrototypeOf,g=Object.prototype.hasOwnProperty;var y=(i,n)=>()=>(n||i((n={exports:{}}).exports,n),n.exports),b=(i,n)=>{for(var a in n)c(i,a,{get:n[a],enumerable:!0})},o=(i,n,a,r)=>{if(n&&typeof n==\"object\"||typeof n==\"function\")for(let t of f(n))!g.call(i,t)&&t!==a&&c(i,t,{get:()=>n[t],enumerable:!(r=p(n,t))||r.enumerable});return i};var k=(i,n,a)=>(a=i!=null?m(u(i)):{},o(n||!i||!i.__esModule?c(a,\"default\",{value:i,enumerable:!0}):a,i)),x=i=>o(c({},\"__esModule\",{value:!0}),i);var h=y((j,s)=>{s.exports=_jsx_runtime});var _={};b(_,{default:()=>l,frontmatter:()=>w});var e=k(h()),w={title:\"Figma\",description:\"Every component recreated in Figma. With customizable props, typography and icons.\"};function d(i){let n={a:\"a\",h2:\"h2\",li:\"li\",span:\"span\",ul:\"ul\",...i.components};return(0,e.jsxs)(e.Fragment,{children:[(0,e.jsxs)(n.h2,{id:\"paid\",children:[(0,e.jsx)(n.a,{className:\"subheading-anchor\",\"aria-label\":\"Link to section\",href:\"#paid\",children:(0,e.jsx)(n.span,{className:\"icon icon-link\"})}),\"Paid\"]}),`\n`,(0,e.jsxs)(n.ul,{children:[`\n`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.a,{href:\"https://shadcndesign.com\",children:\"shadcn/ui kit\"}),\" by \",(0,e.jsx)(n.a,{href:\"https://x.com/matsugfx\",children:\" Matt Wierzbicki\"}),\" - A premium, always up-to-date UI kit for Figma - shadcn/ui compatible and optimized for smooth design-to-dev handoff.\"]}),`\n`]}),`\n`,(0,e.jsxs)(n.h2,{id:\"free\",children:[(0,e.jsx)(n.a,{className:\"subheading-anchor\",\"aria-label\":\"Link to section\",href:\"#free\",children:(0,e.jsx)(n.span,{className:\"icon icon-link\"})}),\"Free\"]}),`\n`,(0,e.jsxs)(n.ul,{children:[`\n`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.a,{href:\"https://www.figma.com/community/file/1203061493325953101\",children:\"shadcn/ui design system\"}),\" by \",(0,e.jsx)(n.a,{href:\"https://twitter.com/skirano\",children:\"Pietro Schirano\"}),\" - A design companion for shadcn/ui. Each component was painstakingly crafted to perfectly match the code implementation.\"]}),`\n`,(0,e.jsxs)(n.li,{children:[(0,e.jsx)(n.a,{href:\"https://www.figma.com/community/file/1514746685758799870/obra-shadcn-ui\",children:\"Obra shadcn/ui\"}),\" by \",(0,e.jsx)(n.a,{href:\"https://https://obra.studio/\",children:\"Obra Studio\"}),\" - Carefully crafted kit designed in the philosophy of shadcn, tracks v4, MIT licensed\"]}),`\n`]})]})}function l(i={}){let{wrapper:n}=i.components||{};return n?(0,e.jsx)(n,{...i,children:(0,e.jsx)(d,{...i})}):d(i)}return x(_);})();\n;return Component;"
+  },
+  "_id": "docs/figma.mdx",
+  "_raw": {
+    "sourceFilePath": "docs/figma.mdx",
+    "sourceFileName": "figma.mdx",
+    "sourceFileDir": "docs",
+    "contentType": "mdx",
+    "flattenedPath": "docs/figma"
+  },
+  "type": "Doc",
+  "slug": "/docs/figma",
+  "slugAsParams": "figma"
+}

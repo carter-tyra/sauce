@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "advanced-schematic-panel-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-advanced-schematic-panel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/advanced-schematic-panel-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudAdvancedSchematicPanel } from \"../ui/hud-advanced-schematic-panel\"\n\nexport default function AdvancedSchematicPanelDemo() {\n  return <HudAdvancedSchematicPanel width={600} height={400} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

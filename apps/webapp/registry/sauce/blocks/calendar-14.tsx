@@ -24,9 +24,10 @@ export default function Calendar14() {
         booked: bookedDates,
       }}
       modifiersClassNames={{
-        booked: "[&>button]:line-through opacity-100",
+        booked:
+          "[&>button]:line-through opacity-100 font-mono text-foreground-secondary tracking-[-0.03em] text-xs",
       }}
-      className="rounded-lg border shadow-sm"
+      className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
     />
   )
 }

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-conversation-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-conversation",
+    "hud-ai-message"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-conversation-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  HudConversation,\n  HudConversationContent,\n} from \"@/registry/sauce/ui/hud-ai-conversation\"\nimport {\n  HudMessage,\n  HudMessageContent,\n} from \"@/registry/sauce/ui/hud-ai-message\"\n\nexport default function AiConversationDemo() {\n  return (\n    <HudConversation className=\"h-[400px]\">\n      <HudConversationContent>\n        <HudMessage from=\"user\" className=\"bg-accent\">\n          <HudMessageContent className=\"font-sauce\">\n            Hello, AI assistant!\n          </HudMessageContent>\n        </HudMessage>\n        <HudMessage from=\"assistant\">\n          <HudMessageContent className=\"font-sauce\">\n            Hello! How can I assist you today?\n          </HudMessageContent>\n        </HudMessage>\n      </HudConversationContent>\n    </HudConversation>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

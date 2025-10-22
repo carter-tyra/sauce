@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-24",
+  "type": "registry:block",
+  "description": "Date and Time picker",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-popover",
+    "hud-button",
+    "hud-label"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-24.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDownIcon } from \"lucide-react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport { HudInput } from \"@/registry/sauce/ui/hud-input\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\nimport {\n  HudPopover,\n  HudPopoverContent,\n  HudPopoverTrigger,\n} from \"@/registry/sauce/ui/hud-popover\"\n\nexport default function Calendar24() {\n  const [open, setOpen] = React.useState(false)\n  const [date, setDate] = React.useState<Date | undefined>(undefined)\n\n  return (\n    <div className=\"flex gap-4\">\n      <div className=\"flex flex-col gap-3\">\n        <HudLabel\n          htmlFor=\"date-picker\"\n          className=\"text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]\"\n        >\n          Date\n        </HudLabel>\n        <HudPopover open={open} onOpenChange={setOpen}>\n          <HudPopoverTrigger asChild>\n            <HudButton\n              variant=\"outline\"\n              id=\"date-picker\"\n              className=\"text-foreground-secondary w-32 justify-between font-mono text-xs font-normal tracking-[-0.03em]\"\n            >\n              {date ? date.toLocaleDateString() : \"Select date\"}\n              <ChevronDownIcon className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\" />\n            </HudButton>\n          </HudPopoverTrigger>\n          <HudPopoverContent\n            className=\"w-auto overflow-hidden p-0\"\n            align=\"start\"\n          >\n            <HudCalendar\n              mode=\"single\"\n              selected={date}\n              captionLayout=\"dropdown\"\n              onSelect={(date) => {\n                setDate(date)\n                setOpen(false)\n              }}\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            />\n          </HudPopoverContent>\n        </HudPopover>\n      </div>\n      <div className=\"flex flex-col gap-3\">\n        <HudLabel\n          htmlFor=\"time-picker\"\n          className=\"text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]\"\n        >\n          Time\n        </HudLabel>\n        <HudInput\n          type=\"time\"\n          id=\"time-picker\"\n          step=\"1\"\n          defaultValue=\"10:30:00\"\n          className=\"bg-background text-foreground-secondary appearance-none font-mono text-xs tracking-[-0.03em] [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none\"\n        />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start md:pt-20 justify-center min-w-0 xl:py-24",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

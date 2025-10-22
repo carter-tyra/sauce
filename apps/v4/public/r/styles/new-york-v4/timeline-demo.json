@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "timeline-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-timeline"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/timeline-demo.tsx",
+      "content": "import { HudTimeline, HudTimelineEvent } from \"@/registry/sauce/ui/hud-timeline\"\n\nconst events: HudTimelineEvent[] = [\n  {\n    date: \"2024-01-15\",\n    intensity: 0.5,\n  },\n  {\n    date: \"2024-02-01\",\n    intensity: 0.7,\n  },\n  {\n    date: \"2024-02-20\",\n    intensity: 0.9,\n  },\n  {\n    date: \"2024-03-01\",\n    intensity: 0.3,\n  },\n]\n\nexport default function TimelineDemo() {\n  return <HudTimeline events={events} />\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

@@ -77,7 +77,10 @@ export function HudChartRadarIcons() {
               fillOpacity={0.6}
             />
             <Radar dataKey="mobile" fill="var(--color-mobile)" />
-            <HudChartLegend className="mt-8" content={<HudChartLegendContent />} />
+            <HudChartLegend
+              className="mt-8"
+              content={<HudChartLegendContent />}
+            />
           </RadarChart>
         </HudChartContainer>
       </HudCardContent>

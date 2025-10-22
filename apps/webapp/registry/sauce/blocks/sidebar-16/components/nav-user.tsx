@@ -43,67 +43,77 @@ export function NavUser({
 
   return (
     <HudSidebarMenu>
-      <HudSidebarMenuItem>
+      <HudSidebarMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
         <HudDropdownMenu>
           <HudDropdownMenuTrigger asChild>
             <HudSidebarMenuButton
               size="lg"
-              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
             >
-              <HudAvatar className="h-8 w-8 ">
+              <HudAvatar className="h-8 w-8">
                 <HudAvatarImage src={user.avatar} alt={user.name} />
                 <HudAvatarFallback className="">CN</HudAvatarFallback>
               </HudAvatar>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
+              <div className="text-foreground-secondary grid flex-1 text-left font-mono tracking-[-0.03em]">
+                <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                  {user.name}
+                </span>
+                <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                  {user.email}
+                </span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4" />
+              <ChevronsUpDown className="text-foreground-secondary ml-auto size-4 text-xs tracking-[-0.03em]" />
             </HudSidebarMenuButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 "
+            className="text-foreground-secondary w-(--radix-dropdown-menu-trigger-width) min-w-56 font-mono text-xs tracking-[-0.03em]"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
-            <HudDropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <HudAvatar className="h-8 w-8 ">
+            <HudDropdownMenuLabel className="text-foreground-secondary p-0 font-mono text-xs font-normal tracking-[-0.03em]">
+              <div className="text-foreground-secondary flex items-center gap-2 px-1 py-1.5 text-left font-mono text-xs tracking-[-0.03em]">
+                <HudAvatar className="h-8 w-8 rounded-none grayscale">
                   <HudAvatarImage src={user.avatar} alt={user.name} />
-                  <HudAvatarFallback className="">CN</HudAvatarFallback>
+                  <HudAvatarFallback className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                    CN
+                  </HudAvatarFallback>
                 </HudAvatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                <div className="text-foreground-secondary grid flex-1 text-left font-mono text-xs tracking-[-0.03em]">
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    {user.name}
+                  </span>
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    {user.email}
+                  </span>
                 </div>
               </div>
             </HudDropdownMenuLabel>
-            <HudDropdownMenuSeparator />
+            <HudDropdownMenuSeparator className="text-foreground-secondary text-xs tracking-[-0.03em]" />
             <HudDropdownMenuGroup>
-              <HudDropdownMenuItem>
-                <Sparkles />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <Sparkles className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Upgrade to Pro
               </HudDropdownMenuItem>
             </HudDropdownMenuGroup>
-            <HudDropdownMenuSeparator />
+            <HudDropdownMenuSeparator className="text-foreground-secondary text-xs tracking-[-0.03em]" />
             <HudDropdownMenuGroup>
-              <HudDropdownMenuItem>
-                <BadgeCheck />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <BadgeCheck className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Account
               </HudDropdownMenuItem>
-              <HudDropdownMenuItem>
-                <CreditCard />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <CreditCard className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Billing
               </HudDropdownMenuItem>
-              <HudDropdownMenuItem>
-                <Bell />
+              <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                <Bell className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Notifications
               </HudDropdownMenuItem>
             </HudDropdownMenuGroup>
-            <HudDropdownMenuSeparator />
-            <HudDropdownMenuItem>
-              <LogOut />
+            <HudDropdownMenuSeparator className="text-foreground-secondary text-xs tracking-[-0.03em]" />
+            <HudDropdownMenuItem className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+              <LogOut className="text-foreground-secondary text-xs tracking-[-0.03em]" />
               Log out
             </HudDropdownMenuItem>
           </HudDropdownMenuContent>

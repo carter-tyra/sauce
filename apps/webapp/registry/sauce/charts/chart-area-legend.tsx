@@ -46,8 +46,10 @@ export function HudChartAreaLegend() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle>Area Chart - Legend</HudCardTitle>
-        <HudCardDescription>
+        <HudCardTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Area Chart - Legend
+        </HudCardTitle>
+        <HudCardDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
           Showing total visitors for the last 6 months
         </HudCardDescription>
       </HudCardHeader>
@@ -89,7 +91,11 @@ export function HudChartAreaLegend() {
               stroke="var(--color-desktop)"
               stackId="a"
             />
-            <HudChartLegend content={<HudChartLegendContent />} />
+            <HudChartLegend
+              content={
+                <HudChartLegendContent className="text-foreground-secondary font-mono text-[11px] tracking-[-0.03em] uppercase" />
+              }
+            />
           </AreaChart>
         </HudChartContainer>
       </HudCardContent>

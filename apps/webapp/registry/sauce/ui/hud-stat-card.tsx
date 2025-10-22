@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import { Info } from "lucide-react"
+
+import { cn } from "@/lib/utils"
 
 export interface HudStatCardProps extends React.HTMLAttributes<HTMLDivElement> {
   title?: string
@@ -37,50 +38,72 @@ const HudStatCard = React.forwardRef<HTMLDivElement, HudStatCardProps>(
       scanline = false,
       ...props
     },
-    ref,
+    ref
   ) => {
     return (
       <div
         ref={ref}
         className={cn(
-          "relative p-6 border-2 border-hud-border bg-hud-bg",
+          "border-hud-border bg-hud-bg relative border-2 p-6",
           corners && "hud-corners",
           scanline && "hud-scanline",
-          glow && "hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] transition-shadow",
-          className,
+          glow &&
+            "transition-shadow hover:shadow-[0_0_15px_rgba(255,255,255,0.1)]",
+          className
         )}
         {...props}
       >
         {(title || label || actions) && (
-          <div className="flex items-start justify-between mb-4">
+          <div className="mb-4 flex items-start justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono text-hud-text-secondary uppercase tracking-wider">
+              <span className="text-hud-text-secondary font-mono text-xs tracking-wider uppercase">
                 {title || label}
               </span>
               {info && (
                 <button className="text-hud-text-secondary/40 hover:text-hud-text-secondary transition-colors">
-                  <Info className="w-3 h-3" />
+                  <Info className="h-3 w-3" />
                 </button>
               )}
             </div>
-            {actions && <div className="flex items-center gap-2">{actions}</div>}
+            {actions && (
+              <div className="flex items-center gap-2">{actions}</div>
+            )}
             {icon && !actions && <div className="text-hud-accent">{icon}</div>}
           </div>
         )}
 
-        <div className="space-y-2 mb-4">
-          <div className="text-3xl font-mono text-hud-text font-bold">{value}</div>
+        <div className="mb-4 space-y-2">
+          <div className="text-hud-text font-mono text-3xl font-bold">
+            {value}
+          </div>
 
           <div className="flex items-center gap-3">
             {change && (
               <div className="flex items-center gap-2">
                 {change.trend === "up" && (
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-green-500">
-                    <path d="M6 2L6 10M6 2L2 6M6 2L10 6" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    className="text-green-500"
+                  >
+                    <path
+                      d="M6 2L6 10M6 2L2 6M6 2L10 6"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="square"
+                    />
                   </svg>
                 )}
                 {change.trend === "down" && (
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="text-red-500">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    className="text-red-500"
+                  >
                     <path
                       d="M6 10L6 2M6 10L2 6M6 10L10 6"
                       stroke="currentColor"
@@ -91,24 +114,28 @@ const HudStatCard = React.forwardRef<HTMLDivElement, HudStatCardProps>(
                 )}
                 <span
                   className={cn(
-                    "text-xs font-mono font-bold",
+                    "font-mono text-xs font-bold",
                     change.trend === "up" && "text-green-500",
                     change.trend === "down" && "text-red-500",
-                    change.trend === "neutral" && "text-hud-text-secondary",
+                    change.trend === "neutral" && "text-hud-text-secondary"
                   )}
                 >
                   {change.value}
                 </span>
               </div>
             )}
-            {subtitle && <span className="text-xs font-mono text-hud-text-secondary">{subtitle}</span>}
+            {subtitle && (
+              <span className="text-hud-text-secondary font-mono text-xs">
+                {subtitle}
+              </span>
+            )}
           </div>
         </div>
 
         {chart && <div className="mt-4">{chart}</div>}
       </div>
     )
-  },
+  }
 )
 HudStatCard.displayName = "HudStatCard"
 

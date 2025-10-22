@@ -51,7 +51,10 @@ export function HudChartRadarDefault() {
           className="mx-auto aspect-square max-h-[250px]"
         >
           <RadarChart data={chartData}>
-            <HudChartTooltip cursor={false} content={<HudChartTooltipContent />} />
+            <HudChartTooltip
+              cursor={false}
+              content={<HudChartTooltipContent />}
+            />
             <PolarAngleAxis dataKey="month" />
             <PolarGrid />
             <Radar

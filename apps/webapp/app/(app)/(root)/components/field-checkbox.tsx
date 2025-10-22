@@ -5,8 +5,8 @@ export function FieldCheckbox() {
   return (
     <FieldLabel htmlFor="checkbox-demo">
       <Field orientation="horizontal">
-        <HudCheckbox id="checkbox-demo" defaultChecked />
-        <FieldLabel htmlFor="checkbox-demo" className="line-clamp-1">
+        <HudCheckbox id="checkbox-demo" defaultChecked className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs rounded-none" />
+        <FieldLabel htmlFor="checkbox-demo" className="line-clamp-1 text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
           I agree to the terms and conditions
         </FieldLabel>
       </Field>

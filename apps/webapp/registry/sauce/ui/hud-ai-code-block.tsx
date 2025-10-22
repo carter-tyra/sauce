@@ -1,30 +1,31 @@
-"use client";
+"use client"
 
-import { HudButton } from "@/registry/sauce/ui/hud-button";
-import { cn } from "@/lib/utils";
-import { CheckIcon, CopyIcon } from "lucide-react";
-import type { ComponentProps, HTMLAttributes, ReactNode } from "react";
-import { createContext, useContext, useState } from "react";
-import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import type { ComponentProps, HTMLAttributes, ReactNode } from "react"
+import { createContext, useContext, useState } from "react"
+import { CheckIcon, CopyIcon } from "lucide-react"
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter"
 import {
   oneDark,
   oneLight,
-} from "react-syntax-highlighter/dist/esm/styles/prism";
+} from "react-syntax-highlighter/dist/esm/styles/prism"
+
+import { cn } from "@/lib/utils"
+import { HudButton } from "@/registry/sauce/ui/hud-button"
 
 type HudCodeBlockContextType = {
-  code: string;
-};
+  code: string
+}
 
 const HudCodeBlockContext = createContext<HudCodeBlockContextType>({
   code: "",
-});
+})
 
 export type HudCodeBlockProps = HTMLAttributes<HTMLDivElement> & {
-  code: string;
-  language: string;
-  showLineNumbers?: boolean;
-  children?: ReactNode;
-};
+  code: string
+  language: string
+  showLineNumbers?: boolean
+  children?: ReactNode
+}
 
 export const HudCodeBlock = ({
   code,
@@ -37,7 +38,7 @@ export const HudCodeBlock = ({
   <HudCodeBlockContext.Provider value={{ code }}>
     <div
       className={cn(
-        "relative w-full overflow-hidden rounded-md border bg-background text-foreground",
+        "bg-background text-foreground relative w-full overflow-hidden rounded-md border",
         className
       )}
       {...props}
@@ -97,13 +98,13 @@ export const HudCodeBlock = ({
       </div>
     </div>
   </HudCodeBlockContext.Provider>
-);
+)
 
 export type HudCodeBlockCopyButtonProps = ComponentProps<typeof HudButton> & {
-  onCopy?: () => void;
-  onError?: (error: Error) => void;
-  timeout?: number;
-};
+  onCopy?: () => void
+  onError?: (error: Error) => void
+  timeout?: number
+}
 
 export const HudCodeBlockCopyButton = ({
   onCopy,
@@ -113,26 +114,26 @@ export const HudCodeBlockCopyButton = ({
   className,
   ...props
 }: HudCodeBlockCopyButtonProps) => {
-  const [isCopied, setIsCopied] = useState(false);
-  const { code } = useContext(HudCodeBlockContext);
+  const [isCopied, setIsCopied] = useState(false)
+  const { code } = useContext(HudCodeBlockContext)
 
   const copyToClipboard = async () => {
     if (typeof window === "undefined" || !navigator.clipboard.writeText) {
-      onError?.(new Error("Clipboard API not available"));
-      return;
+      onError?.(new Error("Clipboard API not available"))
+      return
     }
 
     try {
-      await navigator.clipboard.writeText(code);
-      setIsCopied(true);
-      onCopy?.();
-      setTimeout(() => setIsCopied(false), timeout);
+      await navigator.clipboard.writeText(code)
+      setIsCopied(true)
+      onCopy?.()
+      setTimeout(() => setIsCopied(false), timeout)
     } catch (error) {
-      onError?.(error as Error);
+      onError?.(error as Error)
     }
-  };
+  }
 
-  const Icon = isCopied ? CheckIcon : CopyIcon;
+  const Icon = isCopied ? CheckIcon : CopyIcon
 
   return (
     <HudButton
@@ -144,5 +145,5 @@ export const HudCodeBlockCopyButton = ({
     >
       {children ?? <Icon size={14} />}
     </HudButton>
-  );
-};
+  )
+}

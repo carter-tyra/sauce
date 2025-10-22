@@ -70,7 +70,7 @@ export function CardsExerciseMinutes() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Exercise Minutes</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide pb-1">Exercise Minutes</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">
           Your exercise minutes are ahead of where you normally are.
         </HudCardDescription>

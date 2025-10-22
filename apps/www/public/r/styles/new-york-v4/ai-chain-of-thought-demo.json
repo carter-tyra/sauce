@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-chain-of-thought-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-chain-of-thought"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-chain-of-thought-demo.tsx",
+      "content": "\"use client\"\n\nimport { CheckCircle, Lightbulb, Search } from \"lucide-react\"\n\nimport {\n  HudChainOfThought,\n  HudChainOfThoughtContent,\n  HudChainOfThoughtHeader,\n  HudChainOfThoughtStep,\n} from \"@/registry/sauce/ui/hud-ai-chain-of-thought\"\n\nexport default function AiChainOfThoughtDemo() {\n  return (\n    <HudChainOfThought defaultOpen>\n      <HudChainOfThoughtHeader className=\"font-sauce\" />\n      <HudChainOfThoughtContent>\n        <HudChainOfThoughtStep\n          icon={Search}\n          label=\"Analyzing query\"\n          description=\"Understanding user intent\"\n          status=\"complete\"\n          className=\"font-sauce\"\n        />\n        <HudChainOfThoughtStep\n          icon={CheckCircle}\n          label=\"Retrieving data\"\n          description=\"Fetching relevant information\"\n          status=\"complete\"\n          className=\"font-sauce\"\n        />\n        <HudChainOfThoughtStep\n          icon={Lightbulb}\n          label=\"Generating response\"\n          description=\"Formulating answer\"\n          status=\"active\"\n          className=\"font-sauce\"\n        />\n      </HudChainOfThoughtContent>\n    </HudChainOfThought>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

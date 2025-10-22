@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-orientation",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-carousel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/carousel-orientation.tsx",
+      "content": "import * as React from \"react\"\n\nimport { HudCard, HudCardContent } from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudCarousel,\n  HudCarouselContent,\n  HudCarouselItem,\n  HudCarouselNext,\n  HudCarouselPrevious,\n} from \"@/registry/sauce/ui/hud-carousel\"\n\nexport default function CarouselOrientation() {\n  return (\n    <HudCarousel\n      opts={{\n        align: \"start\",\n      }}\n      orientation=\"vertical\"\n      className=\"w-full max-w-xs\"\n    >\n      <HudCarouselContent className=\"-mt-1 h-[200px]\">\n        {Array.from({ length: 5 }).map((_, index) => (\n          <HudCarouselItem key={index} className=\"pt-1 md:basis-1/2\">\n            <div className=\"p-1\">\n              <HudCard className=\"rounded-none border bg-transparent font-mono text-xs tracking-[-0.03em] shadow-sm\">\n                <HudCardContent className=\"flex items-center justify-center p-6\">\n                  <span className=\"text-foreground-secondary font-mono text-3xl font-semibold tracking-[-0.03em]\">\n                    {index + 1}\n                  </span>\n                </HudCardContent>\n              </HudCard>\n            </div>\n          </HudCarouselItem>\n        ))}\n      </HudCarouselContent>\n      <HudCarouselPrevious className=\"text-foreground-secondary rounded-none font-mono text-xs\" />\n      <HudCarouselNext className=\"text-foreground-secondary rounded-none font-mono text-xs\" />\n    </HudCarousel>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

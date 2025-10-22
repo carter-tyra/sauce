@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-card-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-stat-card"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/stat-card-demo.tsx",
+      "content": "import { DollarSign, TrendingDown, TrendingUp, Users } from \"lucide-react\"\n\nimport { HudStatCard } from \"@/registry/sauce/ui/hud-stat-card\"\n\nexport default function StatCardDemo() {\n  return (\n    <div className=\"grid gap-4 md:grid-cols-2 lg:grid-cols-4\">\n      <HudStatCard\n        title=\"Total Revenue\"\n        value=\"$45,231\"\n        change={{ value: \"+20.1%\", trend: \"up\" }}\n        icon={<DollarSign className=\"size-4\" />}\n        corners\n      />\n      <HudStatCard\n        title=\"Active Users\"\n        value=\"2,350\"\n        change={{ value: \"+180\", trend: \"up\" }}\n        icon={<Users className=\"size-4\" />}\n        glow\n      />\n      <HudStatCard\n        title=\"Conversion Rate\"\n        value=\"3.24%\"\n        change={{ value: \"-4.3%\", trend: \"down\" }}\n        icon={<TrendingDown className=\"size-4\" />}\n      />\n      <HudStatCard\n        title=\"Growth\"\n        value=\"+12.5%\"\n        icon={<TrendingUp className=\"size-4\" />}\n        scanline\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

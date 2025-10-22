@@ -152,20 +152,29 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar variant="inset" {...props}>
       <HudSidebarHeader>
         <HudSidebarMenu>
           <HudSidebarMenuItem>
             <HudSidebarMenuButton size="lg" asChild>
-              <a href="#">
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center ">
-                  <Command className="size-4" />
+              <a
+                href="#"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
+                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center">
+                  <Command className="text-foreground-secondary size-4 text-xs tracking-[-0.03em]" />
                 </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">Acme Inc</span>
-                  <span className="truncate text-xs">Enterprise</span>
+                <div className="grid flex-1 text-left leading-tight">
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    Acme Inc
+                  </span>
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    Enterprise
+                  </span>
                 </div>
               </a>
             </HudSidebarMenuButton>

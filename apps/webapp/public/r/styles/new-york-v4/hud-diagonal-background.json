@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-diagonal-background",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-diagonal-background.tsx",
+      "content": "import * as React from \"react\"\n\nexport interface HudDiagonalBackgroundProps {\n  width: number\n  height: number\n  color: string\n  opacity: number\n  angle: number\n  frequency: number\n  spacing: number\n  offset: number\n  speed: number\n  direction: \"top-left\" | \"top-right\" | \"bottom-left\" | \"bottom-right\"\n}\n\nconst HudDiagonalBackground: React.FC<HudDiagonalBackgroundProps> = ({\n  width,\n  height,\n  color,\n  opacity,\n  angle,\n  frequency,\n  spacing,\n  offset,\n  speed,\n  direction,\n  ...props\n}) => {\n  return (\n    <div\n      style={{\n        backgroundImage: `repeating-linear-gradient(-45deg, transparent, transparent ${spacing}px, ${color} ${frequency}px, ${color} ${frequency + spacing}px)`,\n        opacity: opacity,\n        transform: `rotate(${angle}deg)`,\n      }}\n      {...props}\n    ></div>\n  )\n}\n\nexport { HudDiagonalBackground }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

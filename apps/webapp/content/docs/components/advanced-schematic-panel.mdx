@@ -1,0 +1,93 @@
+---
+title: Advanced Schematic Panel
+description: Complex animated technical schematic panel with data blocks, diagnostics, and circuit patterns.
+component: true
+---
+
+<ComponentPreview name="advanced-schematic-panel-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-advanced-schematic-panel"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-advanced-schematic-panel" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudAdvancedSchematicPanel } from "@/components/ui/hud-advanced-schematic-panel"
+```
+
+```tsx
+<HudAdvancedSchematicPanel width={600} height={400} />
+```
+
+## Examples
+
+### Custom Dimensions
+
+```tsx
+<HudAdvancedSchematicPanel width={800} height={500} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| width | number | 600 | Panel width in pixels |
+| height | number | 400 | Panel height in pixels |
+
+## Features
+
+- Animated circuit board patterns
+- Connection nodes with pulse animations
+- Technical data displays (Layer Status, Power Grid, Diagnostics, Telemetry)
+- Central rotating technical display with orbital elements
+- Corner details and frame decorations
+- Waveform and bar chart visualizations
+- Auto-rotating dashed rings
+- Progress bars with dynamic values
+- Technical labels and markers
+
+## Use Cases
+
+- Dashboard backgrounds for technical applications
+- HUD interface decorations
+- Command center displays
+- System monitoring visualizations
+- Sci-fi interface elements
+- Technical presentation backdrops
+
+## Design Notes
+
+- Uses SVG for crisp rendering at any size
+- Multiple animation timings for visual depth
+- Monochrome design for professional technical aesthetic
+- Organized in hierarchical groups for maintainability
+

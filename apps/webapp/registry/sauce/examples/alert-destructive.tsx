@@ -10,9 +10,13 @@ export default function AlertDestructive() {
   return (
     <HudAlert variant="destructive">
       <AlertCircleIcon />
-      <HudAlertTitle>Error</HudAlertTitle>
+      <HudAlertTitle className="text-destructive font-mono text-xs tracking-[-0.03em]">
+        Error
+      </HudAlertTitle>
       <HudAlertDescription>
-        Your session has expired. Please log in again.
+        <p className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+          Your session has expired. Please log in again.
+        </p>
       </HudAlertDescription>
     </HudAlert>
   )

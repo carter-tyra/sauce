@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-hexagonal",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/button-hexagonal.tsx",
+      "content": "import { HudButton } from \"@/registry/sauce/ui/hud-button\"\n\nexport default function ButtonHexagonal() {\n  return (\n    <HudButton\n      variant=\"hexagonal\"\n      className=\"font-mono text-xs tracking-[-0.03em]\"\n    >\n      Hexagonal\n    </HudButton>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

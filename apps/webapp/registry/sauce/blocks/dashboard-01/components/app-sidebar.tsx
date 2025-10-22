@@ -25,12 +25,12 @@ import { NavSecondary } from "@/registry/sauce/blocks/dashboard-01/components/na
 import { NavUser } from "@/registry/sauce/blocks/dashboard-01/components/nav-user"
 import {
   HudSidebar,
-  HudSidebarHeader,
-  HudSidebarMenu,
-  HudSidebarMenuItem,
-  HudSidebarMenuButton,
   HudSidebarContent,
   HudSidebarFooter,
+  HudSidebarHeader,
+  HudSidebarMenu,
+  HudSidebarMenuButton,
+  HudSidebarMenuItem,
 } from "@/registry/sauce/ui/hud-sidebar-two"
 
 const data = {
@@ -150,7 +150,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar collapsible="offcanvas" {...props}>
       <HudSidebarHeader>
@@ -161,8 +163,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
               <a href="#">
-                <IconInnerShadowTop className="!size-4" />
-                <span className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-primary/90">Acme Inc.</span>
+                <IconInnerShadowTop className="text-foreground-secondary !size-4" />
+                <span className="text-primary/90 font-mono text-[12px] tracking-[-0.03em] uppercase">
+                  Acme Inc.
+                </span>
               </a>
             </HudSidebarMenuButton>
           </HudSidebarMenuItem>

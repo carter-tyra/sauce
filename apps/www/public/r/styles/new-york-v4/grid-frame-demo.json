@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "grid-frame-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-grid-frame"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/grid-frame-demo.tsx",
+      "content": "import { HudGridFrame } from \"@/registry/sauce/ui/hud-grid-frame\"\n\nexport default function GridFrameDemo() {\n  return (\n    <HudGridFrame className=\"p-8\">\n      <div className=\"flex items-center justify-center\">\n        <h2 className=\"font-mono text-2xl font-bold\">Content Area</h2>\n      </div>\n    </HudGridFrame>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

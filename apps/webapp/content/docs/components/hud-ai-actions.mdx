@@ -1,0 +1,55 @@
+---
+title: HUD AI Actions
+description: An actions component for AI response interactions with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-actions-demo"
+  description="AI actions with icons and tooltips"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-actions
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-actions" title="components/ui/hud-ai-actions.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Actions, Action } from "@/components/ui/hud-ai-actions"
+
+<Actions>
+  <Action tooltip="Copy" label="Copy">
+    <Copy className="h-4 w-4" />
+  </Action>
+</Actions>
+```
+

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-node",
+  "type": "registry:ui",
+  "dependencies": [
+    "@xyflow/react"
+  ],
+  "registryDependencies": [
+    "hud-card"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-node.tsx",
+      "content": "import type { ComponentProps } from \"react\"\nimport { Handle, Position } from \"@xyflow/react\"\n\nimport { cn } from \"@/lib/utils\"\nimport {\n  HudCard,\n  HudCardAction,\n  HudCardContent,\n  HudCardDescription,\n  HudCardFooter,\n  HudCardHeader,\n  HudCardTitle,\n} from \"@/registry/sauce/ui/hud-card\"\n\nexport type NodeProps = ComponentProps<typeof HudCard> & {\n  handles: {\n    target: boolean\n    source: boolean\n  }\n}\n\nexport const Node = ({ handles, className, ...props }: NodeProps) => (\n  <HudCard\n    className={cn(\n      \"node-container relative size-full h-auto w-sm gap-0 rounded-md p-0\",\n      className\n    )}\n    {...props}\n  >\n    {handles.target && <Handle position={Position.Left} type=\"target\" />}\n    {handles.source && <Handle position={Position.Right} type=\"source\" />}\n    {props.children}\n  </HudCard>\n)\n\nexport type NodeHeaderProps = ComponentProps<typeof HudCardHeader>\n\nexport const NodeHeader = ({ className, ...props }: NodeHeaderProps) => (\n  <HudCardHeader\n    className={cn(\"bg-secondary gap-0.5 rounded-t-md border-b p-3!\", className)}\n    {...props}\n  />\n)\n\nexport type NodeTitleProps = ComponentProps<typeof HudCardTitle>\n\nexport const NodeTitle = (props: NodeTitleProps) => <HudCardTitle {...props} />\n\nexport type NodeDescriptionProps = ComponentProps<typeof HudCardDescription>\n\nexport const NodeDescription = (props: NodeDescriptionProps) => (\n  <HudCardDescription {...props} />\n)\n\nexport type NodeActionProps = ComponentProps<typeof HudCardAction>\n\nexport const NodeAction = (props: NodeActionProps) => (\n  <HudCardAction {...props} />\n)\n\nexport type NodeContentProps = ComponentProps<typeof HudCardContent>\n\nexport const NodeContent = ({ className, ...props }: NodeContentProps) => (\n  <HudCardContent className={cn(\"p-3\", className)} {...props} />\n)\n\nexport type NodeFooterProps = ComponentProps<typeof HudCardFooter>\n\nexport const NodeFooter = ({ className, ...props }: NodeFooterProps) => (\n  <HudCardFooter\n    className={cn(\"bg-secondary rounded-b-md border-t p-3!\", className)}\n    {...props}\n  />\n)\n",
+      "type": "registry:ui"
+    }
+  ]
+}

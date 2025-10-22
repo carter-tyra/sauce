@@ -1,4 +1,5 @@
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudSvgLoaderProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -45,7 +46,7 @@ const HudSvgLoader = React.forwardRef<HTMLDivElement, HudSvgLoaderProps>(
       fillColor = "#00AAFF",
       ...props
     },
-    ref,
+    ref
   ) => {
     const resolvedWidth = width ?? 455
     const resolvedHeight = height ?? resolvedWidth
@@ -76,7 +77,7 @@ const HudSvgLoader = React.forwardRef<HTMLDivElement, HudSvgLoaderProps>(
 
     const rotationStyle = (
       duration?: string,
-      delay?: string,
+      delay?: string
     ): HudSvgLoaderLayerStyle => {
       const styles: HudSvgLoaderLayerStyle = {}
 
@@ -96,8 +97,8 @@ const HudSvgLoader = React.forwardRef<HTMLDivElement, HudSvgLoaderProps>(
         ref={ref}
         style={mergedStyle}
         className={cn(
-          "hud-svg-loader-frame relative flex w-[var(--hud-svg-loader-frame-width)] h-[var(--hud-svg-loader-frame-height)] items-center justify-center",
-          className,
+          "hud-svg-loader-frame relative flex h-[var(--hud-svg-loader-frame-height)] w-[var(--hud-svg-loader-frame-width)] items-center justify-center",
+          className
         )}
         {...props}
       >
@@ -191,7 +192,13 @@ const HudSvgLoader = React.forwardRef<HTMLDivElement, HudSvgLoaderProps>(
               />
             </g>
           </g>
-          <circle id="base" cx="228.5" cy="224.5" r="202" stroke={strokeColor} />
+          <circle
+            id="base"
+            cx="228.5"
+            cy="224.5"
+            r="202"
+            stroke={strokeColor}
+          />
           <mask id="path-2-inside-1_115_2" fill="white">
             <path d="M165.046 416.801C208.726 431.214 256.011 430.328 299.119 414.287C342.228 398.247 378.591 368.008 402.224 328.548C425.858 289.088 435.354 242.758 429.149 197.183C422.944 151.607 401.408 109.502 368.086 77.7961L363.102 83.0341C395.235 113.608 416.001 154.21 421.985 198.158C427.968 242.106 418.811 286.782 396.022 324.833C373.232 362.884 338.167 392.043 296.598 407.511C255.028 422.979 209.432 423.834 167.312 409.935L165.046 416.801Z" />
           </mask>
@@ -406,12 +413,18 @@ const HudSvgLoader = React.forwardRef<HTMLDivElement, HudSvgLoaderProps>(
               stroke={strokeColor}
               stroke-width="2"
             />
-            <circle id="dot" cx="225.5" cy="224.5" r="14" stroke={strokeColor} />
+            <circle
+              id="dot"
+              cx="225.5"
+              cy="224.5"
+              r="14"
+              stroke={strokeColor}
+            />
           </g>
         </svg>
       </div>
     )
-  },
+  }
 )
 
 HudSvgLoader.displayName = "HudSvgLoader"

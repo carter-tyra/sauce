@@ -21,9 +21,9 @@ export default function Calendar07() {
         numberOfMonths={2}
         min={2}
         max={20}
-        className="rounded-lg border shadow-sm"
+        className="text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm"
       />
-      <div className="text-muted-foreground text-center text-xs">
+      <div className="text-foreground-secondary text-center font-mono text-xs tracking-[-0.03em]">
         Your stay must be between 2 and 20 nights
       </div>
     </div>

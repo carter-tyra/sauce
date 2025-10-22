@@ -37,7 +37,7 @@ export const mdxComponents = {
   h1: ({ className, ...props }: React.ComponentProps<"h1">) => (
     <h1
       className={cn(
-        "font-heading mt-2 scroll-m-28 text-3xl font-bold tracking-tight",
+        "font-heading mt-2 scroll-m-28 text-3xl font-bold tracking-tight font-mono",
         className
       )}
       {...props}
@@ -53,7 +53,7 @@ export const mdxComponents = {
           .replace(/\?/g, "")
           .toLowerCase()}
         className={cn(
-          "font-heading [&+]*:[code]:text-xl mt-10 scroll-m-28 text-xl font-medium tracking-tight first:mt-0 lg:mt-16 [&+.steps]:!mt-0 [&+.steps>h3]:!mt-4 [&+h3]:!mt-6 [&+p]:!mt-4",
+          "font-heading [&+]*:[code]:text-xl mt-10 scroll-m-28 text-md tracking-[-0.03em] uppercase text-primary/80 first:mt-0 lg:mt-16 [&+.steps]:!mt-0 [&+.steps>h3]:!mt-4 [&+h3]:!mt-6 [&+p]:!mt-4 font-mono",
           className
         )}
         {...props}
@@ -63,7 +63,7 @@ export const mdxComponents = {
   h3: ({ className, ...props }: React.ComponentProps<"h3">) => (
     <h3
       className={cn(
-        "font-heading mt-12 scroll-m-28 text-lg font-medium tracking-tight [&+p]:!mt-4 *:[code]:text-xl",
+        "font-heading mt-12 scroll-m-28 text-sm tracking-[-0.03em] uppercase text-primary/80 [&+p]:!mt-4 *:[code]:text-xl font-mono",
         className
       )}
       {...props}
@@ -72,7 +72,7 @@ export const mdxComponents = {
   h4: ({ className, ...props }: React.ComponentProps<"h4">) => (
     <h4
       className={cn(
-        "font-heading mt-8 scroll-m-28 text-base font-medium tracking-tight",
+        "font-heading mt-8 scroll-m-28 text-base font-medium tracking-tight font-mono",
         className
       )}
       {...props}
@@ -81,7 +81,7 @@ export const mdxComponents = {
   h5: ({ className, ...props }: React.ComponentProps<"h5">) => (
     <h5
       className={cn(
-        "mt-8 scroll-m-28 text-base font-medium tracking-tight",
+        "mt-8 scroll-m-28 text-base font-medium tracking-tight font-mono",
         className
       )}
       {...props}
@@ -90,7 +90,7 @@ export const mdxComponents = {
   h6: ({ className, ...props }: React.ComponentProps<"h6">) => (
     <h6
       className={cn(
-        "mt-8 scroll-m-28 text-base font-medium tracking-tight",
+        "mt-8 scroll-m-28 text-base font-medium tracking-tight font-mono",
         className
       )}
       {...props}
@@ -98,13 +98,13 @@ export const mdxComponents = {
   ),
   a: ({ className, ...props }: React.ComponentProps<"a">) => (
     <a
-      className={cn("font-medium underline underline-offset-4", className)}
+      className={cn("font-medium underline underline-offset-4 font-mono", className)}
       {...props}
     />
   ),
   p: ({ className, ...props }: React.ComponentProps<"p">) => (
     <p
-      className={cn("leading-relaxed [&:not(:first-child)]:mt-6", className)}
+      className={cn("leading-relaxed [&:not(:first-child)]:mt-6 font-mono text-xs tracking-[-0.03em] text-foreground-secondary", className)}
       {...props}
     />
   ),
@@ -118,7 +118,7 @@ export const mdxComponents = {
     <ol className={cn("my-6 ml-6 list-decimal", className)} {...props} />
   ),
   li: ({ className, ...props }: React.ComponentProps<"li">) => (
-    <li className={cn("mt-2", className)} {...props} />
+    <li className={cn("mt-2 font-mono text-xs tracking-[-0.03em] text-foreground-secondary", className)} {...props} />
   ),
   blockquote: ({ className, ...props }: React.ComponentProps<"blockquote">) => (
     <blockquote
@@ -150,7 +150,7 @@ export const mdxComponents = {
   th: ({ className, ...props }: React.ComponentProps<"th">) => (
     <th
       className={cn(
-        "px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-4 py-2 text-left font-bold [&[align=center]]:text-center [&[align=right]]:text-right font-mono text-sm tracking-[-0.03em] text-primary/80",
         className
       )}
       {...props}
@@ -159,7 +159,7 @@ export const mdxComponents = {
   td: ({ className, ...props }: React.ComponentProps<"td">) => (
     <td
       className={cn(
-        "px-4 py-2 text-left whitespace-nowrap [&[align=center]]:text-center [&[align=right]]:text-right",
+        "px-4 py-2 text-left whitespace-nowrap [&[align=center]]:text-center [&[align=right]]:text-right font-mono text-xs tracking-[-0.03em] text-foreground-secondary",
         className
       )}
       {...props}
@@ -258,7 +258,7 @@ export const mdxComponents = {
   Step: ({ className, ...props }: React.ComponentProps<"h3">) => (
     <h3
       className={cn(
-        "font-heading mt-8 scroll-m-32 text-xl font-medium tracking-tight",
+        "mt-8 scroll-m-32 text-xs tracking-[-0.03em] uppercase text-foreground-secondary font-mono",
         className
       )}
       {...props}
@@ -288,7 +288,7 @@ export const mdxComponents = {
     />
   ),
   Tabs: ({ className, ...props }: React.ComponentProps<typeof HudTabs>) => {
-    return <HudTabs className={cn("relative mt-6 w-full", className)} {...props} />
+    return <HudTabs className={cn("relative mt-6 w-full font-mono text-sm tracking-[-0.03em]", className)} {...props} />
   },
   TabsList: ({
     className,
@@ -296,7 +296,7 @@ export const mdxComponents = {
   }: React.ComponentProps<typeof HudTabsList>) => (
     <HudTabsList
       className={cn(
-        "justify-start gap-4 rounded-none bg-transparent px-0",
+        "justify-start gap-4 rounded-none bg-transparent px-0 font-mono text-sm tracking-[-0.03em]",
         className
       )}
       {...props}
@@ -308,7 +308,7 @@ export const mdxComponents = {
   }: React.ComponentProps<typeof HudTabsTrigger>) => (
     <HudTabsTrigger
       className={cn(
-        "text-muted-foreground data-[state=active]:text-foreground data-[state=active]:border-primary dark:data-[state=active]:border-primary hover:text-primary rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 pb-3 text-base data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent",
+        "text-foreground-secondary font-mono text-sm tracking-[-0.03em] data-[state=active]:text-foreground data-[state=active]:border-primary dark:data-[state=active]:border-primary hover:text-primary rounded-none border-0 border-b-2 border-b-dashed border-transparent bg-transparent px-0 pb-3 data-[state=active]:bg-transparent data-[state=active]:shadow-none dark:data-[state=active]:bg-transparent data-[state=active]:border-b-solid",
         className
       )}
       {...props}

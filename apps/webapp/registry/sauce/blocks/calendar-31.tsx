@@ -6,7 +6,11 @@ import { PlusIcon } from "lucide-react"
 
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import { HudCalendar } from "@/registry/sauce/ui/hud-calendar"
-import { HudCard, HudCardContent, HudCardFooter } from "@/registry/sauce/ui/hud-card"
+import {
+  HudCard,
+  HudCardContent,
+  HudCardFooter,
+} from "@/registry/sauce/ui/hud-card"
 
 const events = [
   {
@@ -38,13 +42,13 @@ export default function Calendar31() {
           mode="single"
           selected={date}
           onSelect={setDate}
-          className="bg-transparent p-0"
+          className="text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em]"
           required
         />
       </HudCardContent>
       <HudCardFooter className="flex flex-col items-start gap-3 border-t px-4 !pt-4">
         <div className="flex w-full items-center justify-between px-1">
-          <div className="text-sm font-medium">
+          <div className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
             {date?.toLocaleDateString("en-US", {
               day: "numeric",
               month: "long",
@@ -54,10 +58,10 @@ export default function Calendar31() {
           <HudButton
             variant="ghost"
             size="icon"
-            className="size-6"
+            className="text-foreground-secondary size-6 font-mono text-xs tracking-[-0.03em]"
             title="Add Event"
           >
-            <PlusIcon />
+            <PlusIcon className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]" />
             <span className="sr-only">Add Event</span>
           </HudButton>
         </div>
@@ -65,10 +69,10 @@ export default function Calendar31() {
           {events.map((event) => (
             <div
               key={event.title}
-              className="bg-muted after:bg-primary/70 relative rounded-md p-2 pl-6 text-sm after:absolute after:inset-y-2 after:left-2 after:w-1 after:rounded-full"
+              className="bg-muted after:bg-primary/70 text-foreground-secondary relative rounded-md p-2 pl-6 font-mono text-xs tracking-[-0.03em] uppercase after:absolute after:inset-y-2 after:left-2 after:w-1 after:rounded-full"
             >
-              <div className="font-medium">{event.title}</div>
-              <div className="text-muted-foreground text-xs">
+              <div className="font-mono">{event.title}</div>
+              <div className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase">
                 {formatDateRange(new Date(event.from), new Date(event.to))}
               </div>
             </div>

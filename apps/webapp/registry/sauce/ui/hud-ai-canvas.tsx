@@ -1,11 +1,13 @@
-import { Background, ReactFlow, type ReactFlowProps } from "@xyflow/react";
-import type { ReactNode } from "react";
-import "@xyflow/react/dist/style.css";
-import { HudControls } from "./hud-ai-controls";
+import type { ReactNode } from "react"
+import { Background, ReactFlow, type ReactFlowProps } from "@xyflow/react"
+
+import "@xyflow/react/dist/style.css"
+
+import { HudControls } from "./hud-ai-controls"
 
 type HudCanvasProps = ReactFlowProps & {
-  children?: ReactNode;
-};
+  children?: ReactNode
+}
 
 export const HudCanvas = ({ children, ...props }: HudCanvasProps) => (
   <ReactFlow
@@ -21,4 +23,4 @@ export const HudCanvas = ({ children, ...props }: HudCanvasProps) => (
     <HudControls />
     {children}
   </ReactFlow>
-);
+)

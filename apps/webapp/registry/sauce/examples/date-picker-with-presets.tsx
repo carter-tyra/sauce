@@ -29,34 +29,60 @@ export default function DatePickerWithPresets() {
         <HudButton
           variant={"outline"}
           className={cn(
-            "w-[240px] justify-start text-left font-normal",
-            !date && "text-muted-foreground"
+            "border-border bg-accent w-[240px] justify-start border text-left font-mono text-xs font-normal uppercase",
+            !date && "text-foreground-secondary"
           )}
         >
-          <CalendarIcon />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          <CalendarIcon className="text-foreground-secondary" />
+          {date ? (
+            format(date, "PPP")
+          ) : (
+            <span className="text-foreground-secondary font-mono text-xs font-normal">
+              Pick a date
+            </span>
+          )}
         </HudButton>
       </HudPopoverTrigger>
       <HudPopoverContent
         align="start"
-        className="flex w-auto flex-col space-y-2 p-2"
+        className="flex w-auto flex-col space-y-2 rounded-none p-2"
       >
         <HudSelect
           onValueChange={(value) =>
             setDate(addDays(new Date(), parseInt(value)))
           }
         >
-          <HudSelectTrigger>
+          <HudSelectTrigger className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase">
             <HudSelectValue placeholder="HudSelect" />
           </HudSelectTrigger>
           <HudSelectContent position="popper">
-            <HudSelectItem value="0">Today</HudSelectItem>
-            <HudSelectItem value="1">Tomorrow</HudSelectItem>
-            <HudSelectItem value="3">In 3 days</HudSelectItem>
-            <HudSelectItem value="7">In a week</HudSelectItem>
+            <HudSelectItem
+              value="0"
+              className="text-foreground-secondary font-mono text-xs uppercase"
+            >
+              Today
+            </HudSelectItem>
+            <HudSelectItem
+              value="1"
+              className="text-foreground-secondary font-mono text-xs uppercase"
+            >
+              Tomorrow
+            </HudSelectItem>
+            <HudSelectItem
+              value="3"
+              className="text-foreground-secondary font-mono text-xs uppercase"
+            >
+              In 3 days
+            </HudSelectItem>
+            <HudSelectItem
+              value="7"
+              className="text-foreground-secondary font-mono text-xs uppercase"
+            >
+              In a week
+            </HudSelectItem>
           </HudSelectContent>
         </HudSelect>
-        <div className="rounded-md border">
+        <div className="rounded-none border">
           <HudCalendar mode="single" selected={date} onSelect={setDate} />
         </div>
       </HudPopoverContent>

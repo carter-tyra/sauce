@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudRegionMapProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -27,27 +28,66 @@ const HudRegionMap = React.forwardRef<HTMLDivElement, HudRegionMapProps>(
         style={{ width: size, height: size }}
         {...props}
       >
-        <svg width={size} height={size} viewBox="0 0 200 200" className="text-foreground">
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 200 200"
+          className="text-foreground"
+        >
           {/* Grid background */}
           <g opacity="0.1">
             {Array.from({ length: 10 }).map((_, i) => (
-              <line key={`h-${i}`} x1="0" y1={i * 20} x2="200" y2={i * 20} stroke="currentColor" strokeWidth="0.5" />
+              <line
+                key={`h-${i}`}
+                x1="0"
+                y1={i * 20}
+                x2="200"
+                y2={i * 20}
+                stroke="currentColor"
+                strokeWidth="0.5"
+              />
             ))}
             {Array.from({ length: 10 }).map((_, i) => (
-              <line key={`v-${i}`} x1={i * 20} y1="0" x2={i * 20} y2="200" stroke="currentColor" strokeWidth="0.5" />
+              <line
+                key={`v-${i}`}
+                x1={i * 20}
+                y1="0"
+                x2={i * 20}
+                y2="200"
+                stroke="currentColor"
+                strokeWidth="0.5"
+              />
             ))}
           </g>
 
           {/* Region outline */}
-          <path d={regionPaths[region]} fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
+          <path
+            d={regionPaths[region]}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            opacity="0.6"
+          />
 
           {/* Internal grid lines */}
-          <path d={regionPaths[region]} fill="none" stroke="currentColor" strokeWidth="0.5" opacity="0.3" />
+          <path
+            d={regionPaths[region]}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="0.5"
+            opacity="0.3"
+          />
 
           {/* Marker */}
           {marker && (
             <g>
-              <circle cx={marker.x} cy={marker.y} r="5" fill="hsl(var(--destructive))" opacity="0.9" />
+              <circle
+                cx={marker.x}
+                cy={marker.y}
+                r="5"
+                fill="hsl(var(--destructive))"
+                opacity="0.9"
+              />
               <circle
                 cx={marker.x}
                 cy={marker.y}
@@ -57,8 +97,20 @@ const HudRegionMap = React.forwardRef<HTMLDivElement, HudRegionMapProps>(
                 strokeWidth="1.5"
                 opacity="0.6"
               >
-                <animate attributeName="r" from="10" to="20" dur="2s" repeatCount="indefinite" />
-                <animate attributeName="opacity" from="0.6" to="0" dur="2s" repeatCount="indefinite" />
+                <animate
+                  attributeName="r"
+                  from="10"
+                  to="20"
+                  dur="2s"
+                  repeatCount="indefinite"
+                />
+                <animate
+                  attributeName="opacity"
+                  from="0.6"
+                  to="0"
+                  dur="2s"
+                  repeatCount="indefinite"
+                />
               </circle>
               <line
                 x1={marker.x}
@@ -97,7 +149,7 @@ const HudRegionMap = React.forwardRef<HTMLDivElement, HudRegionMapProps>(
         </svg>
       </div>
     )
-  },
+  }
 )
 HudRegionMap.displayName = "HudRegionMap"
 

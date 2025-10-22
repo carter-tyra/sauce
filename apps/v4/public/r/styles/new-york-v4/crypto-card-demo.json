@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "crypto-card-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-crypto-card"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/crypto-card-demo.tsx",
+      "content": "\"use client\"\n\nimport { Bitcoin, TrendingUp } from \"lucide-react\"\n\nimport { HudCryptoCard } from \"@/registry/sauce/ui/hud-crypto-card\"\n\nexport default function CryptoCardDemo() {\n  const sparklineData = [42000, 43500, 42800, 44200, 43900, 45000, 44500, 45800]\n\n  return (\n    <div className=\"grid w-full max-w-4xl grid-cols-1 gap-4 md:grid-cols-2\">\n      <HudCryptoCard\n        symbol=\"BTC\"\n        name=\"Bitcoin\"\n        price={45000}\n        change={1250}\n        changePercent={2.85}\n        volume={28000000000}\n        marketCap={850000000000}\n        sparklineData={sparklineData}\n        icon={<Bitcoin className=\"h-8 w-8\" />}\n        corners={true}\n        glow={true}\n        interactive={true}\n      />\n      <HudCryptoCard\n        symbol=\"ETH\"\n        name=\"Ethereum\"\n        price={2800}\n        change={-45}\n        changePercent={-1.58}\n        volume={15000000000}\n        marketCap={336000000000}\n        sparklineData={[2900, 2850, 2820, 2780, 2800]}\n        icon={<TrendingUp className=\"h-8 w-8\" />}\n        corners={true}\n        interactive={true}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

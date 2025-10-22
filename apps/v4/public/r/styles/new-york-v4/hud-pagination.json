@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-pagination",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-pagination.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  ChevronLeftIcon,\n  ChevronRightIcon,\n  MoreHorizontalIcon,\n} from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { HudButton, hudButtonVariants } from \"@/registry/sauce/ui/hud-button\"\n\nfunction HudPagination({ className, ...props }: React.ComponentProps<\"nav\">) {\n  return (\n    <nav\n      role=\"navigation\"\n      aria-label=\"pagination\"\n      data-slot=\"pagination\"\n      className={cn(\"mx-auto flex w-full justify-center\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction HudPaginationContent({\n  className,\n  ...props\n}: React.ComponentProps<\"ul\">) {\n  return (\n    <ul\n      data-slot=\"pagination-content\"\n      className={cn(\"flex flex-row items-center gap-1\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction HudPaginationItem({ ...props }: React.ComponentProps<\"li\">) {\n  return <li data-slot=\"pagination-item\" {...props} />\n}\n\ntype HudPaginationLinkProps = {\n  isActive?: boolean\n} & Pick<React.ComponentProps<typeof HudButton>, \"size\"> &\n  React.ComponentProps<\"a\">\n\nfunction HudPaginationLink({\n  className,\n  isActive,\n  size = \"icon\",\n  ...props\n}: HudPaginationLinkProps) {\n  return (\n    <a\n      aria-current={isActive ? \"page\" : undefined}\n      data-slot=\"pagination-link\"\n      data-active={isActive}\n      className={cn(\n        hudButtonVariants({\n          variant: isActive ? \"outline\" : \"ghost\",\n          size: size as\n            | \"sm\"\n            | \"md\"\n            | \"lg\"\n            | \"default\"\n            | \"xs\"\n            | \"xl\"\n            | \"xxl\"\n            | null\n            | undefined,\n        }),\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction HudPaginationPrevious({\n  className,\n  ...props\n}: React.ComponentProps<typeof HudPaginationLink>) {\n  return (\n    <HudPaginationLink\n      aria-label=\"Go to previous page\"\n      size=\"default\"\n      className={cn(\"gap-1 px-2.5 sm:pl-2.5\", className)}\n      {...props}\n    >\n      <ChevronLeftIcon />\n      <span className=\"hidden sm:block\">Previous</span>\n    </HudPaginationLink>\n  )\n}\n\nfunction HudPaginationNext({\n  className,\n  ...props\n}: React.ComponentProps<typeof HudPaginationLink>) {\n  return (\n    <HudPaginationLink\n      aria-label=\"Go to next page\"\n      size=\"default\"\n      className={cn(\"gap-1 px-2.5 sm:pr-2.5\", className)}\n      {...props}\n    >\n      <span className=\"hidden sm:block\">Next</span>\n      <ChevronRightIcon />\n    </HudPaginationLink>\n  )\n}\n\nfunction HudPaginationEllipsis({\n  className,\n  ...props\n}: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      aria-hidden\n      data-slot=\"pagination-ellipsis\"\n      className={cn(\"flex size-9 items-center justify-center\", className)}\n      {...props}\n    >\n      <MoreHorizontalIcon className=\"size-4\" />\n      <span className=\"sr-only\">More pages</span>\n    </span>\n  )\n}\n\nexport {\n  HudPagination,\n  HudPaginationContent,\n  HudPaginationLink,\n  HudPaginationItem,\n  HudPaginationPrevious,\n  HudPaginationNext,\n  HudPaginationEllipsis,\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

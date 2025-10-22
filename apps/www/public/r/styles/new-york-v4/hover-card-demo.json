@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-hover-card"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/hover-card-demo.tsx",
+      "content": "import {\n  HudAvatar,\n  HudAvatarFallback,\n  HudAvatarImage,\n} from \"@/registry/sauce/ui/hud-avatar\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport {\n  HudHoverCard,\n  HudHoverCardContent,\n  HudHoverCardTrigger,\n} from \"@/registry/sauce/ui/hud-hover-card\"\n\nexport default function HoverCardDemo() {\n  return (\n    <HudHoverCard>\n      <HudHoverCardTrigger asChild>\n        <HudButton\n          variant=\"link\"\n          className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase\"\n        >\n          @nextjs\n        </HudButton>\n      </HudHoverCardTrigger>\n      <HudHoverCardContent className=\"w-80\">\n        <div className=\"flex justify-between gap-4\">\n          <HudAvatar>\n            <HudAvatarImage src=\"https://github.com/vercel.png\" />\n            <HudAvatarFallback>VC</HudAvatarFallback>\n          </HudAvatar>\n          <div className=\"space-y-1\">\n            <h4 className=\"text-primary/90 font-mono text-xs font-semibold tracking-[-0.03em] uppercase\">\n              @nextjs\n            </h4>\n            <p className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n              The React Framework – created and maintained by @vercel.\n            </p>\n            <div className=\"text-foreground-secondary font-mono text-[11px] tracking-[-0.03em]\">\n              Joined December 2021\n            </div>\n          </div>\n        </div>\n      </HudHoverCardContent>\n    </HudHoverCard>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

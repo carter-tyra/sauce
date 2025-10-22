@@ -23,14 +23,22 @@ export default function DropdownMenuCheckboxes() {
   return (
     <HudDropdownMenu>
       <HudDropdownMenuTrigger asChild>
-        <HudButton variant="outline">Open</HudButton>
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase"
+        >
+          Open
+        </HudButton>
       </HudDropdownMenuTrigger>
       <HudDropdownMenuContent className="w-56">
-        <HudDropdownMenuLabel>Appearance</HudDropdownMenuLabel>
+        <HudDropdownMenuLabel className="text-primary/90 font-mono text-xs uppercase">
+          Appearance
+        </HudDropdownMenuLabel>
         <HudDropdownMenuSeparator />
         <HudDropdownMenuCheckboxItem
           checked={showStatusBar}
           onCheckedChange={setShowStatusBar}
+          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
         >
           Status Bar
         </HudDropdownMenuCheckboxItem>
@@ -38,12 +46,14 @@ export default function DropdownMenuCheckboxes() {
           checked={showActivityBar}
           onCheckedChange={setShowActivityBar}
           disabled
+          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
         >
           Activity Bar
         </HudDropdownMenuCheckboxItem>
         <HudDropdownMenuCheckboxItem
           checked={showPanel}
           onCheckedChange={setShowPanel}
+          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
         >
           Panel
         </HudDropdownMenuCheckboxItem>

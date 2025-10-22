@@ -17,7 +17,10 @@ import {
   HudCardHeader,
   HudCardTitle,
 } from "@/registry/sauce/ui/hud-card"
-import { HudChartConfig, HudChartContainer } from "@/registry/sauce/ui/hud-chart"
+import {
+  HudChartConfig,
+  HudChartContainer,
+} from "@/registry/sauce/ui/hud-chart"
 
 export const description = "A radial chart with text"
 
@@ -94,7 +97,7 @@ export function HudChartRadialText() {
               />
             </PolarRadiusAxis>
           </RadialBarChart>
-          </HudChartContainer>
+        </HudChartContainer>
       </HudCardContent>
       <HudCardFooter className="flex-col gap-2 text-sm">
         <div className="flex items-center gap-2 leading-none font-medium">

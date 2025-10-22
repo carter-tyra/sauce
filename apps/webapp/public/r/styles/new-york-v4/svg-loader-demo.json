@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "svg-loader-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-svg-loader"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/svg-loader-demo.tsx",
+      "content": "import { HudSvgLoader } from \"@/registry/sauce/ui/hud-svg-loader\"\n\nexport default function SvgLoaderDemo() {\n  return (\n    <div className=\"flex gap-8\">\n      <HudSvgLoader\n        width={200}\n        height={200}\n        svgSize={80}\n        fillColor=\"currentColor\"\n        strokeColor=\"currentColor\"\n      />\n      <HudSvgLoader\n        width={150}\n        height={150}\n        svgSize={60}\n        frameDuration=\"3s\"\n        elementDuration=\"4s\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

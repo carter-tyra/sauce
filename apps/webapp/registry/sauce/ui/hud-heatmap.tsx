@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudHeatmapProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -12,7 +13,18 @@ export interface HudHeatmapProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
-  ({ className, data, labels, cellSize = 40, showValues = false, corners = true, ...props }, ref) => {
+  (
+    {
+      className,
+      data,
+      labels,
+      cellSize = 40,
+      showValues = false,
+      corners = true,
+      ...props
+    },
+    ref
+  ) => {
     const flatData = data.flat()
     const max = Math.max(...flatData)
     const min = Math.min(...flatData)
@@ -24,7 +36,12 @@ const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
 
     return (
       <div ref={ref} className={cn("inline-block", className)} {...props}>
-        <div className={cn("border-2 border-hud-border bg-hud-bg p-4", corners && "hud-corners")}>
+        <div
+          className={cn(
+            "border-hud-border bg-hud-bg border-2 p-4",
+            corners && "hud-corners"
+          )}
+        >
           {/* Y-axis labels */}
           <div className="flex gap-2">
             {labels?.y && (
@@ -32,7 +49,7 @@ const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
                 {labels.y.map((label, index) => (
                   <div
                     key={index}
-                    className="text-xs font-mono text-hud-text-secondary uppercase"
+                    className="text-hud-text-secondary font-mono text-xs uppercase"
                     style={{ height: cellSize }}
                   >
                     {label}
@@ -50,7 +67,7 @@ const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
                     return (
                       <div
                         key={colIndex}
-                        className="border border-hud-border relative group"
+                        className="border-hud-border group relative border"
                         style={{
                           width: cellSize,
                           height: cellSize,
@@ -58,13 +75,15 @@ const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
                         }}
                       >
                         {showValues && (
-                          <span className="absolute inset-0 flex items-center justify-center text-xs font-mono text-black font-bold">
+                          <span className="absolute inset-0 flex items-center justify-center font-mono text-xs font-bold text-black">
                             {value}
                           </span>
                         )}
                         {/* Tooltip on hover */}
-                        <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-hud-bg border-2 border-hud-border opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
-                          <span className="text-xs font-mono text-hud-text">{value}</span>
+                        <div className="bg-hud-bg border-hud-border pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 border-2 px-2 py-1 whitespace-nowrap opacity-0 transition-opacity group-hover:opacity-100">
+                          <span className="text-hud-text font-mono text-xs">
+                            {value}
+                          </span>
                         </div>
                       </div>
                     )
@@ -74,11 +93,11 @@ const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
 
               {/* X-axis labels */}
               {labels?.x && (
-                <div className="flex gap-1 mt-2">
+                <div className="mt-2 flex gap-1">
                   {labels.x.map((label, index) => (
                     <div
                       key={index}
-                      className="text-xs font-mono text-hud-text-secondary uppercase text-center"
+                      className="text-hud-text-secondary text-center font-mono text-xs uppercase"
                       style={{ width: cellSize }}
                     >
                       {label}
@@ -91,7 +110,7 @@ const HudHeatmap = React.forwardRef<HTMLDivElement, HudHeatmapProps>(
         </div>
       </div>
     )
-  },
+  }
 )
 HudHeatmap.displayName = "HudHeatmap"
 

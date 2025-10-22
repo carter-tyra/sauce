@@ -5,7 +5,11 @@ import { addDays } from "date-fns"
 
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import { HudCalendar } from "@/registry/sauce/ui/hud-calendar"
-import { HudCard, HudCardContent, HudCardFooter } from "@/registry/sauce/ui/hud-card"
+import {
+  HudCard,
+  HudCardContent,
+  HudCardFooter,
+} from "@/registry/sauce/ui/hud-card"
 
 export default function Calendar19() {
   const [date, setDate] = React.useState<Date | undefined>(
@@ -20,7 +24,7 @@ export default function Calendar19() {
           selected={date}
           onSelect={setDate}
           defaultMonth={date}
-          className="bg-transparent p-0 [--cell-size:--spacing(9.5)]"
+          className="text-foreground-secondary bg-transparent p-0 font-mono text-xs tracking-[-0.03em] [--cell-size:--spacing(9.5)]"
         />
       </HudCardContent>
       <HudCardFooter className="flex flex-wrap gap-2 border-t px-4 !pt-4">
@@ -35,7 +39,7 @@ export default function Calendar19() {
             key={preset.value}
             variant="outline"
             size="sm"
-            className="flex-1"
+            className="text-foreground-secondary flex-1 font-mono text-xs tracking-[-0.03em]"
             onClick={() => {
               const newDate = addDays(new Date(), preset.value)
               setDate(newDate)

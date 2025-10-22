@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navbar-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-navbar",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/navbar-demo.tsx",
+      "content": "import { Bell, Search } from \"lucide-react\"\n\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudNavbar } from \"@/registry/sauce/ui/hud-navbar\"\n\nconst items = [\n  { label: \"Home\", href: \"#\", active: true },\n  { label: \"Products\", href: \"#\" },\n  { label: \"About\", href: \"#\" },\n  { label: \"Contact\", href: \"#\" },\n]\n\nexport default function NavbarDemo() {\n  return (\n    <HudNavbar\n      logo={<span className=\"font-mono text-lg font-bold\">LOGO</span>}\n      items={items}\n      actions={\n        <div className=\"flex gap-2\">\n          <HudButton variant=\"ghost\" size=\"icon\">\n            <Search className=\"h-4 w-4\" />\n          </HudButton>\n          <HudButton variant=\"ghost\" size=\"icon\">\n            <Bell className=\"h-4 w-4\" />\n          </HudButton>\n        </div>\n      }\n      corners\n      glow\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

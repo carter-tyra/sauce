@@ -1,0 +1,87 @@
+---
+title: Glitch Typography
+description: Artistic glitch typography poster with animated effects and decorative HUD elements.
+component: true
+---
+
+<ComponentPreview name="glitch-typography-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-glitch-typography"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-glitch-typography" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudGlitchTypography } from "@/components/ui/hud-glitch-typography"
+```
+
+```tsx
+<HudGlitchTypography 
+  width={600} 
+  height={800} 
+  title="RUPTURE" 
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| width | number | 600 | Canvas width in pixels |
+| height | number | 800 | Canvas height in pixels |
+| title | string | "RUPTURE" | Main title text |
+
+## Features
+
+- Animated glitch effects on typography
+- Scanning line overlay
+- Decorative circular panels with targeting elements
+- Distressed map texture background
+- Pink gradient accent bars with glow
+- Philosophical text content
+- Symmetrical layout with archway and figure
+- Random noise texture
+- Corner frame indicators
+- Multiple glitch overlay bars
+
+## Use Cases
+
+- Artistic portfolio headers
+- Experimental design showcases
+- Music or art event posters
+- Dystopian UI themes
+- Creative landing pages
+- Brand identity visuals
+
+## Customization
+
+The component features animated scanning effects and glitch distortions that update every 100ms. The main title can be customized via the `title` prop, while dimensions are fully adjustable through `width` and `height` props.

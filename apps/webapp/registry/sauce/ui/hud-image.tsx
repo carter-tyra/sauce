@@ -2,6 +2,7 @@
 
 import React from "react"
 import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudImageProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -69,7 +70,7 @@ export function HudImage({
         maskClasses[mask],
         glow && "shadow-[0_0_20px_rgba(255,255,255,0.3)]",
         zoom && "cursor-zoom-in",
-        className,
+        className
       )}
       onClick={() => zoom && setIsZoomed(!isZoomed)}
       whileHover={zoom ? { scale: 1.05 } : undefined}
@@ -78,10 +79,10 @@ export function HudImage({
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white" />
-          <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white" />
-          <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-white" />
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-white" />
+          <div className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-white" />
+          <div className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-white" />
+          <div className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-white" />
+          <div className="absolute right-0 bottom-0 h-4 w-4 border-r-2 border-b-2 border-white" />
         </>
       )}
 
@@ -89,18 +90,24 @@ export function HudImage({
       <motion.img
         src={src}
         alt={alt}
-        className={cn("w-full h-full object-cover", tintClasses[tint], isZoomed && "scale-150")}
+        className={cn(
+          "h-full w-full object-cover",
+          tintClasses[tint],
+          isZoomed && "scale-150"
+        )}
         animate={isZoomed ? { scale: 1.5 } : { scale: 1 }}
         transition={{ duration: 0.3 }}
       />
 
       {/* Scanline Effect */}
-      {scanlines && <div className="absolute inset-0 pointer-events-none hud-scanlines opacity-30" />}
+      {scanlines && (
+        <div className="hud-scanlines pointer-events-none absolute inset-0 opacity-30" />
+      )}
 
       {/* Grid Overlay */}
       {overlay && (
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="w-full h-full grid grid-cols-8 grid-rows-8">
+        <div className="pointer-events-none absolute inset-0">
+          <div className="grid h-full w-full grid-cols-8 grid-rows-8">
             {Array.from({ length: 64 }).map((_, i) => (
               <div key={i} className="border border-white/10" />
             ))}
@@ -109,12 +116,14 @@ export function HudImage({
       )}
 
       {/* Glow Border */}
-      {glow && <div className="absolute inset-0 border-2 border-white/50 pointer-events-none animate-pulse" />}
+      {glow && (
+        <div className="pointer-events-none absolute inset-0 animate-pulse border-2 border-white/50" />
+      )}
 
       {/* Loading State */}
       {loading && (
-        <div className="absolute inset-0 bg-black/80 flex items-center justify-center">
-          <div className="w-12 h-12 border-2 border-white border-t-transparent rounded-full animate-spin" />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/80">
+          <div className="h-12 w-12 animate-spin rounded-full border-2 border-white border-t-transparent" />
         </div>
       )}
     </motion.div>
@@ -128,19 +137,26 @@ export interface HudImageFrameProps extends HudImageProps {
   metadata?: Array<{ label: string; value: string }>
 }
 
-export function HudImageFrame({ label, status, metadata, ...props }: HudImageFrameProps) {
+export function HudImageFrame({
+  label,
+  status,
+  metadata,
+  ...props
+}: HudImageFrameProps) {
   return (
     <div className="relative inline-block">
       <HudImage corners {...props} />
 
       {/* Label */}
       {label && (
-        <div className="absolute -top-6 left-0 text-xs font-mono text-white uppercase tracking-wider">{label}</div>
+        <div className="absolute -top-6 left-0 font-mono text-xs tracking-wider text-white uppercase">
+          {label}
+        </div>
       )}
 
       {/* Status Indicator */}
       {status && (
-        <div className="absolute top-2 right-2 px-2 py-1 bg-black/80 border border-white/30 text-xs font-mono text-white uppercase">
+        <div className="absolute top-2 right-2 border border-white/30 bg-black/80 px-2 py-1 font-mono text-xs text-white uppercase">
           {status}
         </div>
       )}
@@ -151,7 +167,7 @@ export function HudImageFrame({ label, status, metadata, ...props }: HudImageFra
           {metadata.map((item, i) => (
             <div
               key={i}
-              className="flex items-center gap-2 text-xs font-mono text-white bg-black/80 px-2 py-1 border border-white/30"
+              className="flex items-center gap-2 border border-white/30 bg-black/80 px-2 py-1 font-mono text-xs text-white"
             >
               <span className="text-white/60">{item.label}:</span>
               <span>{item.value}</span>
@@ -193,21 +209,35 @@ export function HudImageComparison({
   return (
     <div
       ref={containerRef}
-      className={cn("relative w-full h-96 overflow-hidden cursor-ew-resize", className)}
+      className={cn(
+        "relative h-96 w-full cursor-ew-resize overflow-hidden",
+        className
+      )}
       onMouseMove={handleMouseMove}
     >
       {/* Before Image */}
       <div className="absolute inset-0">
-        <img src={beforeSrc || "/placeholder.svg"} alt="Before" className="w-full h-full object-cover" />
-        <div className="absolute top-4 left-4 px-3 py-1 bg-black/80 border border-white/30 text-sm font-mono text-white uppercase">
+        <img
+          src={beforeSrc || "/placeholder.svg"}
+          alt="Before"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute top-4 left-4 border border-white/30 bg-black/80 px-3 py-1 font-mono text-sm text-white uppercase">
           {beforeLabel}
         </div>
       </div>
 
       {/* After Image */}
-      <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}>
-        <img src={afterSrc || "/placeholder.svg"} alt="After" className="w-full h-full object-cover" />
-        <div className="absolute top-4 right-4 px-3 py-1 bg-black/80 border border-white/30 text-sm font-mono text-white uppercase">
+      <div
+        className="absolute inset-0"
+        style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+      >
+        <img
+          src={afterSrc || "/placeholder.svg"}
+          alt="After"
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute top-4 right-4 border border-white/30 bg-black/80 px-3 py-1 font-mono text-sm text-white uppercase">
           {afterLabel}
         </div>
       </div>
@@ -217,13 +247,13 @@ export function HudImageComparison({
         className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_10px_rgba(255,255,255,0.5)]"
         style={{ left: `${sliderPosition}%` }}
       >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 bg-white rounded-full border-2 border-black flex items-center justify-center">
-          <div className="w-4 h-4 border-l-2 border-r-2 border-black" />
+        <div className="absolute top-1/2 left-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-black bg-white">
+          <div className="h-4 w-4 border-r-2 border-l-2 border-black" />
         </div>
       </div>
 
       {/* Scanline Effect */}
-      <div className="absolute inset-0 pointer-events-none hud-scanlines opacity-20" />
+      <div className="hud-scanlines pointer-events-none absolute inset-0 opacity-20" />
     </div>
   )
 }
@@ -236,7 +266,12 @@ export interface HudImageGridProps {
   className?: string
 }
 
-export function HudImageGrid({ images, columns = 3, gap = "md", className }: HudImageGridProps) {
+export function HudImageGrid({
+  images,
+  columns = 3,
+  gap = "md",
+  className,
+}: HudImageGridProps) {
   const gapClasses = {
     sm: "gap-2",
     md: "gap-4",
@@ -250,9 +285,19 @@ export function HudImageGrid({ images, columns = 3, gap = "md", className }: Hud
   }
 
   return (
-    <div className={cn("grid", columnClasses[columns], gapClasses[gap], className)}>
+    <div
+      className={cn("grid", columnClasses[columns], gapClasses[gap], className)}
+    >
       {images.map((image, i) => (
-        <HudImageFrame key={i} src={image.src} alt={image.alt} label={image.label} size="full" scanlines glow />
+        <HudImageFrame
+          key={i}
+          src={image.src}
+          alt={image.alt}
+          label={image.label}
+          size="full"
+          scanlines
+          glow
+        />
       ))}
     </div>
   )

@@ -163,7 +163,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar {...props}>
       <HudSidebarHeader>
@@ -187,18 +189,30 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
                 asChild
                 className="group/label text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground text-sm"
               >
-                <HudCollapsibleTrigger>
+                <HudCollapsibleTrigger className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                   {item.title}{" "}
-                  <ChevronRight className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90" />
+                  <ChevronRight className="text-foreground-secondary ml-auto text-xs tracking-[-0.03em] transition-transform group-data-[state=open]/collapsible:rotate-90" />
                 </HudCollapsibleTrigger>
               </HudSidebarGroupLabel>
               <HudCollapsibleContent>
                 <HudSidebarGroupContent>
                   <HudSidebarMenu>
                     {item.items.map((item) => (
-                      <HudSidebarMenuItem key={item.title}>
-                        <HudSidebarMenuButton asChild isActive={item.isActive}>
-                          <a href={item.url}>{item.title}</a>
+                      <HudSidebarMenuItem
+                        key={item.title}
+                        className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                      >
+                        <HudSidebarMenuButton
+                          asChild
+                          isActive={item.isActive}
+                          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                        >
+                          <a
+                            href={item.url}
+                            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+                          >
+                            {item.title}
+                          </a>
                         </HudSidebarMenuButton>
                       </HudSidebarMenuItem>
                     ))}

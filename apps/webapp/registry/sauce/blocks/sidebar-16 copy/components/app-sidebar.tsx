@@ -135,7 +135,7 @@ const data = {
   ],
   projects: [
     {
-      name: "Design Engineering",
+      name: "Design ",
       url: "#",
       icon: Frame,
     },
@@ -152,7 +152,9 @@ const data = {
   ],
 }
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>) {
+export function AppSidebar({
+  ...props
+}: React.ComponentProps<typeof HudSidebar>) {
   return (
     <HudSidebar
       className="top-(--header-height) h-[calc(100svh-var(--header-height))]!"
@@ -163,7 +165,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof HudSidebar>
           <HudSidebarMenuItem>
             <HudSidebarMenuButton size="lg" asChild>
               <a href="#">
-                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center ">
+                <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center">
                   <Command className="size-4" />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">

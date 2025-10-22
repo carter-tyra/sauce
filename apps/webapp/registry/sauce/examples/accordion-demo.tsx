@@ -14,8 +14,10 @@ export default function AccordionDemo() {
       defaultValue="item-1"
     >
       <HudAccordionItem value="item-1">
-        <HudAccordionTrigger>Product Information</HudAccordionTrigger>
-        <HudAccordionContent className="flex flex-col gap-4 text-balance">
+        <HudAccordionTrigger className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Product Information
+        </HudAccordionTrigger>
+        <HudAccordionContent className="text-foreground-secondary flex flex-col gap-4 font-mono text-xs tracking-[-0.03em] text-balance">
           <p>
             Our flagship product combines cutting-edge technology with sleek
             design. Built with premium materials, it offers unparalleled
@@ -28,8 +30,10 @@ export default function AccordionDemo() {
         </HudAccordionContent>
       </HudAccordionItem>
       <HudAccordionItem value="item-2">
-        <HudAccordionTrigger>Shipping Details</HudAccordionTrigger>
-        <HudAccordionContent className="flex flex-col gap-4 text-balance">
+        <HudAccordionTrigger className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Shipping Details
+        </HudAccordionTrigger>
+        <HudAccordionContent className="text-foreground-secondary flex flex-col gap-4 font-mono text-xs tracking-[-0.03em] text-balance">
           <p>
             We offer worldwide shipping through trusted courier partners.
             Standard delivery takes 3-5 business days, while express shipping
@@ -42,8 +46,10 @@ export default function AccordionDemo() {
         </HudAccordionContent>
       </HudAccordionItem>
       <HudAccordionItem value="item-3">
-        <HudAccordionTrigger>Return Policy</HudAccordionTrigger>
-        <HudAccordionContent className="flex flex-col gap-4 text-balance">
+        <HudAccordionTrigger className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+          Return Policy
+        </HudAccordionTrigger>
+        <HudAccordionContent className="text-foreground-secondary flex flex-col gap-4 font-mono text-xs tracking-[-0.03em] text-balance">
           <p>
             We stand behind our products with a comprehensive 30-day return
             policy. If you&apos;re not completely satisfied, simply return the

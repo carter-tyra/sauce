@@ -14,7 +14,7 @@ export default function ElementsPage() {
   const [modalOpen, setModalOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8 pt-[100px]">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header */}
         <div className="hud-corners p-6 border-2 border-hud-border">

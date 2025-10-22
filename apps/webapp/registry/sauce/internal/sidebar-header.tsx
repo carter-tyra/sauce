@@ -28,17 +28,21 @@ export default function AppSidebar() {
             <HudSidebarMenuItem>
               <HudDropdownMenu>
                 <HudDropdownMenuTrigger asChild>
-                  <HudSidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground">
+                  <HudSidebarMenuButton className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground font-mono text-xs tracking-[-0.03em]">
                     Select Workspace
                     <ChevronDownIcon className="ml-auto" />
                   </HudSidebarMenuButton>
                 </HudDropdownMenuTrigger>
                 <HudDropdownMenuContent className="w-(--radix-popper-anchor-width)">
                   <HudDropdownMenuItem>
-                    <span>Acme Inc</span>
+                    <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                      Acme Inc
+                    </span>
                   </HudDropdownMenuItem>
                   <HudDropdownMenuItem>
-                    <span>Acme Corp.</span>
+                    <span className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                      Acme Corp.
+                    </span>
                   </HudDropdownMenuItem>
                 </HudDropdownMenuContent>
               </HudDropdownMenu>

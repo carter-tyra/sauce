@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-canvas-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-canvas",
+    "hud-ai-node"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-canvas-demo.tsx",
+      "content": "\"use client\"\n\nimport { HudCanvas } from \"@/registry/sauce/ui/hud-ai-canvas\"\nimport {\n  Node,\n  NodeContent,\n  NodeHeader,\n  NodeTitle,\n} from \"@/registry/sauce/ui/hud-ai-node\"\n\nexport default function AiCanvasDemo() {\n  const nodes = [\n    {\n      id: \"1\",\n      position: { x: 100, y: 100 },\n      data: { label: \"Input\" },\n    },\n    {\n      id: \"2\",\n      position: { x: 300, y: 100 },\n      data: { label: \"Process\" },\n    },\n  ]\n\n  const edges = [{ id: \"e1-2\", source: \"1\", target: \"2\" }]\n\n  return (\n    <div className=\"h-[400px] w-full\">\n      <HudCanvas nodes={nodes} edges={edges}>\n        <Node handles={{ target: true, source: true }}>\n          <NodeHeader>\n            <NodeTitle>AI Node</NodeTitle>\n          </NodeHeader>\n          <NodeContent>Processing...</NodeContent>\n        </Node>\n      </HudCanvas>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

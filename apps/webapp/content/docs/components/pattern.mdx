@@ -1,0 +1,205 @@
+---
+title: Pattern
+description: Collection of geometric HUD patterns including wireframes, grids, and abstract shapes.
+component: true
+---
+
+<ComponentPreview name="pattern-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-pattern"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-pattern" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudPattern, HudPatternGrid } from "@/components/ui/hud-pattern"
+```
+
+```tsx
+<HudPattern variant="wireframe-sphere" size="md" color="cyan" />
+```
+
+## Pattern Variants
+
+### Wireframe Sphere
+3D sphere with latitude/longitude lines
+
+<ComponentPreview name="pattern-wireframe-sphere-demo" />
+
+### Wireframe Torus
+Donut-shaped wireframe
+
+<ComponentPreview name="pattern-wireframe-torus-demo" />
+
+### Checkered Wave
+Animated checkerboard with wave distortion
+
+<ComponentPreview name="pattern-checkered-wave-demo" />
+
+### Spiral Vortex
+Expanding spiral pattern
+
+<ComponentPreview name="pattern-spiral-vortex-demo" />
+
+### Grid Cube
+Isometric cube with grid lines
+
+<ComponentPreview name="pattern-grid-cube-demo" />
+
+### Radial Circles
+Concentric circles with radial lines
+
+<ComponentPreview name="pattern-radial-circles-demo" />
+
+### Perspective Grid
+Vanishing point grid
+
+<ComponentPreview name="pattern-perspective-grid-demo" />
+
+### Wave Grid
+Wavy horizontal lines
+
+<ComponentPreview name="pattern-wave-grid-demo" />
+
+### Checkered Flat
+Flat checkerboard pattern
+
+<ComponentPreview name="pattern-checkered-flat-demo" />
+
+### Wireframe Cone
+3D cone wireframe
+
+<ComponentPreview name="pattern-wireframe-cone-demo" />
+
+### Spiral Tunnel
+Rotating circular tunnel
+
+<ComponentPreview name="pattern-spiral-tunnel-demo" />
+
+### Grid Pyramid
+Geometric pyramid
+
+<ComponentPreview name="pattern-grid-pyramid-demo" />
+
+
+## Examples
+
+### With Glow Effect
+
+```tsx
+<HudPattern variant="radial-circles" glow animated color="cyan" />
+```
+
+### Custom Size and Color
+
+```tsx
+<HudPattern variant="grid-cube" size="lg" color="red" />
+```
+
+### Pattern Grid
+
+```tsx
+const patterns = [
+  { variant: "wireframe-sphere", id: "p1", color: "cyan" },
+  { variant: "spiral-vortex", id: "p2", color: "green" },
+]
+
+<HudPatternGrid
+  patterns={patterns}
+  columns={3}
+  size="md"
+  animated
+  glow
+/>
+```
+
+### Selectable Grid
+
+```tsx
+<HudPatternGrid
+  patterns={patterns}
+  selectable
+  selectedId="p1"
+  onSelect={(id) => console.log(id)}
+/>
+```
+
+## HudPattern Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| variant | PatternVariant | "wireframe-sphere" | Pattern type |
+| size | "sm" \| "md" \| "lg" \| "xl" | "md" | Pattern size |
+| color | "white" \| "cyan" \| "green" \| "red" \| "yellow" | "white" | Color scheme |
+| glow | boolean | false | Enable glow effect |
+| animated | boolean | false | Enable pulse animation |
+| patternId | string | - | Display pattern ID label |
+| showBorder | boolean | true | Show border and corners |
+| hoverable | boolean | true | Enable hover effects |
+
+## HudPatternGrid Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| patterns | Pattern[] | - | Array of patterns |
+| columns | 3 \| 4 \| 5 \| 6 | 6 | Grid columns |
+| size | "sm" \| "md" \| "lg" \| "xl" | "md" | Pattern size |
+| glow | boolean | false | Enable glow |
+| animated | boolean | false | Enable animations |
+| selectable | boolean | false | Enable selection |
+| selectedId | string | - | Selected pattern ID |
+| onSelect | `(id: string) => void` | - | Selection callback |
+
+## Use Cases
+
+- Dashboard decorative elements
+- Loading screens
+- Background patterns
+- Interface placeholders
+- Design system showcases
+- Technical diagrams
+- HUD interface elements
+- Data visualization backgrounds
+
+## Features
+
+- 12 unique geometric patterns
+- SVG-based for crisp rendering
+- Multiple size options
+- Color variants with glow effects
+- Optional animation
+- Corner bracket decorations
+- Pattern ID labels
+- Grid component for collections
+- Selectable pattern grids
+- Hover interactions
+

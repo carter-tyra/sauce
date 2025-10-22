@@ -29,7 +29,7 @@ export default function AdvancedFormsPage() {
   const [files, setFiles] = useState<File[]>([])
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Header */}
         <HudContainer variant="panel" className="p-6">

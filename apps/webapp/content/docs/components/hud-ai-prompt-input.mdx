@@ -1,0 +1,53 @@
+---
+title: HUD AI Prompt Input
+description: A prompt input component for AI interactions with file attachments and HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-prompt-input-demo"
+  description="AI prompt input with attachments"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-prompt-input
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-prompt-input" title="components/ui/hud-ai-prompt-input.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { PromptInputProvider, PromptInput } from "@/components/ui/hud-ai-prompt-input"
+
+<PromptInputProvider>
+  <PromptInput onSubmit={(message) => console.log(message)} />
+</PromptInputProvider>
+```
+

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-input-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-chat-input"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/chat-input-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudChatInput } from \"@/registry/sauce/ui/hud-chat-input\"\n\nexport default function ChatInputDemo() {\n  const [message, setMessage] = useState(\"\")\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudChatInput\n        placeholder=\"Type a message...\"\n        value={message}\n        onChange={(e) => setMessage(e.target.value)}\n        onSubmit={(msg) => {\n          console.log(\"Sent:\", msg)\n          setMessage(\"\")\n        }}\n        corners\n      />\n      <HudChatInput\n        placeholder=\"With glow effect...\"\n        onSubmit={(msg) => console.log(\"Sent:\", msg)}\n        glow\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

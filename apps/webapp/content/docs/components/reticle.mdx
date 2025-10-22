@@ -1,0 +1,155 @@
+---
+title: Reticle
+description: Targeting reticle overlays in multiple styles for aiming and focus indicators.
+component: true
+---
+
+<ComponentPreview name="reticle-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-reticle"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-reticle" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudReticle } from "@/components/ui/hud-reticle"
+```
+
+```tsx
+<HudReticle size={100} variant="crosshair" animated />
+```
+
+## Examples
+
+All four reticle variants displayed together:
+
+<ComponentPreview name="reticle-demo" />
+
+### Individual Variants
+
+**Crosshair** - Classic targeting crosshair with center dot and pulsing rings:
+```tsx
+<HudReticle variant="crosshair" animated />
+```
+
+**Circle** - Concentric circles with center dot:
+```tsx
+<HudReticle variant="circle" size={120} />
+```
+
+**Square** - Square frame with corner brackets and center dot:
+```tsx
+<HudReticle variant="square" size={100} />
+```
+
+**Target** - Bullseye target with multiple rings and crosshairs:
+```tsx
+<HudReticle variant="target" animated />
+```
+
+## Additional Examples
+
+### Custom Size
+
+```tsx
+<HudReticle size={150} variant="target" />
+```
+
+### Animated
+
+```tsx
+<HudReticle animated variant="crosshair" />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| size | number | 100 | Reticle size in pixels |
+| animated | boolean | false | Enable pulse animation |
+| variant | "crosshair" \| "circle" \| "square" \| "target" | "crosshair" | Reticle style |
+| className | string | - | Additional CSS classes |
+
+## Features
+
+- Four distinct reticle styles
+- Optional pulse animation
+- Customizable size
+- Semi-transparent design
+- Center-aligned positioning
+- Foreground color inheritance
+
+## Variant Details
+
+**Crosshair**:
+- Horizontal and vertical lines
+- Small center circle
+- Pulsing outer ring when animated
+
+**Circle**:
+- Three concentric circles (full, 3/4, 1/2 size)
+- Solid center dot
+
+**Square**:
+- Square frame outline
+- Corner bracket decorations
+- Small center square
+
+**Target**:
+- Five concentric circles (decreasing opacity)
+- Crosshair lines through center
+- Bullseye center
+
+## Use Cases
+
+- First-person shooter games
+- Camera focus indicators
+- Targeting systems
+- Selection cursors
+- Aiming interfaces
+- Attention-drawing overlays
+- Center point markers
+
+## Styling
+
+- Uses absolute positioning for overlay effect
+- Respects foreground color theme
+- Opacity levels for depth perception
+- Border widths vary by variant
+- Animations use Tailwind's `animate-ping`
+
+## Animation
+
+When `animated={true}`:
+- Crosshair: Outer ring pulses
+- Other variants: No animation by default (can be extended)
+

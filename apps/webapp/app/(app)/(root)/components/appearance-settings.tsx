@@ -50,16 +50,16 @@ export function AppearanceSettings() {
     <FieldSet>
       <FieldGroup>
         <FieldSet>
-          <FieldLegend>Compute Environment</FieldLegend>
-          <FieldDescription>
+          <FieldLegend className="text-primary/90 dark:text-foreground font-mono tracking-[-0.03em]">Compute Environment</FieldLegend>
+          <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em]">
             Select the compute environment for your cluster.
           </FieldDescription>
           <HudRadioGroup defaultValue="kubernetes">
-            <FieldLabel htmlFor="kubernetes-r2h">
+            <FieldLabel htmlFor="kubernetes-r2h" className="font-mono tracking-[-0.03em] text-xs">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Kubernetes</FieldTitle>
-                  <FieldDescription>
+                  <FieldTitle className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Kubernetes</FieldTitle>
+                  <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                     Run GPU workloads on a K8s configured cluster. This is the
                     default.
                   </FieldDescription>
@@ -68,14 +68,15 @@ export function AppearanceSettings() {
                   value="kubernetes"
                   id="kubernetes-r2h"
                   aria-label="Kubernetes"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                 />
               </Field>
             </FieldLabel>
-            <FieldLabel htmlFor="vm-z4k">
+            <FieldLabel htmlFor="vm-z4k" className="font-mono tracking-[-0.03em] text-xs">
               <Field orientation="horizontal">
                 <FieldContent>
-                  <FieldTitle>Virtual Machine</FieldTitle>
-                  <FieldDescription>
+                  <FieldTitle className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Virtual Machine</FieldTitle>
+                  <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
                     Access a VM configured cluster to run workloads. (Coming
                     soon)
                   </FieldDescription>
@@ -84,6 +85,7 @@ export function AppearanceSettings() {
                   value="vm"
                   id="vm-z4k"
                   aria-label="Virtual Machine"
+                  className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                 />
               </Field>
             </FieldLabel>
@@ -92,12 +94,12 @@ export function AppearanceSettings() {
         <FieldSeparator />
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldTitle>Accent</FieldTitle>
-            <FieldDescription>Select the accent color.</FieldDescription>
+            <FieldTitle className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Accent</FieldTitle>
+            <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">Select the accent color.</FieldDescription>
           </FieldContent>
           <FieldSet aria-label="Accent">
             <HudRadioGroup
-              className="flex flex-wrap gap-2"
+              className="flex flex-wrap gap-2 text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
               value={activeTheme}
               onValueChange={setActiveTheme}
             >
@@ -106,15 +108,15 @@ export function AppearanceSettings() {
                   htmlFor={accent.value}
                   key={accent.value}
                   data-theme={accent.value}
-                  className="flex size-6 items-center justify-center data-[theme=amber]:bg-amber-600 data-[theme=blue]:bg-blue-700 data-[theme=green]:bg-green-600 data-[theme=rose]:bg-rose-600"
+                  className="flex size-6 items-center justify-center data-[theme=amber]:bg-amber-600 data-[theme=blue]:bg-blue-700 data-[theme=green]:bg-green-600 data-[theme=rose]:bg-rose-600 text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                 >
                   <HudRadioGroupItem
                     id={accent.value}
                     value={accent.value}
                     aria-label={accent.name}
-                    className="peer sr-only"
+                    className="peer sr-only text-foreground-secondary font-mono tracking-[-0.03em] text-xs"
                   />
-                  <CheckIcon className="hidden size-4 stroke-white peer-data-[state=checked]:block" />
+                  <CheckIcon className="hidden size-4 stroke-white peer-data-[state=checked]:block text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
                 </HudLabel>
               ))}
             </HudRadioGroup>
@@ -123,44 +125,45 @@ export function AppearanceSettings() {
         <FieldSeparator />
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="number-of-gpus-f6l">Number of GPUs</FieldLabel>
-            <FieldDescription>You can add more later.</FieldDescription>
+            <FieldLabel htmlFor="number-of-gpus-f6l" className="font-mono tracking-[-0.03em] text-xs">Number of GPUs</FieldLabel>
+            <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">You can add more later.</FieldDescription>
           </FieldContent>
           <HudButtonGroup>
             <HudInput
               id="number-of-gpus-f6l"
               placeholder="8"
               size={3}
-              className="h-8 !w-14 font-mono"
+              className="h-8 !w-14 font-mono text-foreground-secondary tracking-[-0.03em] text-xs bg-black/95 border border-border"
               maxLength={3}
             />
             <HudButton
               variant="outline"
-              size="icon-sm"
+              size="icon"
               type="button"
               aria-label="Decrement"
+              className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs border border-border"
             >
-              <IconMinus />
+              <IconMinus className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
             </HudButton>
             <HudButton
               variant="outline"
-              size="icon-sm"
+              size="icon"
               type="button"
               aria-label="Increment"
             >
-              <IconPlus />
+              <IconPlus className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
             </HudButton>
           </HudButtonGroup>
         </Field>
         <FieldSeparator />
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="tinting">Wallpaper Tinting</FieldLabel>
-            <FieldDescription>
+            <FieldLabel htmlFor="tinting" className="font-mono tracking-[-0.03em] text-xs">Wallpaper Tinting</FieldLabel>
+            <FieldDescription className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs">
               Allow the wallpaper to be tinted.
             </FieldDescription>
           </FieldContent>
-          <HudSwitch id="tinting" defaultChecked />
+          <HudSwitch id="tinting" defaultChecked className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs" />
         </Field>
       </FieldGroup>
     </FieldSet>

@@ -50,60 +50,72 @@ export function NavUser({
               size="lg"
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <HudAvatar className="h-8 w-8 ">
+              <HudAvatar className="h-8 w-8 rounded-none">
                 <HudAvatarImage src={user.avatar} alt={user.name} />
-                <HudAvatarFallback className="">CN</HudAvatarFallback>
+                <HudAvatarFallback className="rounded-none">
+                  CN
+                </HudAvatarFallback>
               </HudAvatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-medium">{user.name}</span>
-                <span className="truncate text-xs">{user.email}</span>
+                <span className="text-foreground-secondary truncate font-mono text-sm tracking-[-0.03em]">
+                  {user.name}
+                </span>
+                <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                  {user.email}
+                </span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4" />
+              <ChevronsUpDown className="text-foreground-secondary ml-auto size-4 text-xs tracking-[-0.03em]" />
             </HudSidebarMenuButton>
           </HudDropdownMenuTrigger>
           <HudDropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 "
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
             side={isMobile ? "bottom" : "right"}
             align="end"
             sideOffset={4}
           >
             <HudDropdownMenuLabel className="p-0 font-normal">
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                <HudAvatar className="h-8 w-8 ">
+                <HudAvatar className="h-8 w-8 rounded-none">
                   <HudAvatarImage src={user.avatar} alt={user.name} />
-                  <HudAvatarFallback className="">CN</HudAvatarFallback>
+                  <HudAvatarFallback className="rounded-none">
+                    CN
+                  </HudAvatarFallback>
                 </HudAvatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                <div className="grid flex-1 text-left leading-tight">
+                  <span className="text-foreground-secondary truncate font-mono text-sm tracking-[-0.03em]">
+                    {user.name}
+                  </span>
+                  <span className="text-foreground-secondary truncate font-mono text-xs tracking-[-0.03em]">
+                    {user.email}
+                  </span>
                 </div>
               </div>
             </HudDropdownMenuLabel>
             <HudDropdownMenuSeparator />
             <HudDropdownMenuGroup>
               <HudDropdownMenuItem>
-                <Sparkles />
+                <Sparkles className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Upgrade to Pro
               </HudDropdownMenuItem>
             </HudDropdownMenuGroup>
             <HudDropdownMenuSeparator />
             <HudDropdownMenuGroup>
               <HudDropdownMenuItem>
-                <BadgeCheck />
+                <BadgeCheck className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Account
               </HudDropdownMenuItem>
               <HudDropdownMenuItem>
-                <CreditCard />
+                <CreditCard className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Billing
               </HudDropdownMenuItem>
               <HudDropdownMenuItem>
-                <Bell />
+                <Bell className="text-foreground-secondary text-xs tracking-[-0.03em]" />
                 Notifications
               </HudDropdownMenuItem>
             </HudDropdownMenuGroup>
             <HudDropdownMenuSeparator />
             <HudDropdownMenuItem>
-              <LogOut />
+              <LogOut className="text-foreground-secondary text-xs tracking-[-0.03em]" />
               Log out
             </HudDropdownMenuItem>
           </HudDropdownMenuContent>

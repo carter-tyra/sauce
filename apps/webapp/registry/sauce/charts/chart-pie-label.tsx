@@ -11,7 +11,6 @@ import {
   HudCardHeader,
   HudCardTitle,
 } from "@/registry/sauce/ui/hud-card"
-
 import {
   HudChartConfig,
   HudChartContainer,
@@ -69,7 +68,12 @@ export function HudChartPieLabel() {
         >
           <PieChart>
             <HudChartTooltip content={<HudChartTooltipContent hideLabel />} />
-            <Pie data={hudChartData} dataKey="visitors" label nameKey="browser" />
+            <Pie
+              data={hudChartData}
+              dataKey="visitors"
+              label
+              nameKey="browser"
+            />
           </PieChart>
         </HudChartContainer>
       </HudCardContent>

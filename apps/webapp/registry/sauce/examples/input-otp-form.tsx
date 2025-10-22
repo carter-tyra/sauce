@@ -53,7 +53,9 @@ export default function InputOTPForm() {
           name="pin"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>One-Time Password</FormLabel>
+              <FormLabel className="text-primary/70 font-mono text-xs tracking-[-0.03em]">
+                One-Time Password
+              </FormLabel>
               <FormControl>
                 <HudInputOTP maxLength={6} {...field}>
                   <HudInputOTPGroup>
@@ -66,15 +68,21 @@ export default function InputOTPForm() {
                   </HudInputOTPGroup>
                 </HudInputOTP>
               </FormControl>
-              <FormDescription>
+              <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                 Please enter the one-time password sent to your phone.
               </FormDescription>
-              <FormMessage />
+              <FormMessage className="font-mono text-xs tracking-[-0.03em]" />
             </FormItem>
           )}
         />
 
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="hologram"
+          className="text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

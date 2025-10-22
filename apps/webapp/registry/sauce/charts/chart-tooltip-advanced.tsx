@@ -89,8 +89,8 @@ export function HudChartTooltipAdvanced() {
                           } as React.CSSProperties
                         }
                       />
-                      {hudChartConfig[name as keyof typeof hudChartConfig]?.label ||
-                        name}
+                      {hudChartConfig[name as keyof typeof hudChartConfig]
+                        ?.label || name}
                       <div className="text-foreground ml-auto flex items-baseline gap-0.5 font-mono font-medium tabular-nums">
                         {value}
                         <span className="text-muted-foreground font-normal">

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ascii-background",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ascii-background.tsx",
+      "content": "import * as React from \"react\"\n\nexport interface HudAsciiBackgroundProps\n  extends React.HTMLAttributes<HTMLCanvasElement> {\n  width: number\n  height: number\n  role: string\n}\n\nconst HudAsciiBackground: React.FC<HudAsciiBackgroundProps> = ({\n  width,\n  height,\n  role,\n  ...props\n}) => {\n  return (\n    <canvas\n      width={width}\n      height={height}\n      style={{ width: `${width}px`, height: `${height}px` }}\n      aria-label={role}\n      role=\"img\"\n      {...props}\n    ></canvas>\n  )\n}\n\nexport { HudAsciiBackground }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-input",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-input.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudInputProps\n  extends React.InputHTMLAttributes<HTMLInputElement> {\n  label?: string\n  error?: string\n  corners?: boolean\n  glow?: boolean\n  scanline?: boolean\n}\n\nconst HudInput = React.forwardRef<HTMLInputElement, HudInputProps>(\n  (\n    {\n      className,\n      label,\n      error,\n      corners = true,\n      glow = false,\n      scanline = false,\n      type,\n      ...props\n    },\n    ref\n  ) => {\n    return (\n      <div className=\"space-y-2\">\n        {label && (\n          <label className=\"text-hud-text-secondary font-mono text-xs tracking-wider uppercase\">\n            {label}\n          </label>\n        )}\n        <div className=\"relative\">\n          <input\n            type={type}\n            className={cn(\n              \"border-hud-border bg-hud-bg flex h-8 w-full border px-3 py-2 font-mono text-sm\",\n              \"text-hud-text placeholder:text-hud-text-muted\",\n              \"focus-visible:border-hud-accent focus-visible:outline-none\",\n              \"disabled:cursor-not-allowed disabled:opacity-50\",\n              \"transition-colors duration-200\",\n              corners && \"hud-corners\",\n              glow && \"focus-visible:shadow-[0_0_10px_rgba(255,255,255,0.3)]\",\n              scanline && \"hud-scanline\",\n              error && \"border-red-500\",\n              className\n            )}\n            ref={ref}\n            {...props}\n          />\n        </div>\n        {error && <p className=\"font-mono text-xs text-red-500\">{error}</p>}\n      </div>\n    )\n  }\n)\nHudInput.displayName = \"HudInput\"\n\nexport { HudInput }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

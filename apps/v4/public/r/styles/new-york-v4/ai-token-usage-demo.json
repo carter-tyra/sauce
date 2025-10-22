@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-token-usage-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-token-usage"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-token-usage-demo.tsx",
+      "content": "import { HudAiTokenUsage } from \"@/registry/sauce/ui/hud-ai-token-usage\"\n\nexport default function AiTokenUsageDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudAiTokenUsage used={750} limit={1000} variant=\"bar\" corners glow />\n      <HudAiTokenUsage used={3200} limit={4000} variant=\"circular\" />\n      <HudAiTokenUsage used={1500} limit={2000} variant=\"compact\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

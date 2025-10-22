@@ -39,11 +39,12 @@ export function UserAuthForm({
               autoComplete="email"
               autoCorrect="off"
               disabled={isLoading}
+              className="placeholder:text-foreground-secondary font-mono tracking-[-0.03em] "
             />
           </div>
-          <HudButton disabled={isLoading}>
+          <HudButton variant="outline" disabled={isLoading}>
             {isLoading && (
-              <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+              <Icons.spinner className="mr-2 h-4 w-4 animate-spin text-foreground-secondary" />
             )}
             Sign In with Email
           </HudButton>

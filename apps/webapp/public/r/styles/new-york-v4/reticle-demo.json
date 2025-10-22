@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reticle-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-reticle"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/reticle-demo.tsx",
+      "content": "import { HudReticle } from \"@/registry/sauce/ui/hud-reticle\"\n\nexport default function ReticleDemo() {\n  return (\n    <div className=\"grid grid-cols-2 gap-12 md:grid-cols-4\">\n      <div className=\"flex flex-col items-center gap-3\">\n        <HudReticle size={120} variant=\"crosshair\" animated />\n        <span className=\"text-muted-foreground font-mono text-xs\">\n          Crosshair\n        </span>\n      </div>\n      <div className=\"flex flex-col items-center gap-3\">\n        <HudReticle size={120} variant=\"circle\" />\n        <span className=\"text-muted-foreground font-mono text-xs\">Circle</span>\n      </div>\n      <div className=\"flex flex-col items-center gap-3\">\n        <HudReticle size={120} variant=\"square\" />\n        <span className=\"text-muted-foreground font-mono text-xs\">Square</span>\n      </div>\n      <div className=\"flex flex-col items-center gap-3\">\n        <HudReticle size={120} variant=\"target\" animated />\n        <span className=\"text-muted-foreground font-mono text-xs\">Target</span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

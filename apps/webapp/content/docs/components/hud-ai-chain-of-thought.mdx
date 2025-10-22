@@ -1,0 +1,56 @@
+---
+title: HUD AI Chain of Thought
+description: A chain of thought component for visualizing AI reasoning steps with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-chain-of-thought-demo"
+  description="AI chain of thought with steps"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-chain-of-thought
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-chain-of-thought" title="components/ui/hud-ai-chain-of-thought.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudChainOfThought, HudChainOfThoughtStep } from "@/components/ui/hud-ai-chain-of-thought"
+
+<HudChainOfThought>
+  <HudChainOfThoughtStep 
+    label="Analyzing" 
+    status="complete" 
+  />
+</HudChainOfThought>
+```
+

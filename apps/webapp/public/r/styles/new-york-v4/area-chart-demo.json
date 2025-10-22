@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "area-chart-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-area-chart"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/area-chart-demo.tsx",
+      "content": "import { HudAreaChart } from \"@/registry/sauce/ui/hud-area-chart\"\n\nconst data = [\n  { month: \"Jan\", value: 186 },\n  { month: \"Feb\", value: 305 },\n  { month: \"Mar\", value: 237 },\n  { month: \"Apr\", value: 273 },\n  { month: \"May\", value: 209 },\n  { month: \"Jun\", value: 314 },\n]\n\nconst series = [\n  {\n    key: \"value\",\n    color: \"hsl(var(--chart-1))\",\n    name: \"Revenue\",\n    dataKey: \"value\",\n  },\n]\n\nexport default function AreaChartDemo() {\n  return (\n    <HudAreaChart\n      data={data}\n      series={series}\n      xAxisKey=\"month\"\n      height={300}\n      showGrid\n      showAxes\n      showTooltip\n      animated\n    />\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

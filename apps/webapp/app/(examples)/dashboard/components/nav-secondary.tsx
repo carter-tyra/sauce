@@ -39,27 +39,27 @@ export function NavSecondary({
             <HudSidebarMenuItem key={item.title}>
               <HudSidebarMenuButton asChild>
                 <a href={item.url}>
-                  <item.icon />
-                  <span>{item.title}</span>
+                  <item.icon className="text-foreground-secondary" />
+                  <span className="font-mono text-sm tracking-[-0.03em] text-foreground-secondary">{item.title}</span>
                 </a>
               </HudSidebarMenuButton>
             </HudSidebarMenuItem>
           ))}
           <HudSidebarMenuItem className="group-data-[collapsible=icon]:hidden">
             <HudSidebarMenuButton asChild>
-              <label>
-                <IconBrightness />
-                <span>Dark Mode</span>
+              <label className="text-foreground-secondary font-mono tracking-[-0.03em] text-xs flex items-center gap-2">
+                <IconBrightness className="text-foreground-secondary" />
+                <span className="text-foreground-secondary text-xs font-mono">Dark Mode</span>
                 {mounted ? (
                   <HudSwitch
-                    className="ml-auto"
+                    className="ml-auto text-foreground-secondary"
                     checked={resolvedTheme !== "light"}
                     onCheckedChange={() =>
                       setTheme(resolvedTheme === "dark" ? "light" : "dark")
                     }
                   />
                 ) : (
-                  <HudSkeleton className="ml-auto h-4 w-8 " />
+                  <HudSkeleton className="ml-auto h-4 w-8 text-foreground-secondary" />
                 )}
               </label>
             </HudSidebarMenuButton>

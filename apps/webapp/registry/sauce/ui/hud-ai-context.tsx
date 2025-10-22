@@ -1,43 +1,45 @@
-"use client";
+"use client"
 
-import { HudButton } from "@/registry/sauce/ui/hud-button";
+import { createContext, useContext, type ComponentProps } from "react"
+import type { LanguageModelUsage } from "ai"
+import { estimateCost, type ModelId } from "tokenlens"
+
+import { cn } from "@/lib/utils"
+import { HudButton } from "@/registry/sauce/ui/hud-button"
 import {
   HudHoverCard,
   HudHoverCardContent,
-  HudHoverCardTrigger
-} from "@/registry/sauce/ui/hud-hover-card";
-import { HudProgress } from "@/registry/sauce/ui/hud-progress";
-import { cn } from "@/lib/utils";
-import type { LanguageModelUsage } from "ai";
-import { type ComponentProps, createContext, useContext } from "react";
-import { estimateCost, type ModelId } from "tokenlens";
+  HudHoverCardTrigger,
+} from "@/registry/sauce/ui/hud-hover-card"
+import { HudProgress } from "@/registry/sauce/ui/hud-progress"
 
-const PERCENT_MAX = 100;
-const ICON_RADIUS = 10;
-const ICON_VIEWBOX = 24;
-const ICON_CENTER = 12;
-const ICON_STROKE_WIDTH = 2;
+const PERCENT_MAX = 100
+const ICON_RADIUS = 10
+const ICON_VIEWBOX = 24
+const ICON_CENTER = 12
+const ICON_STROKE_WIDTH = 2
 
 type HudContextSchema = {
-  usedTokens: number;
-  maxTokens: number;
-  usage?: LanguageModelUsage;
-  modelId?: ModelId;
-};
+  usedTokens: number
+  maxTokens: number
+  usage?: LanguageModelUsage
+  modelId?: ModelId
+}
 
-const HudContextContext = createContext<HudContextSchema | null>(null);
+const HudContextContext = createContext<HudContextSchema | null>(null)
 
 const useContextValue = () => {
-  const context = useContext(HudContextContext);
+  const context = useContext(HudContextContext)
 
   if (!context) {
-    throw new Error("Context components must be used within Context");
+    throw new Error("Context components must be used within Context")
   }
 
-  return context;
-};
+  return context
+}
 
-export type HudContextProps = ComponentProps<typeof HudHoverCard> & HudContextSchema;
+export type HudContextProps = ComponentProps<typeof HudHoverCard> &
+  HudContextSchema
 
 export const HudContext = ({
   usedTokens,
@@ -56,13 +58,13 @@ export const HudContext = ({
   >
     <HudHoverCard closeDelay={0} openDelay={0} {...props} />
   </HudContextContext.Provider>
-);
+)
 
 const HudContextIcon = () => {
-  const { usedTokens, maxTokens } = useContextValue();
-  const circumference = 2 * Math.PI * ICON_RADIUS;
-  const usedPercent = usedTokens / maxTokens;
-  const dashOffset = circumference * (1 - usedPercent);
+  const { usedTokens, maxTokens } = useContextValue()
+  const circumference = 2 * Math.PI * ICON_RADIUS
+  const usedPercent = usedTokens / maxTokens
+  const dashOffset = circumference * (1 - usedPercent)
 
   return (
     <svg
@@ -96,34 +98,37 @@ const HudContextIcon = () => {
         style={{ transformOrigin: "center", transform: "rotate(-90deg)" }}
       />
     </svg>
-  );
-};
+  )
+}
 
-export type HudContextTriggerProps = ComponentProps<typeof HudButton>;
+export type HudContextTriggerProps = ComponentProps<typeof HudButton>
 
-export const HudContextTrigger = ({ children, ...props }: HudContextTriggerProps) => {
-  const { usedTokens, maxTokens } = useContextValue();
-  const usedPercent = usedTokens / maxTokens;
+export const HudContextTrigger = ({
+  children,
+  ...props
+}: HudContextTriggerProps) => {
+  const { usedTokens, maxTokens } = useContextValue()
+  const usedPercent = usedTokens / maxTokens
   const renderedPercent = new Intl.NumberFormat("en-US", {
     style: "percent",
     maximumFractionDigits: 1,
-  }).format(usedPercent);
+  }).format(usedPercent)
 
   return (
     <HudHoverCardTrigger asChild>
       {children ?? (
         <HudButton type="button" variant="ghost" {...props}>
-          <span className="font-medium text-muted-foreground">
+          <span className="text-muted-foreground font-medium">
             {renderedPercent}
           </span>
           <HudContextIcon />
         </HudButton>
       )}
     </HudHoverCardTrigger>
-  );
-};
+  )
+}
 
-export type HudContextContentProps = ComponentProps<typeof HudHoverCardContent>;
+export type HudContextContentProps = ComponentProps<typeof HudHoverCardContent>
 
 export const HudContextContent = ({
   className,
@@ -133,27 +138,27 @@ export const HudContextContent = ({
     className={cn("min-w-[240px] divide-y overflow-hidden p-0", className)}
     {...props}
   />
-);
+)
 
-export type HudContextContentHeaderProps = ComponentProps<"div">;
+export type HudContextContentHeaderProps = ComponentProps<"div">
 
 export const HudContextContentHeader = ({
   children,
   className,
   ...props
 }: HudContextContentHeaderProps) => {
-  const { usedTokens, maxTokens } = useContextValue();
-  const usedPercent = usedTokens / maxTokens;
+  const { usedTokens, maxTokens } = useContextValue()
+  const usedPercent = usedTokens / maxTokens
   const displayPct = new Intl.NumberFormat("en-US", {
     style: "percent",
     maximumFractionDigits: 1,
-  }).format(usedPercent);
+  }).format(usedPercent)
   const used = new Intl.NumberFormat("en-US", {
     notation: "compact",
-  }).format(usedTokens);
+  }).format(usedTokens)
   const total = new Intl.NumberFormat("en-US", {
     notation: "compact",
-  }).format(maxTokens);
+  }).format(maxTokens)
 
   return (
     <div className={cn("w-full space-y-2 p-3", className)} {...props}>
@@ -161,20 +166,23 @@ export const HudContextContentHeader = ({
         <>
           <div className="flex items-center justify-between gap-3 text-xs">
             <p>{displayPct}</p>
-            <p className="font-mono text-muted-foreground">
+            <p className="text-muted-foreground font-mono">
               {used} / {total}
             </p>
           </div>
           <div className="space-y-2">
-            <HudProgress className="bg-muted" value={usedPercent * PERCENT_MAX} />
+            <HudProgress
+              className="bg-muted"
+              value={usedPercent * PERCENT_MAX}
+            />
           </div>
         </>
       )}
     </div>
-  );
-};
+  )
+}
 
-export type HudContextContentBodyProps = ComponentProps<"div">;
+export type HudContextContentBodyProps = ComponentProps<"div">
 
 export const HudContextContentBody = ({
   children,
@@ -184,34 +192,34 @@ export const HudContextContentBody = ({
   <div className={cn("w-full p-3", className)} {...props}>
     {children}
   </div>
-);
+)
 
-export type HudContextContentFooterProps = ComponentProps<"div">;
+export type HudContextContentFooterProps = ComponentProps<"div">
 
 export const HudContextContentFooter = ({
   children,
   className,
   ...props
 }: HudContextContentFooterProps) => {
-  const { modelId, usage } = useContextValue();
+  const { modelId, usage } = useContextValue()
   const costUSD = modelId
     ? estimateCost({
-        modelId,    
+        modelId,
         usage: {
           input: usage?.inputTokens ?? 0,
           output: usage?.outputTokens ?? 0,
         },
       }).totalUSD
-    : undefined;
+    : undefined
   const totalCost = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(costUSD ?? 0);
+  }).format(costUSD ?? 0)
 
   return (
     <div
       className={cn(
-        "flex w-full items-center justify-between gap-3 bg-secondary p-3 text-xs",
+        "bg-secondary flex w-full items-center justify-between gap-3 p-3 text-xs",
         className
       )}
       {...props}
@@ -223,25 +231,25 @@ export const HudContextContentFooter = ({
         </>
       )}
     </div>
-  );
-};
+  )
+}
 
-export type HudContextInputUsageProps = ComponentProps<"div">;
+export type HudContextInputUsageProps = ComponentProps<"div">
 
 export const HudContextInputUsage = ({
   className,
   children,
   ...props
 }: HudContextInputUsageProps) => {
-  const { usage, modelId } = useContextValue();
-  const inputTokens = usage?.inputTokens ?? 0;
+  const { usage, modelId } = useContextValue()
+  const inputTokens = usage?.inputTokens ?? 0
 
   if (children) {
-    return children;
+    return children
   }
 
   if (!inputTokens) {
-    return null;
+    return null
   }
 
   const inputCost = modelId
@@ -249,11 +257,11 @@ export const HudContextInputUsage = ({
         modelId,
         usage: { input: inputTokens, output: 0 },
       }).totalUSD
-    : undefined;
+    : undefined
   const inputCostText = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(inputCost ?? 0);
+  }).format(inputCost ?? 0)
 
   return (
     <div
@@ -263,25 +271,25 @@ export const HudContextInputUsage = ({
       <span className="text-muted-foreground">Input</span>
       <HudTokensWithCost costText={inputCostText} tokens={inputTokens} />
     </div>
-  );
-};
+  )
+}
 
-export type HudContextOutputUsageProps = ComponentProps<"div">;
+export type HudContextOutputUsageProps = ComponentProps<"div">
 
 export const HudContextOutputUsage = ({
   className,
   children,
   ...props
 }: HudContextOutputUsageProps) => {
-  const { usage, modelId } = useContextValue();
-  const outputTokens = usage?.outputTokens ?? 0;
+  const { usage, modelId } = useContextValue()
+  const outputTokens = usage?.outputTokens ?? 0
 
   if (children) {
-    return children;
+    return children
   }
 
   if (!outputTokens) {
-    return null;
+    return null
   }
 
   const outputCost = modelId
@@ -289,11 +297,11 @@ export const HudContextOutputUsage = ({
         modelId,
         usage: { input: 0, output: outputTokens },
       }).totalUSD
-    : undefined;
+    : undefined
   const outputCostText = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(outputCost ?? 0);
+  }).format(outputCost ?? 0)
 
   return (
     <div
@@ -303,25 +311,25 @@ export const HudContextOutputUsage = ({
       <span className="text-muted-foreground">Output</span>
       <HudTokensWithCost costText={outputCostText} tokens={outputTokens} />
     </div>
-  );
-};
+  )
+}
 
-export type HudContextReasoningUsageProps = ComponentProps<"div">;
+export type HudContextReasoningUsageProps = ComponentProps<"div">
 
 export const HudContextReasoningUsage = ({
   className,
   children,
   ...props
 }: HudContextReasoningUsageProps) => {
-  const { usage, modelId } = useContextValue();
-  const reasoningTokens = usage?.reasoningTokens ?? 0;
+  const { usage, modelId } = useContextValue()
+  const reasoningTokens = usage?.reasoningTokens ?? 0
 
   if (children) {
-    return children;
+    return children
   }
 
   if (!reasoningTokens) {
-    return null;
+    return null
   }
 
   const reasoningCost = modelId
@@ -329,11 +337,11 @@ export const HudContextReasoningUsage = ({
         modelId,
         usage: { reasoningTokens },
       }).totalUSD
-    : undefined;
+    : undefined
   const reasoningCostText = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(reasoningCost ?? 0);
+  }).format(reasoningCost ?? 0)
 
   return (
     <div
@@ -341,27 +349,30 @@ export const HudContextReasoningUsage = ({
       {...props}
     >
       <span className="text-muted-foreground">Reasoning</span>
-      <HudTokensWithCost costText={reasoningCostText} tokens={reasoningTokens} />
+      <HudTokensWithCost
+        costText={reasoningCostText}
+        tokens={reasoningTokens}
+      />
     </div>
-  );
-};
+  )
+}
 
-export type HudContextCacheUsageProps = ComponentProps<"div">;
+export type HudContextCacheUsageProps = ComponentProps<"div">
 
 export const HudContextCacheUsage = ({
   className,
   children,
   ...props
 }: HudContextCacheUsageProps) => {
-  const { usage, modelId } = useContextValue();
-  const cacheTokens = usage?.cachedInputTokens ?? 0;
+  const { usage, modelId } = useContextValue()
+  const cacheTokens = usage?.cachedInputTokens ?? 0
 
   if (children) {
-    return children;
+    return children
   }
 
   if (!cacheTokens) {
-    return null;
+    return null
   }
 
   const cacheCost = modelId
@@ -369,11 +380,11 @@ export const HudContextCacheUsage = ({
         modelId,
         usage: { cacheReads: cacheTokens, input: 0, output: 0 },
       }).totalUSD
-    : undefined;
+    : undefined
   const cacheCostText = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-  }).format(cacheCost ?? 0);
+  }).format(cacheCost ?? 0)
 
   return (
     <div
@@ -383,15 +394,15 @@ export const HudContextCacheUsage = ({
       <span className="text-muted-foreground">Cache</span>
       <HudTokensWithCost costText={cacheCostText} tokens={cacheTokens} />
     </div>
-  );
-};
+  )
+}
 
 const HudTokensWithCost = ({
   tokens,
   costText,
 }: {
-  tokens?: number;
-  costText?: string;
+  tokens?: number
+  costText?: string
 }) => (
   <span>
     {tokens === undefined
@@ -400,7 +411,7 @@ const HudTokensWithCost = ({
           notation: "compact",
         }).format(tokens)}
     {costText ? (
-      <span className="ml-2 text-muted-foreground">• {costText}</span>
+      <span className="text-muted-foreground ml-2">• {costText}</span>
     ) : null}
   </span>
-);
+)

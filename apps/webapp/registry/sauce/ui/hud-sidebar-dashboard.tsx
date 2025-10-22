@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { RefreshCw, Settings, Maximize2, Minimize2 } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { Maximize2, Minimize2, RefreshCw, Settings } from "lucide-react"
 import { motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 export interface Widget {
   id: string
@@ -53,8 +54,12 @@ export function HudSidebarDashboard({
   glow = "subtle",
   className,
 }: HudSidebarDashboardProps) {
-  const [collapsedWidgets, setCollapsedWidgets] = React.useState<Set<string>>(new Set())
-  const [refreshingWidgets, setRefreshingWidgets] = React.useState<Set<string>>(new Set())
+  const [collapsedWidgets, setCollapsedWidgets] = React.useState<Set<string>>(
+    new Set()
+  )
+  const [refreshingWidgets, setRefreshingWidgets] = React.useState<Set<string>>(
+    new Set()
+  )
 
   // Auto-refresh widgets
   React.useEffect(() => {
@@ -99,33 +104,39 @@ export function HudSidebarDashboard({
 
   return (
     <div
-      className={cn("relative h-full bg-hud-background border-r border-hud-border", glowClasses[glow], className)}
+      className={cn(
+        "bg-hud-background border-hud-border relative h-full border-r",
+        glowClasses[glow],
+        className
+      )}
       style={{ width }}
     >
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-hud-accent" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-hud-accent" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-hud-accent" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-hud-accent" />
+          <div className="border-hud-accent absolute top-0 left-0 h-3 w-3 border-t border-l" />
+          <div className="border-hud-accent absolute top-0 right-0 h-3 w-3 border-t border-r" />
+          <div className="border-hud-accent absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+          <div className="border-hud-accent absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
         </>
       )}
 
       {/* Header */}
-      <div className="p-3 border-b border-hud-border">
+      <div className="border-hud-border border-b p-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-mono uppercase tracking-wider text-hud-text">Dashboard</h2>
+          <h2 className="text-hud-text font-mono text-xs tracking-wider uppercase">
+            Dashboard
+          </h2>
           {allowCustomize && (
-            <button className="p-1 hover:bg-hud-background-secondary rounded transition-colors">
-              <Settings className="w-4 h-4 text-hud-text-muted" />
+            <button className="hover:bg-hud-background-secondary rounded p-1 transition-colors">
+              <Settings className="text-hud-text-muted h-4 w-4" />
             </button>
           )}
         </div>
       </div>
 
       {/* Widgets */}
-      <div className="overflow-y-auto h-[calc(100%-60px)] p-3 space-y-3">
+      <div className="h-[calc(100%-60px)] space-y-3 overflow-y-auto p-3">
         {widgets.map((widget) => (
           <WidgetCard
             key={widget.id}
@@ -151,12 +162,24 @@ interface WidgetCardProps {
   onClick: () => void
 }
 
-function WidgetCard({ widget, collapsed, refreshing, onToggleCollapse, onRefresh, onClick }: WidgetCardProps) {
+function WidgetCard({
+  widget,
+  collapsed,
+  refreshing,
+  onToggleCollapse,
+  onRefresh,
+  onClick,
+}: WidgetCardProps) {
   return (
-    <motion.div layout className="bg-hud-background-secondary border border-hud-border rounded overflow-hidden">
+    <motion.div
+      layout
+      className="bg-hud-background-secondary border-hud-border overflow-hidden rounded border"
+    >
       {/* Widget Header */}
-      <div className="flex items-center justify-between p-2 border-b border-hud-border">
-        <h3 className="text-xs font-mono text-hud-text truncate">{widget.title}</h3>
+      <div className="border-hud-border flex items-center justify-between border-b p-2">
+        <h3 className="text-hud-text truncate font-mono text-xs">
+          {widget.title}
+        </h3>
         <div className="flex items-center gap-1">
           {widget.refreshable && (
             <button
@@ -164,10 +187,15 @@ function WidgetCard({ widget, collapsed, refreshing, onToggleCollapse, onRefresh
                 e.stopPropagation()
                 onRefresh()
               }}
-              className="p-1 hover:bg-hud-background rounded transition-colors"
+              className="hover:bg-hud-background rounded p-1 transition-colors"
               disabled={refreshing}
             >
-              <RefreshCw className={cn("w-3 h-3 text-hud-text-muted", refreshing && "animate-spin")} />
+              <RefreshCw
+                className={cn(
+                  "text-hud-text-muted h-3 w-3",
+                  refreshing && "animate-spin"
+                )}
+              />
             </button>
           )}
           {widget.collapsible && (
@@ -176,12 +204,12 @@ function WidgetCard({ widget, collapsed, refreshing, onToggleCollapse, onRefresh
                 e.stopPropagation()
                 onToggleCollapse()
               }}
-              className="p-1 hover:bg-hud-background rounded transition-colors"
+              className="hover:bg-hud-background rounded p-1 transition-colors"
             >
               {collapsed ? (
-                <Maximize2 className="w-3 h-3 text-hud-text-muted" />
+                <Maximize2 className="text-hud-text-muted h-3 w-3" />
               ) : (
-                <Minimize2 className="w-3 h-3 text-hud-text-muted" />
+                <Minimize2 className="text-hud-text-muted h-3 w-3" />
               )}
             </button>
           )}
@@ -196,8 +224,8 @@ function WidgetCard({ widget, collapsed, refreshing, onToggleCollapse, onRefresh
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.2 }}
           className={cn(
-            "p-3 cursor-pointer hover:bg-hud-background/50 transition-colors",
-            widgetSizeClasses[widget.size || "md"],
+            "hover:bg-hud-background/50 cursor-pointer p-3 transition-colors",
+            widgetSizeClasses[widget.size || "md"]
           )}
           onClick={onClick}
         >

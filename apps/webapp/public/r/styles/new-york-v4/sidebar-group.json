@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-group",
+  "type": "registry:internal",
+  "files": [
+    {
+      "path": "registry/sauce/internal/sidebar-group.tsx",
+      "content": "\"use client\"\n\nimport { LifeBuoyIcon, SendIcon } from \"lucide-react\"\n\nimport {\n  HudSidebar,\n  HudSidebarContent,\n  HudSidebarGroup,\n  HudSidebarGroupContent,\n  HudSidebarGroupLabel,\n  HudSidebarMenu,\n  HudSidebarMenuButton,\n  HudSidebarMenuItem,\n  HudSidebarProvider,\n} from \"@/registry/sauce/ui/hud-sidebar-two\"\n\nexport default function AppSidebar() {\n  return (\n    <HudSidebarProvider>\n      <HudSidebar>\n        <HudSidebarContent>\n          <HudSidebarGroup>\n            <HudSidebarGroupLabel className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n              Help\n            </HudSidebarGroupLabel>\n            <HudSidebarGroupContent>\n              <HudSidebarMenu>\n                <HudSidebarMenuItem>\n                  <HudSidebarMenuButton className=\"font-mono text-xs tracking-[-0.03em]\">\n                    <LifeBuoyIcon className=\"text-foreground-secondary h-4 w-4\" />\n                    Support\n                  </HudSidebarMenuButton>\n                </HudSidebarMenuItem>\n                <HudSidebarMenuItem>\n                  <HudSidebarMenuButton className=\"font-mono text-xs tracking-[-0.03em]\">\n                    <SendIcon className=\"text-foreground-secondary h-4 w-4\" />\n                    Feedback\n                  </HudSidebarMenuButton>\n                </HudSidebarMenuItem>\n              </HudSidebarMenu>\n            </HudSidebarGroupContent>\n          </HudSidebarGroup>\n        </HudSidebarContent>\n      </HudSidebar>\n    </HudSidebarProvider>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ]
+}

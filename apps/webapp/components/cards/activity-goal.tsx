@@ -74,7 +74,7 @@ export function CardsActivityGoal() {
   return (
     <HudCard className="h-full gap-5">
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Move Goal</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide pb-1">Move Goal</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">Set your daily activity goal.</HudCardDescription>
       </HudCardHeader>
       <HudCardContent className="flex flex-1 flex-col">
@@ -90,7 +90,7 @@ export function CardsActivityGoal() {
             <span className="sr-only text-[11px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">Decrease</span>
           </HudButton>
           <div className="text-center">
-            <div className="text-4xl font-brut-bold tracking-wider tabular-nums">
+            <div className="text-4xl font-mono tracking-wider tabular-nums">
               {goal}
             </div>
             <div className="text-muted-foreground text-[11px] font-mono uppercase tracking-[-0.03em]">

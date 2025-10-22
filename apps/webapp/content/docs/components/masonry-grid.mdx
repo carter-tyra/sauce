@@ -1,0 +1,120 @@
+---
+title: Masonry Grid
+description: Responsive masonry grid layout with automatic item positioning and column management.
+component: true
+---
+
+<ComponentPreview name="masonry-grid-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-masonry-grid"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-masonry-grid" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudMasonryGrid } from "@/components/ui/hud-masonry-grid"
+```
+
+```tsx
+<HudMasonryGrid columns={3} gap={16}>
+  <div>Item 1</div>
+  <div>Item 2</div>
+  <div>Item 3</div>
+</HudMasonryGrid>
+```
+
+## Examples
+
+### Fixed Columns
+
+```tsx
+<HudMasonryGrid columns={4} gap={20} responsive={false}>
+  {items.map((item) => (
+    <Card key={item.id}>{item.content}</Card>
+  ))}
+</HudMasonryGrid>
+```
+
+### Custom Gap
+
+```tsx
+<HudMasonryGrid columns={2} gap={32}>
+  {items.map((item) => (
+    <div key={item.id}>{item.content}</div>
+  ))}
+</HudMasonryGrid>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| children | ReactNode | - | Grid items |
+| columns | number | 3 | Number of columns |
+| gap | number | 16 | Gap between items in px |
+| responsive | boolean | true | Enable responsive column count |
+| className | string | - | Additional CSS classes |
+
+## Responsive Breakpoints
+
+When `responsive={true}`:
+
+- **< 640px**: 1 column
+- **640px - 768px**: 2 columns
+- **768px - 1024px**: 3 columns (or less if `columns` prop is smaller)
+- **≥ 1024px**: Full column count
+
+## Features
+
+- Automatic item positioning for optimal layout
+- Responsive column management
+- Customizable gap spacing
+- Dynamic height calculation
+- Absolute positioning for precise control
+- Window resize handling
+
+## Use Cases
+
+- Image galleries
+- Blog post grids
+- Portfolio layouts
+- Pinterest-style boards
+- Card collections with varying heights
+- Content feed displays
+
+## Implementation Notes
+
+- Uses absolute positioning for item placement
+- Calculates column heights dynamically
+- Maintains refs for all grid items
+- Recalculates layout on resize
+

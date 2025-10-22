@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-ai-toolbar",
+  "type": "registry:ui",
+  "dependencies": [
+    "@xyflow/react"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-ai-toolbar.tsx",
+      "content": "import type { HTMLAttributes } from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudToolbarProps extends HTMLAttributes<HTMLDivElement> {\n  position?: \"top\" | \"bottom\" | \"left\" | \"right\"\n}\n\nexport const HudToolbar = ({\n  className,\n  position = \"bottom\",\n  ...props\n}: HudToolbarProps) => (\n  <div\n    className={cn(\n      \"bg-background flex items-center gap-1 rounded-sm border p-1.5\",\n      className\n    )}\n    data-position={position}\n    {...props}\n  />\n)\n",
+      "type": "registry:ui"
+    }
+  ]
+}

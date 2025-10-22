@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-matrix-rain",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-matrix-rain.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface HudMatrixRainProps extends React.HTMLAttributes<HTMLDivElement> {\n  density?: number\n  speed?: number\n  chars?: string\n  height?: number\n}\n\nexport function HudMatrixRain({\n  className,\n  density = 20,\n  speed = 50,\n  chars = \"01\",\n  height = 400,\n  ...props\n}: HudMatrixRainProps) {\n  const canvasRef = React.useRef<HTMLCanvasElement>(null)\n\n  React.useEffect(() => {\n    const canvas = canvasRef.current\n    if (!canvas) return\n\n    const ctx = canvas.getContext(\"2d\")\n    if (!ctx) return\n\n    const w = canvas.width\n    const h = canvas.height\n    const columns = Math.floor(w / density)\n    const drops: number[] = Array(columns).fill(1)\n\n    const draw = () => {\n      ctx.fillStyle = \"rgba(0, 0, 0, 0.05)\"\n      ctx.fillRect(0, 0, w, h)\n\n      ctx.fillStyle = \"currentColor\"\n      ctx.font = `${density - 2}px monospace`\n\n      for (let i = 0; i < drops.length; i++) {\n        const text = chars[Math.floor(Math.random() * chars.length)]\n        const x = i * density\n        const y = drops[i] * density\n\n        ctx.fillText(text, x, y)\n\n        if (y > h && Math.random() > 0.975) {\n          drops[i] = 0\n        }\n\n        drops[i]++\n      }\n    }\n\n    const interval = setInterval(draw, speed)\n\n    return () => clearInterval(interval)\n  }, [density, speed, chars, height])\n\n  return (\n    <div\n      className={cn(\"relative overflow-hidden\", className)}\n      style={{ height }}\n      {...props}\n    >\n      <canvas\n        ref={canvasRef}\n        width={1000}\n        height={height}\n        className=\"text-foreground h-full w-full\"\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

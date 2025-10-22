@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { ChevronRight, Search } from "lucide-react"
+import { AnimatePresence, motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
-import { Search, ChevronRight } from "lucide-react"
-import { motion, AnimatePresence } from "motion/react"
 
 export interface SidebarSection {
   id: string
@@ -24,7 +25,8 @@ export interface SidebarItem {
   children?: SidebarItem[]
 }
 
-export interface HudSidebarCommandProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface HudSidebarCommandProps
+  extends React.HTMLAttributes<HTMLDivElement> {
   sections: SidebarSection[]
   header?: React.ReactNode
   footer?: React.ReactNode
@@ -44,7 +46,10 @@ const widthClasses = {
   xl: "w-96",
 }
 
-const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProps>(
+const HudSidebarCommand = React.forwardRef<
+  HTMLDivElement,
+  HudSidebarCommandProps
+>(
   (
     {
       className,
@@ -60,23 +65,29 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
       onSearch,
       ...props
     },
-    ref,
+    ref
   ) => {
     const [collapsed, setCollapsed] = React.useState(defaultCollapsed)
     const [searchQuery, setSearchQuery] = React.useState("")
     const [openSections, setOpenSections] = React.useState<string[]>(
-      sections.filter((s) => s.defaultOpen).map((s) => s.id),
+      sections.filter((s) => s.defaultOpen).map((s) => s.id)
     )
     const [expandedItems, setExpandedItems] = React.useState<string[]>([])
 
     const toggleSection = (sectionId: string) => {
       setOpenSections((prev) =>
-        prev.includes(sectionId) ? prev.filter((id) => id !== sectionId) : [...prev, sectionId],
+        prev.includes(sectionId)
+          ? prev.filter((id) => id !== sectionId)
+          : [...prev, sectionId]
       )
     }
 
     const toggleItem = (itemId: string) => {
-      setExpandedItems((prev) => (prev.includes(itemId) ? prev.filter((id) => id !== itemId) : [...prev, itemId]))
+      setExpandedItems((prev) =>
+        prev.includes(itemId)
+          ? prev.filter((id) => id !== itemId)
+          : [...prev, itemId]
+      )
     }
 
     const handleSearch = (query: string) => {
@@ -86,42 +97,54 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
 
     const filterItems = (items: SidebarItem[]): SidebarItem[] => {
       if (!searchQuery) return items
-      return items.filter((item) => item.label.toLowerCase().includes(searchQuery.toLowerCase()))
+      return items.filter((item) =>
+        item.label.toLowerCase().includes(searchQuery.toLowerCase())
+      )
     }
 
     return (
       <aside
         ref={ref}
         className={cn(
-          "h-full border-r-2 border-hud-border bg-hud-bg relative",
+          "border-hud-border bg-hud-bg relative h-full border-r-2",
           "transition-all duration-300",
           collapsed ? "w-16" : widthClasses[width],
           corners && "hud-corners",
           glow && "shadow-[0_0_20px_rgba(255,255,255,0.1)]",
-          className,
+          className
         )}
         {...props}
       >
-        <div className="flex flex-col h-full">
+        <div className="flex h-full flex-col">
           {/* Header */}
           {header && (
-            <div className="p-4 border-b-2 border-hud-border">
+            <div className="border-hud-border border-b-2 p-4">
               <div className="flex items-center justify-between">
                 {!collapsed && <div className="flex-1">{header}</div>}
                 {collapsible && (
                   <button
                     onClick={() => setCollapsed(!collapsed)}
-                    className="p-1 text-hud-text-secondary hover:text-hud-accent transition-colors"
-                    aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+                    className="text-hud-text-secondary hover:text-hud-accent p-1 transition-colors"
+                    aria-label={
+                      collapsed ? "Expand sidebar" : "Collapse sidebar"
+                    }
                   >
                     <svg
                       width="16"
                       height="16"
                       viewBox="0 0 16 16"
                       fill="none"
-                      className={cn("transition-transform", collapsed && "rotate-180")}
+                      className={cn(
+                        "transition-transform",
+                        collapsed && "rotate-180"
+                      )}
                     >
-                      <path d="M10 4L6 8L10 12" stroke="currentColor" strokeWidth="2" strokeLinecap="square" />
+                      <path
+                        d="M10 4L6 8L10 12"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="square"
+                      />
                     </svg>
                   </button>
                 )}
@@ -131,18 +154,18 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
 
           {/* Search */}
           {searchable && !collapsed && (
-            <div className="p-3 border-b-2 border-hud-border">
+            <div className="border-hud-border border-b-2 p-3">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-hud-text-muted" />
+                <Search className="text-hud-text-muted absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="SEARCH..."
                   value={searchQuery}
                   onChange={(e) => handleSearch(e.target.value)}
                   className={cn(
-                    "w-full pl-10 pr-3 py-2 bg-hud-bg border-2 border-hud-border",
-                    "text-sm font-mono text-hud-text placeholder:text-hud-text-muted",
-                    "focus:outline-none focus:border-hud-accent transition-colors",
+                    "bg-hud-bg border-hud-border w-full border-2 py-2 pr-3 pl-10",
+                    "text-hud-text placeholder:text-hud-text-muted font-mono text-sm",
+                    "focus:border-hud-accent transition-colors focus:outline-none"
                   )}
                 />
               </div>
@@ -150,7 +173,7 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
           )}
 
           {/* Navigation Sections */}
-          <nav className="flex-1 overflow-y-auto p-2 space-y-4">
+          <nav className="flex-1 space-y-4 overflow-y-auto p-2">
             {sections.map((section) => {
               const isOpen = openSections.includes(section.id)
               const filteredItems = filterItems(section.items)
@@ -163,11 +186,11 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
                         key={item.id}
                         onClick={item.onClick}
                         className={cn(
-                          "w-full flex items-center justify-center p-2",
+                          "flex w-full items-center justify-center p-2",
                           "border-2 border-transparent transition-all duration-200",
                           item.active
                             ? "text-hud-accent border-hud-accent bg-hud-accent/5"
-                            : "text-hud-text-secondary hover:text-hud-text hover:border-hud-border",
+                            : "text-hud-text-secondary hover:text-hud-text hover:border-hud-border"
                         )}
                         title={item.label}
                       >
@@ -183,17 +206,22 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
                   {/* Section Header */}
                   <button
                     onClick={() => toggleSection(section.id)}
-                    className="w-full flex items-center justify-between px-2 py-1 mb-1 text-hud-text-muted hover:text-hud-text transition-colors group"
+                    className="text-hud-text-muted hover:text-hud-text group mb-1 flex w-full items-center justify-between px-2 py-1 transition-colors"
                   >
                     <div className="flex items-center gap-2">
                       <ChevronRight
-                        className={cn("w-3 h-3 transition-transform", isOpen && "rotate-90")}
+                        className={cn(
+                          "h-3 w-3 transition-transform",
+                          isOpen && "rotate-90"
+                        )}
                         strokeWidth={3}
                       />
-                      <span className="text-[10px] font-mono uppercase tracking-wider">{section.title}</span>
+                      <span className="font-mono text-[10px] tracking-wider uppercase">
+                        {section.title}
+                      </span>
                     </div>
                     {section.badge && (
-                      <span className="px-1.5 py-0.5 text-[9px] font-mono bg-hud-accent/20 text-hud-accent border border-hud-accent/30">
+                      <span className="bg-hud-accent/20 text-hud-accent border-hud-accent/30 border px-1.5 py-0.5 font-mono text-[9px]">
                         {section.badge}
                       </span>
                     )}
@@ -226,16 +254,18 @@ const HudSidebarCommand = React.forwardRef<HTMLDivElement, HudSidebarCommandProp
           </nav>
 
           {/* Footer */}
-          {footer && !collapsed && <div className="p-4 border-t-2 border-hud-border">{footer}</div>}
+          {footer && !collapsed && (
+            <div className="border-hud-border border-t-2 p-4">{footer}</div>
+          )}
         </div>
 
         {/* Scanline Effect */}
-        <div className="absolute inset-0 pointer-events-none opacity-5">
+        <div className="pointer-events-none absolute inset-0 opacity-5">
           <div className="absolute inset-0 bg-[linear-gradient(0deg,transparent_50%,rgba(255,255,255,0.03)_50%)] bg-[length:100%_4px]" />
         </div>
       </aside>
     )
-  },
+  }
 )
 
 HudSidebarCommand.displayName = "HudSidebarCommand"
@@ -264,21 +294,28 @@ const SidebarItemComponent = ({
           item.onClick?.()
         }}
         className={cn(
-          "w-full flex items-center gap-2 px-3 py-2 text-sm font-mono",
+          "flex w-full items-center gap-2 px-3 py-2 font-mono text-sm",
           "border-2 border-transparent transition-all duration-200",
           item.active
             ? "text-hud-accent border-hud-accent bg-hud-accent/5"
-            : "text-hud-text-secondary hover:text-hud-text hover:border-hud-border",
+            : "text-hud-text-secondary hover:text-hud-text hover:border-hud-border"
         )}
         style={{ paddingLeft: `${12 + level * 16}px` }}
       >
         {hasChildren && (
-          <ChevronRight className={cn("w-3 h-3 transition-transform flex-shrink-0", expanded && "rotate-90")} />
+          <ChevronRight
+            className={cn(
+              "h-3 w-3 flex-shrink-0 transition-transform",
+              expanded && "rotate-90"
+            )}
+          />
         )}
         {item.icon && <span className="flex-shrink-0">{item.icon}</span>}
-        <span className="flex-1 text-left uppercase tracking-wider truncate">{item.label}</span>
+        <span className="flex-1 truncate text-left tracking-wider uppercase">
+          {item.label}
+        </span>
         {item.badge && (
-          <span className="px-1.5 py-0.5 text-[9px] font-mono bg-hud-accent/20 text-hud-accent border border-hud-accent/30 flex-shrink-0">
+          <span className="bg-hud-accent/20 text-hud-accent border-hud-accent/30 flex-shrink-0 border px-1.5 py-0.5 font-mono text-[9px]">
             {item.badge}
           </span>
         )}
@@ -286,9 +323,15 @@ const SidebarItemComponent = ({
 
       {/* Nested Items */}
       {hasChildren && expanded && (
-        <div className="space-y-1 mt-1">
+        <div className="mt-1 space-y-1">
           {item.children!.map((child) => (
-            <SidebarItemComponent key={child.id} item={child} expanded={false} onToggle={() => {}} level={level + 1} />
+            <SidebarItemComponent
+              key={child.id}
+              item={child}
+              expanded={false}
+              onToggle={() => {}}
+              level={level + 1}
+            />
           ))}
         </div>
       )}

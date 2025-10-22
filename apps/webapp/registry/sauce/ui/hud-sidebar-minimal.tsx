@@ -1,8 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { cn } from "@/lib/utils"
 import { motion } from "motion/react"
+
+import { cn } from "@/lib/utils"
 
 export interface NavItem {
   id: string
@@ -51,16 +52,20 @@ export function HudSidebarMinimal({
 
   return (
     <div
-      className={cn("relative h-full bg-hud-background border-r border-hud-border", glowClasses[glow], className)}
+      className={cn(
+        "bg-hud-background border-hud-border relative h-full border-r",
+        glowClasses[glow],
+        className
+      )}
       style={{ width }}
     >
       {/* Corner Brackets */}
       {corners && (
         <>
-          <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-hud-accent" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t border-r border-hud-accent" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b border-l border-hud-accent" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-hud-accent" />
+          <div className="border-hud-accent absolute top-0 left-0 h-3 w-3 border-t border-l" />
+          <div className="border-hud-accent absolute top-0 right-0 h-3 w-3 border-t border-r" />
+          <div className="border-hud-accent absolute bottom-0 left-0 h-3 w-3 border-b border-l" />
+          <div className="border-hud-accent absolute right-0 bottom-0 h-3 w-3 border-r border-b" />
         </>
       )}
 
@@ -77,31 +82,39 @@ export function HudSidebarMinimal({
                   <button
                     onClick={() => handleItemClick(item)}
                     className={cn(
-                      "relative w-full flex items-center gap-3 px-3 py-2 text-sm font-mono rounded transition-colors group",
-                      "focus:outline-none focus:ring-1 focus:ring-hud-accent",
+                      "group relative flex w-full items-center gap-3 rounded px-3 py-2 font-mono text-sm transition-colors",
+                      "focus:ring-hud-accent focus:ring-1 focus:outline-none",
                       isActive && highlightActive
                         ? "bg-hud-background-secondary text-hud-accent"
-                        : "text-hud-text hover:bg-hud-background-secondary/50 hover:text-hud-accent",
+                        : "text-hud-text hover:bg-hud-background-secondary/50 hover:text-hud-accent"
                     )}
                   >
                     {/* Active Indicator */}
                     {isActive && highlightActive && (
                       <motion.div
                         layoutId="activeItem"
-                        className="absolute left-0 top-0 bottom-0 w-0.5 bg-hud-accent"
-                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                        className="bg-hud-accent absolute top-0 bottom-0 left-0 w-0.5"
+                        transition={{
+                          type: "spring",
+                          stiffness: 500,
+                          damping: 30,
+                        }}
                       />
                     )}
 
                     {/* Icon */}
-                    {showIcons && typeof Icon === "function" && <Icon className="w-4 h-4 flex-shrink-0" />}
+                    {showIcons && typeof Icon === "function" && (
+                      <Icon className="h-4 w-4 flex-shrink-0" />
+                    )}
 
                     {/* Label */}
-                    <span className="flex-1 text-left truncate">{item.label}</span>
+                    <span className="flex-1 truncate text-left">
+                      {item.label}
+                    </span>
 
                     {/* Badge */}
                     {item.badge !== undefined && item.badge > 0 && (
-                      <span className="px-1.5 py-0.5 bg-hud-accent text-hud-background text-[10px] font-mono rounded">
+                      <span className="bg-hud-accent text-hud-background rounded px-1.5 py-0.5 font-mono text-[10px]">
                         {item.badge > 99 ? "99+" : item.badge}
                       </span>
                     )}
@@ -111,7 +124,7 @@ export function HudSidebarMinimal({
                 {/* Divider */}
                 {dividers && index < items.length - 1 && (
                   <li>
-                    <div className="h-px bg-hud-border my-1" />
+                    <div className="bg-hud-border my-1 h-px" />
                   </li>
                 )}
               </React.Fragment>

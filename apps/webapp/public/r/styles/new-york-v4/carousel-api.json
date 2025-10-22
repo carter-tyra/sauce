@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel-api",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-carousel"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/carousel-api.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { HudCard, HudCardContent } from \"@/registry/sauce/ui/hud-card\"\nimport {\n  HudCarousel,\n  HudCarouselContent,\n  HudCarouselItem,\n  HudCarouselNext,\n  HudCarouselPrevious,\n  type HudCarouselApi,\n} from \"@/registry/sauce/ui/hud-carousel\"\n\nexport default function CarouselDApiDemo() {\n  const [api, setApi] = React.useState<HudCarouselApi>()\n  const [current, setCurrent] = React.useState(0)\n  const [count, setCount] = React.useState(0)\n\n  React.useEffect(() => {\n    if (!api) {\n      return\n    }\n\n    setCount(api.scrollSnapList().length)\n    setCurrent(api.selectedScrollSnap() + 1)\n\n    api.on(\"select\", () => {\n      setCurrent(api.selectedScrollSnap() + 1)\n    })\n  }, [api])\n\n  return (\n    <div className=\"mx-auto max-w-xs\">\n      <HudCarousel setApi={setApi} className=\"w-full max-w-xs\">\n        <HudCarouselContent>\n          {Array.from({ length: 5 }).map((_, index) => (\n            <HudCarouselItem key={index}>\n              <HudCard className=\"rounded-none border bg-transparent font-mono text-xs tracking-[-0.03em] shadow-sm\">\n                <HudCardContent className=\"flex aspect-square items-center justify-center p-6\">\n                  <span className=\"text-foreground-secondary font-mono text-4xl font-semibold tracking-[-0.03em]\">\n                    {index + 1}\n                  </span>\n                </HudCardContent>\n              </HudCard>\n            </HudCarouselItem>\n          ))}\n        </HudCarouselContent>\n        <HudCarouselPrevious className=\"text-foreground-secondary rounded-none font-mono text-xs\" />\n        <HudCarouselNext className=\"text-foreground-secondary rounded-none font-mono text-xs\" />\n      </HudCarousel>\n      <div className=\"text-foreground-secondary py-2 text-center font-mono text-xs tracking-[-0.03em]\">\n        Slide{\" \"}\n        <span className=\"text-primary/90 font-mono text-xs tracking-[-0.03em]\">\n          {current}\n        </span>{\" \"}\n        of{\" \"}\n        <span className=\"text-primary/90 font-mono text-xs tracking-[-0.03em]\">\n          {count}\n        </span>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

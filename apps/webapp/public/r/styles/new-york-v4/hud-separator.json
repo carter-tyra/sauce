@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-separator",
+  "type": "registry:ui",
+  "dependencies": [
+    "@radix-ui/react-separator"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-separator.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as SeparatorPrimitive from \"@radix-ui/react-separator\"\nimport { cva, VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst HudSeparatorVariants = cva(\n  \"bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-border\",\n      },\n      size: {\n        default: \"h-px w-full\",\n        sm: \"h-0.5 w-full\",\n        md: \"h-1 w-full\",\n        lg: \"h-2 w-full\",\n        xl: \"h-3 w-full\",\n        \"2xl\": \"h-4 w-full\",\n      },\n      style: {\n        default: \"border-border/50\",\n        dashed: \"border-dashed\",\n        dotted: \"border-dotted\",\n        double: \"border-double\",\n        groove: \"border-groove\",\n        ridge: \"border-ridge\",\n        inset: \"border-inset\",\n      },\n      orientation: {\n        horizontal: \"w-full\",\n        vertical: \"h-full\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  }\n)\n\nfunction HudSeparator({\n  className,\n  orientation = \"horizontal\",\n  decorative = true,\n  variant = \"default\",\n  size = \"default\",\n  style = \"default\",\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive.Root> &\n  VariantProps<typeof HudSeparatorVariants> & {\n    variant?:\n      | \"default\"\n      | \"dashed\"\n      | \"dotted\"\n      | \"double\"\n      | \"groove\"\n      | \"ridge\"\n      | \"inset\"\n    size?: \"default\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\"\n    style?:\n      | \"default\"\n      | \"dashed\"\n      | \"dotted\"\n      | \"double\"\n      | \"groove\"\n      | \"ridge\"\n      | \"inset\"\n    orientation?: \"horizontal\" | \"vertical\"\n  }) {\n  return (\n    <SeparatorPrimitive.Root\n      data-slot=\"separator\"\n      decorative={decorative}\n      orientation={orientation}\n      className={cn(\n        \"bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px\",\n        HudSeparatorVariants({ variant, size, style, orientation }),\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { HudSeparator, HudSeparatorVariants }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ export default function PatternsPage() {
   const [animationEnabled, setAnimationEnabled] = useState(false)
 
   return (
-    <div className="min-h-screen bg-black p-8">
+    <div className="min-h-screen p-8">
       <div className="max-w-7xl mx-auto space-y-12">
         {/* Header */}
         <div className="space-y-4">

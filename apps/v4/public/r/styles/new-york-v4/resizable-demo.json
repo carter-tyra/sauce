@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-resizable"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/resizable-demo.tsx",
+      "content": "import {\n  HudResizableHandle,\n  HudResizablePanel,\n  HudResizablePanelGroup,\n} from \"@/registry/sauce/ui/hud-resizable\"\n\nexport default function ResizableDemo() {\n  return (\n    <HudResizablePanelGroup\n      direction=\"horizontal\"\n      className=\"max-w-md rounded-lg border md:min-w-[450px]\"\n    >\n      <HudResizablePanel defaultSize={50}>\n        <div className=\"flex h-[200px] items-center justify-center p-6\">\n          <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n            One\n          </span>\n        </div>\n      </HudResizablePanel>\n      <HudResizableHandle />\n      <HudResizablePanel defaultSize={50}>\n        <HudResizablePanelGroup direction=\"vertical\">\n          <HudResizablePanel defaultSize={25}>\n            <div className=\"flex h-full items-center justify-center p-6\">\n              <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n                Two\n              </span>\n            </div>\n          </HudResizablePanel>\n          <HudResizableHandle />\n          <HudResizablePanel defaultSize={75}>\n            <div className=\"flex h-full items-center justify-center p-6\">\n              <span className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\">\n                Three\n              </span>\n            </div>\n          </HudResizablePanel>\n        </HudResizablePanelGroup>\n      </HudResizablePanel>\n    </HudResizablePanelGroup>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

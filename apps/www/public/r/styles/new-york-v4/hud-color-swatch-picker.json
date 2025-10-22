@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-color-swatch-picker",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-color-swatch-picker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Check } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface ColorSwatch {\n  value: string\n  label?: string\n}\n\nexport interface HudColorSwatchPickerProps {\n  colors: (string | ColorSwatch)[]\n  value?: string\n  onValueChange?: (value: string) => void\n  size?: \"sm\" | \"md\" | \"lg\"\n  columns?: number\n  showLabels?: boolean\n  className?: string\n}\n\nexport function HudColorSwatchPicker({\n  colors,\n  value,\n  onValueChange,\n  size = \"md\",\n  columns = 8,\n  showLabels = false,\n  className,\n}: HudColorSwatchPickerProps) {\n  const normalizedColors: ColorSwatch[] = colors.map((color) =>\n    typeof color === \"string\" ? { value: color } : color\n  )\n\n  const sizeClasses = {\n    sm: \"h-6 w-6\",\n    md: \"h-8 w-8\",\n    lg: \"h-10 w-10\",\n  }\n\n  const getBrightness = (hex: string) => {\n    const rgb = parseInt(hex.replace(\"#\", \"\"), 16)\n    const r = (rgb >> 16) & 0xff\n    const g = (rgb >> 8) & 0xff\n    const b = (rgb >> 0) & 0xff\n    return (r * 299 + g * 587 + b * 114) / 1000\n  }\n\n  return (\n    <div className={cn(\"w-full\", className)}>\n      <div\n        className=\"grid gap-2\"\n        style={{\n          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,\n        }}\n      >\n        {normalizedColors.map((color, index) => {\n          const isSelected = value === color.value\n          const isDark = getBrightness(color.value) < 128\n\n          return (\n            <div key={index} className=\"flex flex-col items-center gap-1\">\n              <button\n                type=\"button\"\n                onClick={() => onValueChange?.(color.value)}\n                className={cn(\n                  \"relative rounded border-2 transition-all hover:scale-110\",\n                  sizeClasses[size],\n                  isSelected\n                    ? \"border-foreground shadow-[0_0_10px_rgba(255,255,255,0.3)]\"\n                    : \"border-foreground/20 hover:border-foreground/40\"\n                )}\n                style={{ backgroundColor: color.value }}\n                title={color.label || color.value}\n              >\n                {isSelected && (\n                  <Check\n                    className={cn(\n                      \"absolute inset-0 m-auto h-4 w-4\",\n                      isDark ? \"text-white\" : \"text-black\"\n                    )}\n                  />\n                )}\n              </button>\n              {showLabels && color.label && (\n                <span className=\"text-foreground/60 font-mono text-[10px]\">\n                  {color.label}\n                </span>\n              )}\n            </div>\n          )\n        })}\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

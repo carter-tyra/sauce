@@ -5,8 +5,8 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, VariantProps } from "class-variance-authority"
 import { PanelLeftIcon } from "lucide-react"
 
-import { useIsMobile } from "@/registry/sauce/hooks/use-mobile"
 import { cn } from "@/lib/utils"
+import { useIsMobile } from "@/registry/sauce/hooks/use-mobile"
 import { HudButton } from "@/registry/sauce/ui/hud-button"
 import { HudInput } from "@/registry/sauce/ui/hud-input"
 import { HudSeparator } from "@/registry/sauce/ui/hud-separator"
@@ -42,7 +42,9 @@ type HudSidebarContextProps = {
   toggleSidebar: () => void
 }
 
-const HudSidebarContext = React.createContext<HudSidebarContextProps | null>(null)
+const HudSidebarContext = React.createContext<HudSidebarContextProps | null>(
+  null
+)
 
 function useHudSidebar() {
   const context = React.useContext(HudSidebarContext)
@@ -197,7 +199,9 @@ function HudSidebar({
         >
           <HudSheetHeader className="sr-only">
             <HudSheetTitle>Sidebar</HudSheetTitle>
-            <HudSheetDescription>Displays the mobile sidebar.</HudSheetDescription>
+            <HudSheetDescription>
+              Displays the mobile sidebar.
+            </HudSheetDescription>
           </HudSheetHeader>
           <div className="flex h-full w-full flex-col">{children}</div>
         </HudSheetContent>
@@ -279,7 +283,10 @@ function HudSidebarTrigger({
   )
 }
 
-function HudSidebarRail({ className, ...props }: React.ComponentProps<"button">) {
+function HudSidebarRail({
+  className,
+  ...props
+}: React.ComponentProps<"button">) {
   const { toggleSidebar } = useHudSidebar()
 
   return (
@@ -304,7 +311,10 @@ function HudSidebarRail({ className, ...props }: React.ComponentProps<"button">)
   )
 }
 
-function HudSidebarInset({ className, ...props }: React.ComponentProps<"main">) {
+function HudSidebarInset({
+  className,
+  ...props
+}: React.ComponentProps<"main">) {
   return (
     <main
       data-slot="sidebar-inset"
@@ -332,7 +342,10 @@ function HudSidebarInput({
   )
 }
 
-function HudSidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
+function HudSidebarHeader({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-header"
@@ -343,7 +356,10 @@ function HudSidebarHeader({ className, ...props }: React.ComponentProps<"div">) 
   )
 }
 
-function HudSidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
+function HudSidebarFooter({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
@@ -368,7 +384,10 @@ function HudSidebarSeparator({
   )
 }
 
-function HudSidebarContent({ className, ...props }: React.ComponentProps<"div">) {
+function HudSidebarContent({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-content"
@@ -462,7 +481,10 @@ function HudSidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
   )
 }
 
-function HudSidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
+function HudSidebarMenuItem({
+  className,
+  ...props
+}: React.ComponentProps<"li">) {
   return (
     <li
       data-slot="sidebar-menu-item"
@@ -637,7 +659,10 @@ function HudSidebarMenuSkeleton({
   )
 }
 
-function HudSidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
+function HudSidebarMenuSub({
+  className,
+  ...props
+}: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu-sub"

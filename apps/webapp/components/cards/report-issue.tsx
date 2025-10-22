@@ -28,7 +28,7 @@ export function CardsReportIssue() {
   return (
     <HudCard>
       <HudCardHeader>
-        <HudCardTitle className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Report an issue</HudCardTitle>
+        <HudCardTitle className="text-[12px] font-mono uppercase -tracking-wide pb-1">Report an issue</HudCardTitle>
         <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">
           What area are you having problems with?
         </HudCardDescription>
@@ -36,7 +36,7 @@ export function CardsReportIssue() {
       <HudCardContent className="flex flex-col gap-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="flex flex-col gap-3">
-            <HudLabel htmlFor={`area-${id}`} className="text-[12px] font-brut-bold uppercase -tracking-wide">Area</HudLabel>
+            <HudLabel htmlFor={`area-${id}`} className="text-[12px] font-mono uppercase -tracking-wide">Area</HudLabel>
             <HudSelect defaultValue="billing">
               <HudSelectTrigger
                 id={`area-${id}`}
@@ -55,7 +55,7 @@ export function CardsReportIssue() {
             </HudSelect>
           </div>
           <div className="flex flex-col gap-3">
-            <HudLabel htmlFor={`security-level-${id}`} className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-primary/90">Security Level</HudLabel>
+            <HudLabel htmlFor={`security-level-${id}`} className="text-[12px] font-mono uppercase tracking-[-0.03em] text-primary/90">Security Level</HudLabel>
             <HudSelect defaultValue="2">
               <HudSelectTrigger
                 id={`security-level-${id}`}
@@ -74,11 +74,11 @@ export function CardsReportIssue() {
           </div>
         </div>
         <div className="flex flex-col gap-3">
-          <HudLabel htmlFor={`subject-${id}`} className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-primary/90">Subject</HudLabel>
+          <HudLabel htmlFor={`subject-${id}`} className="text-[12px] font-mono uppercase tracking-[-0.03em] text-primary/90">Subject</HudLabel>
           <HudInput id={`subject-${id}`} placeholder="I need help with..." className="text-[10px] font-mono tracking-[-0.03em] text-foreground-secondary" />
         </div>
         <div className="flex flex-col gap-3">
-          <HudLabel htmlFor={`description-${id}`} className="text-[12px] font-brut-bold uppercase tracking-[-0.03em] text-primary/90">Description</HudLabel>
+          <HudLabel htmlFor={`description-${id}`} className="text-[12px] font-mono uppercase tracking-[-0.03em] text-primary/90">Description</HudLabel>
           <HudTextarea
             id={`description-${id}`}
             placeholder="Please include all information relevant to your issue."

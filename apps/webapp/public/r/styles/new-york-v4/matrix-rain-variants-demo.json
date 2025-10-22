@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "matrix-rain-variants-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-matrix-rain"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/matrix-rain-variants-demo.tsx",
+      "content": "import { HudMatrixRain } from \"@/registry/sauce/ui/hud-matrix-rain\"\n\nexport default function MatrixRainVariantsDemo() {\n  return (\n    <div className=\"grid grid-cols-1 gap-4 md:grid-cols-2\">\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Binary (01)\n        </h4>\n        <HudMatrixRain density={20} speed={50} chars=\"01\" height={200} />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Hex Characters\n        </h4>\n        <HudMatrixRain\n          density={20}\n          speed={50}\n          chars=\"0123456789ABCDEF\"\n          height={200}\n        />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Japanese Katakana\n        </h4>\n        <HudMatrixRain\n          density={15}\n          speed={50}\n          chars=\"ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝ\"\n          height={200}\n        />\n      </div>\n      <div className=\"space-y-2\">\n        <h4 className=\"text-muted-foreground font-mono text-xs uppercase\">\n          Dense + Fast\n        </h4>\n        <HudMatrixRain density={10} speed={30} chars=\"01\" height={200} />\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

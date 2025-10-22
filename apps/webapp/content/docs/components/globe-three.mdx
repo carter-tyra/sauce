@@ -1,0 +1,160 @@
+---
+title: Globe Three
+description: Advanced 3D particle globe with realistic depth, markers, and auto-rotation.
+component: true
+---
+
+<ComponentPreview name="globe-three-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-globe-three"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-globe-three" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudGlobeThree } from "@/components/ui/hud-globe-three"
+```
+
+```tsx
+const markers = [
+  {
+    lat: 40.7128,
+    lng: -74.006,
+    label: "New York",
+    color: "#ff0000",
+    pulse: true,
+  },
+  { lat: 51.5074, lng: -0.1278, label: "London", color: "#00ff00" },
+  {
+    lat: 35.6762,
+    lng: 139.6503,
+    label: "Tokyo",
+    color: "#0000ff",
+    pulse: true,
+  },
+]
+
+<HudGlobeThree
+  markers={markers}
+  autoRotate
+  rotationSpeed={0.001}
+  className="h-[400px]"
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| markers | Marker[] | [] | Location markers to display |
+| autoRotate | boolean | true | Enable automatic rotation |
+| rotationSpeed | number | 0.001 | Rotation speed multiplier |
+| className | string | - | Additional CSS classes |
+
+## Marker Type
+
+```tsx
+interface Marker {
+  lat: number        // Latitude (-90 to 90)
+  lng: number        // Longitude (-180 to 180)
+  label?: string     // Marker label
+  color?: string     // Marker color (hex)
+  pulse?: boolean    // Enable pulse animation
+}
+```
+
+## Features
+
+- 3D particle grid globe (2,592 particles)
+- Realistic depth perception with opacity
+- Auto-rotation with configurable speed
+- Location markers with custom colors
+- Pulsing marker animation
+- Latitude line grid
+- Prime meridian indicator
+- Gradient lighting effects
+- Atmospheric glow
+- SVG-based rendering
+
+## Examples
+
+### With Pulsing Markers
+
+```tsx
+<HudGlobeThree
+  markers={[
+    { lat: 40.7128, lng: -74.006, label: "NYC", color: "#22d3ee", pulse: true },
+    { lat: 51.5074, lng: -0.1278, label: "LON", color: "#a3e635", pulse: true },
+  ]}
+/>
+```
+
+### Custom Rotation Speed
+
+```tsx
+<HudGlobeThree
+  autoRotate
+  rotationSpeed={0.002}
+  markers={markers}
+/>
+```
+
+### Static Globe
+
+```tsx
+<HudGlobeThree
+  autoRotate={false}
+  markers={markers}
+/>
+```
+
+### Without Markers
+
+```tsx
+<HudGlobeThree markers={[]} />
+```
+
+## Use Cases
+
+- Geographic data visualization
+- Real-time location tracking
+- Network topology maps
+- Travel route animations
+- Global statistics dashboards
+- International presence indicators
+- Data center locations
+- Satellite tracking displays
+
+## Technical Details
+
+The globe uses a particle-based rendering system with 36 latitude lines and 72 longitude lines, creating a grid of 2,592 particles. Each particle's opacity is calculated based on its z-depth to create a realistic 3D effect. The component uses simplified 3D-to-2D projection math to position particles and markers on the rotating sphere.
+

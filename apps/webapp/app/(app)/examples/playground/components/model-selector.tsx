@@ -69,16 +69,16 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
               className="min-h-[280px]"
             >
               <div className="grid gap-2">
-                <h4 className="leading-none font-medium text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-[12px]">{peekedModel.name}</h4>
-                <div className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-[11px]">
+                <h4 className="leading-none font-medium text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-sm">{peekedModel.name}</h4>
+                <div className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">
                   {peekedModel.description}
                 </div>
                 {peekedModel.strengths ? (
                   <div className="mt-4 grid gap-2">
-                    <h5 className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-[12px] leading-none font-medium">
+                    <h5 className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-sm leading-none font-medium">
                       Strengths
                     </h5>
-                    <ul className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-[11px]">
+                    <ul className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">
                       {peekedModel.strengths}
                     </ul>
                   </div>
@@ -87,8 +87,8 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
             </HudHoverCardContent>
             <HudCommand loop>
               <HudCommandList className="h-(--cmdk-list-height) max-h-[400px]">
-                <HudCommandInput placeholder="Search Models..." className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase" />
-                <HudCommandEmpty className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase">No Models found.</HudCommandEmpty>
+                <HudCommandInput placeholder="Search Models..." className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs" />
+                <HudCommandEmpty className="text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs">No Models found.</HudCommandEmpty>
                 <HudHoverCardTrigger />
                 {types.map((type) => (
                   <HudCommandGroup key={type} heading={type}>
@@ -144,7 +144,7 @@ function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
       key={model.id}
       onSelect={onSelect}
       ref={ref}
-      className="data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground text-foreground-secondary font-mono tracking-[-0.03em] uppercase"
+      className="data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground text-foreground-secondary font-mono tracking-[-0.03em] uppercase text-xs"
     >
       {model.name}
       <Check

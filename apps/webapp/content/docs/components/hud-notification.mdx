@@ -1,0 +1,58 @@
+---
+title: HUD Notification
+description: A notification component with different variants and HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="notification-demo"
+  description="Notifications with different variants"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-notification
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-notification" title="components/ui/hud-notification.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudNotification } from "@/components/ui/hud-notification"
+import { Info } from "lucide-react"
+```
+
+```tsx showLineNumbers
+<HudNotification
+  title="Info"
+  description="This is an informational notification."
+  icon={<Info className="h-4 w-4" />}
+/>
+```
+

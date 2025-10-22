@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "notification-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-notification"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/notification-demo.tsx",
+      "content": "import { AlertTriangle, CheckCircle, Info, XCircle } from \"lucide-react\"\n\nimport { HudNotification } from \"@/registry/sauce/ui/hud-notification\"\n\nexport default function NotificationDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudNotification\n        title=\"Info\"\n        description=\"This is an informational notification.\"\n        variant=\"default\"\n        icon={<Info className=\"h-4 w-4\" />}\n      />\n      <HudNotification\n        title=\"Success\"\n        description=\"Operation completed successfully.\"\n        variant=\"success\"\n        icon={<CheckCircle className=\"h-4 w-4\" />}\n      />\n      <HudNotification\n        title=\"Warning\"\n        description=\"Please review your settings.\"\n        variant=\"warning\"\n        icon={<AlertTriangle className=\"h-4 w-4\" />}\n      />\n      <HudNotification\n        title=\"Error\"\n        description=\"Something went wrong. Please try again.\"\n        variant=\"error\"\n        icon={<XCircle className=\"h-4 w-4\" />}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

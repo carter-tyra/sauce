@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-code-block-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-code-block"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-code-block-demo.tsx",
+      "content": "import {\n  HudCodeBlock,\n  HudCodeBlockCopyButton,\n} from \"@/registry/sauce/ui/hud-ai-code-block\"\n\nexport default function AiCodeBlockDemo() {\n  const code = `function greet(name: string) {\n  return \\`Hello, \\${name}!\\`;\n}\n\nconsole.log(greet(\"World\"));`\n\n  return (\n    <HudCodeBlock code={code} language=\"typescript\" showLineNumbers>\n      <HudCodeBlockCopyButton />\n    </HudCodeBlock>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

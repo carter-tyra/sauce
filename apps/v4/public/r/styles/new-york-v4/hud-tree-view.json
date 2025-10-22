@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-tree-view",
+  "type": "registry:ui",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-tree-view.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { ChevronDown, ChevronRight, File, Folder } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface HudTreeNode {\n  id: string\n  label: string\n  icon?: React.ReactNode\n  children?: HudTreeNode[]\n}\n\nexport interface HudTreeViewProps {\n  data: HudTreeNode[]\n  onNodeClick?: (node: HudTreeNode) => void\n  defaultExpanded?: string[]\n  className?: string\n}\n\nconst TreeNode: React.FC<{\n  node: HudTreeNode\n  level: number\n  onNodeClick?: (node: HudTreeNode) => void\n  defaultExpanded?: string[]\n}> = ({ node, level, onNodeClick, defaultExpanded }) => {\n  const [isExpanded, setIsExpanded] = React.useState(\n    defaultExpanded?.includes(node.id) ?? false\n  )\n  const hasChildren = node.children && node.children.length > 0\n\n  return (\n    <div>\n      <button\n        onClick={() => {\n          if (hasChildren) setIsExpanded(!isExpanded)\n          onNodeClick?.(node)\n        }}\n        className=\"flex w-full items-center gap-2 px-2 py-1.5 text-left text-sm text-white transition-colors hover:bg-white/5\"\n        style={{ paddingLeft: `${level * 1.5 + 0.5}rem` }}\n      >\n        {hasChildren ? (\n          isExpanded ? (\n            <ChevronDown className=\"h-4 w-4 flex-shrink-0 text-white/60\" />\n          ) : (\n            <ChevronRight className=\"h-4 w-4 flex-shrink-0 text-white/60\" />\n          )\n        ) : (\n          <div className=\"w-4\" />\n        )}\n        {node.icon ||\n          (hasChildren ? (\n            <Folder className=\"h-4 w-4 text-white/60\" />\n          ) : (\n            <File className=\"h-4 w-4 text-white/60\" />\n          ))}\n        <span>{node.label}</span>\n      </button>\n      {hasChildren && isExpanded && (\n        <div>\n          {node.children!.map((child) => (\n            <TreeNode\n              key={child.id}\n              node={child}\n              level={level + 1}\n              onNodeClick={onNodeClick}\n              defaultExpanded={defaultExpanded}\n            />\n          ))}\n        </div>\n      )}\n    </div>\n  )\n}\n\nconst HudTreeView = React.forwardRef<HTMLDivElement, HudTreeViewProps>(\n  ({ data, onNodeClick, defaultExpanded, className }, ref) => {\n    return (\n      <div\n        ref={ref}\n        className={cn(\n          \"hud-corners overflow-auto border-2 border-white/20 bg-black/50 font-mono\",\n          className\n        )}\n      >\n        {data.map((node) => (\n          <TreeNode\n            key={node.id}\n            node={node}\n            level={0}\n            onNodeClick={onNodeClick}\n            defaultExpanded={defaultExpanded}\n          />\n        ))}\n      </div>\n    )\n  }\n)\nHudTreeView.displayName = \"HudTreeView\"\n\nexport { HudTreeView }\n",
+      "type": "registry:ui"
+    }
+  ]
+}

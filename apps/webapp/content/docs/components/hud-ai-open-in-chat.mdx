@@ -1,0 +1,56 @@
+---
+title: HUD AI Open in Chat
+description: A component for opening AI queries in various chat applications with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="ai-open-in-chat-demo"
+  description="Open in different AI chat apps"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-open-in-chat
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-open-in-chat" title="components/ui/hud-ai-open-in-chat.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { OpenIn, OpenInTrigger, OpenInContent, OpenInChatGPT } from "@/components/ui/hud-ai-open-in-chat"
+
+<OpenIn query="Explain this code">
+  <OpenInTrigger />
+  <OpenInContent>
+    <OpenInChatGPT />
+  </OpenInContent>
+</OpenIn>
+```
+

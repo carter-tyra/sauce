@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+
 import { cn } from "@/lib/utils"
 
 interface HudScannerProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -11,7 +12,17 @@ interface HudScannerProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const HudScanner = React.forwardRef<HTMLDivElement, HudScannerProps>(
-  ({ className, size = 200, scanning = true, detected = [], scanSpeed = 2, ...props }, ref) => {
+  (
+    {
+      className,
+      size = 200,
+      scanning = true,
+      detected = [],
+      scanSpeed = 2,
+      ...props
+    },
+    ref
+  ) => {
     const [rotation, setRotation] = React.useState(0)
 
     React.useEffect(() => {
@@ -21,7 +32,7 @@ const HudScanner = React.forwardRef<HTMLDivElement, HudScannerProps>(
         () => {
           setRotation((prev) => (prev + 1) % 360)
         },
-        1000 / (scanSpeed * 10),
+        1000 / (scanSpeed * 10)
       )
 
       return () => clearInterval(interval)
@@ -35,16 +46,16 @@ const HudScanner = React.forwardRef<HTMLDivElement, HudScannerProps>(
         {...props}
       >
         {/* Outer circle */}
-        <div className="absolute inset-0 border-2 border-foreground/30 rounded-full" />
+        <div className="border-foreground/30 absolute inset-0 rounded-full border-2" />
 
         {/* Middle circles */}
-        <div className="absolute inset-[15%] border border-foreground/20 rounded-full" />
-        <div className="absolute inset-[30%] border border-foreground/15 rounded-full" />
-        <div className="absolute inset-[45%] border border-foreground/10 rounded-full" />
+        <div className="border-foreground/20 absolute inset-[15%] rounded-full border" />
+        <div className="border-foreground/15 absolute inset-[30%] rounded-full border" />
+        <div className="border-foreground/10 absolute inset-[45%] rounded-full border" />
 
         {/* Crosshairs */}
-        <div className="absolute w-full h-[1px] bg-foreground/20" />
-        <div className="absolute h-full w-[1px] bg-foreground/20" />
+        <div className="bg-foreground/20 absolute h-[1px] w-full" />
+        <div className="bg-foreground/20 absolute h-full w-[1px]" />
 
         {/* Scanning beam */}
         {scanning && (
@@ -53,9 +64,10 @@ const HudScanner = React.forwardRef<HTMLDivElement, HudScannerProps>(
             style={{ transform: `rotate(${rotation}deg)` }}
           >
             <div
-              className="absolute top-1/2 left-1/2 w-1/2 h-[2px] origin-left"
+              className="absolute top-1/2 left-1/2 h-[2px] w-1/2 origin-left"
               style={{
-                background: "linear-gradient(to right, rgba(255,255,255,0.6), transparent)",
+                background:
+                  "linear-gradient(to right, rgba(255,255,255,0.6), transparent)",
               }}
             />
           </div>
@@ -77,10 +89,10 @@ const HudScanner = React.forwardRef<HTMLDivElement, HudScannerProps>(
               }}
             >
               <div className="relative">
-                <div className="w-2 h-2 bg-foreground rounded-full animate-pulse" />
-                <div className="absolute inset-0 w-2 h-2 bg-foreground rounded-full animate-ping" />
+                <div className="bg-foreground h-2 w-2 animate-pulse rounded-full" />
+                <div className="bg-foreground absolute inset-0 h-2 w-2 animate-ping rounded-full" />
                 {point.label && (
-                  <div className="absolute left-3 top-0 text-[10px] font-mono whitespace-nowrap bg-background/80 px-1 border border-foreground/30">
+                  <div className="bg-background/80 border-foreground/30 absolute top-0 left-3 border px-1 font-mono text-[10px] whitespace-nowrap">
                     {point.label}
                   </div>
                 )}
@@ -90,10 +102,10 @@ const HudScanner = React.forwardRef<HTMLDivElement, HudScannerProps>(
         })}
 
         {/* Center dot */}
-        <div className="absolute w-1 h-1 bg-foreground rounded-full" />
+        <div className="bg-foreground absolute h-1 w-1 rounded-full" />
       </div>
     )
-  },
+  }
 )
 HudScanner.displayName = "HudScanner"
 

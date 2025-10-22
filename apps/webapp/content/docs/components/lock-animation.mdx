@@ -1,0 +1,71 @@
+---
+title: Lock Animation
+description: Animated lock/unlock interface with mechanical, digital, and combination lock styles.
+component: true
+---
+
+<ComponentPreview name="lock-animation-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add "https://hud.moton.so/r/hud-lock-animation"
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-lock-animation" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudLockAnimation } from "@/components/ui/hud-lock-animation"
+```
+
+```tsx
+<HudLockAnimation
+  size={200}
+  locked={true}
+  type="mechanical"
+  onToggle={(locked) => console.log(locked)}
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| size | number | 200 | Component size in pixels |
+| locked | boolean | false | Lock state |
+| type | "mechanical" \| "digital" \| "combination" | "mechanical" | Lock visual style |
+| onToggle | (locked: boolean) => void | - | Toggle callback |
+| className | string | - | Additional CSS classes |
+
+## Lock Types
+
+- **Mechanical** - Rotating mechanism with radial segments
+- **Digital** - Electronic display with status bars
+- **Combination** - Rotary dial with number markers
+

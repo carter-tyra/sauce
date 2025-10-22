@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-thinking-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-thinking"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-thinking-demo.tsx",
+      "content": "import { HudAiThinking } from \"@/registry/sauce/ui/hud-ai-thinking\"\n\nexport default function AiThinkingDemo() {\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudAiThinking\n        variant=\"dots\"\n        message=\"Processing request...\"\n        corners\n        glow\n      />\n      <HudAiThinking variant=\"bars\" message=\"Analyzing data...\" icon=\"cpu\" />\n      <HudAiThinking variant=\"pulse\" message=\"Computing...\" icon=\"sparkles\" />\n      <HudAiThinking variant=\"scan\" message=\"Scanning...\" icon=\"brain\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

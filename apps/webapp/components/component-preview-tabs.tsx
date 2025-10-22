@@ -64,7 +64,7 @@ export function ComponentPreviewTabs({
           <div
             data-align={align}
             className={cn(
-              "preview flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start",
+              "preview flex w-full justify-center data-[align=center]:items-center data-[align=end]:items-end data-[align=start]:items-start relative overflow-y-auto overflow-x-hidden",
               chromeLessOnMobile ? "sm:p-10" : "h-[450px] p-10"
             )}
           >

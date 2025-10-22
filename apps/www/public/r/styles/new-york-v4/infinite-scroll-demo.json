@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "infinite-scroll-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-infinite-scroll",
+    "hud-card",
+    "hud-spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/infinite-scroll-demo.tsx",
+      "content": "\"use client\"\n\nimport { useState } from \"react\"\n\nimport { HudCard } from \"@/registry/sauce/ui/hud-card\"\nimport { HudInfiniteScroll } from \"@/registry/sauce/ui/hud-infinite-scroll\"\n\nexport default function InfiniteScrollDemo() {\n  const [items, setItems] = useState(\n    Array.from({ length: 10 }, (_, i) => i + 1)\n  )\n  const [hasMore, setHasMore] = useState(true)\n\n  const loadMore = async () => {\n    // Simulate API delay\n    await new Promise((resolve) => setTimeout(resolve, 1000))\n\n    const newItems = Array.from({ length: 10 }, (_, i) => items.length + i + 1)\n    setItems([...items, ...newItems])\n\n    // Stop after 50 items\n    if (items.length + newItems.length >= 50) {\n      setHasMore(false)\n    }\n  }\n\n  return (\n    <div className=\"w-full max-w-2xl\">\n      <HudInfiniteScroll loadMore={loadMore} hasMore={hasMore} threshold={200}>\n        <div className=\"grid gap-4\">\n          {items.map((item) => (\n            <HudCard key={item} className=\"p-4\">\n              <h3 className=\"font-mono text-lg font-bold\">Item {item}</h3>\n              <p className=\"text-muted-foreground text-sm\">\n                This is item number {item} in the infinite scroll list.\n              </p>\n            </HudCard>\n          ))}\n        </div>\n      </HudInfiniteScroll>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

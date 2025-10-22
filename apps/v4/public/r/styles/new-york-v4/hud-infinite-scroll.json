@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-infinite-scroll",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "hud-spinner"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-infinite-scroll.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { HudSpinner } from \"./hud-spinner\"\n\nexport interface HudInfiniteScrollProps {\n  children: React.ReactNode\n  loadMore: () => Promise<void>\n  hasMore: boolean\n  loader?: React.ReactNode\n  threshold?: number\n  className?: string\n}\n\nexport function HudInfiniteScroll({\n  children,\n  loadMore,\n  hasMore,\n  loader,\n  threshold = 200,\n  className,\n}: HudInfiniteScrollProps) {\n  const [isLoading, setIsLoading] = React.useState(false)\n  const observerTarget = React.useRef<HTMLDivElement>(null)\n\n  React.useEffect(() => {\n    const observer = new IntersectionObserver(\n      async (entries) => {\n        const [entry] = entries\n        if (entry.isIntersecting && hasMore && !isLoading) {\n          setIsLoading(true)\n          try {\n            await loadMore()\n          } finally {\n            setIsLoading(false)\n          }\n        }\n      },\n      {\n        rootMargin: `${threshold}px`,\n      }\n    )\n\n    const currentTarget = observerTarget.current\n    if (currentTarget) {\n      observer.observe(currentTarget)\n    }\n\n    return () => {\n      if (currentTarget) {\n        observer.unobserve(currentTarget)\n      }\n    }\n  }, [hasMore, isLoading, loadMore, threshold])\n\n  return (\n    <div className={cn(\"w-full\", className)}>\n      {children}\n\n      {hasMore && (\n        <div ref={observerTarget} className=\"flex justify-center py-8\">\n          {isLoading &&\n            (loader || (\n              <div className=\"flex items-center gap-2\">\n                <HudSpinner className=\"text-foreground/60 h-4 w-4\" />\n                <span className=\"text-foreground/60 font-mono text-xs\">\n                  Loading...\n                </span>\n              </div>\n            ))}\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

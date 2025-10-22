@@ -1,0 +1,55 @@
+---
+title: HUD AI Streaming Text
+description: An animated text streaming component for simulating AI text generation.
+component: true
+---
+
+<ComponentPreview
+  name="ai-streaming-text-demo"
+  description="Streaming text animation"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-ai-streaming-text
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-ai-streaming-text" title="components/ui/hud-ai-streaming-text.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudAiStreamingText } from "@/components/ui/hud-ai-streaming-text"
+
+<HudAiStreamingText 
+  text="AI response text..." 
+  speed={30} 
+  showCursor 
+/>
+```
+

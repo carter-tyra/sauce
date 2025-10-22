@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-terminal",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-badge"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/badge-terminal.tsx",
+      "content": "import { HudBadge } from \"@/registry/sauce/ui/hud-badge\"\n\nexport default function BadgeTerminal() {\n  return <HudBadge variant=\"terminal\">Terminal</HudBadge>\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

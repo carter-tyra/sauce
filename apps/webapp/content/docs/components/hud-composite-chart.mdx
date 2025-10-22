@@ -1,0 +1,72 @@
+---
+title: HUD Composite Chart
+description: A composite chart combining lines and bars with HUD styling.
+component: true
+---
+
+<ComponentPreview
+  name="composite-chart-demo"
+  description="A composite chart showing profit, revenue, and expenses"
+/>
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add hud-composite-chart
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install recharts
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-composite-chart" title="components/ui/hud-composite-chart.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { HudCompositeChart } from "@/components/ui/hud-composite-chart"
+```
+
+```tsx showLineNumbers
+const data = [
+  { name: "Jan", profit: 4000, revenue: 2400, expenses: 1000 },
+]
+
+const lines = [
+  { key: "profit", color: "hsl(var(--chart-1))", name: "Profit", dataKey: "profit" },
+]
+
+const bars = [
+  { key: "revenue", color: "hsl(var(--chart-2))", name: "Revenue", dataKey: "revenue" },
+  { key: "expenses", color: "hsl(var(--chart-3))", name: "Expenses", dataKey: "expenses" },
+]
+
+<HudCompositeChart data={data} lines={lines} bars={bars} />
+```
+

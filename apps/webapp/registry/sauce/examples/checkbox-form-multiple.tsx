@@ -77,8 +77,10 @@ export default function CheckboxReactHookFormMultiple() {
           render={() => (
             <FormItem>
               <div className="mb-4">
-                <FormLabel className="text-base">Sidebar</FormLabel>
-                <FormDescription>
+                <FormLabel className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+                  Sidebar
+                </FormLabel>
+                <FormDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                   HudSelect the items you want to display in the sidebar.
                 </FormDescription>
               </div>
@@ -95,6 +97,7 @@ export default function CheckboxReactHookFormMultiple() {
                       >
                         <FormControl>
                           <HudCheckbox
+                            className="border-border rounded-none border"
                             checked={field.value?.includes(item.id)}
                             onCheckedChange={(checked) => {
                               return checked
@@ -107,7 +110,7 @@ export default function CheckboxReactHookFormMultiple() {
                             }}
                           />
                         </FormControl>
-                        <FormLabel className="text-sm font-normal">
+                        <FormLabel className="text-foreground-secondary font-mono text-xs font-normal tracking-[-0.03em]">
                           {item.label}
                         </FormLabel>
                       </FormItem>
@@ -119,7 +122,13 @@ export default function CheckboxReactHookFormMultiple() {
             </FormItem>
           )}
         />
-        <HudButton type="submit">Submit</HudButton>
+        <HudButton
+          type="submit"
+          variant="outline"
+          className="border-border text-foreground-secondary border bg-black/95 font-mono text-xs tracking-[-0.03em] uppercase"
+        >
+          Submit
+        </HudButton>
       </form>
     </Form>
   )

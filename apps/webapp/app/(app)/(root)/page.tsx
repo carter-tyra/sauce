@@ -58,21 +58,18 @@ export default function IndexPage() {
             className="fixed h-screen w-screen object-cover z-[1002]"
           />
         </div>
-        {/* <div className="fixed inset-0 opacity-5">
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(transparent 95%, rgba(255,255,255,0.08) 95%), linear-gradient(90deg, transparent 95%, rgba(255,255,255,0.08) 95%)",
-              backgroundSize: "60px 60px",
-            }}
+        <div className="fixed inset-0 flex items-center justify-center pointer-events-none">
+          <img
+            src="/svg-patterns/circle-radar.svg"
+            alt=""
+            className="opacity-20 w-[800px] h-[800px]"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_55%)]" />
-        </div> */}
+        </div>
       </div>
+      <div className="max-w-screen-2xl mx-auto px-4">
       <PageHeader>
         <Announcement />
-        <h1 className="text-4xl md:text-[12rem] font-rubik-wet-paint uppercase leading-[1.05] tracking-[-0.03em]">
+        <h1 className="text-4xl md:text-[12rem] font-rubik-wet-paint uppercase leading-[1.05] tracking-[-0.03em] text-foreground-secondary dark:text-foreground">
           SauceUI
         </h1>
         <PageHeaderDescription className="text-xs text-foreground-secondary font-mono uppercase tracking-[-0.03em]">{description}</PageHeaderDescription>
@@ -112,6 +109,7 @@ export default function IndexPage() {
           <section className="theme-container hidden md:block">
             <RootComponents />
           </section>
+          </div>
         </div>
       </div>
     </div>

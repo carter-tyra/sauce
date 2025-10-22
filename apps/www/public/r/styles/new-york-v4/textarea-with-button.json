@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-with-button",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-textarea",
+    "hud-button"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/textarea-with-button.tsx",
+      "content": "import { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudTextarea } from \"@/registry/sauce/ui/hud-textarea\"\n\nexport default function TextareaWithButton() {\n  return (\n    <div className=\"grid w-full gap-2\">\n      <HudTextarea\n        placeholder=\"Type your message here.\"\n        className=\"text-foreground-secondary border-border placeholder:text-foreground-secondary border font-mono text-xs placeholder:text-xs\"\n      />\n      <HudButton\n        variant=\"secondary\"\n        className=\"text-foreground-secondary border-border border font-mono text-xs uppercase\"\n      >\n        Send message\n      </HudButton>\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

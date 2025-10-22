@@ -24,32 +24,59 @@ export default function SheetSide() {
       {SHEET_SIDES.map((side) => (
         <HudSheet key={side}>
           <HudSheetTrigger asChild>
-            <HudButton variant="outline">{side}</HudButton>
+            <HudButton
+              variant="hologram"
+              className="text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]"
+            >
+              {side}
+            </HudButton>
           </HudSheetTrigger>
           <HudSheetContent side={side}>
             <HudSheetHeader>
-              <HudSheetTitle>Edit profile</HudSheetTitle>
-              <HudSheetDescription>
+              <HudSheetTitle className="text-primary/90 font-mono text-sm tracking-[-0.03em]">
+                Edit profile
+              </HudSheetTitle>
+              <HudSheetDescription className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
                 Make changes to your profile here. Click save when you're done.
               </HudSheetDescription>
             </HudSheetHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
-                <HudLabel htmlFor="name" className="text-right">
+                <HudLabel
+                  htmlFor="name"
+                  className="text-primary/70 text-right text-xs tracking-[-0.03em]"
+                >
                   Name
                 </HudLabel>
-                <HudInput id="name" value="Pedro Duarte" className="col-span-3" />
+                <HudInput
+                  id="name"
+                  value="Pedro Duarte"
+                  className="text-foreground-secondary placeholder:text-foreground-secondary col-span-3 font-mono text-xs tracking-[-0.03em] placeholder:text-xs"
+                />
               </div>
               <div className="grid grid-cols-4 items-center gap-4">
-                <HudLabel htmlFor="username" className="text-right">
+                <HudLabel
+                  htmlFor="username"
+                  className="text-primary/70 text-right text-xs tracking-[-0.03em]"
+                >
                   Username
                 </HudLabel>
-                <HudInput id="username" value="@peduarte" className="col-span-3" />
+                <HudInput
+                  id="username"
+                  value="@peduarte"
+                  className="text-foreground-secondary placeholder:text-foreground-secondary col-span-3 font-mono text-xs tracking-[-0.03em] placeholder:text-xs"
+                />
               </div>
             </div>
             <HudSheetFooter>
               <HudSheetClose asChild>
-                <HudButton type="submit">Save changes</HudButton>
+                <HudButton
+                  type="submit"
+                  variant="hologram"
+                  className="text-foreground-secondary border-border w-full border font-mono text-xs tracking-[-0.03em]"
+                >
+                  Save changes
+                </HudButton>
               </HudSheetClose>
             </HudSheetFooter>
           </HudSheetContent>

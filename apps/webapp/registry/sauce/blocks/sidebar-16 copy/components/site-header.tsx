@@ -22,24 +22,32 @@ export function SiteHeader() {
     <header className="bg-background sticky top-0 z-50 flex w-full items-center border-b">
       <div className="flex h-(--header-height) w-full items-center gap-2 px-4">
         <HudButton
-          className="h-8 w-8"
+          className="text-foreground-secondary h-8 w-8 font-mono text-xs tracking-[-0.03em]"
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
         >
-          <SidebarIcon />
+          <SidebarIcon className="text-foreground-secondary" />
         </HudButton>
-        <HudSeparator orientation="vertical" className="mr-2 h-4" />
+        <HudSeparator
+          orientation="vertical"
+          className="text-foreground-secondary mr-2 h-4"
+        />
         <HudBreadcrumb className="hidden sm:block">
           <HudBreadcrumbList>
             <HudBreadcrumbItem>
-              <HudBreadcrumbLink href="#">
+              <HudBreadcrumbLink
+                href="#"
+                className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]"
+              >
                 Building Your Application
               </HudBreadcrumbLink>
             </HudBreadcrumbItem>
-            <HudBreadcrumbSeparator />
+            <HudBreadcrumbSeparator className="text-foreground-secondary" />
             <HudBreadcrumbItem>
-              <HudBreadcrumbPage>Data Fetching</HudBreadcrumbPage>
+              <HudBreadcrumbPage className="text-foreground-secondary font-mono text-xs tracking-[-0.03em]">
+                Data Fetching
+              </HudBreadcrumbPage>
             </HudBreadcrumbItem>
           </HudBreadcrumbList>
         </HudBreadcrumb>

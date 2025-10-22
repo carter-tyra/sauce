@@ -2,10 +2,18 @@
 
 import * as React from "react"
 import { motion } from "motion/react"
+
 import { cn } from "@/lib/utils"
 
 export interface HudCalloutProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: "line" | "box" | "banner" | "data" | "circular" | "progress" | "pointer"
+  variant?:
+    | "line"
+    | "box"
+    | "banner"
+    | "data"
+    | "circular"
+    | "progress"
+    | "pointer"
   position?: "top" | "right" | "bottom" | "left"
   lineLength?: number
   label?: string
@@ -40,7 +48,7 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
       children,
       ...props
     },
-    ref,
+    ref
   ) => {
     const sizeClasses = {
       sm: "text-xs",
@@ -68,8 +76,8 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
           {showNode && (
             <motion.div
               className={cn(
-                "w-2 h-2 rounded-full border border-white bg-black",
-                showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.6)]",
+                "h-2 w-2 rounded-full border border-white bg-black",
+                showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.6)]"
               )}
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
@@ -89,9 +97,16 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
               transition={{ duration: 0.5 }}
             />
           </svg>
-          <div className={cn("font-mono uppercase tracking-wider text-white", sizeClasses[size])}>
+          <div
+            className={cn(
+              "font-mono tracking-wider text-white uppercase",
+              sizeClasses[size]
+            )}
+          >
             {label}
-            {sublabel && <div className="text-xs text-white/60 mt-0.5">{sublabel}</div>}
+            {sublabel && (
+              <div className="mt-0.5 text-xs text-white/60">{sublabel}</div>
+            )}
           </div>
         </motion.div>
       )
@@ -111,20 +126,27 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
           <div
             className={cn(
               "relative border border-white bg-black px-4 py-2",
-              showGlow && "shadow-[0_0_12px_rgba(255,255,255,0.3)]",
+              showGlow && "shadow-[0_0_12px_rgba(255,255,255,0.3)]"
             )}
           >
             {/* Corner brackets */}
-            <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white" />
-            <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-white" />
-            <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-white" />
-            <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white" />
+            <div className="absolute top-0 left-0 h-3 w-3 border-t-2 border-l-2 border-white" />
+            <div className="absolute top-0 right-0 h-3 w-3 border-t-2 border-r-2 border-white" />
+            <div className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-white" />
+            <div className="absolute right-0 bottom-0 h-3 w-3 border-r-2 border-b-2 border-white" />
 
-            <div className={cn("font-mono uppercase tracking-wider text-white", sizeClasses[size])}>
+            <div
+              className={cn(
+                "font-mono tracking-wider text-white uppercase",
+                sizeClasses[size]
+              )}
+            >
               {icon && <div className="mb-1">{icon}</div>}
               {label}
-              {value && <div className="text-lg font-bold mt-1">{value}</div>}
-              {sublabel && <div className="text-xs text-white/60 mt-1">{sublabel}</div>}
+              {value && <div className="mt-1 text-lg font-bold">{value}</div>}
+              {sublabel && (
+                <div className="mt-1 text-xs text-white/60">{sublabel}</div>
+              )}
               {children}
             </div>
           </div>
@@ -145,8 +167,8 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
         >
           <div
             className={cn(
-              "relative bg-black border border-white px-6 py-2",
-              showGlow && "shadow-[0_0_12px_rgba(255,255,255,0.3)]",
+              "relative border border-white bg-black px-6 py-2",
+              showGlow && "shadow-[0_0_12px_rgba(255,255,255,0.3)]"
             )}
             style={{
               clipPath: "polygon(0 0, calc(100% - 20px) 0, 100% 100%, 0 100%)",
@@ -161,7 +183,12 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
                 }}
               />
             )}
-            <div className={cn("font-mono uppercase tracking-wider text-white relative z-10", sizeClasses[size])}>
+            <div
+              className={cn(
+                "relative z-10 font-mono tracking-wider text-white uppercase",
+                sizeClasses[size]
+              )}
+            >
               {label}
               {value && <span className="ml-3 font-bold">{value}</span>}
             </div>
@@ -184,11 +211,11 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
           <div
             className={cn(
               "relative border border-white bg-black",
-              showGlow && "shadow-[0_0_12px_rgba(255,255,255,0.3)]",
+              showGlow && "shadow-[0_0_12px_rgba(255,255,255,0.3)]"
             )}
           >
             {/* Header with stripes */}
-            <div className="border-b border-white px-3 py-1 relative overflow-hidden">
+            <div className="relative overflow-hidden border-b border-white px-3 py-1">
               <div
                 className="absolute inset-0 opacity-20"
                 style={{
@@ -196,7 +223,12 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
                     "repeating-linear-gradient(-45deg, white 0, white 2px, transparent 2px, transparent 6px)",
                 }}
               />
-              <div className={cn("font-mono uppercase tracking-wider text-white relative z-10", sizeClasses[size])}>
+              <div
+                className={cn(
+                  "relative z-10 font-mono tracking-wider text-white uppercase",
+                  sizeClasses[size]
+                )}
+              >
                 {label}
               </div>
             </div>
@@ -213,11 +245,14 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
                   }}
                 />
               )}
-              <div className="relative z-10 text-white font-mono text-xs space-y-1">
+              <div className="relative z-10 space-y-1 font-mono text-xs text-white">
                 {children || (
                   <>
                     <div>STATUS: ACTIVE</div>
-                    <div>ID: {Math.random().toString(36).substr(2, 9).toUpperCase()}</div>
+                    <div>
+                      ID:{" "}
+                      {Math.random().toString(36).substr(2, 9).toUpperCase()}
+                    </div>
                     <div>TIME: {new Date().toLocaleTimeString()}</div>
                   </>
                 )}
@@ -252,10 +287,21 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
                 strokeDasharray="2 4"
                 initial={{ rotate: 0 }}
                 animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
+                transition={{
+                  duration: 20,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: "linear",
+                }}
               />
               {/* Inner circle with pattern */}
-              <circle cx="40" cy="40" r="25" fill="black" stroke="white" strokeWidth="1" />
+              <circle
+                cx="40"
+                cy="40"
+                r="25"
+                fill="black"
+                stroke="white"
+                strokeWidth="1"
+              />
               {pattern === "stripes" && (
                 <defs>
                   <pattern
@@ -265,17 +311,36 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
                     height="8"
                     patternTransform="rotate(45)"
                   >
-                    <line x1="0" y1="0" x2="0" y2="8" stroke="white" strokeWidth="2" opacity="0.3" />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="8"
+                      stroke="white"
+                      strokeWidth="2"
+                      opacity="0.3"
+                    />
                   </pattern>
                 </defs>
               )}
-              {pattern === "stripes" && <circle cx="40" cy="40" r="25" fill="url(#stripePattern)" />}
+              {pattern === "stripes" && (
+                <circle cx="40" cy="40" r="25" fill="url(#stripePattern)" />
+              )}
             </svg>
-            {showGlow && <div className="absolute inset-0 rounded-full blur-md bg-white/20" />}
+            {showGlow && (
+              <div className="absolute inset-0 rounded-full bg-white/20 blur-md" />
+            )}
           </div>
-          <div className={cn("font-mono uppercase tracking-wider text-white", sizeClasses[size])}>
+          <div
+            className={cn(
+              "font-mono tracking-wider text-white uppercase",
+              sizeClasses[size]
+            )}
+          >
             {label}
-            {sublabel && <div className="text-xs text-white/60 mt-1">{sublabel}</div>}
+            {sublabel && (
+              <div className="mt-1 text-xs text-white/60">{sublabel}</div>
+            )}
           </div>
         </motion.div>
       )
@@ -295,13 +360,16 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
           <div className="space-y-2">
             {label && (
               <div
-                className={cn("font-mono uppercase tracking-wider text-white flex justify-between", sizeClasses[size])}
+                className={cn(
+                  "flex justify-between font-mono tracking-wider text-white uppercase",
+                  sizeClasses[size]
+                )}
               >
                 <span>{label}</span>
                 <span>{progress}%</span>
               </div>
             )}
-            <div className="relative h-2 border border-white bg-black overflow-hidden">
+            <div className="relative h-2 overflow-hidden border border-white bg-black">
               {/* Striped pattern background */}
               <div
                 className="absolute inset-0 opacity-10"
@@ -314,7 +382,7 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
               <motion.div
                 className={cn(
                   "absolute inset-y-0 left-0 bg-white",
-                  showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.8)]",
+                  showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.8)]"
                 )}
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
@@ -336,7 +404,11 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
       return (
         <motion.div
           ref={ref}
-          className={cn("relative inline-flex", isVertical ? "flex-col items-center" : "items-center gap-2", className)}
+          className={cn(
+            "relative inline-flex",
+            isVertical ? "flex-col items-center" : "items-center gap-2",
+            className
+          )}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3 }}
@@ -344,7 +416,14 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
         >
           {position === "bottom" || position === "right" ? (
             <>
-              <div className={cn("font-mono uppercase tracking-wider text-white", sizeClasses[size])}>{label}</div>
+              <div
+                className={cn(
+                  "font-mono tracking-wider text-white uppercase",
+                  sizeClasses[size]
+                )}
+              >
+                {label}
+              </div>
               <svg
                 width={isVertical ? lineLength : lineLength}
                 height={isVertical ? lineLength : lineLength}
@@ -363,8 +442,8 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
               {showNode && (
                 <motion.div
                   className={cn(
-                    "w-2 h-2 rounded-full border border-white bg-black",
-                    showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.6)]",
+                    "h-2 w-2 rounded-full border border-white bg-black",
+                    showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.6)]"
                   )}
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
@@ -376,8 +455,8 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
               {showNode && (
                 <motion.div
                   className={cn(
-                    "w-2 h-2 rounded-full border border-white bg-black",
-                    showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.6)]",
+                    "h-2 w-2 rounded-full border border-white bg-black",
+                    showGlow && "shadow-[0_0_8px_rgba(255,255,255,0.6)]"
                   )}
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
@@ -398,7 +477,14 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
                   transition={{ duration: 0.5 }}
                 />
               </svg>
-              <div className={cn("font-mono uppercase tracking-wider text-white", sizeClasses[size])}>{label}</div>
+              <div
+                className={cn(
+                  "font-mono tracking-wider text-white uppercase",
+                  sizeClasses[size]
+                )}
+              >
+                {label}
+              </div>
             </>
           )}
         </motion.div>
@@ -406,7 +492,7 @@ const HudCallout = React.forwardRef<HTMLDivElement, HudCalloutProps>(
     }
 
     return null
-  },
+  }
 )
 
 HudCallout.displayName = "HudCallout"

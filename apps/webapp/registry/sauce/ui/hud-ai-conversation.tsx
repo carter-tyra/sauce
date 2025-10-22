@@ -1,15 +1,19 @@
-"use client";
+"use client"
 
-import { HudButton } from "@/registry/sauce/ui/hud-button";
-import { cn } from "@/lib/utils";
-import { ArrowDownIcon } from "lucide-react";
-import type { ComponentProps } from "react";
-import { useCallback } from "react";
-import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom";
+import type { ComponentProps } from "react"
+import { useCallback } from "react"
+import { ArrowDownIcon } from "lucide-react"
+import { StickToBottom, useStickToBottomContext } from "use-stick-to-bottom"
 
-export type HudConversationProps = ComponentProps<typeof StickToBottom>;
+import { cn } from "@/lib/utils"
+import { HudButton } from "@/registry/sauce/ui/hud-button"
 
-export const HudConversation = ({ className, ...props }: HudConversationProps) => (
+export type HudConversationProps = ComponentProps<typeof StickToBottom>
+
+export const HudConversation = ({
+  className,
+  ...props
+}: HudConversationProps) => (
   <StickToBottom
     className={cn("relative flex-1 overflow-y-auto", className)}
     initial="smooth"
@@ -17,24 +21,24 @@ export const HudConversation = ({ className, ...props }: HudConversationProps) =
     role="log"
     {...props}
   />
-);
+)
 
 export type HudConversationContentProps = ComponentProps<
   typeof StickToBottom.Content
->;
+>
 
 export const HudConversationContent = ({
   className,
   ...props
 }: HudConversationContentProps) => (
   <StickToBottom.Content className={cn("p-4", className)} {...props} />
-);
+)
 
 export type HudConversationEmptyStateProps = ComponentProps<"div"> & {
-  title?: string;
-  description?: string;
-  icon?: React.ReactNode;
-};
+  title?: string
+  description?: string
+  icon?: React.ReactNode
+}
 
 export const HudConversationEmptyState = ({
   className,
@@ -55,7 +59,7 @@ export const HudConversationEmptyState = ({
       <>
         {icon && <div className="text-muted-foreground">{icon}</div>}
         <div className="space-y-1">
-          <h3 className="font-medium text-sm">{title}</h3>
+          <h3 className="text-sm font-medium">{title}</h3>
           {description && (
             <p className="text-muted-foreground text-sm">{description}</p>
           )}
@@ -63,19 +67,19 @@ export const HudConversationEmptyState = ({
       </>
     )}
   </div>
-);
+)
 
-export type HudConversationScrollButtonProps = ComponentProps<typeof HudButton>;
+export type HudConversationScrollButtonProps = ComponentProps<typeof HudButton>
 
 export const HudConversationScrollButton = ({
   className,
   ...props
 }: HudConversationScrollButtonProps) => {
-  const { isAtBottom, scrollToBottom } = useStickToBottomContext();
+  const { isAtBottom, scrollToBottom } = useStickToBottomContext()
 
   const handleScrollToBottom = useCallback(() => {
-    scrollToBottom();
-  }, [scrollToBottom]);
+    scrollToBottom()
+  }, [scrollToBottom])
 
   return (
     !isAtBottom && (
@@ -93,5 +97,5 @@ export const HudConversationScrollButton = ({
         <ArrowDownIcon className="size-4" />
       </HudButton>
     )
-  );
-};
+  )
+}

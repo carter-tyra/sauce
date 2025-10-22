@@ -1,0 +1,79 @@
+---
+title: Targeting System
+description: A military-style targeting reticle with animated tracking and lock indicator.
+component: true
+---
+
+<ComponentPreview name="targeting-system-demo" />
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTrigger value="cli">CLI</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add https://hud.moton.so/r/targeting-system
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="hud-targeting-system" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import { HudTargetingSystem } from "@/components/ui/hud-targeting-system"
+```
+
+```tsx
+<HudTargetingSystem size={300} tracking={true} locked={false} />
+```
+
+## Examples
+
+### Locked State
+
+<ComponentPreview name="targeting-system-locked" />
+
+### Static (No Tracking)
+
+<ComponentPreview name="targeting-system-static" />
+
+## Props
+
+### HudTargetingSystem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `number` | `200` | Size of the targeting system in pixels |
+| `locked` | `boolean` | `false` | Whether the target is locked |
+| `tracking` | `boolean` | `true` | Whether to enable mouse tracking |
+| `className` | `string` | - | Additional CSS classes |
+
+## Features
+
+- **Animated Rotation**: Continuously rotating brackets around the reticle
+- **Mouse Tracking**: Follows mouse movements when enabled
+- **Lock Indicator**: Pulsing animation and rings when locked
+- **Crosshair Design**: Military-style crosshair with corner brackets
+- **Customizable**: Adjustable size and styling options
+

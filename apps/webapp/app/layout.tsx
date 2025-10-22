@@ -9,6 +9,7 @@ import { Analytics } from "@/components/analytics"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/registry/sauce/ui/hud-sonner"
+import { HudCursor } from "@/registry/sauce/ui/hud-cursor"
 
 import "@/styles/globals.css"
 
@@ -97,12 +98,12 @@ export default function RootLayout({
               <Analytics />
             </ActiveThemeProvider>
           </LayoutProvider>
+          <HudCursor />
         </ThemeProvider>
       </body>
     </html>
   )
 }
-
 
 
 

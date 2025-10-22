@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar-13",
+  "type": "registry:block",
+  "description": "With Month and Year Dropdown",
+  "registryDependencies": [
+    "hud-calendar",
+    "hud-label",
+    "hud-select"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/blocks/calendar-13.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport { HudLabel } from \"@/registry/sauce/ui/hud-label\"\nimport {\n  HudSelect,\n  HudSelectContent,\n  HudSelectItem,\n  HudSelectTrigger,\n  HudSelectValue,\n} from \"@/registry/sauce/ui/hud-select\"\n\nexport default function Calendar13() {\n  const [dropdown, setDropdown] =\n    React.useState<React.ComponentProps<typeof HudCalendar>[\"captionLayout\"]>(\n      \"dropdown\"\n    )\n  const [date, setDate] = React.useState<Date | undefined>(\n    new Date(2025, 5, 12)\n  )\n\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <HudCalendar\n        mode=\"single\"\n        defaultMonth={date}\n        selected={date}\n        onSelect={setDate}\n        captionLayout={dropdown}\n        className=\"text-foreground-secondary rounded-none border font-mono text-xs tracking-[-0.03em] shadow-sm\"\n      />\n      <div className=\"flex flex-col gap-3\">\n        <HudLabel\n          htmlFor=\"dropdown\"\n          className=\"text-foreground-secondary px-1 font-mono text-xs tracking-[-0.03em]\"\n        >\n          Dropdown\n        </HudLabel>\n        <HudSelect\n          value={dropdown}\n          onValueChange={(value) =>\n            setDropdown(\n              value as React.ComponentProps<typeof HudCalendar>[\"captionLayout\"]\n            )\n          }\n        >\n          <HudSelectTrigger\n            id=\"dropdown\"\n            size=\"sm\"\n            className=\"bg-background text-foreground-secondary w-full font-mono text-xs tracking-[-0.03em]\"\n          >\n            <HudSelectValue\n              placeholder=\"Dropdown\"\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            />\n          </HudSelectTrigger>\n          <HudSelectContent align=\"center\">\n            <HudSelectItem\n              value=\"dropdown\"\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            >\n              Month and Year\n            </HudSelectItem>\n            <HudSelectItem\n              value=\"dropdown-months\"\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            >\n              Month Only\n            </HudSelectItem>\n            <HudSelectItem\n              value=\"dropdown-years\"\n              className=\"text-foreground-secondary font-mono text-xs tracking-[-0.03em]\"\n            >\n              Year Only\n            </HudSelectItem>\n          </HudSelectContent>\n        </HudSelect>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "meta": {
+    "iframeHeight": "600px",
+    "container": "w-full bg-surface min-h-svh flex px-6 py-12 items-start md:pt-20 justify-center min-w-0 xl:py-24",
+    "mobile": "component"
+  },
+  "categories": [
+    "calendar",
+    "date"
+  ]
+}

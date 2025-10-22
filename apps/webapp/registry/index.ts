@@ -1,4 +1,3 @@
-import { registryItemSchema, type Registry } from "@/registry/schema"
 import { z } from "zod"
 
 import { blocks } from "@/registry/registry-blocks"
@@ -9,6 +8,7 @@ import { internal } from "@/registry/registry-internal"
 import { lib } from "@/registry/registry-lib"
 import { themes } from "@/registry/registry-themes"
 import { ui } from "@/registry/registry-ui"
+import { registryItemSchema, type Registry } from "@/registry/schema"
 
 const DEPRECATED_ITEMS = [
   "toast",
@@ -20,7 +20,7 @@ const DEPRECATED_ITEMS = [
 ]
 
 // Shared between index and style for backward compatibility.
-const NEW_YORK_V4_STYLE = {
+const SAUCE_UI_STYLE = {
   type: "registry:style",
   dependencies: ["class-variance-authority", "lucide-react"],
   devDependencies: ["tw-animate-css"],
@@ -36,11 +36,11 @@ export const registry = {
     [
       {
         name: "index",
-        ...NEW_YORK_V4_STYLE,
+        ...SAUCE_UI_STYLE,
       },
       {
         name: "style",
-        ...NEW_YORK_V4_STYLE,
+        ...SAUCE_UI_STYLE,
       },
       ...ui,
       ...blocks,

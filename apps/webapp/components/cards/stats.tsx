@@ -64,8 +64,8 @@ export function CardsStats() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
       <HudCard>
         <HudCardHeader>
-          <HudCardDescription className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Total Revenue</HudCardDescription>
-          <HudCardTitle className="text-2xl font-brut-bold tracking-wider">$15,231.89</HudCardTitle>
+          <HudCardDescription className="text-[12px] font-mono uppercase -tracking-wide pb-1">Total Revenue</HudCardDescription>
+          <HudCardTitle className="text-2xl font-mono tracking-wider">$15,231.89</HudCardTitle>
           <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">+20.1% from last month</HudCardDescription>
         </HudCardHeader>
         <HudCardContent className="pb-0">
@@ -94,8 +94,8 @@ export function CardsStats() {
       </HudCard>
       <HudCard className="pb-0 lg:hidden xl:flex">
         <HudCardHeader>
-          <HudCardDescription className="text-[12px] font-brut-bold uppercase -tracking-wide pb-1">Subscriptions</HudCardDescription>
-          <HudCardTitle className="text-3xl font-brut-bold tracking-wider">+2,350</HudCardTitle>
+          <HudCardDescription className="text-[12px] font-mono uppercase -tracking-wide pb-1">Subscriptions</HudCardDescription>
+          <HudCardTitle className="text-3xl font-mono tracking-wider">+2,350</HudCardTitle>
           <HudCardDescription className="text-[11px] font-mono tracking-[-0.03em] text-foreground-secondary">+180.1% from last month</HudCardDescription>
           <HudCardAction>
             <HudButton variant="ghost" size="sm" className="text-[10px] font-mono uppercase tracking-[-0.03em] text-foreground-secondary">

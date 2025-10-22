@@ -38,7 +38,10 @@ function HudCardTitle({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function HudCardDescription({ className, ...props }: React.ComponentProps<"div">) {
+function HudCardDescription({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"

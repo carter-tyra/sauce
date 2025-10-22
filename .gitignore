@@ -40,3 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 apps/webapp/node_modules/*
+
+# cache directories
+**/.next/
+**/node_modules/
+**/.turbo/
+**/dist/
+**/build/

@@ -30,7 +30,7 @@ import {
 
 const projects = [
   {
-    name: "Design Engineering",
+    name: "Design",
     url: "#",
     icon: FrameIcon,
   },

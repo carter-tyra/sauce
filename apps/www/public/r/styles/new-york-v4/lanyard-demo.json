@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "lanyard-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-lanyard"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/lanyard-demo.tsx",
+      "content": "\"use client\"\n\nimport { Zap } from \"lucide-react\"\n\nimport { HudLanyard } from \"@/registry/sauce/ui/hud-lanyard\"\n\nexport default function LanyardDemo() {\n  return (\n    <div className=\"flex justify-center\">\n      <HudLanyard\n        name=\"John Doe\"\n        title=\"Software Engineer\"\n        mainText=\"2024\"\n        mainTextSize=\"xl\"\n        subtitle=\"ANNUAL CONFERENCE\"\n        date=\"OCT 22\"\n        footer=\"SAUCEUI.DEV\"\n        logo={<Zap className=\"h-8 w-8\" />}\n        showLanyard={true}\n        lanyardText=\"SAUCEUI\"\n        qrCode={true}\n        animated={true}\n        particleEffect={true}\n      />\n    </div>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

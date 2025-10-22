@@ -19,6 +19,7 @@ import { HudAiThinking } from "@/registry/sauce/ui/hud-ai-thinking"
 import { HudAiStreamingText } from "@/registry/sauce/ui/hud-ai-streaming-text"
 import { HudAlert } from "@/registry/sauce/ui/hud-alert"
 import { type LogLevel } from "@/registry/sauce/ui/hud-log-viewer"
+import { HudTarget } from "@/registry/sauce/ui/hud-target"
 
 const HERO_TERMINAL_LINES: TerminalLine[] = [
   { type: "output", content: "// SauceUI registry uplink", timestamp: "13:00:01" },
@@ -262,6 +263,9 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.08),transparent_55%)]" />
         </div> */}
+        <HudTarget />
+        <HudTarget />
+        <HudTarget />
       </div>
 
       <main className="relative z-10 space-y-24 pb-32">
@@ -369,7 +373,7 @@ export default function Home() {
                         <span>{'0' + (index + 1)}</span>
                         <span className="h-[1px] w-full bg-white/10"></span>
                       </div>
-                      <h3 className="font-brut-bold text-xl uppercase leading-tight tracking-[-0.02em] text-white sm:text-2xl">
+                      <h3 className="font-mono text-xl uppercase leading-tight tracking-[-0.02em] text-white sm:text-2xl">
                         {log.title}
                       </h3>
                     </div>
@@ -396,7 +400,7 @@ export default function Home() {
               </HudBadge>
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
-                  <h2 className="text-3xl md:text-4xl font-brut-bold uppercase tracking-[-0.03em]">Mission Modules</h2>
+                  <h2 className="text-3xl md:text-4xl font-mono uppercase tracking-[-0.03em]">Mission Modules</h2>
                   <p className="text-xs text-white/60 font-mono uppercase tracking-[-0.03em] max-w-2xl">
                     Deploy pre-built control centers for AI ops, market telemetry, and interface primitives.
                   </p>
@@ -554,7 +558,7 @@ export default function Home() {
               <HudBadge variant="hud" className="w-fit tracking-[-0.03em] text-[10px] uppercase font-mono py-1 px-2 border-white/20">
                 Deploy
               </HudBadge>
-              <h2 className="text-3xl md:text-4xl font-brut-bold uppercase tracking-[-0.03em]">Launch Protocol</h2>
+              <h2 className="text-3xl md:text-4xl font-mono uppercase tracking-[-0.03em]">Launch Protocol</h2>
               <p className="max-w-3xl text-sm text-white/60 font-mono uppercase tracking-[-0.03em]">
                 Pick your entry point, clone the repo, or execute a terminal command. SauceUI ships with missions for
                 every stack.

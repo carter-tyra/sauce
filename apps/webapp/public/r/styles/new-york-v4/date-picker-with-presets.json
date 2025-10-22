@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-with-presets",
+  "type": "registry:example",
+  "dependencies": [
+    "date-fns"
+  ],
+  "registryDependencies": [
+    "hud-button",
+    "hud-calendar",
+    "hud-popover",
+    "hud-select"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/date-picker-with-presets.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { addDays, format } from \"date-fns\"\nimport { CalendarIcon } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { HudButton } from \"@/registry/sauce/ui/hud-button\"\nimport { HudCalendar } from \"@/registry/sauce/ui/hud-calendar\"\nimport {\n  HudPopover,\n  HudPopoverContent,\n  HudPopoverTrigger,\n} from \"@/registry/sauce/ui/hud-popover\"\nimport {\n  HudSelect,\n  HudSelectContent,\n  HudSelectItem,\n  HudSelectTrigger,\n  HudSelectValue,\n} from \"@/registry/sauce/ui/hud-select\"\n\nexport default function DatePickerWithPresets() {\n  const [date, setDate] = React.useState<Date>()\n\n  return (\n    <HudPopover>\n      <HudPopoverTrigger asChild>\n        <HudButton\n          variant={\"outline\"}\n          className={cn(\n            \"border-border bg-accent w-[240px] justify-start border text-left font-mono text-xs font-normal uppercase\",\n            !date && \"text-foreground-secondary\"\n          )}\n        >\n          <CalendarIcon className=\"text-foreground-secondary\" />\n          {date ? (\n            format(date, \"PPP\")\n          ) : (\n            <span className=\"text-foreground-secondary font-mono text-xs font-normal\">\n              Pick a date\n            </span>\n          )}\n        </HudButton>\n      </HudPopoverTrigger>\n      <HudPopoverContent\n        align=\"start\"\n        className=\"flex w-auto flex-col space-y-2 rounded-none p-2\"\n      >\n        <HudSelect\n          onValueChange={(value) =>\n            setDate(addDays(new Date(), parseInt(value)))\n          }\n        >\n          <HudSelectTrigger className=\"text-foreground-secondary border-border bg-accent border font-mono text-xs uppercase\">\n            <HudSelectValue placeholder=\"HudSelect\" />\n          </HudSelectTrigger>\n          <HudSelectContent position=\"popper\">\n            <HudSelectItem\n              value=\"0\"\n              className=\"text-foreground-secondary font-mono text-xs uppercase\"\n            >\n              Today\n            </HudSelectItem>\n            <HudSelectItem\n              value=\"1\"\n              className=\"text-foreground-secondary font-mono text-xs uppercase\"\n            >\n              Tomorrow\n            </HudSelectItem>\n            <HudSelectItem\n              value=\"3\"\n              className=\"text-foreground-secondary font-mono text-xs uppercase\"\n            >\n              In 3 days\n            </HudSelectItem>\n            <HudSelectItem\n              value=\"7\"\n              className=\"text-foreground-secondary font-mono text-xs uppercase\"\n            >\n              In a week\n            </HudSelectItem>\n          </HudSelectContent>\n        </HudSelect>\n        <div className=\"rounded-none border\">\n          <HudCalendar mode=\"single\" selected={date} onSelect={setDate} />\n        </div>\n      </HudPopoverContent>\n    </HudPopover>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}

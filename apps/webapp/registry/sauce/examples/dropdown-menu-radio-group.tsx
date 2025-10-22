@@ -19,15 +19,37 @@ export default function DropdownMenuRadioGroupDemo() {
   return (
     <HudDropdownMenu>
       <HudDropdownMenuTrigger asChild>
-        <HudButton variant="outline">Open</HudButton>
+        <HudButton
+          variant="outline"
+          className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+        >
+          Open
+        </HudButton>
       </HudDropdownMenuTrigger>
       <HudDropdownMenuContent className="w-56">
-        <HudDropdownMenuLabel>Panel Position</HudDropdownMenuLabel>
+        <HudDropdownMenuLabel className="text-primary/80 font-mono text-xs uppercase">
+          Panel Position
+        </HudDropdownMenuLabel>
         <HudDropdownMenuSeparator />
         <HudDropdownMenuRadioGroup value={position} onValueChange={setPosition}>
-          <HudDropdownMenuRadioItem value="top">Top</HudDropdownMenuRadioItem>
-          <HudDropdownMenuRadioItem value="bottom">Bottom</HudDropdownMenuRadioItem>
-          <HudDropdownMenuRadioItem value="right">Right</HudDropdownMenuRadioItem>
+          <HudDropdownMenuRadioItem
+            value="top"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Top
+          </HudDropdownMenuRadioItem>
+          <HudDropdownMenuRadioItem
+            value="bottom"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Bottom
+          </HudDropdownMenuRadioItem>
+          <HudDropdownMenuRadioItem
+            value="right"
+            className="text-foreground-secondary font-mono text-xs tracking-[-0.03em] uppercase"
+          >
+            Right
+          </HudDropdownMenuRadioItem>
         </HudDropdownMenuRadioGroup>
       </HudDropdownMenuContent>
     </HudDropdownMenu>

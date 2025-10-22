@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hud-heat-map",
+  "type": "registry:ui",
+  "files": [
+    {
+      "path": "registry/sauce/ui/hud-heat-map.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ninterface HeatMapCell {\n  date: Date\n  value: number\n  label?: string\n}\n\ninterface HudHeatMapProps extends React.HTMLAttributes<HTMLDivElement> {\n  data: HeatMapCell[]\n  columns?: number\n  cellSize?: number\n  gap?: number\n  maxValue?: number\n  showTooltip?: boolean\n}\n\nexport function HudHeatMap({\n  className,\n  data,\n  columns = 7,\n  cellSize = 12,\n  gap = 2,\n  maxValue,\n  showTooltip = true,\n  ...props\n}: HudHeatMapProps) {\n  const [hoveredCell, setHoveredCell] = React.useState<HeatMapCell | null>(null)\n\n  const max = maxValue || Math.max(...data.map((cell) => cell.value))\n\n  const getOpacity = (value: number) => {\n    if (value === 0) return 0.05\n    return 0.2 + (value / max) * 0.8\n  }\n\n  const rows = Math.ceil(data.length / columns)\n\n  return (\n    <div className={cn(\"relative inline-block\", className)} {...props}>\n      <div\n        className=\"grid gap-px\"\n        style={{\n          gridTemplateColumns: `repeat(${columns}, ${cellSize}px)`,\n          gap,\n        }}\n      >\n        {data.map((cell, index) => (\n          <div\n            key={index}\n            className=\"border-foreground/10 hover:border-foreground/40 relative cursor-pointer border transition-all duration-200\"\n            style={{\n              width: cellSize,\n              height: cellSize,\n              backgroundColor: `rgba(255, 255, 255, ${getOpacity(cell.value)})`,\n            }}\n            onMouseEnter={() => showTooltip && setHoveredCell(cell)}\n            onMouseLeave={() => showTooltip && setHoveredCell(null)}\n          />\n        ))}\n      </div>\n\n      {/* Tooltip */}\n      {showTooltip && hoveredCell && (\n        <div className=\"border-foreground/20 bg-background absolute top-full left-0 z-50 mt-2 border px-3 py-2 font-mono text-xs whitespace-nowrap shadow-lg\">\n          <div className=\"text-foreground\">\n            {hoveredCell.label || hoveredCell.date.toLocaleDateString()}\n          </div>\n          <div className=\"text-foreground/60\">{hoveredCell.value} entries</div>\n        </div>\n      )}\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ]
+}

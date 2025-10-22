@@ -1,0 +1,15 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-connection-demo",
+  "type": "registry:example",
+  "registryDependencies": [
+    "hud-ai-connection"
+  ],
+  "files": [
+    {
+      "path": "registry/sauce/examples/ai-connection-demo.tsx",
+      "content": "import { Connection } from \"@/registry/sauce/ui/hud-ai-connection\"\n\nexport default function AiConnectionDemo() {\n  return (\n    <svg width=\"400\" height=\"200\">\n      <Connection\n        id=\"conn-1\"\n        fromX={50}\n        fromY={100}\n        toX={350}\n        toY={100}\n        fromPosition=\"right\"\n        toPosition=\"left\"\n      />\n    </svg>\n  )\n}\n",
+      "type": "registry:example"
+    }
+  ]
+}
